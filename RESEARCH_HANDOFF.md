@@ -318,6 +318,12 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   bars, six percentile tiles, three comps, downloads) + master file in `pre-draft/data/` (`pp_03_site_data.py` writes
   it). Tested 360/390/1280 px.
 - Status: RESEARCH ONLY / content; refresh change LIVE on the PC from Tue 12-01.
+- Kyle 11-29 follow-up on the master file: "1. All prospects. 2. Only on football repo but it should be CSV with JSON
+  3. correct" (default league). Master file now covers every class: `outputs/prospects_master.csv/.json` + column guide,
+  1,424 prospects, ~530 columns (A103 supersedes A102). Past classes get today's dynasty/redraft value, post-draft grade
+  row, real-pick comps (never themselves). `pd_03_interpret.R` now scores all classes (vectorised value lookup); until
+  the PC copy is replaced, pre-2024 QB/RB/WR SHAP are rebuilt exactly from the linear models and TE is blank (issue 35).
+  Site downloads removed (S#45); the profile section stays.
 
 ### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
 - Kyle 11-26: "I like open sourcing my stuff, I just want permission. I also don't mind other AI connecting to my site,
@@ -1272,7 +1278,8 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A97 | Rookie pick pocket strength = average value of the k-th best prospects by our model value in that class (site engine, 100k scale, today's replacement lines), compared with 2010-2026 classes valued the same way; 2027 uses mock-median capital, unmocked prospects pre-draft odds x P(declare) | Pick_Pocket_Research pp_01-03 | Real rookie ADP slots (no allowed source: KTC/MDDB terms); realized outcomes only (2024-27 incomplete); expected hit counts only | Matches how the site prices picks (pick k = k-th best prospect); same engine for every class so ranks are comparable | ACTIVE (research only, 11-25) |
 | A98 | Trade-market pick prices put on our scale by rank: the market's Nth asset gets our Nth player's value in the same league | Pick_Pocket_Research pp_04 | Power fit of market log values to ours (Market Check page); raw log values | Simple and shape-free; the market only has one generic "mid" pick per round | ACTIVE (research only, 11-25) |
 | A100 | Prospect comps: every input as a percentile within position vs past prospects; gap = weighted mean absolute percentile difference; college inputs weighted by mean \|SHAP\| (zero-weight inputs dropped), draft slot = 50% of the total; pool = drafted 2010-2023 at the position; match = 100 - gap | Prospect_Posts/pp_01 | Equal weights (stars count as much as production); college inputs only (undrafted comps for top picks); pool restricted to +/- one round; existing pd_04 "comps" column (raw-unit distance) | Kyle 11-29 asked for percentiles so inputs are judged fairly; importance weights match on what drives the grade; post-draft model is mostly draft slot | ACTIVE 11-29 (posts only) |
-| A102 | 2027 master file = one row per prospect on the pre-draft board or in Kyle's mock; every field from the pre-draft, post-draft/mock/mixed, post-draft inputs and college pool files plus per-input value, percentile, oriented percentile and SHAP, heatmap percentiles, drivers and comps; values in the site default league from the site engine | Prospect_Posts/pp_02, pp_values.js | Top 48 only; pre-draft board only (misses 42 mocked players); reference-league values from dv_rookie_board_values (differ from the site) | Kyle 11-29 "every little information", "use the default values"; site engine = the numbers readers see | ACTIVE 11-29 |
+| A103 | Prospect master file = every graded prospect, all classes 2010-2027 (pre-draft board + 2027 mock-only), same field groups as A102 plus post-draft rows, today's dynasty/redraft value for past classes, real-pick comps excluding the player; Football repo only, CSV + matching JSON | Prospect_Posts/pp_02, pd_03 (all classes) | 2027 only (A102); every pool prospect incl. ~9,500 undrafted (no grades, 10x size); site downloads | Kyle 11-29 "All prospects", "Only on football repo ... CSV with JSON" | ACTIVE 11-29 |
+| A102 | 2027 master file = one row per prospect on the pre-draft board or in Kyle's mock; every field from the pre-draft, post-draft/mock/mixed, post-draft inputs and college pool files plus per-input value, percentile, oriented percentile and SHAP, heatmap percentiles, drivers and comps; values in the site default league from the site engine | Prospect_Posts/pp_02, pp_values.js | Top 48 only; pre-draft board only (misses 42 mocked players); reference-league values from dv_rookie_board_values (differ from the site) | Kyle 11-29 "every little information", "use the default values"; site engine = the numbers readers see | SUPERSEDED 2026-11-29 by A103 |
 | A103 | Player archetypes v1: one primary label per qualifying season by priority rules with round-number thresholds near 2016-2025 percentiles (QB: rush yds/g >= 30 dual-threat, 20-30 hybrid; gunslinger aDOT >= 8.5 and INT >= 2.5% or tight-window >= 18%; game manager aDOT < 7.5 and EPA/db < 0.05. RB: workhorse snaps >= 60% and 16+ touches/g; receiving 3.5+ tgt/g and target mix >= 28%; power GL share >= 45%; explosive 15+ yd runs >= 6%; committee RB opp share < 50%. WR: X tgt share >= 20%, air share >= 25%, aDOT >= 9; deep aDOT >= 14 and deep rate >= 25%; YAC aDOT < 8, YAC >= 5, behind-line >= 20% or 0.5 carries/g; big RZ 6'3"/215 and RZ mix >= 15%; slot aDOT < 10. TE: hybrid snaps >= 75% and tgt/snap >= 0.10; receiving tgt/snap >= 0.10; RZ mix >= 25% and TD/tgt >= 8%; inline tgt/snap < 0.08 and run tilt >= 5 pts) | Archetype_Research/ar_03_rules.py | k-means / Gaussian-mixture clusters as the labels; percentile-only cuts; multi-label tags | Rules are explainable (Kyle's goal) and recover cleanly; clusters are weak (silhouette <= 0.26) and harder to explain (depth-3 tree recovers 61-73%) | RESEARCH 11-28 (definitions awaiting Kyle) |
 | A104 | Recommended form: two layers per season, role (how much) x style (how); QB = rushing layer x passing style | ar_03_rules.py two_layer(), ar_06 | Single label (A103); continuous scores only | Style layer more stable for RB/WR/TE (kappa .39-.44); stops alphas with short aDOT reading as "slot" | APPROVED 11-28 (Kyle; explosive RB and red-zone TE dropped from style) |
 | A105 | Archetypes are description tags only, not inputs to player values | Archetype_Research/DOUBLE_COUNT.md | Add role/style dummies or usage inputs to the credible-PPG prior | 11-28 holdout: no RMSE gain at any position, style slightly worse for RB/TE; labels restate production (Kyle's hypothesis) | ACTIVE 11-28 |
@@ -1368,6 +1375,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
     crawlers do not read them automatically; they are linked from `/use/` and README. Fix: R37.
 31. 11-26: Visible credit lines are added by `shared/nav.js` (JavaScript). Scrapers that do not run JS still get the
     static JSON-LD license block and footer text. The CSV files have no credit row (by design; `CREDIT.md` sits beside them).
+35. 11-29: The PC's `Football2_PreDraft/pd_03_interpret.R` must be replaced with the repo copy (scores all classes) before
+    the Tuesday refresh; until then pre-2024 TE SHAP in the master file stays blank and QB/RB/WR are rebuilt from the
+    linear models (exact). The SHAP files grow to ~11k prospects x ~22 inputs.
 34. 11-29: `pd_<POS>_shap_prospects.csv` was not rewritten by the weekly refresh, so post-image SHAP bars lagged the
     current 2027 grades. FIXED in repo refresh.sh 11-29 (pd_03 step); live once the PC `Weekly_Refresh/refresh.sh` is
     replaced with the repo copy. Separate: CJ Carr's pre-grade is B on the refreshed board but A in the mock file
@@ -1525,8 +1535,9 @@ approved to build unless Kyle says so (see section 10).
 
 - **R46. (Copy DONE 11-29.) Copy the repo `refresh.sh` to the PC's `Weekly_Refresh/` before Tue 12-01**, then regenerate the top-12 post
   images after each refresh (`Prospect_Posts/pp_01_top12_posts.py`) so bars, grades and values match the site. (issue 34)
-- **R48. Weekly master-file rebuild:** Wednesday cloud run after the Tuesday refresh (needs F#55 merged): rerun pp_01 +
-  pp_02, commit the master file to Football, refresh the site copy once the Saturday 12-05 site change is merged. (A102)
+- **R48. Weekly master-file rebuild:** Wednesday 5:47 AM CT cloud run (scheduled 11-29): rerun pp_01, pp_02, pp_03,
+  PR the master file to Football and the compact profile data to the site. (A103)
+- **R49. Copy `PreDraft_Model/pd_03_interpret.R` to the PC's Football2_PreDraft before Tue 12-01** (issue 35).
 - **R47. Comps on the site:** if Kyle likes the 11-29 comps, add the three closest past prospects to each 2027 profile
   card (same method, A100). Only if Kyle asks.
 
