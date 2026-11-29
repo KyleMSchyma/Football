@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-25 (2027 rookie pick pocket research; five-grade scale A+ / A / B / C / D LIVE; grade-tier research)
+- Last updated: 2026-11-29 (2027 rookie pick pocket research merged, F#49; open license and credit: CC BY 4.0 + Use and credit page, S#43, F#52)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -174,6 +174,55 @@ change (the refresh hardcodes them).
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 
+### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
+- Kyle 11-26: "I like open sourcing my stuff, I just want permission. I also don't mind other AI connecting to my site,
+  I just want credit." Then "Live now" (Saturday-batch hold waived; merged same day).
+- Read as: everything open, credit required; ask-first only for what the credit rule does not cover. Chose CC BY 4.0
+  (A95) for everything Prospect Actuary makes, MIT for code (A96). Third-party data not relicensed.
+- Site (S#43): `LICENSE`, `LICENSE-CODE`, new `/use/` page (Research > "Use and credit": free uses incl. AI training,
+  copy-ready credit lines, BibTeX "Cite this", ask-first list via GitHub issue, what is not covered), `shared/nav.js`
+  footer license line + "Source: Prospect Actuary, kylemschyma.github.io/prospect-actuary" line under each section with a
+  data table (5+ rows), chart or large image + ImageObject license JSON-LD; static `<link rel="license">` + schema.org
+  JSON-LD (WebPage; Dataset with CSV links on pre-draft/post-draft/trade-values) inside every `<!--share-->` block;
+  `CITATION.cff`, `llms.txt`, `robots.txt` (allow all), `CREDIT.md` in data folders, `value-research/data/NOTICE.md`
+  (Dynasty Daddy / DynastyProcess files excluded). No log-ins, no bot blocking.
+- Football (F#52): `LICENSE` (CC BY 4.0 for write-ups/results), `LICENSE-CODE` (MIT), `CITATION.cff`, README section,
+  `Trade_Values/tv_page_template.html` given the same license block (copied to the PC's Football2_Dynasty).
+  Project file `x_posts/weekly/tools/site_rookies.js` now also rewrites the JSON-LD description (backup kept).
+- Refresh safety: grade pages only swap `window.PD=` lines; trade-values is rebuilt from the template (updated in both
+  places); rookie pages copy the pick-pockets share block; visible credit lives in nav.js, which every page loads.
+- Tested 360/390/1280 px on 21 pages: no sideways scroll, no page errors, license line on every page.
+- Possible problems: robots.txt and llms.txt only count at a host root, and this is a project site
+  (kylemschyma.github.io/prospect-actuary/), so crawlers will not read them automatically (issue 30, R37); visible
+  credit lines are added by JavaScript (non-JS scrapers see the JSON-LD and footer source text instead); CSV files carry
+  no credit row on purpose (would break parsers); CC BY cannot force credit from people who ignore it.
+  Recommendations: R37 (user-site root repo), R38 (share/download-image button that stamps the credit).
+
+### 2026-11-26: 2027 rookies rounds 3-4 page + weekly Wednesday swap (S#42) LIVE
+- Kyle 11-26: "Yes swap in new pic each Wednesday. Also, do rounds 3-4 as well" ... "In a separate page". Read "rounds
+  3-4" as rookie-draft rounds 3-4 (ranks 25-48 in a 12-team league), matching the top 24 = rounds 1-2 page.
+- New page `/rookie-rankings-3-4/` (Prospects nav "2027 rookies, rounds 3-4", sitemap): same image + text table as
+  `/rookie-rankings/`. Both pages are now written by `x_posts/weekly/tools/site_rookies.js` (project files; uses
+  extract.js + render.js, the site's own engine on committed data; nothing hand-entered).
+- Scheduled task "Wednesday site swap: 2027 rookie rankings pages" (Wed 8:12 AM Central, after the 7:38 rookie X draft;
+  ends after 2027-01-07): pulls main, checks a "Weekly refresh" commit landed since Tuesday, runs site_rookies.js, tests
+  at phone widths, PR + self-merge, posts the images. No change -> no PR.
+- Tested 360/390/1280 px both pages: no sideways scroll, no JS errors, 24 rows each.
+- Possible problems: a failed Wednesday run leaves last week's images (page dates show which week); mock-based grades
+  only move when a mock is added or pd_09/11/12 rerun, so weekly changes are mostly from value/replacement shifts.
+  Known issue 29 updated: pages now refresh weekly.
+
+### 2026-11-26: 2027 top 24 rookies page (S#41) LIVE
+- Kyle 11-26 asked for the updated top 24 2027 rookies (class rank, player, school, positional rank, plus extras), then:
+  "Photo please and push it live on the site". New page `/rookie-rankings/` (Prospects nav "2027 top 24 rookies",
+  sitemap): the weekly rookie X image (mixed model, Kyle's 4 mocks by median pick, Nov 24 refresh / week 11, 12-team SF
+  full PPR 2 FLEX) plus an expandable text table (rank, player, school, position rank, grade, value, mock pick range).
+- Numbers come from the site's own engine via `x_posts/weekly/tools/extract.js`; nothing hand-entered. No model,
+  value or refresh change.
+- Tested at 360/390/1280 px: no page sideways scroll, no JS errors, nav highlights the page.
+- Possible problems: the page is a static snapshot and does not update with the weekly refresh (it says so and links
+  the live 2027 mock board); image text is small on phones (the text table covers it). Recommendation: if Kyle wants it
+  kept current, copy the new Wednesday image and table in after each refresh (or generate it in the refresh; issue 29).
 ### 2026-11-25: 2027 rookie pick pockets vs past classes (research)
 - Kyle shared a summary of a Dynasty Domain video ("2027 Picks Are GOLD"): 2027 ranks 1.01 S-tier, 1.02-04 5th, 1.05-08
   7th, 1.09-12 3rd, 2.01-06 2nd, 2.07-12 1st, Rounds 3/4 ~1st of 13 classes, WR-driven depth, buy 2nds, 3rds/4ths as
@@ -193,7 +242,7 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   1st 0.73x, 2nd 0.73x, 3rd 0.32x, 4th 0.09x, so 2nds are not cheaper than 1sts; 3rds/4ths are where the market and we
   differ most. Late-2nd edge needs most prospects to declare; the R3/R4 edge survives, but unmocked prospects (priced
   without capital) lift it (1.29x/1.19x without them).
-- Status: RESEARCH ONLY (F#49). Values unchanged. A95, A96 new. Issues 29, 30. R37.
+- Status: RESEARCH ONLY (F#49). Values unchanged. A97, A98 new. Issues 32, 33. R40.
 - 11-26 (Kyle asked): five site-style graphics (2027 by pocket vs all classes since 2010; 2027 vs 2026, 2025, 2024 head to
   head; past classes at real draft capital, draft-day view) put on a new static page `/pick-pockets/` under Prospects (S#40).
   Images are a Nov 25 snapshot, not refreshed weekly. Sources: project files `x_posts/pick_pockets_2027/` (graphic.html,
@@ -718,7 +767,7 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   pd_09 x3, pd_11, pd_12, copy mock grades to the site, refresh.sh. MDDB pastes drop picks at page breaks; check 257 rows.
 - **Class shape by pick pocket (research 11-25, `Pick_Pocket_Research/`):** vs 2010-2026 on the same engine, 2027 is a
   strong 1.01 (6th of 18), below average 1.02-1.08, average 1.09-2.06 and strong 2.07-4.12 (late 2nd 3rd, Rounds 3-4
-  1st of 18), with QB-heavy depth. Single-pocket ranks are mostly luck; the 1.09-3.12 total predicts (Spearman .72). (A95)
+  1st of 18), with QB-heavy depth. Single-pocket ranks are mostly luck; the 1.09-3.12 total predicts (Spearman .72). (A97)
 
 ### 4.5 Trade values (redraft and dynasty)
 
@@ -779,7 +828,7 @@ hindsight model design.
 Trade Calculator (gap-fill suggestions, "Too close to call" inside 10%), Sleeper league page (needs, partners), Contending /
 Rebuild moves, Buy/Sell page, Team Analytics, profiles with NFL comparables, compare, saved leagues, data status, phone
 layout, homepage movers ("What changed this week"). Calculator "Adjusted for trade type" line (11-24, A89). Share tags,
-favicon, sitemap (11-24). Details in the site README and memory notes listed in section 11.
+favicon, sitemap (11-24). 2027 rookie rankings pages `/rookie-rankings/` (top 24, S#41) and `/rookie-rankings-3-4/` (25-48, S#42), rebuilt each Wednesday by site_rookies.js. Open license (11-26, S#43): CC BY 4.0 content, MIT code, `/use/` Use and credit page, credit lines and license metadata from nav.js. Details in the site README and memory notes listed in section 11.
 
 ### 4.9 Research studies (one-offs)
 
@@ -823,6 +872,7 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Trade market: per-asset roster cost (package = sum of (v - c)) | 11-23 | Mathematically the same additive model; c not identifiable (synthetic fit c .80 vs true .15) | Never |
 | Trade market: depth discount (k-th asset counts lambda^(k-1)) fitted jointly | 11-23 | lambda = 0 with equal values makes every trade fair, so the fit collapses | lambda fixed from outside data |
 | Old `/dynasty/` page | 11-11 | Kept down; refresh stops if the folder reappears | Never |
+| Block AI crawlers, log-ins, or a non-commercial (BY-NC) license | 11-26 | Kyle wants open use and AI access with credit; BY-NC would make commercial AI and media use unclear | Kyle wants paid or permission-only commercial use |
 | Conference indicators / random conference intercept | 11-10 | No variant improved Brier | New level data |
 | College usage / PPA features | 11-10 | Hurt WR hit Brier; data only 2014+ | Longer history |
 | Trees (RF, xgb) as main learner | 11-10 | Lost on rolling BSS (more variance) | Much larger samples |
@@ -978,8 +1028,10 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A92 | 100k scale = ANCHOR_C x mean of the top-10 raw values per sheet (dynasty 1.33, redraft 1.31; #1 alone if fewer than 10), so #1 averages ~100k but floats | dv_10 anchor_top, dv_11, dv_13, dv_15, rf_04, engine.js | #1 = 100,000 (A30); top-5 average; fixed raw divisor | Removes the 15% of big drops caused by the #1 rescale; constants = 2023-25 mean of #1 / top-10 for this setting; refresh each preseason | ACTIVE from 12-01 |
 | A93 | Grade cut points stay at A+ 95 / A 90 / A- 85 / B+ 75 / B 65 / B- 55 / C+ 45 / C 35 / C- 25 / D 10 percentile (within position, drafted 2010-2023); A+ is a real step, A vs A- a lean, B+ = B, B to B- a cliff, C+/C/C- flat (11-25 part 2) | pd_06, pd_07 (unchanged) | Merge A and A- (two bands); one A band; A+ top 3%; A+ 92 / A 85 / A- 75; probability-based bands | 11-25 research: merged A band significantly worse, others tie or lose (LOCO Brier, class bootstrap) | SUPERSEDED 2026-11-25 by A94 (Kyle chose the five groups) |
 | A94 | Five grades: A+ 95-100, A 85-95, B 65-85, C 25-65, D 0-25 percentile within position (drafted 2010-2023), same for pre-draft, post-draft, 2027 mock and mixed; each grade is its own band in validation tables | pd_06, pd_07, pd_09, pd_11, pd_10, rf_02, pd_15 (converter), site pages | Keep eleven grades (A93); merge only B+/B; probability-based bands; A+ / A / B / C / D / F with F kept | Kyle 11-25 picked the five groups that the research found (B+ = B, B to B- cliff, C flat, C-/D/F near zero); caveat: chosen in-sample | ACTIVE, LIVE 2026-11-25 |
-| A95 | Rookie pick pocket strength = average value of the k-th best prospects by our model value in that class (site engine, 100k scale, today's replacement lines), compared with 2010-2026 classes valued the same way; 2027 uses mock-median capital, unmocked prospects pre-draft odds x P(declare) | Pick_Pocket_Research pp_01-03 | Real rookie ADP slots (no allowed source: KTC/MDDB terms); realized outcomes only (2024-27 incomplete); expected hit counts only | Matches how the site prices picks (pick k = k-th best prospect); same engine for every class so ranks are comparable | ACTIVE (research only, 11-25) |
-| A96 | Trade-market pick prices put on our scale by rank: the market's Nth asset gets our Nth player's value in the same league | Pick_Pocket_Research pp_04 | Power fit of market log values to ours (Market Check page); raw log values | Simple and shape-free; the market only has one generic "mid" pick per round | ACTIVE (research only, 11-25) |
+| A95 | Everything Prospect Actuary makes (grades, scores, tier odds, values, rankings, charts, images, text, CSVs, research write-ups and results) is CC BY 4.0; credit line "Source: Prospect Actuary (kylemschyma.github.io/prospect-actuary)"; third-party data is not relicensed | LICENSE (both repos), site `/use/`, nav.js, JSON-LD | CC BY-NC 4.0 (commercial users ask first); CC BY-SA; CC0; all rights reserved with a permission form | Kyle 11-26: open source, AI welcome, wants credit. BY is the standard open license that requires credit and matches nflverse's own license; NC would block or muddy AI and media reuse | ACTIVE 11-26 |
+| A96 | Code (site HTML/CSS/JS/Python, R and shell in Football) is MIT | LICENSE-CODE (both repos) | CC BY 4.0 for code too; Apache 2.0 | Creative Commons advises against CC for software; MIT also keeps the copyright notice (credit) | ACTIVE 11-26 |
+| A97 | Rookie pick pocket strength = average value of the k-th best prospects by our model value in that class (site engine, 100k scale, today's replacement lines), compared with 2010-2026 classes valued the same way; 2027 uses mock-median capital, unmocked prospects pre-draft odds x P(declare) | Pick_Pocket_Research pp_01-03 | Real rookie ADP slots (no allowed source: KTC/MDDB terms); realized outcomes only (2024-27 incomplete); expected hit counts only | Matches how the site prices picks (pick k = k-th best prospect); same engine for every class so ranks are comparable | ACTIVE (research only, 11-25) |
+| A98 | Trade-market pick prices put on our scale by rank: the market's Nth asset gets our Nth player's value in the same league | Pick_Pocket_Research pp_04 | Power fit of market log values to ours (Market Check page); raw log values | Simple and shape-free; the market only has one generic "mid" pick per round | ACTIVE (research only, 11-25) |
 | A71 | Market history, if used, = Dynasty Daddy's own `daddy_*` fields from DD's history endpoints, only after DD permission; never the unprefixed/KTC fields | research/dd_history | Use documented current API only and build our own weekly archive of it; use FantasyCalc history | DD history is the only dated market source found that we may use; own archive starts from zero | ACTIVE |
 
 ---
@@ -998,6 +1050,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | Sleeper public API | League import in the visitor's browser | Read-only; blocked from the cloud container. API docs: non-commercial use; Terms of Use ban crawling other leagues without written approval (checked 11-22) |
 | ESPN `kona_player_info` | Research only (rostered %) | Works from Kyle's PC only; current week only |
 | KeepTradeCut | NOT USED | Terms ban scraping and reuse |
+| Prospect Actuary's own outputs (both repos) | Everything we publish | CC BY 4.0 (code MIT) since 11-26 (A95, A96); Dynasty Daddy values (`dd.js`, `tm.js`) and DynastyProcess (`dp.js`) excluded, see `value-research/data/NOTICE.md` |
 | NFL Mock Draft Database | Only Kyle's own simulator mocks | Their mocks: ToS bans ML use; R2-7 paywalled; never bypass |
 | StickToTheModel mock | Private project file only | Personal non-commercial use; never in public repos or the site |
 | Renner 2027 mock (analyst) | 30 fantasy picks graded and credited 11-12 to 11-15; private copy in project files | Not committed to public repos |
@@ -1059,11 +1112,17 @@ fine (already in Rookie_Pick_Strategy/README.md).
     wants (R36).
 28. 11-25: Class grades (pd_04, guide 'Class grades') still use their own scale (A = top 10%, A-, B, C, C-, D, F); they
     were not part of the change.
-29. 11-25: 2027 prospects that no mock drafts are priced on pre-draft odds x P(declare) with no draft capital (dv_13). In
+32. 11-25: 2027 prospects that no mock drafts are priced on pre-draft odds x P(declare) with no draft capital (dv_13). In
     the pocket research they lift Rounds 3-4 noticeably (R3 1.49x vs 1.29x without them); the site's 2027 Round 3-4 pick
-    values may be a little high for the same reason. Fix idea in R37.
-30. 11-25: 2027 prospect ages default to 22.0 for most players (no birthdates yet), so 2027 pick values ignore age
+    values may be a little high for the same reason. Fix idea in R40.
+33. 11-25: 2027 prospect ages default to 22.0 for most players (no birthdates yet), so 2027 pick values ignore age
     differences that history includes.
+29. 11-26: `/rookie-rankings/` and `/rookie-rankings-3-4/` are images rebuilt by a Wednesday scheduled cloud run (S#42),
+    not by the PC refresh; if that run fails they show the previous week (live board: post-draft/#mock-2027).
+30. 11-26: `robots.txt` and `llms.txt` sit at /prospect-actuary/, not at the host root (kylemschyma.github.io), so
+    crawlers do not read them automatically; they are linked from `/use/` and README. Fix: R37.
+31. 11-26: Visible credit lines are added by `shared/nav.js` (JavaScript). Scrapers that do not run JS still get the
+    static JSON-LD license block and footer text. The CSV files have no credit row (by design; `CREDIT.md` sits beside them).
 
 ---
 
@@ -1136,10 +1195,6 @@ approved to build unless Kyle says so (see section 10).
   live share one scale. Only if Kyle asks. (A91, A92, issue 23)
 - **R34. League-specific anchor:** derive the anchor constant per league setting (or from the league's own #1 / top-10
   ratio smoothed over weeks) so the #1 stays near 100k in shallow and deep leagues. (issue 25)
-- **R37. 2027 pick pockets follow-ups (research 11-25):** rerun `Pick_Pocket_Research/` after the April draft with real
-  capital (with R4); give unmocked 2027 prospects a Day-3 / undrafted capital assumption in dv_13 before trusting Round 4
-  values (issue 29); test the "2027 picks fell since May" claim with the raw DD trades by month on the PC. A "class by
-  pocket" strip on the rookie board only if Kyle asks. (A95, A96)
 - **R36. Five-grade follow-ups:** (PC copy + pd_15 run DONE 11-25) watch the 12-01 refresh output for old letters; re-test the
   five groups on the 2024 class after the R3 retrain (the cut was chosen in-sample); decide whether Track Record re-bands
   (issue 27) and whether class grades follow (issue 28). (A94)
@@ -1147,6 +1202,20 @@ approved to build unless Kyle says so (see section 10).
   recheck A vs A- after the R3 retrain adds the 2024 class. If Kyle wants fewer grades, test a data-led scale
   (A+ | A | B (65-85) | C (25-65) | D) on the 2024 class first, since it was chosen in-sample. (A93, issue 26)
 - **R33. Refresh ANCHOR_C each preseason** from the last three seasons (#1 / top-10 mean) and recheck the holdout. (A92)
+
+**Open license follow-ups (11-26)**
+
+- **R37. Root robots.txt / llms.txt:** create a `kylemschyma.github.io` user-site repo holding only `robots.txt` and
+  `llms.txt` that point to /prospect-actuary/, so crawlers find them at the host root. Needs Kyle to create the repo.
+  (issue 30)
+- **R38. "Share image" / "Download" buttons** on boards and the calculator that export a PNG or CSV with the credit
+  line stamped in, so shared screenshots always carry it. Only if Kyle asks. (A95)
+- **R39. Add the license line to future generated images** (x_posts render.js already prints the site URL; add
+  "CC BY 4.0" if Kyle wants). (A95)
+- **R40. 2027 pick pockets follow-ups (research 11-25):** rerun `Pick_Pocket_Research/` after the April draft with real
+  capital (with R4); give unmocked 2027 prospects a Day-3 / undrafted capital assumption in dv_13 before trusting Round 4
+  values (issue 32); test the "2027 picks fell since May" claim with the raw DD trades by month on the PC. A "class by
+  pocket" strip on the rookie board only if Kyle asks. (A97, A98)
 
 **Trade Market (research 11-23)**
 
