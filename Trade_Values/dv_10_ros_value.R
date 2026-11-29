@@ -36,6 +36,18 @@ MIN_G_REP <- 6
 ANCHOR_C <- c(dynasty = 1.33, redraft = 1.31)
 anchor_top <- function(v, c) { v <- sort(v[is.finite(v)], decreasing = TRUE)
   if (!isTRUE(get0("ANCHOR_TOP10", ifnotfound = TRUE)) || length(v) < 10) return(max(v[1], 1e-9)); max(unname(c) * mean(v[1:10]), 1e-9) }
+# League-specific anchor constant (R34, Kyle 2026-11-29): ANCHOR_C is the reference league's (12 teams, SF, 2 RB / 3 WR / 1 TE,
+# no flex, full PPR, no TE premium, 4-pt pass TD, no first-down bonus); other leagues get ANCHOR_C x exp(sum beta (x - x_ref))
+# so the #1 player sits near 100k in every league. Lineup betas from the rebuilt 2018-2026 history (192 leagues), scoring
+# betas from the 2026 week-11 preset grid (research/league_anchor). Same numbers as shared/engine.js anchorC (gate 6b).
+# fd = mean first-down bonus over QB/RB/WR/TE. The reference league returns exactly ANCHOR_C.
+ANCHOR_LA <- list(
+  dynasty = c(teams = -0.0119, sf = -0.0393, rb = 0.0014, wr = -0.0091, te = -0.0231, flex = -0.0094, half = 0.0675, tep = -0.0494, ptd = -0.0119, fd = 0.0757),
+  redraft = c(teams = -0.0142, sf = -0.0264, rb = -0.0042, wr = -0.0236, te = -0.0099, flex = -0.0233, half = 0.0355, tep = -0.0223, ptd = -0.0035, fd = 0.0599))
+anchor_league <- function(lg = LG_DEFAULT, kind = "dynasty", ppr = 1, tep = 0, ptd = 4, fd = 0) { b <- ANCHOR_LA[[kind]]
+  z <- b[["teams"]] * (lg$teams - 12) + b[["sf"]] * (lg$sf - 1) + b[["rb"]] * (lg$rb - 2) + b[["wr"]] * (lg$wr - 3) + b[["te"]] * (lg$te - 1) +
+       b[["flex"]] * lg$flex + b[["half"]] * (ppr == 0.5) + b[["tep"]] * tep + b[["ptd"]] * (ptd - 4) + b[["fd"]] * mean(fd)
+  unname(ANCHOR_C[kind]) * exp(z) }
 
 w <- readRDS(file.path(SHARED, "nfl_weekly_raw.rds"))
 w26 <- readRDS("nfl_weekly_2026.rds")
