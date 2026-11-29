@@ -140,8 +140,18 @@ HIST="${HIST_DIR:-$HERE/history}"; HIST_DONE=0
 if [ -d "$SITE/value-history" ]; then
   mkdir -p "$HIST/snapshots" "$LOGDIR/hist_src"
   if git -C "$REPO" fetch -q origin >> "$LOG" 2>&1 && git -C "$REPO" archive origin/main Trade_Values/history | tar -x -C "$LOGDIR/hist_src" 2>> "$LOG"; then
-    cp "$LOGDIR"/hist_src/Trade_Values/history/hv_*.R "$HIST/" 2>/dev/null
-    cp -n "$LOGDIR"/hist_src/Trade_Values/history/snapshots/hv_*.rds "$HIST/snapshots/" 2>/dev/null
+    HSRC="$LOGDIR/hist_src/Trade_Values/history"
+    cp "$HSRC"/hv_*.R "$HIST/" 2>/dev/null
+    # METHOD (R32, 2026-11-29): when the repo's history was rebuilt on a new value method, replace the local snapshots,
+    # EWMA state, CSVs and scores once; otherwise only add snapshots / state files that are missing locally.
+    if [ -f "$HSRC/METHOD" ] && ! cmp -s "$HSRC/METHOD" "$HIST/METHOD" 2>/dev/null; then
+      rm -rf "$HIST/snapshots" "$HIST/state" "$HIST/values" "$HIST/scored"; mkdir -p "$HIST/snapshots"
+      cp "$HSRC"/snapshots/hv_*.rds "$HIST/snapshots/" 2>/dev/null; [ -d "$HSRC/state" ] && cp -r "$HSRC/state" "$HIST/state"
+      cp "$HSRC/METHOD" "$HIST/METHOD"; say "value history: switched to method $(head -1 "$HIST/METHOD")"
+    else
+      cp -n "$HSRC"/snapshots/hv_*.rds "$HIST/snapshots/" 2>/dev/null
+      [ -d "$HSRC/state" ] && mkdir -p "$HIST/state" && cp -rn "$HSRC/state/." "$HIST/state/" 2>/dev/null
+    fi
   else say "WARNING: could not read Trade_Values/history from the Football repo; using the local copy in $HIST"; fi
 fi
 if [ -d "$SITE/value-history" ] && [ -f "$HIST/hv_01_snapshot.R" ]; then
@@ -198,7 +208,8 @@ cleanup_wt() { cd "$REPO"; git worktree remove --force "$WT" >/dev/null 2>&1; }
 mkdir -p "$WT/Trade_Values/weekly_refresh" "$WT/Trade_Values/archive"
 if [ "$HIST_DONE" = 1 ]; then mkdir -p "$WT/Trade_Values/history/values" "$WT/Trade_Values/history/snapshots"
   cp "$HIST"/values/values_*.csv "$WT/Trade_Values/history/values/"; cp "$HIST"/snapshots/hv_*.rds "$WT/Trade_Values/history/snapshots/"
-  cp "$HIST"/scored/hv_track_record_by_snapshot.csv "$HIST"/scored/hv_track_record_summary.csv "$WT/Trade_Values/history/"; fi
+  cp "$HIST"/scored/hv_track_record_by_snapshot.csv "$HIST"/scored/hv_track_record_summary.csv "$WT/Trade_Values/history/"
+  [ -d "$HIST/state" ] && mkdir -p "$WT/Trade_Values/history/state" && cp -r "$HIST/state/." "$WT/Trade_Values/history/state/"; fi   # EWMA state of the history (R32)
 cp "$DYN"/dv_common.R "$DYN"/dv_10_ros_value.R "$DYN"/dv_11_dynasty_v4.R "$DYN"/dv_12_trade_values_page.R "$DYN"/dv_14_value_research_data.R "$DYN"/tv_page_template.html \
    "$DYN"/dv_ros_2026_board.csv "$DYN"/dv_v4_board.csv "$DYN"/dv_v4_backtest.csv "$DYN"/dv_ros_backtest_parts.csv \
    "$DYN"/dv_ros_backtest_value.csv "$DYN"/dv_ros_credibility_k.csv "$DYN"/dv_13_league_presets.R "$DYN"/dv_league_backtest.csv \
@@ -208,7 +219,7 @@ cp "$DYN"/rl_00_pull_role_data.R "$DYN"/rl_01_role_build.R "$DYN"/rl_common.R "$
 cp "$ARCH"/*.csv "$ARCH"/snapshots.json "$WT/Trade_Values/archive/" 2>/dev/null
 if [ "$TM_DONE" = 1 ]; then mkdir -p "$WT/Trade_Market/out"   # aggregates only (no league ids); raw trades never leave the PC
   cp "$DDT"/out/dynasty_add4_*.csv "$WT/Trade_Market/out/" 2>/dev/null
-  cp "$DDT"/tm_weekly.sh "$DDT"/tm_weekly.cmd "$DDT"/tm_01_pull_dd_trades.R "$DDT"/tm_04_additive_calibrated.R "$DDT"/tm_07_site_data.R "$WT/Trade_Market/" 2>/dev/null; fi
+  cp "$DDT"/tm_weekly.sh "$DDT"/tm_weekly.cmd "$DDT"/tm_01_pull_dd_trades.R "$DDT"/tm_04_additive_calibrated.R "$DDT"/tm_07_site_data.R "$DDT"/tm_08_trade_adjust.R "$WT/Trade_Market/" 2>/dev/null; fi
 cp "$HERE"/refresh.sh "$HERE"/run_r.sh "$HERE"/rf_01_pull_nfl.R "$HERE"/rf_02_predraft_page.R "$HERE"/rf_03_gates.R "$HERE"/rf_04_archive.R \
    "$HERE"/rf_gate_limits.csv "$HERE"/run_weekly.cmd "$HERE"/README.md "$WT/Trade_Values/weekly_refresh/" 2>/dev/null
 if [ "$PRE_DONE" = 1 ]; then
