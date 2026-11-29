@@ -195,12 +195,17 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   value-history data rebuilt; its chart axis now goes past 100k.
 - R34 league anchor: r = #1 raw / top-10 mean for 192 lineup leagues on every rebuilt snapshot 2018+ (anchor_grid.csv)
   plus 17,280 scoring x lineup settings at 2026 week 11. c_L = ANCHOR_C x exp(sum beta (x - x_ref)); lineup betas from
-  the history (season-week effects removed), scoring betas (half PPR +0.068, TE premium -0.049 per point, pass TD
-  -0.012 per point, first-down bonus +0.076 per point, dynasty) from the preset grid. Reference league = exactly
-  ANCHOR_C. Leave-one-season-out: league-to-league #1 spread (p10-p90) smaller in 8 of 9 dynasty seasons and 9 of 9
-  redraft. Week-11 presets: dynasty #1 p5-p95 102.8k-136.7k -> 103.0k-121.5k, max 155k -> 135k. On the live tv.js across
-  192 site leagues: dynasty #1 97.9k-145.1k -> 96.7k-120.1k. A weekly ratio version was rejected (matches #1 exactly
-  but scale jumps 10%+ in 8.6% of weeks vs 1.2%). shared/engine.js anchorC and dv_10 anchor_league agree exactly.
+  the history (season-week effects removed). Reference league = exactly ANCHOR_C. Leave-one-season-out: league-to-league
+  #1 spread (p10-p90) smaller in 8 of 9 dynasty seasons and 9 of 9 redraft. A weekly ratio version was rejected
+  (matches #1 exactly but scale jumps 10%+ in 8.6% of weeks vs 1.2%). shared/engine.js anchorC and dv_10 anchor_league
+  agree exactly.
+  Scoring terms: first fitted on the 2026 week-11 preset grid only (the only week with every scoring; history was
+  reference scoring only). Kyle asked why one week; the PC then reran 2023-2026 (65 weeks) under 7 one-change scorings
+  (455 snapshots, scoring_grid.csv). Refit on all weeks, the effects are small and flip sign by season (dynasty half
+  PPR -0.006, TE prem +0.011, pass TD -0.006/pt, first-down +0.004/pt); leave-one-season-out mean |log r gap| dynasty
+  none 0.0358, multi-season fit 0.0393, one-week fit 0.0462; redraft 0.0263 / 0.0259 / 0.0261. So scoring terms are
+  set to 0 (the one-week fit would have hurt). On the live tv.js across 192 lineups (reference scoring): dynasty #1
+  99.5k-138.3k -> 101.4k-125.6k (p10-p90 105.4k-122.9k -> 106.3k-118.1k); redraft 108.4k-139.9k -> 109.1k-126.3k.
 - Status: LIVE from the 11-29 overnight merge (F# and S# of this branch). Charts 13 (trade_adjustment/charts) and 14
   (research/league_anchor). Files: Trade_Market/tm_08_trade_adjust.R; Trade_Values/research/{trade_adjustment/ta_06,
   history_rebuild, league_anchor}; Trade_Values/history (rebuilt); dv_10, dv_15, refresh.sh, tm_weekly.sh; site
@@ -1207,7 +1212,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A46 | Values shown to the nearest 100, no interval | site | Ranges / tiers | Fable 9: avoid false precision; ranges not built | ACTIVE |
 | A106 | Values are recomputed from scratch every week: no memory of last week's value, in-season k fit only at week 9, 100k scale anchored on the #1 player | dv_10, dv_11, engine.js | EWMA smoothing of credible PPG; k x 1.25-2; per-week or per-horizon k; top-10 average anchor; trimmed games | Simplest and best on ROS RMSE; stability research 11-24 found k x 1.25 + EWMA 0.7 cuts big drops by 30-40% for +0.016 ROS RMSE and better next-season top-50 error (R29) | SUPERSEDED 11-24 by A91 (EWMA smoothing) and A92 (top-10 anchor); renumbered from duplicate A87 (then A97) on 11-29 |
 | A107 | Values stay additive and unlogged, with no trade-type or best-asset-gap adjustment on the calculator | engine.js, calculator, moves | ln(1 + raw/c) values (c 5/20/60) + adj(type, g) fitted on DD trades or on realized points; type premium on top of untouched 1-for-1s | 11-24 research: logging steadies only by compressing; additive + adjustment beats log + adjustment on real trades; the type premium on top of our values worsens multi-player agreement (0.80 -> 0.98) and adds nothing on realized points (error ~1.09) | ACTIVE for 'additive, not logged'; the 'no adjustment' half SUPERSEDED 11-24 by A89; renumbered from duplicate A88 (then A98) on 11-29 |
-| A108 | 100k anchor constant set per league: c = ANCHOR_C x exp(sum beta (x - x_ref)) over teams, SF, RB, WR, TE, FLEX, half PPR, TE premium, pass-TD points, mean first-down bonus; reference league exactly 1.33 / 1.31 | shared/engine.js anchorC, dv_10 anchor_league, dv_15 | One constant for all leagues (A92); a lookup table of 192 lineups; a weekly ratio to the reference league | 11-29: league-to-league #1 spread smaller out of sample in 17 of 18 season x sheet checks; constant per league keeps steadiness; weekly ratio rejected (scale jumps 10%+ in 8.6% of weeks vs 1.2%) | ACTIVE 11-29 (refines A92) |
+| A108 | 100k anchor constant set per league: c = ANCHOR_C x exp(sum beta (x - x_ref)) over teams, SF, RB, WR, TE, FLEX (scoring terms 0: a 65-week refit did not help out of sample); reference league exactly 1.33 / 1.31 | shared/engine.js anchorC, dv_10 anchor_league, dv_15 | One constant for all leagues (A92); a lookup table of 192 lineups; a weekly ratio to the reference league; scoring terms from one week or from 65 weeks | 11-29: league-to-league #1 spread smaller out of sample in 17 of 18 season x sheet checks; constant per league keeps steadiness; weekly ratio rejected (scale jumps 10%+ in 8.6% of weeks vs 1.2%) | ACTIVE 11-29 (refines A92) |
 | A109 | Calculator trade-type coefficients refit weekly on the last 42 days of trades; a type with < 200 trades or a curve > 0.35 from the 11-24 fit keeps the 11-24 numbers | tm_08, trade-calculator/data/ta_fit.js, shared/trade-adjust.js | Frozen 11-24 fit; all trades since Sep 8; half-life 10/21 days; last 4 weeks | ta_06 rolling backtest: last 6 weeks 0.1899 vs frozen 0.1911 (last 4 weeks 0.1898 but noisier week to week) | ACTIVE 11-29 (updates A89) |
 | A110 | Value History uses the live method (EWMA 0.7 per-season state, top-10 anchor), rebuilt in week order 2016-2026 | Trade_Values/history (hv_01, run_chain.sh, METHOD, state/) | Keep the old method for history (11-24 choice) | Kyle 11-29; same accuracy (Spearman 0.678 both), history and live on one scale | ACTIVE 11-29 |
 
@@ -1379,8 +1384,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
 39. Our dynasty values differ from market straight-up prices by ~2x in a typical accepted 1-for-1 (median |ln ratio|
     0.68, 11-24), larger than the market's package premium; multi-player trades line up with our values better than
     1-for-1s do. See the 11-24 logged-values entry.
-40. 11-29: the anchor's scoring terms come from one week (2026 week 11 presets, before smoothing); history only exists for
-    the reference scoring. Refit them on several weeks of presets when available (R56).
+40. 11-29: the anchor has no scoring terms (half PPR, TE premium, pass TD, first-down bonus): a 65-week refit found
+    effects that flip by season and do not help out of sample. If a scoring setting proves to shift the #1 consistently,
+    the archived weekly presets (refresh step 2, presets_archive/) allow a refit (R56).
 41. 11-29: history snapshots now carry per-player league pieces: 17 MB for 186 snapshots (was 7.3 MB), ~90 KB more per week.
 42. 11-29: the weekly trade-type refit maps trades to our values by name + position (Sleeper ids -> names); unmatched
     players drop the trade (~15% of compatible trades usable). Same rule as the research.
@@ -1456,8 +1462,9 @@ approved to build unless Kyle says so (see section 10).
   live share one scale. Only if Kyle asks. (A91, A92, issue 23)
 - **R34. DONE 11-29 (anchorC / anchor_league). League-specific anchor:** derive the anchor constant per league setting (or from the league's own #1 / top-10
   ratio smoothed over weeks) so the #1 stays near 100k in shallow and deep leagues. (issue 25)
-- **R56. Refit the league-anchor scoring terms** on 4+ weeks of preset grids (anchor_grid.R on the PC each Tuesday after
-  dv_13) and check the #1 spread again; keep the reference league at ANCHOR_C. (A108, issue 40)
+- **R56. Recheck league-anchor scoring terms each offseason** from the archived weekly presets
+  (`Football2_Dynasty/presets_archive/`, kept by refresh step 2 since 11-29) and scoring_grid.R; add a term only if it
+  helps leave-one-season-out. (A108, issue 40)
 - **R57. Refresh ANCHOR_C and the lineup terms each preseason** from the last three seasons of the rebuilt history (with R33). (A108, A110)
 - **R36. Five-grade follow-ups:** (PC copy + pd_15 run DONE 11-25) watch the 12-01 refresh output for old letters; re-test the
   five groups on the 2024 class after the R3 retrain (the cut was chosen in-sample); decide whether Track Record re-bands
