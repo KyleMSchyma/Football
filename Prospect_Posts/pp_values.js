@@ -25,4 +25,8 @@ const pre = lines.slice(1).map(l => JSON.parse("[" + l.replace(/(^|,)(NA)?(?=,|$
   .map(a => Object.fromEntries(h.map((k, i) => [k, a[i]]))).filter(r => r.board === "pre" && +r.class === 2027)
   .map(r => { const v = E.prospectValue(S, r.position, [+r.p_top, +r.p_top2, +r.p_any], +r.age); return {name:r.name, pos:r.position, source:r.source, v:v==null?null:Math.round(v)}; })
   .sort((a, b) => (b.v||0) - (a.v||0)).map((d, i) => ({...d, board_rank:i + 1, ovr:d.v==null?null:ovr(d.v)}));
-console.log(JSON.stringify({league_code:code, league:w.PALeague.label(S), asof:w.TV.asof, mixed, board:pre}, null, 1));
+// NFL players (past classes): dynasty and redraft value now, same league; rank among players (picks excluded)
+const red = new Map(C.red.map(r => [r.n + "|" + r.p, r]));
+const nfl = C.dynAll.filter(r => !r.pick).map(r => ({name:r.n, pos:r.p, team:r.tm, age:r.a, dyn:Math.round(r.v), red:red.has(r.n + "|" + r.p) ? Math.round(red.get(r.n + "|" + r.p).v) : null, cppg:r.cppg}))
+  .sort((a, b) => b.dyn - a.dyn).map((d, i) => ({...d, dyn_rank:i + 1}));
+console.log(JSON.stringify({league_code:code, league:w.PALeague.label(S), asof:w.TV.asof, mixed, board:pre, nfl}, null, 1));
