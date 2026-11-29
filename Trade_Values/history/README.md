@@ -24,17 +24,43 @@ season `S` (2016 week 1 through the latest 2026 week: 17 weeks a season before 2
 
 No fitted model sees a single game of season S. Everything else is the live model, unchanged.
 
+## Method: live steadiness method (rebuilt 2026-11-29)
+
+`METHOD` names the method of the files in this folder (`ewma0.7_top10anchor rebuilt 2026-11-29`). The whole history was
+rebuilt on the method the live boards use since 2026-11-24 (dv_10), so history and live share one scale:
+
+* **EWMA** on credible PPG, `cppg_t = 0.7 x new_t + 0.3 x published_(t-1)`, no smoothing in week 1 or for a player's first
+  appearance; `K1_MULT = 1`. The state (`cppg_state_<S>_<scoring>.csv`, unrounded published credible PPG by week) is kept per
+  season in `state/<S>/`, next to `snapshots/`, never in the model folder's `cppg_state/` (hv_01 stops if it would be).
+* **100k scale** = `anchor_top()` = ANCHOR_C x the top-10 average raw value (dynasty 1.33, redraft 1.31), so #1 averages
+  about 100k but can sit above or below it (before: #1 = 100,000 every week).
+* Each snapshot also keeps `$lg`, the per-player pieces needed to revalue under any lineup (page math, dv_13 `league_values`).
+
+Old (no EWMA, #1 = 100k) vs new, mean over seasons 2016-2026 (`research/history_rebuild/history_compare.csv`):
+
+| | top-24 weeks with a 10%+ drop | 20%+ drop | track-record Spearman | top-24 hit rate | median #1 value |
+|---|---|---|---|---|---|
+| dynasty | 0.276 → **0.157** | 0.098 → 0.036 | 0.678 → 0.678 | 0.461 → 0.464 | 100,000 → 97,769 |
+| redraft | 0.323 → **0.216** | 0.146 → 0.078 | 0.643 → 0.642 | 0.433 → 0.433 | 100,000 → 104,794 |
+
+The drop share falls in every season; accuracy is unchanged (within 0.003 Spearman in every season). Week 1 of every season
+is identical to the old history. The rebuilt 2026 week 11 smooths 581 players against week 10. The live week-11 boards
+were published before the steadiness change, so they still differ from it by the EWMA (median 1 rank in the top 100).
+
 ## How it works
 
 * `hv_common.R`: copies the live scripts (`dv_common`, `dv_10`, `dv_11`, `rl_common`, `rl_dv10`, `rl_dv11_ext`) into a
   scratch folder with a fixed list of edits (`HV_EDITS`). Every edit must match the live text exactly once or the run
   stops, so a future change to the live scripts can't be skipped silently. It also wraps `readRDS()` so every data file
   is cut to the as-of date.
-* `hv_01_snapshot.R S W OUT [asof|live]`: one snapshot, written to `OUT/hv_S_wWW.rds` (meta, redraft, dynasty).
-  Run from the dynasty model folder (`Football2_Dynasty`). Takes about 15 seconds of model time.
+* `hv_01_snapshot.R S W OUT [asof|live]`: one snapshot, written to `OUT/hv_S_wWW.rds` (meta, redraft, dynasty, lg), with
+  its EWMA state in `OUT/../state/S/`. Run from the dynasty model folder (`Football2_Dynasty`). About 15 seconds of model time.
+  Week W needs week W-1 of the same season first (the state).
 * `hv_02_track_record.R SNAP OUT`: scores every snapshot against what happened next.
 * `hv_03_site_data.R SNAP SCORED SITE`: writes the site files `data/history/index.json` and `values.json`.
-* `run_backfill.sh`: the whole thing, in parallel.
+* `run_chain.sh DYN OUT S LAST_WEEK`: one season, weeks in order.
+* `run_backfill.sh`: the whole thing, seasons in parallel (one `run_chain.sh` each), weeks in order. The 2026-11-29 rebuild
+  (186 snapshots, 8 seasons at a time) took 13 minutes.
 
 ### Proof it is the live model
 
@@ -61,6 +87,8 @@ as-of mode the 2026 week-10 board differs only through the depth chart / roster 
 ## Outputs
 
 * `snapshots/hv_S_wWW.rds`: the raw snapshots (the weekly refresh reads them from here and adds one each Tuesday)
+* `state/S/cppg_state_S_1_1_4_0-0-0-0.csv`: the EWMA state per season (the next 2026 week smooths against it)
+* `METHOD`: the method these files were built with
 * `values/values_S.csv`: every snapshot's redraft and dynasty values, one file per season
 * `hv_track_record_by_snapshot.csv`, `hv_track_record_summary.csv`: the scores
 
