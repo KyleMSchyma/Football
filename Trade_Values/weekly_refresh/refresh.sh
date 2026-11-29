@@ -166,11 +166,17 @@ if [ -f "$DDT/out/tm.js" ] && [ -d "$SITE/value-research/data" ]; then
   else say "trade market: tm.js unchanged (weekly fit not newer)"; fi
   grep -q '^OK' "$DDT/logs/tm_last_status.txt" 2>/dev/null || say "WARNING: last trade-market run did not finish OK (see $DDT/logs); last good tm.js kept"
 else say "trade market skipped (no $DDT/out/tm.js)"; fi
+# 4d. Trade Calculator trade-type adjustment, refit weekly by tm_08 (R30, Kyle 2026-11-29)
+if [ -f "$DDT/out/ta_fit.js" ] && [ -d "$SITE/trade-calculator" ]; then mkdir -p "$SITE/trade-calculator/data"
+  if ! cmp -s "$DDT/out/ta_fit.js" "$SITE/trade-calculator/data/ta_fit.js"; then cp "$DDT/out/ta_fit.js" "$SITE/trade-calculator/data/ta_fit.js"
+    say "trade-type adjustment: new ta_fit.js ($(grep -o '"asof":"[0-9-]*"' "$DDT/out/ta_fit.js"))"
+  else say "trade-type adjustment: ta_fit.js unchanged"; fi
+else say "trade-type adjustment skipped (no $DDT/out/ta_fit.js)"; fi
 
 # ---------- 5a. publish the site ----------
 cd "$SITE"
 [ -e dynasty ] && fail "a dynasty/ folder is on the site; it must stay unpublished. Nothing pushed."
-git add trade-values pre-draft post-draft value-research data   # value-research/data/tm.js: Trade market (step 4c); value-research/data/dd.js: Dynasty Daddy snapshot (dv_14, run by dv_12); data/movers.csv: Dashboard
+git add trade-values trade-calculator/data pre-draft post-draft value-research data   # value-research/data/tm.js: Trade market (step 4c); value-research/data/dd.js: Dynasty Daddy snapshot (dv_14, run by dv_12); data/movers.csv: Dashboard
 WK="$(grep -o 'through week [0-9]*' "$SITE/trade-values/index.html" | head -1)"
 WHAT=""; [ "$PRE_DONE" = 1 ] && WHAT=" and 2027 pre-draft grades"
 if git diff --cached --quiet; then say "site: no changes"
