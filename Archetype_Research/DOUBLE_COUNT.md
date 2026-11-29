@@ -115,7 +115,7 @@ which points to curvature in PPG rather than the label.
 | Problem | Effect | Solution |
 |---|---|---|
 | The baseline is a ridge stand-in, not the live credible-PPG formula | The live formula could be weaker than the stand-in, which would leave room for archetypes | Rerun Part B with the live credible PPG as the only production input, using the R pipeline on the PC |
-| Only next-season PPG was tested, not games played, multi-year value or survival | Archetypes might matter for durability or aging | Run the R44 aging and survival test if Kyle wants it |
+| Only next-season PPG was tested, not games played, multi-year value or survival | Archetypes might matter for durability or aging | Run the R45 aging and survival test if Kyle wants it |
 | Season-level labels for veterans | Single-season labels are noisy (ARCHETYPES.md 3d) | Multi-season labels; likely the same result, since the role layer is mostly production |
 | Small QB sample (170 test seasons) | Wide intervals | Pool seasons or wait for more data |
 | 2026 target is partial (weeks 1-12) | Every group shows a small negative shift in Part C | Centred check excludes it; rerun after week 18 |
