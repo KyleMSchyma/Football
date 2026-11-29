@@ -1,0 +1,7 @@
+"comparison","top","matched","max_abs_value_diff","median_abs_value_diff","max_abs_diff_rescaled","median_abs_diff_rescaled","max_abs_rank_change","median_abs_rank_change","share_same_rank","rebuilt_top1","live_top1","rebuilt_top1_100k","week"
+"dynasty: rebuilt vs live dv_v4_board.csv",100,100,11486,2468,7240.512,543.311,11,1,0.34,"Jaxon Smith-Njigba","Jaxon Smith-Njigba",110291,11
+"dynasty: rebuilt vs published site csv",100,100,11486,2468,7240.512,543.311,11,1,0.34,"Jaxon Smith-Njigba","Jaxon Smith-Njigba",110291,11
+"dynasty: rebuilt vs old history (same week, no EWMA, #1=100k)",100,100,10291,2468,3221.38,543.311,11,1,0.37,"Jaxon Smith-Njigba","Jaxon Smith-Njigba",110291,11
+"redraft: rebuilt vs live dv_ros_2026_board.csv",100,100,11352,2125.5,9318.773,637.05,20,1.5,0.3,"Jahmyr Gibbs","Jahmyr Gibbs",107589,11
+"redraft: rebuilt vs published site csv",100,100,11352,2125.5,9318.773,637.05,20,1.5,0.3,"Jahmyr Gibbs","Jahmyr Gibbs",107589,11
+"redraft: rebuilt vs old history (same week, no EWMA, #1=100k)",100,100,8909,2125.5,5990.894,635.603,20,1,0.3,"Jahmyr Gibbs","Jahmyr Gibbs",107589,11
