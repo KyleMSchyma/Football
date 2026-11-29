@@ -19,6 +19,7 @@ mkdir -p "$DDT/logs"; LOG="$DDT/logs/tm_$(date +%Y-%m-%d_%H%M).txt"
 say() { echo "$(date +%H:%M:%S) $*" | tee -a "$LOG"; }
 fail() { say "FAILED: $*"; echo "FAILED $(date +%F) $*" > "$DDT/logs/tm_last_status.txt"; exit 1; }
 cd "$DDT"
+export TM_ROOT="$DDT"   # R scripts read raw/ and out/ here (default path is the old C: folder)
 say "pull"; TM_TYPES=Dynasty Rscript tm_01_pull_dd_trades.R >> "$LOG" 2>&1 || fail "tm_01 pull"
 say "fit";  TM_SHAPES=1-1,1-2,2-2,2-3 TM_TAG=add4 Rscript tm_04_additive_calibrated.R dynasty >> "$LOG" 2>&1 || fail "tm_04 fit"
 say "site data"

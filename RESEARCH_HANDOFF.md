@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-29 (R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-29 (R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -175,6 +175,15 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-29: R30/R32/R34 installed on the PC (E:\Claude); tm_weekly.sh keeps TM_ROOT
+- What: Kyle said ship now instead of overnight. F#58 + S#46 merged; the PC copy went to the live E:\Claude folders (both
+  scheduled tasks run from there): tm_08 + tm_weekly.sh -> Football2\research\dd_trades, refresh.sh -> Weekly_Refresh,
+  dv_10 + dv_15 -> Football2_Dynasty (old files kept as .bak_20261129). First tm_08 run: 42,465 usable trades
+  (10-14 to 11-25), all 8 types refit, largest move from the frozen fit 0.034 (3v1), none fell back.
+- Fix: the PC's tm_weekly.sh had a PC-only `export TM_ROOT="$DDT"` (the R scripts otherwise default to the old C: folder).
+  Added to the repo copy so a future copy from the repo can't drop it.
+- Status: LIVE (this PR). No assumptions touched. Issue 43 new.
 
 ### 2026-11-29: Weekly trade-type refit (R30), Value History on the new method (R32), league-specific anchor (R34)
 - What: Kyle 11-29 "do all 3 of those follow ups", then "update it before the Tuesday run, preferably overnight tonight"
@@ -1400,6 +1409,8 @@ fine (already in Rookie_Pick_Strategy/README.md).
 41. 11-29: history snapshots now carry per-player league pieces: 17 MB for 186 snapshots (was 7.3 MB), ~90 KB more per week.
 42. 11-29: the weekly trade-type refit maps trades to our values by name + position (Sleeper ids -> names); unmatched
     players drop the trade (~15% of compatible trades usable). Same rule as the research.
+43. 11-29: the stale C:\Users\kylem\Documents\R Studio copies still exist; tm_02/tm_04 default TM_ROOT and refresh.sh's
+    .Renviron path (CFBD key) still point at C:. Live runs set TM_ROOT; repoint the .Renviron path before deleting C:.
 
 ---
 
