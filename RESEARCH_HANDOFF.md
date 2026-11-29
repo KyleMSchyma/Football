@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-26 (open license and credit: CC BY 4.0 + Use and credit page, S#43, F#52)
+- Last updated: 2026-11-29 (top 12 2027 prospect post images, research/content only)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -118,6 +118,7 @@ Kyle usually clicks Merge himself. When he says "merge and publish immediately",
 | `Mock_Drafts/` | Kyle's own four 2027 mocks (full 257 picks) + `combine_mocks.py` + `range/` |
 | `Landing_Spot_Offense/` | Research: team offense vs rookie production (Python) |
 | `Rookie_Pick_Strategy/` | Research: rookie pick slot value, trade-downs, picks vs veterans, 2027, league guidelines (Python) |
+| `Prospect_Posts/` | X post images for the top 12 2027 prospects: why-he's-rated, top-12 heatmap, scorecard with comps (Python) |
 | Root docs | README, MODELS_TECHNICAL_REFERENCE, MODELS_GUIDE, ROOKIE_MODELS_README, FABLE_REVIEW, this file, CLAUDE.md |
 
 Research that lives only on unmerged branches: see [section 11](#11-index-of-reports-artifacts-and-branches).
@@ -173,6 +174,25 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-29: Top 12 2027 prospect post images (content only, F# this PR)
+- Kyle 11-29: one X post per top-12 2027 prospect with images that explain WHY each is ranked where he is and let readers
+  compare them ("a plain ranking bar chart just says this is their ranking"). Three images each; drafts only.
+- Built `Prospect_Posts/pp_01_top12_posts.py`: (1) "Why he's rated" = pre-draft SHAP drivers with value and percentile
+  vs past prospects at the position, then tier odds college-only vs with the mock pick; (2) top-12 heatmap of shared
+  drivers as within-position percentiles + grades, elite odds, value, his row highlighted; (3) scorecard with
+  pre/post/mixed grades, tier odds, value, proj PPG, mock range and three comps. 36 images + captions in project files
+  `x_posts/top12_2027/`.
+- Decisions: no player photos (none licensed in the repos or project files); initials badge in school colors (Kyle).
+  Comps: Kyle asked that every input be turned into a percentile so each is judged fairly; importance weights chosen
+  (A100). Order = site rookie rankings by Value (A101).
+- Results worth knowing: Smith's comps Amari Cooper, Sammy Watkins, Ja'Marr Chase (99%). Four of the top 12 owe most of
+  their rank to the mock pick (college-only grade B or C, mixed A/A+): Coleman (WR12 8% to 46%), Marsh, Lacy (C, RB8
+  1% to 24%), Carr/Mestemaker. Several comps for later picks never had a top-60 season (Becker: Kevin White; Coleman:
+  Jalen Reagor; Parker: Spiller, Mike Davis, Ka'Deem Carey).
+- Possible problems: SHAP file predates the 11-23 regrade (issue 34); 12-game pace stats; draft-slot jumps inherit the
+  hot early-pick WR odds (issue 32 on F#54). Solutions/recommendations: R46 (rerun before posting each week), R47.
+- Status: RESEARCH ONLY / content. Nothing live changed.
 
 ### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
 - Kyle 11-26: "I like open sourcing my stuff, I just want permission. I also don't mind other AI connecting to my site,
@@ -829,6 +849,8 @@ value score (Day-3 tiebreaker only), WR finish/hurdle/tier ladder (no gain vs pi
 Drafts only; Kyle posts. Weekly tools in project files `x_posts/weekly/` (extract.js runs the site's engine on committed
 data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; gated on a weekly refresh commit).
 2027 rookie guide (pre-draft model only, QB first, one position per approval) on branch `claude/project-thread-e3qnnu`.
+Top 12 2027 prospect posts (11-29): `Prospect_Posts/` makes three explain-the-rank images per player (SHAP drivers,
+top-12 percentile heatmap, scorecard with comps); comps = importance-weighted percentile match + draft slot (A100).
 
 ---
 
@@ -844,6 +866,8 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Trade market: per-asset roster cost (package = sum of (v - c)) | 11-23 | Mathematically the same additive model; c not identifiable (synthetic fit c .80 vs true .15) | Never |
 | Trade market: depth discount (k-th asset counts lambda^(k-1)) fitted jointly | 11-23 | lambda = 0 with equal values makes every trade fair, so the fit collapses | lambda fixed from outside data |
 | Old `/dynasty/` page | 11-11 | Kept down; refresh stops if the folder reappears | Never |
+| Player photos / headshots on post images | 11-29 | None licensed in repos or project files; scraping school/ESPN photos breaks their terms; initials badge in school colors used (Kyle) | CC-licensed or permissioned photos for all 12 |
+| Equal-weight comps | 11-29 | Would weigh recruiting stars like production though the model barely uses stars; importance weights used (A100) | Kyle prefers simplicity |
 | Block AI crawlers, log-ins, or a non-commercial (BY-NC) license | 11-26 | Kyle wants open use and AI access with credit; BY-NC would make commercial AI and media use unclear | Kyle wants paid or permission-only commercial use |
 | Conference indicators / random conference intercept | 11-10 | No variant improved Brier | New level data |
 | College usage / PPA features | 11-10 | Hurt WR hit Brier; data only 2014+ | Longer history |
@@ -1002,6 +1026,8 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A94 | Five grades: A+ 95-100, A 85-95, B 65-85, C 25-65, D 0-25 percentile within position (drafted 2010-2023), same for pre-draft, post-draft, 2027 mock and mixed; each grade is its own band in validation tables | pd_06, pd_07, pd_09, pd_11, pd_10, rf_02, pd_15 (converter), site pages | Keep eleven grades (A93); merge only B+/B; probability-based bands; A+ / A / B / C / D / F with F kept | Kyle 11-25 picked the five groups that the research found (B+ = B, B to B- cliff, C flat, C-/D/F near zero); caveat: chosen in-sample | ACTIVE, LIVE 2026-11-25 |
 | A95 | Everything Prospect Actuary makes (grades, scores, tier odds, values, rankings, charts, images, text, CSVs, research write-ups and results) is CC BY 4.0; credit line "Source: Prospect Actuary (kylemschyma.github.io/prospect-actuary)"; third-party data is not relicensed | LICENSE (both repos), site `/use/`, nav.js, JSON-LD | CC BY-NC 4.0 (commercial users ask first); CC BY-SA; CC0; all rights reserved with a permission form | Kyle 11-26: open source, AI welcome, wants credit. BY is the standard open license that requires credit and matches nflverse's own license; NC would block or muddy AI and media reuse | ACTIVE 11-26 |
 | A96 | Code (site HTML/CSS/JS/Python, R and shell in Football) is MIT | LICENSE-CODE (both repos) | CC BY 4.0 for code too; Apache 2.0 | Creative Commons advises against CC for software; MIT also keeps the copyright notice (credit) | ACTIVE 11-26 |
+| A100 | Prospect comps: every input as a percentile within position vs past prospects; gap = weighted mean absolute percentile difference; college inputs weighted by mean \|SHAP\| (zero-weight inputs dropped), draft slot = 50% of the total; pool = drafted 2010-2023 at the position; match = 100 - gap | Prospect_Posts/pp_01 | Equal weights (stars count as much as production); college inputs only (undrafted comps for top picks); pool restricted to +/- one round; existing pd_04 "comps" column (raw-unit distance) | Kyle 11-29 asked for percentiles so inputs are judged fairly; importance weights match on what drives the grade; post-draft model is mostly draft slot | ACTIVE 11-29 (posts only) |
+| A101 | "Top 12 prospects" for posts = site /rookie-rankings/ order (Value, site default league, mixed model) | Prospect_Posts/pp_01 | Within-position ranks; pre-draft score only | Matches what readers see on the site; Value already crosses positions | ACTIVE 11-29 |
 | A71 | Market history, if used, = Dynasty Daddy's own `daddy_*` fields from DD's history endpoints, only after DD permission; never the unprefixed/KTC fields | research/dd_history | Use documented current API only and build our own weekly archive of it; use FantasyCalc history | DD history is the only dated market source found that we may use; own archive starts from zero | ACTIVE |
 
 ---
@@ -1088,6 +1114,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
     crawlers do not read them automatically; they are linked from `/use/` and README. Fix: R37.
 31. 11-26: Visible credit lines are added by `shared/nav.js` (JavaScript). Scrapers that do not run JS still get the
     static JSON-LD license block and footer text. The CSV files have no credit row (by design; `CREDIT.md` sits beside them).
+34. 11-29: `pd_<POS>_shap_prospects.csv` is not rewritten by the weekly refresh, so post-image SHAP bars lag the
+    current 2027 grades (e.g. CJ Carr: B on the refreshed board, A in the mock file's older pre-grade). Rerun pd_03 on the
+    PC (or in the refresh) before regenerating the images.
 
 ---
 
@@ -1193,6 +1222,11 @@ approved to build unless Kyle says so (see section 10).
   weeks after 11-27. (A76, issue 17)
 - **R25. Use the trade market as a check on our setting effects:** traders price TE premium and SF far less than our
   model does; test which one predicts realised points better before changing anything. Only if Kyle asks. (A77)
+
+- **R46. Regenerate the top-12 post images right before each post** (rerun pd_03 SHAP after the Tuesday refresh, then
+  `Prospect_Posts/pp_01_top12_posts.py`), so bars, grades and values match the site that day. (issue 34)
+- **R47. Comps on the site:** if Kyle likes the 11-29 comps, add the three closest past prospects to each 2027 profile
+  card (same method, A100). Only if Kyle asks.
 
 ---
 
