@@ -195,7 +195,15 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - Kyle 11-29 follow-up: "I need the SHAP bars updated weekly as well." `Trade_Values/weekly_refresh/refresh.sh` now runs
   `pd_03_interpret.R` in step 4 (after pd_06/pd_11/pd_12/pd_14, guarded) and pushes `pd_<POS>_shap_prospects.csv` +
   `pd_pool.rds` to Football. Needs the PC copy in `Weekly_Refresh/` replaced before Tuesday 12-01 (issue 34).
-- Status: RESEARCH ONLY / content; refresh change goes live once copied to the PC.
+- PC copy of refresh.sh replaced and verified byte-for-byte 11-29 (Kyle "okay to copy"); `E:\Claude\Weekly_Refresh`
+  still holds the old copy (not reachable from this thread).
+- Kyle 11-29: "a single master file that has all the prospect information within it including the shap values and every
+  little information ... use the default values." Built `Prospect_Posts/pp_02_master_file.py` -> 
+  `outputs/prospects_2027_master.csv/.json` + column dictionary: 135 prospects (93 pre-draft board + 42 mock-only), ~480
+  columns (A102). Values come from the site engine in the site default league (`pp_values.js`, same numbers as
+  /rookie-rankings/). pp_01 now reads those values too (top 12 unchanged). Site part (per-prospect section + download)
+  prepared for the Saturday 12-05 batch.
+- Status: RESEARCH ONLY / content; refresh change LIVE on the PC from Tue 12-01.
 
 ### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
 - Kyle 11-26: "I like open sourcing my stuff, I just want permission. I also don't mind other AI connecting to my site,
@@ -854,6 +862,7 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 2027 rookie guide (pre-draft model only, QB first, one position per approval) on branch `claude/project-thread-e3qnnu`.
 Top 12 2027 prospect posts (11-29): `Prospect_Posts/` makes three explain-the-rank images per player (SHAP drivers,
 top-12 percentile heatmap, scorecard with comps); comps = importance-weighted percentile match + draft slot (A100).
+The same folder builds the 2027 prospect master file (every field, SHAP, percentiles, comps, site-default values; A102).
 
 ---
 
@@ -1030,6 +1039,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A95 | Everything Prospect Actuary makes (grades, scores, tier odds, values, rankings, charts, images, text, CSVs, research write-ups and results) is CC BY 4.0; credit line "Source: Prospect Actuary (kylemschyma.github.io/prospect-actuary)"; third-party data is not relicensed | LICENSE (both repos), site `/use/`, nav.js, JSON-LD | CC BY-NC 4.0 (commercial users ask first); CC BY-SA; CC0; all rights reserved with a permission form | Kyle 11-26: open source, AI welcome, wants credit. BY is the standard open license that requires credit and matches nflverse's own license; NC would block or muddy AI and media reuse | ACTIVE 11-26 |
 | A96 | Code (site HTML/CSS/JS/Python, R and shell in Football) is MIT | LICENSE-CODE (both repos) | CC BY 4.0 for code too; Apache 2.0 | Creative Commons advises against CC for software; MIT also keeps the copyright notice (credit) | ACTIVE 11-26 |
 | A100 | Prospect comps: every input as a percentile within position vs past prospects; gap = weighted mean absolute percentile difference; college inputs weighted by mean \|SHAP\| (zero-weight inputs dropped), draft slot = 50% of the total; pool = drafted 2010-2023 at the position; match = 100 - gap | Prospect_Posts/pp_01 | Equal weights (stars count as much as production); college inputs only (undrafted comps for top picks); pool restricted to +/- one round; existing pd_04 "comps" column (raw-unit distance) | Kyle 11-29 asked for percentiles so inputs are judged fairly; importance weights match on what drives the grade; post-draft model is mostly draft slot | ACTIVE 11-29 (posts only) |
+| A102 | 2027 master file = one row per prospect on the pre-draft board or in Kyle's mock; every field from the pre-draft, post-draft/mock/mixed, post-draft inputs and college pool files plus per-input value, percentile, oriented percentile and SHAP, heatmap percentiles, drivers and comps; values in the site default league from the site engine | Prospect_Posts/pp_02, pp_values.js | Top 48 only; pre-draft board only (misses 42 mocked players); reference-league values from dv_rookie_board_values (differ from the site) | Kyle 11-29 "every little information", "use the default values"; site engine = the numbers readers see | ACTIVE 11-29 |
 | A101 | "Top 12 prospects" for posts = site /rookie-rankings/ order (Value, site default league, mixed model) | Prospect_Posts/pp_01 | Within-position ranks; pre-draft score only | Matches what readers see on the site; Value already crosses positions | ACTIVE 11-29 |
 | A71 | Market history, if used, = Dynasty Daddy's own `daddy_*` fields from DD's history endpoints, only after DD permission; never the unprefixed/KTC fields | research/dd_history | Use documented current API only and build our own weekly archive of it; use FantasyCalc history | DD history is the only dated market source found that we may use; own archive starts from zero | ACTIVE |
 
@@ -1229,6 +1239,8 @@ approved to build unless Kyle says so (see section 10).
 
 - **R46. Copy the repo `refresh.sh` to the PC's `Weekly_Refresh/` before Tue 12-01**, then regenerate the top-12 post
   images after each refresh (`Prospect_Posts/pp_01_top12_posts.py`) so bars, grades and values match the site. (issue 34)
+- **R48. Weekly master-file rebuild:** Wednesday cloud run after the Tuesday refresh (needs F#55 merged): rerun pp_01 +
+  pp_02, commit the master file to Football, refresh the site copy once the Saturday 12-05 site change is merged. (A102)
 - **R47. Comps on the site:** if Kyle likes the 11-29 comps, add the three closest past prospects to each 2027 profile
   card (same method, A100). Only if Kyle asks.
 

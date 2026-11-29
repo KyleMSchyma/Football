@@ -15,8 +15,9 @@ project files `x_posts/top12_2027/`), `outputs/captions.md` (one caption draft p
 | 2 How the top 12 compare | All 12 rows, his highlighted. Production, share of offense, efficiency, youth, recruiting, draft slot as within-position percentiles (100 = best), then pre-draft grade, mixed grade, elite-tier odds, value. | same + mock pick |
 | 3 Scorecard | Initials badge in school colors (no photos), rank, position rank, OVR on the dynasty board, mock pick and range, pre/post/mixed grades, tier odds, value, projected PPG, three closest past prospects with their NFL result. | same + `pd_post_2027_mock_proj_ppg.csv`, `outputs/site_rookies_2026-11-25.json` |
 
-Order = the site's `/rookie-rankings/` (Value, site default league 12-team SF PPR 2 FLEX, mixed model), saved from the
-2026-11-25 weekly run.
+Order = the site's `/rookie-rankings/` (Value, site default league 12-team SF PPR 2 FLEX, mixed model). Values come from
+the site's own engine through `pp_values.js` (Node): run with `SITE=<prospect-actuary checkout>` to refresh
+`outputs/site_values.json`; without it the last saved file is used.
 
 ### Comps (Kyle, 2026-11-29)
 Every input becomes a percentile within position against past prospects, so each is judged on the same 0-100 scale.
@@ -32,3 +33,21 @@ are skipped for that pair. A profile match, not a prediction. NFL result "never 
 - 2026 counting stats are a 12-game pace (pro-rated), not final; regrade after the December re-pull (R2).
 - Big jumps from the mock pick (e.g. Cam Coleman WR12 8% to 46%) are mostly draft slot; post-draft WR odds at early picks
   run hot (handoff issue 32 on F#54).
+
+## 2027 prospect master file (2026-11-29)
+
+Kyle: "a single master file that has all the prospect information within it including the shap values and every little
+information", values in the site default league. `pp_02_master_file.py` (imports `pp_01_top12_posts.py`, which only draws
+images when run directly) writes:
+
+- `outputs/prospects_2027_master.csv`: one row per 2027 prospect (pre-draft board + everyone in Kyle's mock, 135 on
+  11-29), ~480 columns. Prefixes: `id_`, `val_` (site default league values via the site engine), `pre_` (pre-draft board,
+  drafted recalibration, P(declare), proj PPG), `mock_` (post-draft, mixed, best/worst mock pick, proj PPG), `postin_`
+  (post-draft model inputs at his mock pick), `col_` (every college pool field), `in_<var>_value/_pct/_better/_shap`
+  (every pre-draft model input: value, percentile, oriented percentile, SHAP), `hm_` (heatmap percentiles), `why_`
+  (top drivers), `comp1-3_` (comps; college profile only for prospects not in the mock).
+- `outputs/prospects_2027_master.json`: the same, nested per prospect, with a `meta` block (league, as-of, license, notes).
+- `outputs/prospects_2027_columns.csv`: data dictionary.
+
+Weekly: after the Tuesday refresh pushes new grades and SHAP files, run
+`SITE=<site> python3 pp_01_top12_posts.py && python3 pp_02_master_file.py`.

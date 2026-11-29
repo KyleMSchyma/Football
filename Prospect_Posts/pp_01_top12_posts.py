@@ -74,8 +74,14 @@ COUNT = {"p_rec", "p_rec_yds", "p_rec_td", "p_att", "p_rush_yds", "p_rush_td", "
 norm = lambda s: re.sub(r"[^a-z]", "", str(s).lower())
 
 # ----------------------------------------------------------------------------- data
-site = json.load(open(os.path.join(OUTD, "site_rookies_2026-11-25.json")))
-top = pd.DataFrame(site["top24"]).head(N)
+# site default league values from the site's own engine (pp_values.js); SITE=<prospect-actuary checkout> refreshes them,
+# otherwise the last saved outputs/site_values.json is used
+VALS = os.path.join(OUTD, "site_values.json")
+if os.environ.get("SITE"):
+    import subprocess
+    open(VALS, "w").write(subprocess.check_output(["node", os.path.join(HERE, "pp_values.js"), os.environ["SITE"]]).decode())
+site = json.load(open(VALS))
+top = pd.DataFrame([dict(r=d["rookie_rank"], n=d["name"], v=d["v"], ovr=d["ovr"]) for d in site["mixed"]]).head(N)
 pool = list(pyreadr.read_r(pdr("PreDraft_Model", "pd_pool.rds")).values())[0]
 pool["athlete_id"] = pool.athlete_id.astype(str); pool["key"] = pool.name.map(norm)
 pool["p_scrim_yds"] = pool.p_rush_yds.fillna(0) + pool.p_rec_yds.fillna(0)
@@ -92,11 +98,17 @@ for P, s in shap.items():
               for v, g in s.dropna(subset=["value"]).groupby("variable")}
 
 hist = pool[pool["class"] <= 2026]                       # percentile reference: past prospects 2010-2026
+_REF = {}
+def _ref(P, var):
+    k = (P, var)
+    if k not in _REF: _REF[k] = np.sort(hist.loc[hist.position == P, var].dropna().astype(float).values)
+    return _REF[k]
 def pctile(P, var, x):
     """percentile of x among past prospects at P (mid-rank for ties), 0-100"""
-    ref = hist.loc[hist.position == P, var].dropna().values
-    if np.isnan(x) or len(ref) == 0: return np.nan
-    return 100 * (np.mean(ref < x) + 0.5 * np.mean(ref == x))
+    ref = _ref(P, var)
+    if x is None or np.isnan(x) or len(ref) == 0: return np.nan
+    lo, hi = np.searchsorted(ref, x, "left"), np.searchsorted(ref, x, "right")
+    return 100 * (lo + 0.5 * (hi - lo)) / len(ref)
 def good_pct(P, var, x, d=None):
     """percentile oriented so 100 = best for the grade (younger, more production)"""
     p = pctile(P, var, x); d = DIR[P].get(var, 1) if d is None else d
@@ -124,17 +136,28 @@ for r in rows: pos_rank[r["pos"]] = pos_rank.get(r["pos"], 0) + 1; r["pos_rank"]
 
 # ----------------------------------------------------------------------------- comps
 comp_pool = pool[(pool.drafted == 1) & (pool["class"] <= 2023) & (pool.outcome_known == True)]
+_CP = {}
+_PP = {}
+def _pick_pcts(P, vals):
+    if P not in _PP: _PP[P] = np.array([pick_pct(P, x) for x in vals])
+    return _PP[P]
+def _comp_pct(P, v, vals):
+    k = (P, v)
+    if k not in _CP: _CP[k] = np.array([pctile(P, v, x) for x in vals])
+    return _CP[k]
 def comps(r, n=3):
     P = r["pos"]; w = W[P]; me = r["me"]; c = comp_pool[comp_pool.position == P].copy()
     mine = {v: pctile(P, v, float(me[v])) if v in me and pd.notna(me[v]) else np.nan for v in w.index}
     num = np.zeros(len(c)); den = np.zeros(len(c))
     for v, wt in w.items():
         if np.isnan(mine[v]): continue
-        pc = c[v].astype(float).map(lambda x: pctile(P, v, x)).values
+        pc = _comp_pct(P, v, c[v].astype(float).values)
         ok = ~np.isnan(pc); num[ok] += wt * np.abs(pc[ok] - mine[v]); den[ok] += wt
     college_gap = num / np.where(den > 0, den, np.nan)
-    mp = pick_pct(P, r["pick"]); cp = c.pick.map(lambda x: pick_pct(P, x)).values
-    c["gap"] = 0.5 * college_gap + 0.5 * np.abs(cp - mp)
+    if r.get("pick") is None or pd.isna(r.get("pick")): c["gap"] = college_gap      # not in the mock: college profile only
+    else:
+        mp = pick_pct(P, r["pick"]); cp = _pick_pcts(P, c.pick.values)   # comp pool rows keep the same order per position, so cached
+        c["gap"] = 0.5 * college_gap + 0.5 * np.abs(cp - mp)
     c["sim"] = 100 - c.gap
     c = c.dropna(subset=["gap"]).sort_values("gap").head(n)
     out = []
@@ -246,11 +269,11 @@ def img_why(r):
     return a, b
 
 # ----------------------------------------------------------------------------- 2. compare
-COLS = [("Production", {"WR": "p_rec_yds", "RB": "p_scrim_yds", "QB": "p_pass_yds"}),
-        ("Share of\noffense", {"WR": "p_dominator", "RB": "best_scrim_share", "QB": "p_pass_share"}),
-        ("Efficiency", {"WR": "p_ypta", "RB": "p_ypc", "QB": "best_aya"}),
-        ("Youth", {"WR": "yrs_since_hs", "RB": "yrs_since_hs", "QB": "yrs_since_hs"}),
-        ("Recruiting", {"WR": "recruit_rating", "RB": "recruit_rating", "QB": "recruit_rating"})]
+COLS = [("Production", {"WR": "p_rec_yds", "TE": "p_rec_yds", "RB": "p_scrim_yds", "QB": "p_pass_yds"}),
+        ("Share of\noffense", {"WR": "p_dominator", "TE": "p_dominator", "RB": "best_scrim_share", "QB": "p_pass_share"}),
+        ("Efficiency", {"WR": "p_ypta", "TE": "p_ypta", "RB": "p_ypc", "QB": "best_aya"}),
+        ("Youth", {P: "yrs_since_hs" for P in TIERS}),
+        ("Recruiting", {P: "recruit_rating" for P in TIERS})]
 def cmp_matrix():
     M = []
     for r in rows:
@@ -342,40 +365,45 @@ def img_card(r):
     save(f, f"{r['rank']:02d}_{slug(r)}_3_card.png")
 
 # ----------------------------------------------------------------------------- run
-facts = []
-for i, r in enumerate(rows):
-    a, b = img_why(r); img_compare(i); img_card(r)
-    keep, _, _ = driver_rows(r)
-    facts.append(dict(rank=r["rank"], name=r["name"], pos=r["pos"], pos_rank=r["pos_rank"], school=school(r), value=r["value"], ovr=r["ovr"],
-                      pick=r["pick"], pick_range=[r["best_pick"], r["worst_pick"]], team=r["team"],
-                      grades=dict(pre=r["pre_grade"], post=r["post_grade"], mixed=r["mixed_grade"]), pre_pctile=r["pre_pct"],
-                      odds_pre=[round(x, 3) for x in r["pre_odds"]], odds_mixed=[round(float(x), 3) for x in r["odds"]], tiers=TIERS[r["pos"]],
-                      proj_ppg=r["ppg"], faller=r["faller"], takeaway=[a, b],
-                      drivers={x.variable: round(x.shap, 3) for x in keep.itertuples()},
-                      heatmap=dict(zip([c.replace("\n", " ") for c, _ in COLS] + ["Draft slot"], [None if np.isnan(v) else round(v) for v in M[i]])),
-                      comps=r["comps"]))
-def note_for(r, v):
-    if v in BINARY: return None
-    gp = good_pct(r["pos"], v, float(r["me"][v]))
-    return f"top 1% of past {r['pos']}s" if gp >= 99 else f"better than {gp:.0f}% of past {r['pos']}s"
-cap = ["# Top 12 2027 prospects: X caption drafts (for Kyle's review; never posted automatically)", "",
-       f"Ranking: site /rookie-rankings/ order. {site['asof']} League: {site['league']}.", ""]
-for r, fct in zip(rows, facts):
-    up = r["shap"][r["shap"].shap > 0].sort_values("shap", ascending=False)
-    v = next((x for x in up.variable if x not in BINARY), up.variable.iloc[0])
-    nt = note_for(r, v); x = float(r["me"][v])
-    UNIT = {"p_rec_yds": "receiving yards", "p_rush_yds": "rushing yards", "p_rush_td": "rushing TDs", "p_rec_td": "receiving TDs", "p_rec": "catches"}
-    if v == "recruit_rating": what = f"a {int(r['me'].recruit_stars)}-star recruit ({x:.4f})"
-    elif v in UNIT: what = f"{x:,.0f} {UNIT[v]} on a 12-game pace"
-    elif v == "yrs_since_hs": what = f"youth, {int(x)} years out of high school"
-    else: what = f"{LABEL[v][0].lower() + LABEL[v][1:]} of {fmt_val(v, x)}"
-    tl = TIERS[r["pos"]][0]; c = r["comps"][0]
-    t = (f"#{r['rank']} in my 2027 rookie model: {r['name']} ({r['pos']}, {school(r)}), {r['mixed_grade']}.\n\n"
-         f"Biggest plus: {what}" + (f", {nt}" if nt else "") + ".\n"
-         f"College-only grade {r['pre_grade']}; mock pick {r['pick']} moves his {tl} odds {pct(r['pre_odds'][0])} to {pct(r['odds'][0])}.\n"
-         f"Closest past profile: {c['name']} ({c['res']}).")
-    cap += [f"## {r['rank']}. {r['name']} ({len(t)} chars)", "", t, "",
-            f"Images: {r['rank']:02d}_{slug(r)}_1_why.png, _2_compare.png, _3_card.png", ""]
-open(os.path.join(OUTD, "captions.md"), "w").write("\n".join(cap))
-json.dump(dict(asof=site["asof"], league=site["league"], players=facts), open(os.path.join(OUTD, "top12_facts.json"), "w"), indent=1, default=float)
-print("wrote", len(facts) * 3, "images to", IMG)
+def main():
+    global facts
+    facts = []
+    for i, r in enumerate(rows):
+        a, b = img_why(r); img_compare(i); img_card(r)
+        keep, _, _ = driver_rows(r)
+        facts.append(dict(rank=r["rank"], name=r["name"], pos=r["pos"], pos_rank=r["pos_rank"], school=school(r), value=r["value"], ovr=r["ovr"],
+                          pick=r["pick"], pick_range=[r["best_pick"], r["worst_pick"]], team=r["team"],
+                          grades=dict(pre=r["pre_grade"], post=r["post_grade"], mixed=r["mixed_grade"]), pre_pctile=r["pre_pct"],
+                          odds_pre=[round(x, 3) for x in r["pre_odds"]], odds_mixed=[round(float(x), 3) for x in r["odds"]], tiers=TIERS[r["pos"]],
+                          proj_ppg=r["ppg"], faller=r["faller"], takeaway=[a, b],
+                          drivers={x.variable: round(x.shap, 3) for x in keep.itertuples()},
+                          heatmap=dict(zip([c.replace("\n", " ") for c, _ in COLS] + ["Draft slot"], [None if np.isnan(v) else round(v) for v in M[i]])),
+                          comps=r["comps"]))
+    def note_for(r, v):
+        if v in BINARY: return None
+        gp = good_pct(r["pos"], v, float(r["me"][v]))
+        return f"top 1% of past {r['pos']}s" if gp >= 99 else f"better than {gp:.0f}% of past {r['pos']}s"
+    cap = ["# Top 12 2027 prospects: X caption drafts (for Kyle's review; never posted automatically)", "",
+           f"Ranking: site /rookie-rankings/ order. {site['asof']} League: {site['league']}.", ""]
+    for r, fct in zip(rows, facts):
+        up = r["shap"][r["shap"].shap > 0].sort_values("shap", ascending=False)
+        v = next((x for x in up.variable if x not in BINARY), up.variable.iloc[0])
+        nt = note_for(r, v); x = float(r["me"][v])
+        UNIT = {"p_rec_yds": "receiving yards", "p_rush_yds": "rushing yards", "p_rush_td": "rushing TDs", "p_rec_td": "receiving TDs", "p_rec": "catches"}
+        if v == "recruit_rating": what = f"a {int(r['me'].recruit_stars)}-star recruit ({x:.4f})"
+        elif v in UNIT: what = f"{x:,.0f} {UNIT[v]} on a 12-game pace"
+        elif v == "yrs_since_hs": what = f"youth, {int(x)} years out of high school"
+        else: what = f"{LABEL[v][0].lower() + LABEL[v][1:]} of {fmt_val(v, x)}"
+        tl = TIERS[r["pos"]][0]; c = r["comps"][0]
+        t = (f"#{r['rank']} in my 2027 rookie model: {r['name']} ({r['pos']}, {school(r)}), {r['mixed_grade']}.\n\n"
+             f"Biggest plus: {what}" + (f", {nt}" if nt else "") + ".\n"
+             f"College-only grade {r['pre_grade']}; mock pick {r['pick']} moves his {tl} odds {pct(r['pre_odds'][0])} to {pct(r['odds'][0])}.\n"
+             f"Closest past profile: {c['name']} ({c['res']}).")
+        cap += [f"## {r['rank']}. {r['name']} ({len(t)} chars)", "", t, "",
+                f"Images: {r['rank']:02d}_{slug(r)}_1_why.png, _2_compare.png, _3_card.png", ""]
+    open(os.path.join(OUTD, "captions.md"), "w").write("\n".join(cap))
+    json.dump(dict(asof=site["asof"], league=site["league"], players=facts), open(os.path.join(OUTD, "top12_facts.json"), "w"), indent=1, default=float)
+    print("wrote", len(facts) * 3, "images to", IMG)
+
+if __name__ == "__main__":
+    main()
