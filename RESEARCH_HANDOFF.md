@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-29 (archetype research steps 1-3, research only, F#53: definitions approved, double counting confirmed, no aging/regression effect; 2027 pick pocket research merged, F#49)
+- Last updated: 2026-11-29 (archetype research steps 1-3 merged, research only, F#53; top 12 2027 prospect posts, weekly SHAP refresh, 2027 prospect master file F#55, S#44 LIVE; 2027 rookie pick pocket research F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -119,6 +119,7 @@ Kyle usually clicks Merge himself. When he says "merge and publish immediately",
 | `Landing_Spot_Offense/` | Research: team offense vs rookie production (Python) |
 | `Archetype_Research/` | Research: formal QB/RB/WR/TE archetypes (approved 11-28), double-counting test, aging/survival and top-producer regression (Python) |
 | `Rookie_Pick_Strategy/` | Research: rookie pick slot value, trade-downs, picks vs veterans, 2027, league guidelines (Python) |
+| `Prospect_Posts/` | X post images for the top 12 2027 prospects: why-he's-rated, top-12 heatmap, scorecard with comps (Python) |
 | Root docs | README, MODELS_TECHNICAL_REFERENCE, MODELS_GUIDE, ROOKIE_MODELS_README, FABLE_REVIEW, this file, CLAUDE.md |
 
 Research that lives only on unmerged branches: see [section 11](#11-index-of-reports-artifacts-and-branches).
@@ -176,23 +177,24 @@ change (the refresh hardcodes them).
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 
 ### 2026-11-29: Archetypes: aging/survival by style and "do top producers regress less?" (research, step 3)
-- What: Kyle 11-29 "I agree. And let's test that" (the two step-2 follow-ups). (a) Style vs aging and survival:
-  still fantasy-relevant next season and next-season PPG change, baseline (production, age, age^2, pick) vs + style vs
-  + style x age; QB uses the rushing layer. (b) Linear baseline vs PPG^2, spline in PPG, position-rank tiers, PPG x
-  games credibility. Rolling origin, test seasons 2020-2025, paired player bootstrap; calibration by PPG band.
+- What: Kyle 11-29 "I agree. And let's test that" (the two step-2 follow-ups), then "Do what you recommend then
+  resolve" (no changes; merged F#53). (a) Style vs aging and survival: still fantasy-relevant next season and
+  next-season PPG change, baseline (production, age, age^2, pick) vs + style vs + style x age; QB uses the rushing
+  layer. (b) Linear baseline vs PPG^2, spline in PPG, position-rank tiers, PPG x games credibility. Rolling origin,
+  test seasons 2020-2025, paired player bootstrap; calibration by PPG band.
 - Result: no holdout gain anywhere (both outcomes, all positions; TE style slightly worse on PPG). In-sample leads only:
   running QBs lose ~0.6 PPG/yr of age more than pocket QBs (p=.03) and receiving backs ~0.5 PPG/yr more than balanced
   backs (p=.035), i.e. the opposite of "receiving backs age better"; TE blockers keep roster spots (survival, not value).
   Top producers do NOT regress less: the linear baseline is calibrated across PPG bands; no curve beats it (best QB
   PPG^2 -0.03, CI to 0.000); top-12 QBs fall further than predicted (-1.0 PPG); WR top-36 / TE top-12 gaps vs the rest
   ~+0.3 / +0.65 PPG are not captured by any curve out of sample.
-- Status: RESEARCH ONLY (F#53). No change to values, aging curves or credibility. R45, R46 DONE (no change).
+- Status: RESEARCH ONLY (F#53, merged 11-29). No change to values, aging curves or credibility. R53, R54 DONE (no change).
 - Files: `Archetype_Research/AGING_AND_REGRESSION.md`, `ar_common.py`, `ar_08_aging_survival.py`,
   `ar_09_top_regression.py`, `tables/as_*.csv`, `tables/tr_*.csv`, `plots/as_*.png`, `plots/tr_*.png`.
-- Assumptions: A101 reconfirmed (tags only). Existing credibility (A31) and aging assumptions unchanged.
+- Assumptions: A105 reconfirmed (tags only). Existing credibility (A31) and aging assumptions unchanged.
 - Possible problems: one season ahead only (dynasty runs to 2031); few old runners / receiving backs; ridge stand-in
   for live credible PPG; 2026 target partial.
-- Recommendations: R47 (optional) retest the two age leads with the 2026 season and a multi-year survival model
+- Recommendations: R55 (optional) retest the two age leads with the 2026 season and a multi-year survival model
   before any dynasty-curve use.
 
 ### 2026-11-28: Do archetypes double count production? (research, step 2)
@@ -209,12 +211,12 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   every-down +0.64 PPG (p .03/.05 of 8 tests) = top producers regress less, a PPG-curve question, not archetypes.
 - Status: RESEARCH ONLY (F#53). Values, models, site unchanged.
 - Files: `Archetype_Research/DOUBLE_COUNT.md`, `ar_07_double_count.py`, `tables/dc_*.csv`, `plots/dc_*.png`;
-  `ar_03_rules.py` two_layer() now the approved version (A100 approved).
-- Assumptions: A100 changed to APPROVED 11-28; A101 new (archetypes are descriptive tags, not value inputs).
+  `ar_03_rules.py` two_layer() now the approved version (A104 approved).
+- Assumptions: A104 changed to APPROVED 11-28; A105 new (archetypes are descriptive tags, not value inputs).
 - Possible problems: baseline is a ridge stand-in for the live credible-PPG blend; only next-season PPG tested (not
   aging, survival, games); 2026 target partial (weeks 1-12).
-- Recommendations: R42 DONE for veteran values (no gain); R44 show archetypes as description tags only if Kyle wants;
-  R45 aging/survival curves by style; R46 test "top producers regress less" as a PPG curve; R43 stays for prospects.
+- Recommendations: R50 DONE for veteran values (no gain); R52 show archetypes as description tags only if Kyle wants;
+  R53 aging/survival curves by style; R54 test "top producers regress less" as a PPG curve; R51 stays for prospects.
 
 ### 2026-11-28: Player archetypes by position: formal definitions (research, step 1)
 - What: Kyle 11-28 "Yes let's create the archetypes first. Get a formal definition." Wrote measurable, plain-English
@@ -233,13 +235,45 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   TE receiving-yards share 0.75, RB power by weight 0.80 (n=7), WR deep by YPR 0.67, RB receiving back 0.50 (invisible).
 - Status: RESEARCH ONLY (F#53). Models, values, site unchanged.
 - Files: `Archetype_Research/` (ARCHETYPES.md write-up with all charts; ar_01-ar_06 Python; ar_labels_*.csv; tables/, plots/).
-- Assumptions: A99 new (archetype definitions v1, thresholds), A100 new (two-layer role x style recommended).
+- Assumptions: A103 new (archetype definitions v1, thresholds), A104 new (two-layer role x style recommended).
 - Possible problems: no public slot/alignment, routes or blocking data (slot = short aDOT, targets/snap stands in for
   targets/route, hybrid TE = every-down TE with targets); thresholds set and tested on the same seasons; 2026 has no
   participation file (no run tilt); roster positions misfile gadget players (Taysom Hill as inline TE).
-- Recommendations: R41 (Kyle approves or edits definitions; prefer two-layer, drop explosive RB / red-zone TE as
-  stand-alone labels), R42 (step 2 predictive test with thresholds frozen, out-of-sample 2024-25), R43 (cfbfastR
+- Recommendations: R49 (Kyle approves or edits definitions; prefer two-layer, drop explosive RB / red-zone TE as
+  stand-alone labels), R50 (step 2 predictive test with thresholds frozen, out-of-sample 2024-25), R51 (cfbfastR
   play-by-play pull if prospect archetypes are needed).
+
+### 2026-11-29: Top 12 2027 prospect post images (content only, F# this PR)
+- Kyle 11-29: one X post per top-12 2027 prospect with images that explain WHY each is ranked where he is and let readers
+  compare them ("a plain ranking bar chart just says this is their ranking"). Three images each; drafts only.
+- Built `Prospect_Posts/pp_01_top12_posts.py`: (1) "Why he's rated" = pre-draft SHAP drivers with value and percentile
+  vs past prospects at the position, then tier odds college-only vs with the mock pick; (2) top-12 heatmap of shared
+  drivers as within-position percentiles + grades, elite odds, value, his row highlighted; (3) scorecard with
+  pre/post/mixed grades, tier odds, value, proj PPG, mock range and three comps. 36 images + captions in project files
+  `x_posts/top12_2027/`.
+- Decisions: no player photos (none licensed in the repos or project files); initials badge in school colors (Kyle).
+  Comps: Kyle asked that every input be turned into a percentile so each is judged fairly; importance weights chosen
+  (A100). Order = site rookie rankings by Value (A101).
+- Results worth knowing: Smith's comps Amari Cooper, Sammy Watkins, Ja'Marr Chase (99%). Four of the top 12 owe most of
+  their rank to the mock pick (college-only grade B or C, mixed A/A+): Coleman (WR12 8% to 46%), Marsh, Lacy (C, RB8
+  1% to 24%), Carr/Mestemaker. Several comps for later picks never had a top-60 season (Becker: Kevin White; Coleman:
+  Jalen Reagor; Parker: Spiller, Mike Davis, Ka'Deem Carey).
+- Possible problems: SHAP file predates the 11-23 regrade (issue 34); 12-game pace stats; draft-slot jumps inherit the
+  hot early-pick WR odds (issue 32 on F#54). Solutions/recommendations: R46 (rerun before posting each week), R47.
+- Kyle 11-29 follow-up: "I need the SHAP bars updated weekly as well." `Trade_Values/weekly_refresh/refresh.sh` now runs
+  `pd_03_interpret.R` in step 4 (after pd_06/pd_11/pd_12/pd_14, guarded) and pushes `pd_<POS>_shap_prospects.csv` +
+  `pd_pool.rds` to Football. Needs the PC copy in `Weekly_Refresh/` replaced before Tuesday 12-01 (issue 34).
+- PC copy of refresh.sh replaced and verified byte-for-byte 11-29 (Kyle "okay to copy"); `E:\Claude\Weekly_Refresh`
+  still holds the old copy (not reachable from this thread).
+- Kyle 11-29: "a single master file that has all the prospect information within it including the shap values and every
+  little information ... use the default values." Built `Prospect_Posts/pp_02_master_file.py` -> 
+  `outputs/prospects_2027_master.csv/.json` + column dictionary: 135 prospects (93 pre-draft board + 42 mock-only), ~480
+  columns (A102). Values come from the site engine in the site default league (`pp_values.js`, same numbers as
+  /rookie-rankings/). pp_01 now reads those values too (top 12 unchanged). Site part merged early in S#44 (Kyle 11-29
+  "merge all", Saturday hold waived): player profile section "Why the model rates him this way" for 2027 prospects (SHAP
+  bars, six percentile tiles, three comps, downloads) + master file in `pre-draft/data/` (`pp_03_site_data.py` writes
+  it). Tested 360/390/1280 px.
+- Status: RESEARCH ONLY / content; refresh change LIVE on the PC from Tue 12-01.
 
 ### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
 - Kyle 11-26: "I like open sourcing my stuff, I just want permission. I also don't mind other AI connecting to my site,
@@ -927,6 +961,9 @@ value score (Day-3 tiebreaker only), WR finish/hurdle/tier ladder (no gain vs pi
 Drafts only; Kyle posts. Weekly tools in project files `x_posts/weekly/` (extract.js runs the site's engine on committed
 data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; gated on a weekly refresh commit).
 2027 rookie guide (pre-draft model only, QB first, one position per approval) on branch `claude/project-thread-e3qnnu`.
+Top 12 2027 prospect posts (11-29): `Prospect_Posts/` makes three explain-the-rank images per player (SHAP drivers,
+top-12 percentile heatmap, scorecard with comps); comps = importance-weighted percentile match + draft slot (A100).
+The same folder builds the 2027 prospect master file (every field, SHAP, percentiles, comps, site-default values; A102).
 
 ---
 
@@ -942,6 +979,8 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Trade market: per-asset roster cost (package = sum of (v - c)) | 11-23 | Mathematically the same additive model; c not identifiable (synthetic fit c .80 vs true .15) | Never |
 | Trade market: depth discount (k-th asset counts lambda^(k-1)) fitted jointly | 11-23 | lambda = 0 with equal values makes every trade fair, so the fit collapses | lambda fixed from outside data |
 | Old `/dynasty/` page | 11-11 | Kept down; refresh stops if the folder reappears | Never |
+| Player photos / headshots on post images | 11-29 | None licensed in repos or project files; scraping school/ESPN photos breaks their terms; initials badge in school colors used (Kyle) | CC-licensed or permissioned photos for all 12 |
+| Equal-weight comps | 11-29 | Would weigh recruiting stars like production though the model barely uses stars; importance weights used (A100) | Kyle prefers simplicity |
 | Block AI crawlers, log-ins, or a non-commercial (BY-NC) license | 11-26 | Kyle wants open use and AI access with credit; BY-NC would make commercial AI and media use unclear | Kyle wants paid or permission-only commercial use |
 | Conference indicators / random conference intercept | 11-10 | No variant improved Brier | New level data |
 | College usage / PPA features | 11-10 | Hurt WR hit Brier; data only 2014+ | Longer history |
@@ -973,7 +1012,7 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Market Check curve fit / package power for DD and DP | 11-24 | Dropped for rank-matching (Kyle 11-24) | Never unless Kyle asks |
 | Change the A+/A/A- cut points (merge A and A-, A+ top 3%, wider bands) | 11-25 | REJECTED: none beat the current 95/90/85 cuts in LOCO Brier; one merged A band is significantly worse | Samples double (R3 retrains) and A vs A- still flat |
 | Archetypes as value inputs (veteran next-season PPG) | 11-28 | REJECTED 11-28: double counts production, no holdout gain (Archetype_Research/DOUBLE_COUNT.md) | A live-formula rerun or aging/survival test shows a gain |
-| Style-specific aging curves; curved (top-producer) credibility | 11-29 | REJECTED: no holdout gain (AGING_AND_REGRESSION.md) | 2026 season retest (R47) shows a gain |
+| Style-specific aging curves; curved (top-producer) credibility | 11-29 | REJECTED: no holdout gain (AGING_AND_REGRESSION.md) | 2026 season retest (R55) shows a gain |
 | Fewer, data-led grades below A (merge B+/B; B- into C) | 11-25 | BUILT 11-25 as the five-grade scale (Kyle asked; see the 11-25 log entry and A94) | - |
 
 ---
@@ -1104,9 +1143,12 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A96 | Code (site HTML/CSS/JS/Python, R and shell in Football) is MIT | LICENSE-CODE (both repos) | CC BY 4.0 for code too; Apache 2.0 | Creative Commons advises against CC for software; MIT also keeps the copyright notice (credit) | ACTIVE 11-26 |
 | A97 | Rookie pick pocket strength = average value of the k-th best prospects by our model value in that class (site engine, 100k scale, today's replacement lines), compared with 2010-2026 classes valued the same way; 2027 uses mock-median capital, unmocked prospects pre-draft odds x P(declare) | Pick_Pocket_Research pp_01-03 | Real rookie ADP slots (no allowed source: KTC/MDDB terms); realized outcomes only (2024-27 incomplete); expected hit counts only | Matches how the site prices picks (pick k = k-th best prospect); same engine for every class so ranks are comparable | ACTIVE (research only, 11-25) |
 | A98 | Trade-market pick prices put on our scale by rank: the market's Nth asset gets our Nth player's value in the same league | Pick_Pocket_Research pp_04 | Power fit of market log values to ours (Market Check page); raw log values | Simple and shape-free; the market only has one generic "mid" pick per round | ACTIVE (research only, 11-25) |
-| A99 | Player archetypes v1: one primary label per qualifying season by priority rules with round-number thresholds near 2016-2025 percentiles (QB: rush yds/g >= 30 dual-threat, 20-30 hybrid; gunslinger aDOT >= 8.5 and INT >= 2.5% or tight-window >= 18%; game manager aDOT < 7.5 and EPA/db < 0.05. RB: workhorse snaps >= 60% and 16+ touches/g; receiving 3.5+ tgt/g and target mix >= 28%; power GL share >= 45%; explosive 15+ yd runs >= 6%; committee RB opp share < 50%. WR: X tgt share >= 20%, air share >= 25%, aDOT >= 9; deep aDOT >= 14 and deep rate >= 25%; YAC aDOT < 8, YAC >= 5, behind-line >= 20% or 0.5 carries/g; big RZ 6'3"/215 and RZ mix >= 15%; slot aDOT < 10. TE: hybrid snaps >= 75% and tgt/snap >= 0.10; receiving tgt/snap >= 0.10; RZ mix >= 25% and TD/tgt >= 8%; inline tgt/snap < 0.08 and run tilt >= 5 pts) | Archetype_Research/ar_03_rules.py | k-means / Gaussian-mixture clusters as the labels; percentile-only cuts; multi-label tags | Rules are explainable (Kyle's goal) and recover cleanly; clusters are weak (silhouette <= 0.26) and harder to explain (depth-3 tree recovers 61-73%) | RESEARCH 11-28 (definitions awaiting Kyle) |
-| A100 | Recommended form: two layers per season, role (how much) x style (how); QB = rushing layer x passing style | ar_03_rules.py two_layer(), ar_06 | Single label (A99); continuous scores only | Style layer more stable for RB/WR/TE (kappa .39-.44); stops alphas with short aDOT reading as "slot" | APPROVED 11-28 (Kyle; explosive RB and red-zone TE dropped from style) |
-| A101 | Archetypes are description tags only, not inputs to player values | Archetype_Research/DOUBLE_COUNT.md | Add role/style dummies or usage inputs to the credible-PPG prior | 11-28 holdout: no RMSE gain at any position, style slightly worse for RB/TE; labels restate production (Kyle's hypothesis) | ACTIVE 11-28 |
+| A100 | Prospect comps: every input as a percentile within position vs past prospects; gap = weighted mean absolute percentile difference; college inputs weighted by mean \|SHAP\| (zero-weight inputs dropped), draft slot = 50% of the total; pool = drafted 2010-2023 at the position; match = 100 - gap | Prospect_Posts/pp_01 | Equal weights (stars count as much as production); college inputs only (undrafted comps for top picks); pool restricted to +/- one round; existing pd_04 "comps" column (raw-unit distance) | Kyle 11-29 asked for percentiles so inputs are judged fairly; importance weights match on what drives the grade; post-draft model is mostly draft slot | ACTIVE 11-29 (posts only) |
+| A102 | 2027 master file = one row per prospect on the pre-draft board or in Kyle's mock; every field from the pre-draft, post-draft/mock/mixed, post-draft inputs and college pool files plus per-input value, percentile, oriented percentile and SHAP, heatmap percentiles, drivers and comps; values in the site default league from the site engine | Prospect_Posts/pp_02, pp_values.js | Top 48 only; pre-draft board only (misses 42 mocked players); reference-league values from dv_rookie_board_values (differ from the site) | Kyle 11-29 "every little information", "use the default values"; site engine = the numbers readers see | ACTIVE 11-29 |
+| A103 | Player archetypes v1: one primary label per qualifying season by priority rules with round-number thresholds near 2016-2025 percentiles (QB: rush yds/g >= 30 dual-threat, 20-30 hybrid; gunslinger aDOT >= 8.5 and INT >= 2.5% or tight-window >= 18%; game manager aDOT < 7.5 and EPA/db < 0.05. RB: workhorse snaps >= 60% and 16+ touches/g; receiving 3.5+ tgt/g and target mix >= 28%; power GL share >= 45%; explosive 15+ yd runs >= 6%; committee RB opp share < 50%. WR: X tgt share >= 20%, air share >= 25%, aDOT >= 9; deep aDOT >= 14 and deep rate >= 25%; YAC aDOT < 8, YAC >= 5, behind-line >= 20% or 0.5 carries/g; big RZ 6'3"/215 and RZ mix >= 15%; slot aDOT < 10. TE: hybrid snaps >= 75% and tgt/snap >= 0.10; receiving tgt/snap >= 0.10; RZ mix >= 25% and TD/tgt >= 8%; inline tgt/snap < 0.08 and run tilt >= 5 pts) | Archetype_Research/ar_03_rules.py | k-means / Gaussian-mixture clusters as the labels; percentile-only cuts; multi-label tags | Rules are explainable (Kyle's goal) and recover cleanly; clusters are weak (silhouette <= 0.26) and harder to explain (depth-3 tree recovers 61-73%) | RESEARCH 11-28 (definitions awaiting Kyle) |
+| A104 | Recommended form: two layers per season, role (how much) x style (how); QB = rushing layer x passing style | ar_03_rules.py two_layer(), ar_06 | Single label (A103); continuous scores only | Style layer more stable for RB/WR/TE (kappa .39-.44); stops alphas with short aDOT reading as "slot" | APPROVED 11-28 (Kyle; explosive RB and red-zone TE dropped from style) |
+| A105 | Archetypes are description tags only, not inputs to player values | Archetype_Research/DOUBLE_COUNT.md | Add role/style dummies or usage inputs to the credible-PPG prior | 11-28 holdout: no RMSE gain at any position, style slightly worse for RB/TE; labels restate production (Kyle's hypothesis) | ACTIVE 11-28 |
+| A101 | "Top 12 prospects" for posts = site /rookie-rankings/ order (Value, site default league, mixed model) | Prospect_Posts/pp_01 | Within-position ranks; pre-draft score only | Matches what readers see on the site; Value already crosses positions | ACTIVE 11-29 |
 | A71 | Market history, if used, = Dynasty Daddy's own `daddy_*` fields from DD's history endpoints, only after DD permission; never the unprefixed/KTC fields | research/dd_history | Use documented current API only and build our own weekly archive of it; use FantasyCalc history | DD history is the only dated market source found that we may use; own archive starts from zero | ACTIVE |
 
 ---
@@ -1198,10 +1240,14 @@ fine (already in Rookie_Pick_Strategy/README.md).
     crawlers do not read them automatically; they are linked from `/use/` and README. Fix: R37.
 31. 11-26: Visible credit lines are added by `shared/nav.js` (JavaScript). Scrapers that do not run JS still get the
     static JSON-LD license block and footer text. The CSV files have no credit row (by design; `CREDIT.md` sits beside them).
-34. 11-28: Archetype labels use stand-ins because slot alignment, routes run and blocking grades are not public:
+34. 11-29: `pd_<POS>_shap_prospects.csv` was not rewritten by the weekly refresh, so post-image SHAP bars lagged the
+    current 2027 grades. FIXED in repo refresh.sh 11-29 (pd_03 step); live once the PC `Weekly_Refresh/refresh.sh` is
+    replaced with the repo copy. Separate: CJ Carr's pre-grade is B on the refreshed board but A in the mock file
+    (pd_09 is not rerun weekly), so the scorecard uses the board grade.
+35. 11-28: Archetype labels use stand-ins because slot alignment, routes run and blocking grades are not public:
     "slot" = short aDOT, targets per snap stands in for targets per route, hybrid TE = every-down TE with targets. 2026
     has no pbp_participation file yet, so TE run tilt is missing for 2026 (stricter fallback used).
-35. 11-28: Archetype thresholds were set and tested on the same 2016-2025 seasons; freeze them before any step-2 test.
+36. 11-28: Archetype thresholds were set and tested on the same 2016-2025 seasons; freeze them before any step-2 test.
 
 ---
 
@@ -1298,21 +1344,21 @@ approved to build unless Kyle says so (see section 10).
 
 **Player archetypes (research 11-28)**
 
-- **R41. (DONE 11-28: approved, two-layer, explosive RB and red-zone TE dropped) Kyle reviews `Archetype_Research/ARCHETYPES.md` and approves or edits the definitions.** Recommended: the
-  two-layer role x style version (A100); drop explosive RB and red-zone TE as stand-alone labels (near-chance stability)
-  or require two seasons; use multi-season labels for veterans. (A99, A100)
-- **R42. (DONE 11-28 for veteran values: no gain, DOUBLE_COUNT.md) Step 2 (only after R41):** test whether archetypes add signal beyond the live models (rookie tier odds,
+- **R49. (DONE 11-28: approved, two-layer, explosive RB and red-zone TE dropped) Kyle reviews `Archetype_Research/ARCHETYPES.md` and approves or edits the definitions.** Recommended: the
+  two-layer role x style version (A104); drop explosive RB and red-zone TE as stand-alone labels (near-chance stability)
+  or require two seasons; use multi-season labels for veterans. (A103, A104)
+- **R50. (DONE 11-28 for veteran values: no gain, DOUBLE_COUNT.md) Step 2 (only after R49):** test whether archetypes add signal beyond the live models (rookie tier odds,
   next-season PPG, aging/survival by archetype), thresholds frozen, 2024-2025 out of sample, continuous inputs tested
-  alongside labels. Model parity rule applies if anything feeds a model. (issue 35)
-- **R43. If prospect archetypes are needed:** pull cfbfastR play-by-play for goal-line share, explosive runs and
-  designed runs vs scrambles; RB receiving role is not visible in college box scores (AUC 0.50). (issue 34)
+  alongside labels. Model parity rule applies if anything feeds a model. (issue 36)
+- **R51. If prospect archetypes are needed:** pull cfbfastR play-by-play for goal-line share, explosive runs and
+  designed runs vs scrambles; RB receiving role is not visible in college box scores (AUC 0.50). (issue 35)
 
-- **R44. Archetype tags on player profiles** as plain-English description only (never in values), only if Kyle asks. (A101)
-- **R45. (DONE 11-29: no holdout gain, AGING_AND_REGRESSION.md) Aging and survival by style** (e.g. receiving vs power backs) on the dynasty curves: the one value use the
-  next-season test did not cover. (A101)
-- **R46. (DONE 11-29: they do not; linear baseline calibrated) "Top producers regress less":** test a curve in PPG (or position-rank-dependent credibility) for WR alphas
+- **R52. Archetype tags on player profiles** as plain-English description only (never in values), only if Kyle asks. (A105)
+- **R53. (DONE 11-29: no holdout gain, AGING_AND_REGRESSION.md) Aging and survival by style** (e.g. receiving vs power backs) on the dynasty curves: the one value use the
+  next-season test did not cover. (A105)
+- **R54. (DONE 11-29: they do not; linear baseline calibrated) "Top producers regress less":** test a curve in PPG (or position-rank-dependent credibility) for WR alphas
   and every-down TEs, the only residual pattern found (11-28 Part C). Rerun Part B with the live credible PPG on the PC.
-- **R47. (Optional) Retest the two in-sample age leads** (running QBs and receiving backs lose ~0.5-0.6 PPG per year
+- **R55. (Optional) Retest the two in-sample age leads** (running QBs and receiving backs lose ~0.5-0.6 PPG per year
   of age faster) with the 2026 season and a multi-year survival model before any dynasty-curve use. (11-29)
 
 **Trade Market (research 11-23)**
@@ -1330,6 +1376,13 @@ approved to build unless Kyle says so (see section 10).
   weeks after 11-27. (A76, issue 17)
 - **R25. Use the trade market as a check on our setting effects:** traders price TE premium and SF far less than our
   model does; test which one predicts realised points better before changing anything. Only if Kyle asks. (A77)
+
+- **R46. (Copy DONE 11-29.) Copy the repo `refresh.sh` to the PC's `Weekly_Refresh/` before Tue 12-01**, then regenerate the top-12 post
+  images after each refresh (`Prospect_Posts/pp_01_top12_posts.py`) so bars, grades and values match the site. (issue 34)
+- **R48. Weekly master-file rebuild:** Wednesday cloud run after the Tuesday refresh (needs F#55 merged): rerun pp_01 +
+  pp_02, commit the master file to Football, refresh the site copy once the Saturday 12-05 site change is merged. (A102)
+- **R47. Comps on the site:** if Kyle likes the 11-29 comps, add the three closest past prospects to each 2027 profile
+  card (same method, A100). Only if Kyle asks.
 
 ---
 

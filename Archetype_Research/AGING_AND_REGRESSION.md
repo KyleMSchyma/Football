@@ -29,11 +29,11 @@ Scripts:
    The step-2 lead (alpha WRs and every-down TEs beat the baseline by about 0.65 PPG) shrinks to about +0.3 PPG
    (WR top 36) and +0.35 PPG (TE top 12) here. Top-12 QBs actually regress *more* than the line predicts (-1.0 PPG).
 4. **Recommendation: no change to values, aging curves or credibility.** Archetypes stay plain-English description
-   tags (A101 in RESEARCH_HANDOFF).
+   tags (A105 in RESEARCH_HANDOFF).
 
 ---
 
-## A. Aging and survival by style (R45)
+## A. Aging and survival by style (R53)
 
 Groups:
 - QB: the rushing layer (Runner, Mobile, Pocket), because that is the stable QB trait.
@@ -83,7 +83,7 @@ improved the holdout. The TE blocker survival effect is about keeping a roster s
 
 ---
 
-## B. Do top producers regress less? (R46)
+## B. Do top producers regress less? (R54)
 
 Method:
 - Same baseline, target and rolling origin as step 2.
@@ -126,4 +126,4 @@ Table: `tables/tr_holdout.csv`. Calibration by band: `tables/tr_calibration_by_p
 2. Optionally, watch the two in-sample leads (running QBs and receiving backs age faster) and retest them with the 2026
    season and a multi-year survival test before using them in dynasty curves.
 3. The archetype work is complete for veteran values. The remaining open question is prospect archetypes from college
-   data (R43 in RESEARCH_HANDOFF.md), only if Kyle asks.
+   data (R51 in RESEARCH_HANDOFF.md), only if Kyle asks.

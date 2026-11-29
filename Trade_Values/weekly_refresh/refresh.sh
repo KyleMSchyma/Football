@@ -10,7 +10,7 @@
 #      and the Dynasty Daddy snapshot for the "Value research" page     (dv_14, called by dv_12)
 #   3c. browser vs R reconciliation data (dv_15)
 #   4. while the college regular season is on: re-pull CFBD 2026 stats and re-grade the 2027 pre-draft
-#      prospects (pd_01 pro-rated + as-is, pd_06, pd_11 drafted recalibration)
+#      prospects (pd_01 pro-rated + as-is, pd_06, pd_11 drafted recalibration, pd_03 SHAP drivers for the post images)
 #   4b. after dv_13, every week: swap the data lines of the pre-draft and post-draft grade pages (rf_02, pd_10),
 #      which carry the cross-position Value column (dv_rookie_board_values.csv from dv_13)
 #   G. OUTPUT GATES (rf_03): every team in the latest week, no missing values, replacement lines and pick multiplier in
@@ -89,6 +89,10 @@ if [ -z "${SKIP_PREDRAFT:-}" ] && [[ "$(date +%Y-%m-%d)" < "$PREDRAFT_UNTIL" || 
   rr "$PRE" pd_12_declare_2027.R 05c_pd12.txt          # FABLE: P(declare) for 2027 prospects, applied to pre-draft-priced picks in dv_13
   # projected 3-year PPG (display column, Kyle 2026-11-23): guarded, a failure keeps last week's pd_proj_ppg.csv
   "$HERE/run_r.sh" "$PRE" pd_14_proj_ppg.R "$LOGDIR/05d_pd14.txt" || say "WARNING: pd_14 projected PPG failed, keeping last week's file (see 05d_pd14.txt)"
+  # SHAP drivers for the 2027 prospects (Kyle 2026-11-29: the "why he's rated" post images must follow the weekly grades).
+  # pd_03 also rewrites importance/PDP, which only use the fixed 2010-2023 training rows, so those do not move.
+  # Guarded: a failure keeps last week's pd_<POS>_shap_prospects.csv and the run goes on.
+  "$HERE/run_r.sh" "$PRE" pd_03_interpret.R "$LOGDIR/05e_pd03.txt" || say "WARNING: pd_03 SHAP refresh failed, keeping last week's SHAP files (see 05e_pd03.txt)"
   cp "$PRE"/pd_player_grades.csv "$PRE"/pd_grade_validation.csv "$PRE"/pd_grade_vs_pick.csv \
      "$PRE"/pd_grade_by_round.csv "$PRE"/pd_grade_scale.csv "$SITE/pre-draft/data/"
   PRE_DONE=1; say "pre-draft 2027 board refreshed"
@@ -205,6 +209,8 @@ if [ "$PRE_DONE" = 1 ]; then
   cp "$PRE"/pd_player_grades.csv "$PRE"/pd_grade_validation.csv "$PRE"/pd_grade_vs_pick.csv "$PRE"/pd_grade_by_round.csv \
      "$PRE"/pd_grade_scale.csv "$PRE"/pd_player_probs_drafted.csv "$PRE"/pd_drafted_calibration.csv "$PRE"/pd_drafted_calibration_check.csv \
      "$PRE"/pd_drafted_calibration_bins.csv "$WT/PreDraft_Model/"
+  cp "$PRE"/pd_QB_shap_prospects.csv "$PRE"/pd_RB_shap_prospects.csv "$PRE"/pd_WR_shap_prospects.csv "$PRE"/pd_TE_shap_prospects.csv \
+     "$PRE"/pd_pool.rds "$WT/PreDraft_Model/" 2>/dev/null
   "$HERE/run_r.sh" "$HERE" rf_02_predraft_page.R "$LOGDIR/07_repo_page.txt" "$WT/PreDraft_Model/pd_player_grades.html" || { cleanup_wt; fail "repo pre-draft page"; }
 fi
 cd "$WT"
