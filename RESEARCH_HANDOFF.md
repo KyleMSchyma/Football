@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-25 (PC project folders moved from C:\...\Documents\R Studio to E:\Claude; five-grade scale A+ / A / B / C / D LIVE; grade-tier research)
+- Last updated: 2026-11-29 (PC folders moved to E:\Claude, C: copy safe to delete F#48; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -117,7 +117,9 @@ Kyle usually clicks Merge himself. When he says "merge and publish immediately",
 | `Track_Record/` | Frozen 2024-2026 grades (SHA-256 hashed) and scoring scripts |
 | `Mock_Drafts/` | Kyle's own four 2027 mocks (full 257 picks) + `combine_mocks.py` + `range/` |
 | `Landing_Spot_Offense/` | Research: team offense vs rookie production (Python) |
+| `Archetype_Research/` | Research: formal QB/RB/WR/TE archetypes (approved 11-28), double-counting test, aging/survival and top-producer regression (Python) |
 | `Rookie_Pick_Strategy/` | Research: rookie pick slot value, trade-downs, picks vs veterans, 2027, league guidelines (Python) |
+| `Prospect_Posts/` | X post images for the top 12 2027 prospects: why-he's-rated, top-12 heatmap, scorecard with comps (Python) |
 | Root docs | README, MODELS_TECHNICAL_REFERENCE, MODELS_GUIDE, ROOKIE_MODELS_README, FABLE_REVIEW, this file, CLAUDE.md |
 
 Research that lives only on unmerged branches: see [section 11](#11-index-of-reports-artifacts-and-branches).
@@ -129,7 +131,7 @@ CRAN packages (ordinalNet) and cannot reach some hosts. Some research ran in the
 
 Since 2026-11-25 every folder below lives in `E:\Claude\` (moved from `C:\Users\kylem\Documents\R Studio\`, which ran
 low on space). Scripts find each other by relative path from their own folder, so only the Task Scheduler entries and
-`register_task.ps1` name the drive. R, Git Bash and `Documents\.Renviron` stay on C:.
+`register_task.ps1` name the drive. R 4.6.1, Git Bash and the R user library stay on C:.
 
 | PC folder (`E:\Claude\`, formerly `Documents\R Studio\`) | Role |
 |---|---|
@@ -144,7 +146,8 @@ low on space). Scripts find each other by relative path from their own folder, s
 | `_backup_*` folders | Backups before risky changes (TE tiers, Fable switch-over, mixed model) |
 | Dev copies (`*_dev`) | Used for the Fable build; never edit live folders in place for experiments |
 
-The cfbd API key lives only in `C:\Users\kylem\Documents\.Renviron` (`R_ENVIRON_USER`; it did not move to E:); never commit it.
+The cfbd API key lives in `E:\Claude\.Renviron` (since 2026-11-29; `run_r.sh` and each `run.sh` set `R_ENVIRON_USER` to
+`<project root>/.Renviron`, falling back to `C:\Users\kylem\Documents\.Renviron`); never commit it.
 
 ### 2.4 Weekly refresh (Tuesdays 10:00 AM Central, 2026-11-17 to 2027-01-05)
 
@@ -163,7 +166,7 @@ Not rerun weekly on purpose: post-draft grades, mock grading (pd_09/11/12; rerun
 Since 2026-11-24 (redesign Phase 1): logo = home (`index.html`), then five sections in `shared/nav.js` and the phone
 bottom bar: **Values** (`trade-values/`, page title "Actuarial Trade Values", dynasty default), **Usage** (`buy-sell/` =
 Breakout Watch, "2026 preseason list"; `team-analytics/`), **Prospects** (`pre-draft/`, `post-draft/` with a Before
-Draft | After Draft | Adjusted switch, default Adjusted = the mixed model; 2027 class by default), **Tools**
+Draft | After Draft | Adjusted switch, default Adjusted = the mixed model; 2027 class by default; `pick-pockets/` = static 2027 pick-pocket graphics, S#40), **Tools**
 (`trade-calculator/`, `value-research/` = Market Check, `moves/`, `league/` Sleeper, `compare/`), **Research**
 (`research/`, `guide/`, `track-record/`, `value-history/`, `about/`). Earlier (11-14 to 11-24): Dashboard / Prospect
 Lab / Player Values / Trade Center / Research. Profiles `player/?id=`,
@@ -178,19 +181,255 @@ change (the refresh hardcodes them).
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 
-### 2026-11-25: PC project folders moved to E:\Claude
-- What: Kyle copied every project folder from `C:\Users\kylem\Documents\R Studio\` to `E:\Claude\` (C: low on space) and
-  asked for everything to be repointed and tested before the Dec 1 refresh. Files changed on C: after the copy (316,
-  the five-grade work) were re-synced; the two trees then matched (11,521 files, 1.69 GB). Git worktree links
-  (`Football_tm`, `Football_repo_rolewt`, `ProspectActuary_wt`) were repaired to the E: clones. Both Task Scheduler
-  tasks (trade market Tue 5 AM, weekly refresh Tue 10 AM) now run the E: copies; triggers unchanged.
-- Result: `Trade_Market/tm_01`, `tm_02`, `tm_04` no longer default to `%USERPROFILE%\Documents\R Studio\...`; they use
-  `TM_ROOT` (set by `tm_weekly.sh`) or the working folder. `register_task.ps1` (PC only) uses its own folder. No model
-  output changes.
-- Status: LIVE (PC paths, this PR).
-- Files: Trade_Market/tm_01_pull_dd_trades.R, tm_02_fit_trade_values.R, tm_04_additive_calibrated.R, tm_weekly.sh; this file.
-- Assumptions: A95 new.
-- Recommendations: delete the C: copies only after the Dec 1 runs pass from E: (section 9, R0).
+### 2026-11-25 to 11-29: PC project folders moved to E:\Claude (F#48)
+- What: Kyle copied every project folder from `C:\Users\kylem\Documents\R Studio\` to `E:\Claude\` (C: low on space),
+  asked for everything to be repointed and tested before the Dec 1 refresh (11-25), then for E: to hold everything so
+  C: can be deleted (11-29). 11-25: re-synced 316 files changed on C: after the copy; repaired the git worktree links
+  (`Football_tm`, `Football_repo_rolewt`, `ProspectActuary_wt`) to the E: clones; both Task Scheduler tasks (trade
+  market Tue 5 AM, weekly refresh Tue 10 AM) run the E: copies. 11-29: threads had kept writing to C: after the move;
+  merged the C:-only step 4a (2027 mock + mixed re-run) into E:'s refresh.sh (which already had R30/R32/R56), copied
+  the C:-only tv_page_template.html (license block, F#52), pd_03_interpret.R (all classes) and research/history_rebuild;
+  copied the CFBD key file to `E:\Claude\.Renviron` and pointed run_r.sh, every run.sh and refresh.sh's key check at it.
+  The Tuesday R56 check routine now reads E:\Claude logs.
+- Result: no-push refresh from E: passed every gate on 11-25 and on 11-29 with the merged script (4a, R32 method swap,
+  R30 ta_fit.js copy all ran); the trade-market task passed from Task Scheduler on 11-25. Live folders were backed up
+  before each test and restored after. No model output changes.
+- Status: LIVE (PC paths). Known issue 43 fixed; 44 new.
+- Files: Trade_Market/tm_01, tm_02, tm_04, tm_weekly.sh; Trade_Values/weekly_refresh/refresh.sh, run_r.sh; this file.
+- Assumptions: A111 new.
+- Recommendations: R0 (delete the C: folder); threads work only in E:\Claude.
+
+### 2026-11-29: R30/R32/R34 installed on the PC (E:\Claude); tm_weekly.sh keeps TM_ROOT
+- What: Kyle said ship now instead of overnight. F#58 + S#46 merged; the PC copy went to the live E:\Claude folders (both
+  scheduled tasks run from there): tm_08 + tm_weekly.sh -> Football2\research\dd_trades, refresh.sh -> Weekly_Refresh,
+  dv_10 + dv_15 -> Football2_Dynasty (old files kept as .bak_20261129). First tm_08 run: 42,465 usable trades
+  (10-14 to 11-25), all 8 types refit, largest move from the frozen fit 0.034 (3v1), none fell back.
+- Fix: the PC's tm_weekly.sh had a PC-only `export TM_ROOT="$DDT"` (the R scripts otherwise default to the old C: folder).
+  Added to the repo copy so a future copy from the repo can't drop it.
+- Status: LIVE (this PR). No assumptions touched. Issue 43 new.
+
+### 2026-11-29: Weekly trade-type refit (R30), Value History on the new method (R32), league-specific anchor (R34)
+- What: Kyle 11-29 "do all 3 of those follow ups", then "update it before the Tuesday run, preferably overnight tonight"
+  (Saturday-batch hold waived for these three). Built and tested; merged overnight 11-29 for the Tue 12-01 refresh.
+- R30 weekly refit: `Trade_Market/tm_08_trade_adjust.R` (R; the PC has no Python) refits adj(type, g) on the last 42 days of
+  Dynasty Daddy trades against our point-in-time values (Value History values_2026.csv) and writes `out/ta_fit.js`;
+  tm_weekly.sh step 4; refresh.sh step 4d copies it to the site's `trade-calculator/data/ta_fit.js`; `shared/trade-adjust.js`
+  uses each refit type and keeps the frozen 11-24 numbers for any type with < 200 trades or a curve that moved > 0.35.
+  Backtest (ta_06, rolling weekly Oct 6 - Nov 17): holdout error frozen 0.1911, last 6 weeks 0.1899, last 4 weeks
+  0.1898, all trades 0.1901, half-life 21 d 0.1901 (unadjusted 0.5615): ~1% gain; the curve barely moves (chart 13).
+  First R run on trades to 11-24: 42,946 usable trades, all 8 types within 0.03 of the frozen fit.
+- R32 history: all 186 snapshots (2016 w1 - 2026 w11) rebuilt in week order on the live method (EWMA 0.7 with a
+  per-season state, top-10 anchor 1.33 / 1.31) on the PC (13 min, 0 failures). hv_01_snapshot.R now uses the new method
+  with state in <snapshots>/../state/<season>; snapshots keep per-player league pieces (17 MB vs 7.3 MB). Old vs new
+  (history_compare.csv): dynasty top-24 10%+ drops 27.6% -> 15.7%, 20%+ 9.8% -> 3.6%, Spearman 0.678 -> 0.678, top-24
+  hit 0.461 -> 0.464; redraft 32.3% -> 21.6%, Spearman 0.643 -> 0.642. Median #1 by season 93k-132k (2019 McCaffrey
+  year highest). `Trade_Values/history/METHOD` makes refresh step H swap the PC's local history once. Site
+  value-history data rebuilt; its chart axis now goes past 100k.
+- R34 league anchor: r = #1 raw / top-10 mean for 192 lineup leagues on every rebuilt snapshot 2018+ (anchor_grid.csv)
+  plus 17,280 scoring x lineup settings at 2026 week 11. c_L = ANCHOR_C x exp(sum beta (x - x_ref)); lineup betas from
+  the history (season-week effects removed). Reference league = exactly ANCHOR_C. Leave-one-season-out: league-to-league
+  #1 spread (p10-p90) smaller in 8 of 9 dynasty seasons and 9 of 9 redraft. A weekly ratio version was rejected
+  (matches #1 exactly but scale jumps 10%+ in 8.6% of weeks vs 1.2%). shared/engine.js anchorC and dv_10 anchor_league
+  agree exactly.
+  Scoring terms: first fitted on the 2026 week-11 preset grid only (the only week with every scoring; history was
+  reference scoring only). Kyle asked why one week; the PC then reran 2023-2026 (65 weeks) under 7 one-change scorings
+  (455 snapshots, scoring_grid.csv). Refit on all weeks, the effects are small and flip sign by season (dynasty half
+  PPR -0.006, TE prem +0.011, pass TD -0.006/pt, first-down +0.004/pt); leave-one-season-out mean |log r gap| dynasty
+  none 0.0358, multi-season fit 0.0393, one-week fit 0.0462; redraft 0.0263 / 0.0259 / 0.0261. So scoring terms are
+  set to 0 (the one-week fit would have hurt). On the live tv.js across 192 lineups (reference scoring): dynasty #1
+  99.5k-138.3k -> 101.4k-125.6k (p10-p90 105.4k-122.9k -> 106.3k-118.1k); redraft 108.4k-139.9k -> 109.1k-126.3k.
+- Status: LIVE from the 11-29 overnight merge (F# and S# of this branch). Charts 13 (trade_adjustment/charts) and 14
+  (research/league_anchor). Files: Trade_Market/tm_08_trade_adjust.R; Trade_Values/research/{trade_adjustment/ta_06,
+  history_rebuild, league_anchor}; Trade_Values/history (rebuilt); dv_10, dv_15, refresh.sh, tm_weekly.sh; site
+  shared/engine.js, shared/trade-adjust.js, trade-calculator, guide, value-history, data/history.
+- Assumptions: A108 (league-specific anchor), A109 (weekly refit), A110 (history on the live method); A89 and A92
+  updated. Issues 21, 23, 25 CLOSED; new issues 40-42. Recommendations R30, R32, R34 DONE; new R56-R57.
+
+### 2026-11-29: Value stability and logged-values research merged (F#43); three follow-ups approved
+- What: Kyle merged the research PR (value stability backtest, Bijan vs Gibbs, anchor and value-system tests, logged
+  values + trade-type adjustment). Both approved builds were already live from 11-24 (F#44, F#45, S#37, S#38).
+- Kyle 11-29: first "list them as future ideas", then "do all 3 of those follow ups": weekly refit of the calculator's
+  trade-type coefficients (R30), rebuilding Value History on the new method (R32), a league-specific anchor (R34).
+- Status: CLOSED (research); the three follow-ups APPROVED 11-29, being built (section 5). Housekeeping: this branch's duplicate A87/A88 renumbered A106/A107
+  (A106 SUPERSEDED by A91/A92; A107 keeps "additive, not logged"); its issues 20-22 renumbered 37-39.
+### 2026-11-29: Archetypes: aging/survival by style and "do top producers regress less?" (research, step 3)
+- What: Kyle 11-29 "I agree. And let's test that" (the two step-2 follow-ups), then "Do what you recommend then
+  resolve" (no changes; merged F#53). (a) Style vs aging and survival: still fantasy-relevant next season and
+  next-season PPG change, baseline (production, age, age^2, pick) vs + style vs + style x age; QB uses the rushing
+  layer. (b) Linear baseline vs PPG^2, spline in PPG, position-rank tiers, PPG x games credibility. Rolling origin,
+  test seasons 2020-2025, paired player bootstrap; calibration by PPG band.
+- Result: no holdout gain anywhere (both outcomes, all positions; TE style slightly worse on PPG). In-sample leads only:
+  running QBs lose ~0.6 PPG/yr of age more than pocket QBs (p=.03) and receiving backs ~0.5 PPG/yr more than balanced
+  backs (p=.035), i.e. the opposite of "receiving backs age better"; TE blockers keep roster spots (survival, not value).
+  Top producers do NOT regress less: the linear baseline is calibrated across PPG bands; no curve beats it (best QB
+  PPG^2 -0.03, CI to 0.000); top-12 QBs fall further than predicted (-1.0 PPG); WR top-36 / TE top-12 gaps vs the rest
+  ~+0.3 / +0.65 PPG are not captured by any curve out of sample.
+- Status: RESEARCH ONLY (F#53, merged 11-29). No change to values, aging curves or credibility. R53, R54 DONE (no change).
+- Files: `Archetype_Research/AGING_AND_REGRESSION.md`, `ar_common.py`, `ar_08_aging_survival.py`,
+  `ar_09_top_regression.py`, `tables/as_*.csv`, `tables/tr_*.csv`, `plots/as_*.png`, `plots/tr_*.png`.
+- Assumptions: A105 reconfirmed (tags only). Existing credibility (A31) and aging assumptions unchanged.
+- Possible problems: one season ahead only (dynasty runs to 2031); few old runners / receiving backs; ridge stand-in
+  for live credible PPG; 2026 target partial.
+- Recommendations: R55 (optional) retest the two age leads with the 2026 season and a multi-year survival model
+  before any dynasty-curve use.
+
+### 2026-11-28: Do archetypes double count production? (research, step 2)
+- What: Kyle approved the archetype definitions ("Yeah that works for me": two-layer role x style, explosive RB and
+  red-zone TE dropped) and hypothesised they "will double count with actual production due to our definitions".
+  Tested: (A) how well production + age + pick identify each label (5-fold logistic, AUC); (B) rolling-origin holdout
+  of next-season PPR PPG (test 2020-2025, train on earlier seasons; ridge) for baseline (this + last season PPG and
+  games, age, log pick) vs + role, + style, + both, + raw usage inputs, archetypes only; paired player bootstrap;
+  gradient-boosting robustness; (C) baseline holdout residuals by archetype (ANOVA; season-centred 2020-2024 check).
+- Result: hypothesis CONFIRMED. Role layer is mostly production (AUC RB .80-.93, WR .88-.96, TE .71-.89); WR/RB style
+  is new information (AUC .40-.75) but does not predict. No add-on lowers holdout RMSE at any position (best QB style
+  -0.01, n.s.); style worsens RB +0.02 and TE +0.05 PPG (CI excludes 0); raw usage inputs no help either. Archetypes
+  alone R2 .13-.43 = the same signal production carries. Lead only: baseline under-predicts WR alpha +0.68 and TE
+  every-down +0.64 PPG (p .03/.05 of 8 tests) = top producers regress less, a PPG-curve question, not archetypes.
+- Status: RESEARCH ONLY (F#53). Values, models, site unchanged.
+- Files: `Archetype_Research/DOUBLE_COUNT.md`, `ar_07_double_count.py`, `tables/dc_*.csv`, `plots/dc_*.png`;
+  `ar_03_rules.py` two_layer() now the approved version (A104 approved).
+- Assumptions: A104 changed to APPROVED 11-28; A105 new (archetypes are descriptive tags, not value inputs).
+- Possible problems: baseline is a ridge stand-in for the live credible-PPG blend; only next-season PPG tested (not
+  aging, survival, games); 2026 target partial (weeks 1-12).
+- Recommendations: R50 DONE for veteran values (no gain); R52 show archetypes as description tags only if Kyle wants;
+  R53 aging/survival curves by style; R54 test "top producers regress less" as a PPG curve; R51 stays for prospects.
+
+### 2026-11-28: Player archetypes by position: formal definitions (research, step 1)
+- What: Kyle 11-28 "Yes let's create the archetypes first. Get a formal definition." Wrote measurable, plain-English
+  definitions for the standard labels (QB dual-threat / hybrid / pocket / gunslinger / game manager; RB workhorse /
+  receiving / power / explosive / committee; WR X / deep / YAC-gadget / big red zone / slot-possession; TE hybrid /
+  receiving-move / red-zone / inline) from nflverse play-by-play, on-field ids, PFR snaps and NGS, 2016-2025 (2026 wks
+  1-12 applied as examples); checked separation (PCA, k-means k=2-8, Gaussian mixture BIC, silhouette, ARI, depth-3
+  tree), year-to-year stability, and college proxies. Predictive value NOT tested (step 2 waits for Kyle's approval).
+- Result: rules are simple (a depth-3 tree recovers 79-95% of them) but the data has no natural separate groups
+  (silhouette 0.05-0.08 for our labels, best 0.19-0.26 at k=2 for any clustering). The one natural split per position is
+  the classic one: QB runner vs pocket, RB lead vs committee, WR short/slot vs deep/outside, TE receiving vs blocking.
+  Labels are a real trait: same label next season 44-55% vs 22-29% chance; dual-threat QB 68%, workhorse 62%, inline TE
+  75%; explosive RB (14% vs 13%), red-zone TE (8%), balanced lead back (9%) and gunslinger (24%) are near chance. A
+  two-layer version (role x style) is steadier for RB/WR/TE style (kappa 0.39-0.44 vs single label 0.28-0.39); for QBs
+  the rushing layer is the stable one (0.55), passing style is not (0.16). College proxies: QB rushing share AUC 0.89,
+  TE receiving-yards share 0.75, RB power by weight 0.80 (n=7), WR deep by YPR 0.67, RB receiving back 0.50 (invisible).
+- Status: RESEARCH ONLY (F#53). Models, values, site unchanged.
+- Files: `Archetype_Research/` (ARCHETYPES.md write-up with all charts; ar_01-ar_06 Python; ar_labels_*.csv; tables/, plots/).
+- Assumptions: A103 new (archetype definitions v1, thresholds), A104 new (two-layer role x style recommended).
+- Possible problems: no public slot/alignment, routes or blocking data (slot = short aDOT, targets/snap stands in for
+  targets/route, hybrid TE = every-down TE with targets); thresholds set and tested on the same seasons; 2026 has no
+  participation file (no run tilt); roster positions misfile gadget players (Taysom Hill as inline TE).
+- Recommendations: R49 (Kyle approves or edits definitions; prefer two-layer, drop explosive RB / red-zone TE as
+  stand-alone labels), R50 (step 2 predictive test with thresholds frozen, out-of-sample 2024-25), R51 (cfbfastR
+  play-by-play pull if prospect archetypes are needed).
+
+### 2026-11-29: Top 12 2027 prospect post images (content only, F# this PR)
+- Kyle 11-29: one X post per top-12 2027 prospect with images that explain WHY each is ranked where he is and let readers
+  compare them ("a plain ranking bar chart just says this is their ranking"). Three images each; drafts only.
+- Built `Prospect_Posts/pp_01_top12_posts.py`: (1) "Why he's rated" = pre-draft SHAP drivers with value and percentile
+  vs past prospects at the position, then tier odds college-only vs with the mock pick; (2) top-12 heatmap of shared
+  drivers as within-position percentiles + grades, elite odds, value, his row highlighted; (3) scorecard with
+  pre/post/mixed grades, tier odds, value, proj PPG, mock range and three comps. 36 images + captions in project files
+  `x_posts/top12_2027/`.
+- Decisions: no player photos (none licensed in the repos or project files); initials badge in school colors (Kyle).
+  Comps: Kyle asked that every input be turned into a percentile so each is judged fairly; importance weights chosen
+  (A100). Order = site rookie rankings by Value (A101).
+- Results worth knowing: Smith's comps Amari Cooper, Sammy Watkins, Ja'Marr Chase (99%). Four of the top 12 owe most of
+  their rank to the mock pick (college-only grade B or C, mixed A/A+): Coleman (WR12 8% to 46%), Marsh, Lacy (C, RB8
+  1% to 24%), Carr/Mestemaker. Several comps for later picks never had a top-60 season (Becker: Kevin White; Coleman:
+  Jalen Reagor; Parker: Spiller, Mike Davis, Ka'Deem Carey).
+- Possible problems: SHAP file predates the 11-23 regrade (issue 34); 12-game pace stats; draft-slot jumps inherit the
+  hot early-pick WR odds (issue 32 on F#54). Solutions/recommendations: R46 (rerun before posting each week), R47.
+- Kyle 11-29 follow-up: "I need the SHAP bars updated weekly as well." `Trade_Values/weekly_refresh/refresh.sh` now runs
+  `pd_03_interpret.R` in step 4 (after pd_06/pd_11/pd_12/pd_14, guarded) and pushes `pd_<POS>_shap_prospects.csv` +
+  `pd_pool.rds` to Football. Needs the PC copy in `Weekly_Refresh/` replaced before Tuesday 12-01 (issue 34).
+- PC copy of refresh.sh replaced and verified byte-for-byte 11-29 (Kyle "okay to copy"); `E:\Claude\Weekly_Refresh`
+  still holds the old copy (not reachable from this thread).
+- Kyle 11-29: "a single master file that has all the prospect information within it including the shap values and every
+  little information ... use the default values." Built `Prospect_Posts/pp_02_master_file.py` -> 
+  `outputs/prospects_2027_master.csv/.json` + column dictionary: 135 prospects (93 pre-draft board + 42 mock-only), ~480
+  columns (A102). Values come from the site engine in the site default league (`pp_values.js`, same numbers as
+  /rookie-rankings/). pp_01 now reads those values too (top 12 unchanged). Site part merged early in S#44 (Kyle 11-29
+  "merge all", Saturday hold waived): player profile section "Why the model rates him this way" for 2027 prospects (SHAP
+  bars, six percentile tiles, three comps, downloads) + master file in `pre-draft/data/` (`pp_03_site_data.py` writes
+  it). Tested 360/390/1280 px.
+- Status: RESEARCH ONLY / content; refresh change LIVE on the PC from Tue 12-01.
+- Kyle 11-29 follow-up on the master file: "1. All prospects. 2. Only on football repo but it should be CSV with JSON
+  3. correct" (default league). Master file now covers every class: `outputs/prospects_master.csv/.json` + column guide,
+  1,424 prospects, ~530 columns (A103 supersedes A102). Past classes get today's dynasty/redraft value, post-draft grade
+  row, real-pick comps (never themselves). `pd_03_interpret.R` now scores all classes (vectorised value lookup); until
+  the PC copy is replaced, pre-2024 QB/RB/WR SHAP are rebuilt exactly from the linear models and TE is blank (issue 35).
+  Site downloads removed (S#45); the profile section stays.
+
+### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
+- Kyle 11-26: "I like open sourcing my stuff, I just want permission. I also don't mind other AI connecting to my site,
+  I just want credit." Then "Live now" (Saturday-batch hold waived; merged same day).
+- Read as: everything open, credit required; ask-first only for what the credit rule does not cover. Chose CC BY 4.0
+  (A95) for everything Prospect Actuary makes, MIT for code (A96). Third-party data not relicensed.
+- Site (S#43): `LICENSE`, `LICENSE-CODE`, new `/use/` page (Research > "Use and credit": free uses incl. AI training,
+  copy-ready credit lines, BibTeX "Cite this", ask-first list via GitHub issue, what is not covered), `shared/nav.js`
+  footer license line + "Source: Prospect Actuary, kylemschyma.github.io/prospect-actuary" line under each section with a
+  data table (5+ rows), chart or large image + ImageObject license JSON-LD; static `<link rel="license">` + schema.org
+  JSON-LD (WebPage; Dataset with CSV links on pre-draft/post-draft/trade-values) inside every `<!--share-->` block;
+  `CITATION.cff`, `llms.txt`, `robots.txt` (allow all), `CREDIT.md` in data folders, `value-research/data/NOTICE.md`
+  (Dynasty Daddy / DynastyProcess files excluded). No log-ins, no bot blocking.
+- Football (F#52): `LICENSE` (CC BY 4.0 for write-ups/results), `LICENSE-CODE` (MIT), `CITATION.cff`, README section,
+  `Trade_Values/tv_page_template.html` given the same license block (copied to the PC's Football2_Dynasty).
+  Project file `x_posts/weekly/tools/site_rookies.js` now also rewrites the JSON-LD description (backup kept).
+- Refresh safety: grade pages only swap `window.PD=` lines; trade-values is rebuilt from the template (updated in both
+  places); rookie pages copy the pick-pockets share block; visible credit lives in nav.js, which every page loads.
+- Tested 360/390/1280 px on 21 pages: no sideways scroll, no page errors, license line on every page.
+- Possible problems: robots.txt and llms.txt only count at a host root, and this is a project site
+  (kylemschyma.github.io/prospect-actuary/), so crawlers will not read them automatically (issue 30, R37); visible
+  credit lines are added by JavaScript (non-JS scrapers see the JSON-LD and footer source text instead); CSV files carry
+  no credit row on purpose (would break parsers); CC BY cannot force credit from people who ignore it.
+  Recommendations: R37 (user-site root repo), R38 (share/download-image button that stamps the credit).
+
+### 2026-11-26: 2027 rookies rounds 3-4 page + weekly Wednesday swap (S#42) LIVE
+- Kyle 11-26: "Yes swap in new pic each Wednesday. Also, do rounds 3-4 as well" ... "In a separate page". Read "rounds
+  3-4" as rookie-draft rounds 3-4 (ranks 25-48 in a 12-team league), matching the top 24 = rounds 1-2 page.
+- New page `/rookie-rankings-3-4/` (Prospects nav "2027 rookies, rounds 3-4", sitemap): same image + text table as
+  `/rookie-rankings/`. Both pages are now written by `x_posts/weekly/tools/site_rookies.js` (project files; uses
+  extract.js + render.js, the site's own engine on committed data; nothing hand-entered).
+- Scheduled task "Wednesday site swap: 2027 rookie rankings pages" (Wed 8:12 AM Central, after the 7:38 rookie X draft;
+  ends after 2027-01-07): pulls main, checks a "Weekly refresh" commit landed since Tuesday, runs site_rookies.js, tests
+  at phone widths, PR + self-merge, posts the images. No change -> no PR.
+- Tested 360/390/1280 px both pages: no sideways scroll, no JS errors, 24 rows each.
+- Possible problems: a failed Wednesday run leaves last week's images (page dates show which week); mock-based grades
+  only move when a mock is added or pd_09/11/12 rerun, so weekly changes are mostly from value/replacement shifts.
+  Known issue 29 updated: pages now refresh weekly.
+
+### 2026-11-26: 2027 top 24 rookies page (S#41) LIVE
+- Kyle 11-26 asked for the updated top 24 2027 rookies (class rank, player, school, positional rank, plus extras), then:
+  "Photo please and push it live on the site". New page `/rookie-rankings/` (Prospects nav "2027 top 24 rookies",
+  sitemap): the weekly rookie X image (mixed model, Kyle's 4 mocks by median pick, Nov 24 refresh / week 11, 12-team SF
+  full PPR 2 FLEX) plus an expandable text table (rank, player, school, position rank, grade, value, mock pick range).
+- Numbers come from the site's own engine via `x_posts/weekly/tools/extract.js`; nothing hand-entered. No model,
+  value or refresh change.
+- Tested at 360/390/1280 px: no page sideways scroll, no JS errors, nav highlights the page.
+- Possible problems: the page is a static snapshot and does not update with the weekly refresh (it says so and links
+  the live 2027 mock board); image text is small on phones (the text table covers it). Recommendation: if Kyle wants it
+  kept current, copy the new Wednesday image and table in after each refresh (or generate it in the refresh; issue 29).
+### 2026-11-25: 2027 rookie pick pockets vs past classes (research)
+- Kyle shared a summary of a Dynasty Domain video ("2027 Picks Are GOLD"): 2027 ranks 1.01 S-tier, 1.02-04 5th, 1.05-08
+  7th, 1.09-12 3rd, 2.01-06 2nd, 2.07-12 1st, Rounds 3/4 ~1st of 13 classes, WR-driven depth, buy 2nds, 3rds/4ths as
+  throw-ins. Tested as a hypothesis with our own models (`Pick_Pocket_Research/`).
+- Method: every drafted QB/RB/WR/TE 2010-2026 plus the 2027 board, three lenses (pre-draft only, post-draft at the actual /
+  mock-median pick, mixed live), priced with the site engine (`prospectValue`) in site default, 1QB, TE-premium and the
+  trade-market league; pick k = k-th best prospect by value (reproduces the site's 1.01-4.12 values). Pockets ranked vs
+  2014-2026 (13 classes) and 2010-2026. Realized check 2010-2021; Monte Carlo over mock pick range and non-declarations;
+  market = trade-market generic "mid" pick per round put on our scale by rank. Dynasty Daddy's public API has no pick values.
+- Result (mixed, SF, rank of 14): 1.01 6th (Smith 1.10x an average 1.01), 1.02-04 11th, 1.05-08 11th, 1.09-12 8th,
+  2.01-06 9th, **2.07-12 3rd, Round 3 1st, Round 4 1st**. Agree on 1.01, the weak middle first and late depth; disagree
+  on 1.02-04 (below average) and 1.09-2.06 (average): the depth starts at 2.07, not 1.09. Every lens shows the same shape.
+  Depth is not WR-driven: picks 1.09-3.12 are 43% WR (history 48%) and 21% QB (history 8%); the WRs are 1.01-1.04.
+  2025 RB-driven confirmed (43% RB). 1QB: 1.05-1.12 weaker (0.87x). Realized check: per pocket, luck SD (~1 hit) is 2-3x
+  the between-class signal; summed over 1.09-3.12 expected vs actual Spearman .72; 2027 depth = 5th of 18 (+0.8 hits).
+  Curve: 1.06 to 2.02 keeps 51% (normal); 2.01-2.12, 2.07-3.06, 3.01-4.12 are the flattest of 18. Market vs our mid pick:
+  1st 0.73x, 2nd 0.73x, 3rd 0.32x, 4th 0.09x, so 2nds are not cheaper than 1sts; 3rds/4ths are where the market and we
+  differ most. Late-2nd edge needs most prospects to declare; the R3/R4 edge survives, but unmocked prospects (priced
+  without capital) lift it (1.29x/1.19x without them).
+- Status: RESEARCH ONLY (F#49). Values unchanged. A97, A98 new. Issues 32, 33. R40.
+- 11-26 (Kyle asked): five site-style graphics (2027 by pocket vs all classes since 2010; 2027 vs 2026, 2025, 2024 head to
+  head; past classes at real draft capital, draft-day view) put on a new static page `/pick-pockets/` under Prospects (S#40).
+  Images are a Nov 25 snapshot, not refreshed weekly. Sources: project files `x_posts/pick_pockets_2027/` (graphic.html,
+  compare.html, compare_data.json). Kyle wants public graphics framed as his own findings, not comparisons to other creators.
 
 ### 2026-11-25: Five-grade scale A+ / A / B / C / D (F#46, S#39) LIVE
 - Kyle 11-25: "Let's do those 5 groups then and rename them as such: A+, A, B, C, and D." Kyle first chose the Saturday
@@ -308,6 +547,67 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - Template: `Trade_Values/tv_page_template.html` regenerated from the live page (only the data line differs); must be
   copied to the PC's Football2_Dynasty with dv_13 / dv_14 / dv_15 before Tuesday, and tm_07 to the trade-market folder.
 - Status: LIVE (F#44, S#37). Assumptions A87-A90. Issues 20-22. Recommendations R29-R31.
+### 2026-11-24: Kyle approves two value changes for the Saturday 11-28 batch
+- What: Kyle approved (1) the trade adjustment on ADDITIVE values: adj(type, g) per trade type, g = best-asset gap,
+  fitted on Dynasty Daddy trades with 1-for-1 left unadjusted (ta_01 default), used for calculator verdicts; values
+  stay additive and unlogged; and (2) the steadiness candidate: in-season k x 1.25 + EWMA a = 0.7 on credible PPG +
+  100k scale anchored on the top-10 average.
+- Status: APPROVED, to build Sat 2026-11-28. Not live yet.
+- Build notes: run the PC rerun (done 11-24) (faithful PC rerun + holdout) first and stop if it fails; add smooth small-asset weighting to
+  the adjustment so a bench throw-in cannot flip a verdict (built 11-24, A89); refit the adjustment weekly with tm_weekly.
+  The adjustment pulls multi-player verdicts toward market prices; frame it on the site as such.
+- Assumptions: A30 (#1 = 100,000), A44 (no consolidation premium), A106 (no smoothing) and the "no adjustment" half
+  of A107 change on build; "no logging" in A107 stays.
+
+### 2026-11-24: Logged values + trade-type adjustment (research only)
+- What: Kyle's proposal (do not implement): log the values for stability, and drop additivity only with a trade value
+  adjustment that depends on the gap between each side's best asset and the trade type (1:1, 2:1, 2:2, 2:3, 1:3,
+  3:3...). Tested additive (live) vs ln(1 + raw/c), c = 5/20/60, each with adj(type, g) = a + b g + c g^2,
+  g = ln(best asset / other side's best asset). Fitted on 68,903 Dynasty Daddy dynasty trades (Sep 8 - Nov 20, last
+  14 days held out) and on realized points (simulated trades from the history, fit 2018-21, test 2022-24).
+- Result: (1) Logging cuts top-24 10%+ drops from 25.6% to 9.2% (c=60), 3.9% (c=20), 1.3% (c=5), but only by
+  squeezing the scale (#24 = 73% of #1 at c=20 vs 40% live); ranks and rank moves are identical. (2) With the type +
+  gap adjustment, additive matches accepted trades best in every type (normalized holdout error 1v2 0.23 vs log
+  0.36-0.55). (3) Most of the gap term is our price vs the market's (our 1-for-1s differ ~2x from the market); the
+  pure type premium vs a 1-for-1 at the same gap is +35-49% for the lone player in 1v2, +60-88% in 1v3. (4) Kyle's
+  design (1-for-1 untouched, type adjustment on top) makes multi-player agreement WORSE: additive 0.80 -> 0.98, log
+  c=20 1.03 -> 1.18, c=60 0.84 -> 1.08, c=5 1.50 -> 1.27: our additive scale is already steeper than market
+  straight-up prices by about the package premium. (5) Realized points: the adjustment adds nothing (error ~1.09 for
+  every system); additive is already about fair; unadjusted logs favour the 2-player side. (6) A type switch makes
+  throw-ins swing verdicts (100 v 50 = +100% as a 1-for-1, +31% after adding a 5-point bench player).
+- Status: RESEARCH ONLY (Football PR #43). Nothing live changed. Recommendation: keep additive, do not log; use A91/A92
+  for steadiness. A107 new.
+- Files: `Trade_Values/research/trade_adjustment/` (ta_00-ta_05, CSVs, charts 09-12, README). Raw trades private.
+- Assumptions: A107 new; A30 and A44 unchanged.
+- Recommendations: done 11-24 (calculator adjustment with throw-in guard shipped, A89).
+
+### 2026-11-24: Value stability backtest: steadier top values (research only)
+- What: Kyle: top values drop too often week to week; backtest adding consistency, maybe with Bühlmann-Straub. Tested
+  on the point-in-time history (186 snapshots): larger in-season k, textbook B-S k (EPV/VHM), k fitted per week group
+  and per horizon (rest of season, next season), trimming extreme games, EWMA smoothing of credible PPG, anchoring the
+  100k scale on the top-10 average, and a k x EWMA x anchor grid. Rolling origin; scored 2018-2025.
+- Result: live top-24 dynasty values drop 10%+ in 25.6% of weeks (33% in 2026). Causes: a bad game moving credible
+  PPG 59%, the #1 = 100k rescale 15%, injury/status 15%, clock/replacement 10%. Leverage: 1% in credible PPG = ~2.7% in
+  dynasty value. Textbook B-S k (1.2-2.0) is jumpier AND less accurate (its complement is the position mean, ours is
+  the player's history); horizon-fitted k lands near live k1. Trimming games rejected (ROS RMSE 3.462 -> 3.564).
+  Candidate k x 1.25 + EWMA a = 0.7 + top-10 anchor: 10%+ drops 25.6% -> 15.4%, 20%+ drops 9.5% -> 3.3%, rank moves
+  3.7 -> 2.9; ROS PPG RMSE 3.462 -> 3.478, next-season top-50 RMSE 3.620 -> 3.600, Spearman -0.002 / -0.001. Without
+  the anchor (keeps #1 = 100,000): 18.4% drops. Fewer big drops in every season 2018-2025.
+  Kyle follow-up (dynasty values are predictions; Bijan 42,700 vs Gibbs 85,800): the gap is 2026 PPG 28.1 vs 19.8 over
+  10 games, projected 2027 PPG 23.0 vs 17.7, doubled by subtracting replacement. Top-12 projections ARE over-separated
+  in hindsight (calibration slope 0.52, 90% 0.23-0.77), but two rolling fixes (knot shrink, top-tier recalibration)
+  made next-season top-24 RMSE worse (3.76 -> 3.83): rejected for now.
+  Kyle follow-up 2 (anchor the 2nd/3rd/5th player at 100k, let the top float): no steadier (10%+ drops 25.6% at #2,
+  23.6% at #3, 24.4% at #5 vs 21.6% for the top-10 average) and #1 reaches 142k-216k; averaging is what steadies.
+  Kyle follow-up 3 (best system with no anchor, still exponential; vs_09): points with one fixed unit 26.3% drops
+  (no better); points^1.25-2 jumpier (32-42%) and stars over-priced in realized terms (top-3 star / equal-value pair
+  realized 0.65-0.73, live 0.86); rank-exponential 100k x e^(-0.024 (rank-1)) 18.1% drops and 1.01 fair (candidate
+  model 12.8%, 0.93). Market pays the opposite (+48% for the lone player). Research only; A30 unchanged.
+- Status: RESEARCH ONLY (Football PR for this branch). Nothing live changed. Dynasty measured with a surrogate (slope of
+  the live model's value on credible PPG within each player-season), not an R rerun.
+- Files: `Trade_Values/research/value_stability/` (vs_00-vs_04, results CSVs, charts, README).
+- Assumptions: A106 new (values recomputed fresh each week, no smoothing); A30 and A31 unchanged, notes added.
+- Recommendations: done 11-24 (F#45, S#38: EWMA + top-10 anchor shipped, A91, A92).
 
 ### 2026-11-23: Contending / Rebuild toggle for Market Check moves (site S#36)
 - Kyle: add a contending/rebuild toggle to Best market moves; trades stay equal in value and follow the same rules, but
@@ -709,6 +1009,9 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - **Prospects not in any mock:** pre-draft model, drafted-recalibrated, x P(declare).
 - **To add a mock:** save the CSV in `Mock_Drafts/`, run `combine_mocks.py --aliases <alias file>`, merge, then on the PC
   pd_09 x3, pd_11, pd_12, copy mock grades to the site, refresh.sh. MDDB pastes drop picks at page breaks; check 257 rows.
+- **Class shape by pick pocket (research 11-25, `Pick_Pocket_Research/`):** vs 2010-2026 on the same engine, 2027 is a
+  strong 1.01 (6th of 18), below average 1.02-1.08, average 1.09-2.06 and strong 2.07-4.12 (late 2nd 3rd, Rounds 3-4
+  1st of 18), with QB-heavy depth. Single-pocket ranks are mostly luck; the 1.09-3.12 total predicts (Spearman .72). (A97)
 
 ### 4.5 Trade values (redraft and dynasty)
 
@@ -730,7 +1033,15 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   1.01-1.12 match realized. 2027 rounds 1-4 valued since 2026-11-24 (rounds 1-3 before); picks shown as slots, not names (Kyle).
 - **Backtests:** dynasty pred/actual ~0.99 after Fable; point-in-time history in 4.7.
 - **Known weak spots:** backup QBs still somewhat above market; old QB survival high (Fable 8, fixes failed);
-  small-sample current-season weight (Stroud).
+  small-sample current-season weight (Stroud); week-to-week volatility of top values (top-24 dynasty drop 10%+ in one
+  week in four). Stability research 11-24 (`Trade_Values/research/value_stability/`): k x 1.25 + EWMA 0.7 on credible
+  PPG (+ optional top-10 anchor of the 100k scale) cuts big drops by 30-40% at about no accuracy cost; not built.
+- **Additivity vs logged values (11-24, `Trade_Values/research/trade_adjustment/`):** logging (ln(1 + raw/c)) only steadies
+  values by compressing the scale, and needs a large type/gap correction to price packages; additive + correction fits
+  real trades better, and a type premium on top of our 1-for-1 values worsens agreement (our scale is already steeper
+  than market straight-up prices). Values stay additive and unlogged (A107); the type/gap read was built as a
+  secondary calculator line (A89), refit weekly since 11-29 (A109).
+- **Anchor and history (11-29):** the 100k constant is league-specific (A108) and Value History is on the live method (A110).
 - **No technical-reference section yet** for trade values (see R9); code headers in dv_10, dv_11, dv_13 and the Fable
   build report are the best documentation.
 
@@ -769,7 +1080,7 @@ hindsight model design.
 Trade Calculator (gap-fill suggestions, "Too close to call" inside 10%), Sleeper league page (needs, partners), Contending /
 Rebuild moves, Buy/Sell page, Team Analytics, profiles with NFL comparables, compare, saved leagues, data status, phone
 layout, homepage movers ("What changed this week"). Calculator "Adjusted for trade type" line (11-24, A89). Share tags,
-favicon, sitemap (11-24). Details in the site README and memory notes listed in section 11.
+favicon, sitemap (11-24). 2027 rookie rankings pages `/rookie-rankings/` (top 24, S#41) and `/rookie-rankings-3-4/` (25-48, S#42), rebuilt each Wednesday by site_rookies.js. Open license (11-26, S#43): CC BY 4.0 content, MIT code, `/use/` Use and credit page, credit lines and license metadata from nav.js. Details in the site README and memory notes listed in section 11.
 
 ### 4.9 Research studies (one-offs)
 
@@ -787,7 +1098,11 @@ favicon, sitemap (11-24). Details in the site README and memory notes listed in 
 | 11-20/21 | Points / PPG targets | Better pre-draft WR/TE ranking by points, but values worse | Display-only preview (S#33 draft) |
 | 11-21 | Rookie pick strategy | Keep 1.01, cliff after 1.06, sell late 2nds/3rds | Research (F#34 merged) |
 | 11-25 | A+ vs A vs A- grade tiers | A+ is a real step up in every model; A vs A- is a lean (adjusted p=.08), noise pre-draft; no alternative cut beats the current scale | Research only (Grade_Tier_Research/) |
+| 11-25 | 2027 rookie pick pockets vs a dynasty video's claims | 1.01 6th of 14; 1.02-1.08 below average; 1.09-2.06 average; 2.07-4.12 strong (3rd/1st/1st); not WR-driven (QB-heavy depth); market prices 2nds like 1sts but 3rds/4ths near zero | Research only (Pick_Pocket_Research/, F#49) |
 | 11-25 | B and C grade tiers | B+ = B; big cliff B to B-; B- and C+/C/C- near flat; ~5 real outcome groups | Research only (Grade_Tier_Research/ part 2) |
+| 11-28 | Player archetypes (definitions, step 1) | Clear rules, but a continuum, not natural clusters; one real split per position; labels 2x more stable than chance; explosive RB and red-zone TE are noise; role x style two-layer version steadier; QB rushing readable from college (AUC 0.89), RB receiving role not (0.50) | Research only (Archetype_Research/); definitions approved 11-28 |
+| 11-28 | Archetypes vs production (step 2) | Kyle's double-counting hypothesis confirmed: role layer ~ production (AUC .80-.96), no holdout gain from any archetype or usage add-on; only lead: alpha WR / every-down TE regress less | Research only (DOUBLE_COUNT.md); not used in values |
+| 11-29 | Archetype aging/survival; top-producer regression | No holdout gain from style or style x age; top producers do not regress less than a straight line (top QBs regress more) | Research only (AGING_AND_REGRESSION.md); no change |
 
 Earlier one-offs inside model work: conference as predictor (rejected), college usage/PPA (not adopted; only 2014+), WR
 value score (Day-3 tiebreaker only), WR finish/hurdle/tier ladder (no gain vs pick), UDFAs (no conclusion changes).
@@ -797,6 +1112,9 @@ value score (Day-3 tiebreaker only), WR finish/hurdle/tier ladder (no gain vs pi
 Drafts only; Kyle posts. Weekly tools in project files `x_posts/weekly/` (extract.js runs the site's engine on committed
 data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; gated on a weekly refresh commit).
 2027 rookie guide (pre-draft model only, QB first, one position per approval) on branch `claude/project-thread-e3qnnu`.
+Top 12 2027 prospect posts (11-29): `Prospect_Posts/` makes three explain-the-rank images per player (SHAP drivers,
+top-12 percentile heatmap, scorecard with comps); comps = importance-weighted percentile match + draft slot (A100).
+The same folder builds the 2027 prospect master file (every field, SHAP, percentiles, comps, site-default values; A102).
 
 ---
 
@@ -812,6 +1130,9 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Trade market: per-asset roster cost (package = sum of (v - c)) | 11-23 | Mathematically the same additive model; c not identifiable (synthetic fit c .80 vs true .15) | Never |
 | Trade market: depth discount (k-th asset counts lambda^(k-1)) fitted jointly | 11-23 | lambda = 0 with equal values makes every trade fair, so the fit collapses | lambda fixed from outside data |
 | Old `/dynasty/` page | 11-11 | Kept down; refresh stops if the folder reappears | Never |
+| Player photos / headshots on post images | 11-29 | None licensed in repos or project files; scraping school/ESPN photos breaks their terms; initials badge in school colors used (Kyle) | CC-licensed or permissioned photos for all 12 |
+| Equal-weight comps | 11-29 | Would weigh recruiting stars like production though the model barely uses stars; importance weights used (A100) | Kyle prefers simplicity |
+| Block AI crawlers, log-ins, or a non-commercial (BY-NC) license | 11-26 | Kyle wants open use and AI access with credit; BY-NC would make commercial AI and media use unclear | Kyle wants paid or permission-only commercial use |
 | Conference indicators / random conference intercept | 11-10 | No variant improved Brier | New level data |
 | College usage / PPA features | 11-10 | Hurt WR hit Brier; data only 2014+ | Longer history |
 | Trees (RF, xgb) as main learner | 11-10 | Lost on rolling BSS (more variance) | Much larger samples |
@@ -822,6 +1143,16 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Direct horizon models, still-playing 4+ games, old-age fixes | 11-13 | Worse out of sample | Old QB survival still high (R8) |
 | Usage-model prior for years 1-3 in dynasty | 11-13 | Hurt redraft out of sample | - |
 | Bühlmann-Straub prospect-model prior | 11-18 | No gain | - |
+| Textbook Bühlmann-Straub k (EPV/VHM vs position mean) for the in-season blend | 11-24 | Rejected: k 1.2-2.0, values jumpier and less accurate (next top-50 RMSE 3.62 -> 3.84) | - |
+| Trim extreme games (limited fluctuation) for steadier values | 11-24 | Rejected: steadier but ROS RMSE 3.462 -> 3.564 | - |
+| Steeper (power > 1) or no-anchor fixed-unit value scale | 11-24 | Rejected: jumpier, stars over-priced vs realized pairs | - |
+| Rank-exponential value curve (100k x e^(-0.024 (rank-1))) | 11-24 | PARKED: steadier (18.1% vs 25.6% big drops) and realized-fair (1.01), but ignores gap sizes and replaces A30 | Kyle chooses it |
+| Shrink top-tier next-season projections toward each other (Bijan vs Gibbs) | 11-24 | Rejected: in-hindsight slope 0.52 for the top 12, but rolling fixes worsen top-24 next-season RMSE 3.76 -> 3.83 | More seasons, or a market-informed prior |
+| Steadier values: k x 1.25 + EWMA 0.7 + top-10 anchor | 11-24 | BUILT 11-24 in the safer form (k1 unchanged, EWMA 0.7, top-10 anchor) after the PC rerun: F#45, S#38 (A91, A92) | - |
+| Logged values (ln(1 + raw/c)) + trade-type/best-asset-gap adjustment (Kyle's proposal) | 11-24 | Logging rejected (steadier only by compressing the scale; A107). Kyle then approved the type/gap adjustment on ADDITIVE values as a calculator read: BUILT 11-24 (A89, S#37) | - |
+| Weekly refit of the calculator's trade-type adjustment (tm_weekly writes shared/trade-adjust.js) | 11-29 | LIVE 11-29: coefficients are a frozen fit on trades to 11-20 (R30, issue 21) | - |
+| Rebuild Value History on the new method (EWMA + top-10 anchor, 2016+) | 11-29 | LIVE 11-29: history stays on the old method, so 11-28 shows a one-time method jump (R32, issue 23) | - |
+| League-specific 100k anchor so #1 stays near 100k in every league | 11-29 | LIVE 11-29: #1 shows ~95k-140k by league today (R34, issue 25) | - |
 | Prior-year team offense in rookie models | 11-17 | No gain beyond grade | - |
 | Fantasy start rate in PPG | 11-20 | No gain | Archived real start % exists |
 | Market adjusted toggle (ESPN % rostered) | 11-20 | Built then closed: Kyle wants research only | Kyle asks again |
@@ -841,6 +1172,8 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Sign-off box, per-player notes, review sheets | 11-24 | HELD by Kyle | Kyle says build |
 | Market Check curve fit / package power for DD and DP | 11-24 | Dropped for rank-matching (Kyle 11-24) | Never unless Kyle asks |
 | Change the A+/A/A- cut points (merge A and A-, A+ top 3%, wider bands) | 11-25 | REJECTED: none beat the current 95/90/85 cuts in LOCO Brier; one merged A band is significantly worse | Samples double (R3 retrains) and A vs A- still flat |
+| Archetypes as value inputs (veteran next-season PPG) | 11-28 | REJECTED 11-28: double counts production, no holdout gain (Archetype_Research/DOUBLE_COUNT.md) | A live-formula rerun or aging/survival test shows a gain |
+| Style-specific aging curves; curved (top-producer) credibility | 11-29 | REJECTED: no holdout gain (AGING_AND_REGRESSION.md) | 2026 season retest (R55) shows a gain |
 | Fewer, data-led grades below A (merge B+/B; B- into C) | 11-25 | BUILT 11-25 as the five-grade scale (Kyle asked; see the 11-25 log entry and A94) | - |
 
 ---
@@ -915,6 +1248,12 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A44 | No consolidation premium: 2-for-1 equals the sum | engine.js, moves.js | Convex curve | Additivity rule; moves are one-for-one | ACTIVE |
 | A45 | A trade is "Too close to call" inside 10% | calculator, moves | 5% "About even" (old) | Values carry noise; Kyle's redesign spec keeps 10% | CHANGED 2026-11-14 |
 | A46 | Values shown to the nearest 100, no interval | site | Ranges / tiers | Fable 9: avoid false precision; ranges not built | ACTIVE |
+| A106 | Values are recomputed from scratch every week: no memory of last week's value, in-season k fit only at week 9, 100k scale anchored on the #1 player | dv_10, dv_11, engine.js | EWMA smoothing of credible PPG; k x 1.25-2; per-week or per-horizon k; top-10 average anchor; trimmed games | Simplest and best on ROS RMSE; stability research 11-24 found k x 1.25 + EWMA 0.7 cuts big drops by 30-40% for +0.016 ROS RMSE and better next-season top-50 error (R29) | SUPERSEDED 11-24 by A91 (EWMA smoothing) and A92 (top-10 anchor); renumbered from duplicate A87 (then A97) on 11-29 |
+| A107 | Values stay additive and unlogged, with no trade-type or best-asset-gap adjustment on the calculator | engine.js, calculator, moves | ln(1 + raw/c) values (c 5/20/60) + adj(type, g) fitted on DD trades or on realized points; type premium on top of untouched 1-for-1s | 11-24 research: logging steadies only by compressing; additive + adjustment beats log + adjustment on real trades; the type premium on top of our values worsens multi-player agreement (0.80 -> 0.98) and adds nothing on realized points (error ~1.09) | ACTIVE for 'additive, not logged'; the 'no adjustment' half SUPERSEDED 11-24 by A89; renumbered from duplicate A88 (then A98) on 11-29 |
+| A108 | 100k anchor constant set per league: c = ANCHOR_C x exp(sum beta (x - x_ref)) over teams, SF, RB, WR, TE, FLEX (scoring terms 0: a 65-week refit did not help out of sample); reference league exactly 1.33 / 1.31 | shared/engine.js anchorC, dv_10 anchor_league, dv_15 | One constant for all leagues (A92); a lookup table of 192 lineups; a weekly ratio to the reference league; scoring terms from one week or from 65 weeks | 11-29: league-to-league #1 spread smaller out of sample in 17 of 18 season x sheet checks; constant per league keeps steadiness; weekly ratio rejected (scale jumps 10%+ in 8.6% of weeks vs 1.2%) | ACTIVE 11-29 (refines A92) |
+| A109 | Calculator trade-type coefficients refit weekly on the last 42 days of trades; a type with < 200 trades or a curve > 0.35 from the 11-24 fit keeps the 11-24 numbers | tm_08, trade-calculator/data/ta_fit.js, shared/trade-adjust.js | Frozen 11-24 fit; all trades since Sep 8; half-life 10/21 days; last 4 weeks | ta_06 rolling backtest: last 6 weeks 0.1899 vs frozen 0.1911 (last 4 weeks 0.1898 but noisier week to week) | ACTIVE 11-29 (updates A89) |
+| A110 | Value History uses the live method (EWMA 0.7 per-season state, top-10 anchor), rebuilt in week order 2016-2026 | Trade_Values/history (hv_01, run_chain.sh, METHOD, state/) | Keep the old method for history (11-24 choice) | Kyle 11-29; same accuracy (Spearman 0.678 both), history and live on one scale | ACTIVE 11-29 |
+| A111 | PC project root is `E:\Claude` (from 2026-11-25) and the CFBD key file is `E:\Claude\.Renviron`; scripts locate siblings relative to their own folder, only Task Scheduler entries and register_task.ps1 name the drive | refresh.sh, run_r.sh, run.sh, tm_weekly.sh, tm_0x | Keep C:\...\Documents\R Studio; hardcode E: in every script; leave the key on C: | C: was out of space; relative paths survive another move with only the two task entries to change | ACTIVE 2026-11-29 |
 
 ### 6.5 History, research and site
 
@@ -961,13 +1300,23 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A79 | Assets with fewer than 25 trades pooled per position; reference asset 2027 mid 1st (redraft: most-traded player) | tm_02 | Separate tiny-sample values; another reference | Stable fit; values are rescaled to 100k per league anyway | RESEARCH 11-23 |
 | A87 | Site accent teal #107F80 (handoff asked #148A8A) | shared/theme.css | #148A8A as given; navy-only buttons | #148A8A with white text is 4.2:1, under WCAG AA 4.5:1; #107F80 is 4.8:1 and reads the same | ACTIVE 11-24 |
 | A88 | Market Check: every source rank-matched (each player gets our value at his market overall rank) and shown as overall + positional rank differences; 2-for-1 moves use rank-matched values for all sources | value-research page | Curve fit with package power for the trade market (A83); positional-rank matching | Kyle 11-24 approved rank differences for all sources | ACTIVE 11-24; A83 SUPERSEDED for display 11-24 |
-| A89 | Calculator trade-type adjustment is a secondary "market-style read": adj = a + b g + c g^2 by type (n1 v n2), g = ln(best1/best2) clipped to the training range; 1-for-1 and trades with picks get none; pieces under 25% of the best asset phase out linearly from 25% to 5% | shared/trade-adjust.js | Make it the headline verdict; no adjustment; refit live | Kyle 11-24 "keep values additive and add the adjustment as tested"; F#43 found the gap term mostly encodes market-vs-our pricing, so it stays beside, not instead of, our verdict | ACTIVE 11-24 |
+| A89 | Calculator trade-type adjustment is a secondary "market-style read": adj = a + b g + c g^2 by type (n1 v n2), g = ln(best1/best2) clipped to the training range; 1-for-1 and trades with picks get none; pieces under 25% of the best asset phase out linearly from 25% to 5% | shared/trade-adjust.js | Make it the headline verdict; no adjustment; refit live | Kyle 11-24 "keep values additive and add the adjustment as tested"; F#43 found the gap term mostly encodes market-vs-our pricing, so it stays beside, not instead of, our verdict | ACTIVE 11-24; coefficients refit weekly from 11-29 (A109) |
 | A90 | 2027 rookie picks valued through round 4 (4 x teams slots) | engine.js, dv_15, dv_13, dv_14, tm_07 | Rounds 1-3 | Kyle 11-24 | ACTIVE 11-24 |
 | A91 | Credible PPG smoothed week to week: cppg_t = 0.7 x new_t + 0.3 x published_(t-1), from an unrounded per-scoring-variant state file; k1 unchanged | dv_10 (EWMA_A, K1_MULT), Trade_Values/cppg_state | k1 x1.25 (+ EWMA 0.7, passed by 0.0006); k1 x1.5 + EWMA 0.6 (failed holdout); textbook B-S k (jumpier); no smoothing | Faithful R rerun 2018-2025, chosen by Kyle 11-24: -47% big drops, ROS +0.014 PPG | ACTIVE from 12-01 |
-| A92 | 100k scale = ANCHOR_C x mean of the top-10 raw values per sheet (dynasty 1.33, redraft 1.31; #1 alone if fewer than 10), so #1 averages ~100k but floats | dv_10 anchor_top, dv_11, dv_13, dv_15, rf_04, engine.js | #1 = 100,000 (A30); top-5 average; fixed raw divisor | Removes the 15% of big drops caused by the #1 rescale; constants = 2023-25 mean of #1 / top-10 for this setting; refresh each preseason | ACTIVE from 12-01 |
+| A92 | 100k scale = ANCHOR_C x mean of the top-10 raw values per sheet (dynasty 1.33, redraft 1.31; #1 alone if fewer than 10), so #1 averages ~100k but floats | dv_10 anchor_top, dv_11, dv_13, dv_15, rf_04, engine.js | #1 = 100,000 (A30); top-5 average; fixed raw divisor | Removes the 15% of big drops caused by the #1 rescale; constants = 2023-25 mean of #1 / top-10 for this setting; refresh each preseason | ACTIVE from 12-01; constant made league-specific 11-29 (A108) |
 | A93 | Grade cut points stay at A+ 95 / A 90 / A- 85 / B+ 75 / B 65 / B- 55 / C+ 45 / C 35 / C- 25 / D 10 percentile (within position, drafted 2010-2023); A+ is a real step, A vs A- a lean, B+ = B, B to B- a cliff, C+/C/C- flat (11-25 part 2) | pd_06, pd_07 (unchanged) | Merge A and A- (two bands); one A band; A+ top 3%; A+ 92 / A 85 / A- 75; probability-based bands | 11-25 research: merged A band significantly worse, others tie or lose (LOCO Brier, class bootstrap) | SUPERSEDED 2026-11-25 by A94 (Kyle chose the five groups) |
 | A94 | Five grades: A+ 95-100, A 85-95, B 65-85, C 25-65, D 0-25 percentile within position (drafted 2010-2023), same for pre-draft, post-draft, 2027 mock and mixed; each grade is its own band in validation tables | pd_06, pd_07, pd_09, pd_11, pd_10, rf_02, pd_15 (converter), site pages | Keep eleven grades (A93); merge only B+/B; probability-based bands; A+ / A / B / C / D / F with F kept | Kyle 11-25 picked the five groups that the research found (B+ = B, B to B- cliff, C flat, C-/D/F near zero); caveat: chosen in-sample | ACTIVE, LIVE 2026-11-25 |
-| A95 | PC project root is `E:\Claude` (from 2026-11-25); scripts locate siblings relative to their own folder, and only Task Scheduler entries name the drive | refresh.sh, tm_weekly.sh, tm_0x, register_task.ps1 | Keep C:\...\Documents\R Studio; hardcode E: paths in each script; a ROOT env variable everywhere | C: was out of space; relative paths survive a future move with only the two task entries to change | ACTIVE 2026-11-25 |
+| A95 | Everything Prospect Actuary makes (grades, scores, tier odds, values, rankings, charts, images, text, CSVs, research write-ups and results) is CC BY 4.0; credit line "Source: Prospect Actuary (kylemschyma.github.io/prospect-actuary)"; third-party data is not relicensed | LICENSE (both repos), site `/use/`, nav.js, JSON-LD | CC BY-NC 4.0 (commercial users ask first); CC BY-SA; CC0; all rights reserved with a permission form | Kyle 11-26: open source, AI welcome, wants credit. BY is the standard open license that requires credit and matches nflverse's own license; NC would block or muddy AI and media reuse | ACTIVE 11-26 |
+| A96 | Code (site HTML/CSS/JS/Python, R and shell in Football) is MIT | LICENSE-CODE (both repos) | CC BY 4.0 for code too; Apache 2.0 | Creative Commons advises against CC for software; MIT also keeps the copyright notice (credit) | ACTIVE 11-26 |
+| A97 | Rookie pick pocket strength = average value of the k-th best prospects by our model value in that class (site engine, 100k scale, today's replacement lines), compared with 2010-2026 classes valued the same way; 2027 uses mock-median capital, unmocked prospects pre-draft odds x P(declare) | Pick_Pocket_Research pp_01-03 | Real rookie ADP slots (no allowed source: KTC/MDDB terms); realized outcomes only (2024-27 incomplete); expected hit counts only | Matches how the site prices picks (pick k = k-th best prospect); same engine for every class so ranks are comparable | ACTIVE (research only, 11-25) |
+| A98 | Trade-market pick prices put on our scale by rank: the market's Nth asset gets our Nth player's value in the same league | Pick_Pocket_Research pp_04 | Power fit of market log values to ours (Market Check page); raw log values | Simple and shape-free; the market only has one generic "mid" pick per round | ACTIVE (research only, 11-25) |
+| A100 | Prospect comps: every input as a percentile within position vs past prospects; gap = weighted mean absolute percentile difference; college inputs weighted by mean \|SHAP\| (zero-weight inputs dropped), draft slot = 50% of the total; pool = drafted 2010-2023 at the position; match = 100 - gap | Prospect_Posts/pp_01 | Equal weights (stars count as much as production); college inputs only (undrafted comps for top picks); pool restricted to +/- one round; existing pd_04 "comps" column (raw-unit distance) | Kyle 11-29 asked for percentiles so inputs are judged fairly; importance weights match on what drives the grade; post-draft model is mostly draft slot | ACTIVE 11-29 (posts only) |
+| A103 | Prospect master file = every graded prospect, all classes 2010-2027 (pre-draft board + 2027 mock-only), same field groups as A102 plus post-draft rows, today's dynasty/redraft value for past classes, real-pick comps excluding the player; Football repo only, CSV + matching JSON | Prospect_Posts/pp_02, pd_03 (all classes) | 2027 only (A102); every pool prospect incl. ~9,500 undrafted (no grades, 10x size); site downloads | Kyle 11-29 "All prospects", "Only on football repo ... CSV with JSON" | ACTIVE 11-29 |
+| A102 | 2027 master file = one row per prospect on the pre-draft board or in Kyle's mock; every field from the pre-draft, post-draft/mock/mixed, post-draft inputs and college pool files plus per-input value, percentile, oriented percentile and SHAP, heatmap percentiles, drivers and comps; values in the site default league from the site engine | Prospect_Posts/pp_02, pp_values.js | Top 48 only; pre-draft board only (misses 42 mocked players); reference-league values from dv_rookie_board_values (differ from the site) | Kyle 11-29 "every little information", "use the default values"; site engine = the numbers readers see | SUPERSEDED 2026-11-29 by A103 |
+| A103 | Player archetypes v1: one primary label per qualifying season by priority rules with round-number thresholds near 2016-2025 percentiles (QB: rush yds/g >= 30 dual-threat, 20-30 hybrid; gunslinger aDOT >= 8.5 and INT >= 2.5% or tight-window >= 18%; game manager aDOT < 7.5 and EPA/db < 0.05. RB: workhorse snaps >= 60% and 16+ touches/g; receiving 3.5+ tgt/g and target mix >= 28%; power GL share >= 45%; explosive 15+ yd runs >= 6%; committee RB opp share < 50%. WR: X tgt share >= 20%, air share >= 25%, aDOT >= 9; deep aDOT >= 14 and deep rate >= 25%; YAC aDOT < 8, YAC >= 5, behind-line >= 20% or 0.5 carries/g; big RZ 6'3"/215 and RZ mix >= 15%; slot aDOT < 10. TE: hybrid snaps >= 75% and tgt/snap >= 0.10; receiving tgt/snap >= 0.10; RZ mix >= 25% and TD/tgt >= 8%; inline tgt/snap < 0.08 and run tilt >= 5 pts) | Archetype_Research/ar_03_rules.py | k-means / Gaussian-mixture clusters as the labels; percentile-only cuts; multi-label tags | Rules are explainable (Kyle's goal) and recover cleanly; clusters are weak (silhouette <= 0.26) and harder to explain (depth-3 tree recovers 61-73%) | RESEARCH 11-28 (definitions awaiting Kyle) |
+| A104 | Recommended form: two layers per season, role (how much) x style (how); QB = rushing layer x passing style | ar_03_rules.py two_layer(), ar_06 | Single label (A103); continuous scores only | Style layer more stable for RB/WR/TE (kappa .39-.44); stops alphas with short aDOT reading as "slot" | APPROVED 11-28 (Kyle; explosive RB and red-zone TE dropped from style) |
+| A105 | Archetypes are description tags only, not inputs to player values | Archetype_Research/DOUBLE_COUNT.md | Add role/style dummies or usage inputs to the credible-PPG prior | 11-28 holdout: no RMSE gain at any position, style slightly worse for RB/TE; labels restate production (Kyle's hypothesis) | ACTIVE 11-28 |
+| A101 | "Top 12 prospects" for posts = site /rookie-rankings/ order (Value, site default league, mixed model) | Prospect_Posts/pp_01 | Within-position ranks; pre-draft score only | Matches what readers see on the site; Value already crosses positions | ACTIVE 11-29 |
 | A71 | Market history, if used, = Dynasty Daddy's own `daddy_*` fields from DD's history endpoints, only after DD permission; never the unprefixed/KTC fields | research/dd_history | Use documented current API only and build our own weekly archive of it; use FantasyCalc history | DD history is the only dated market source found that we may use; own archive starts from zero | ACTIVE |
 
 ---
@@ -986,6 +1335,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | Sleeper public API | League import in the visitor's browser | Read-only; blocked from the cloud container. API docs: non-commercial use; Terms of Use ban crawling other leagues without written approval (checked 11-22) |
 | ESPN `kona_player_info` | Research only (rostered %) | Works from Kyle's PC only; current week only |
 | KeepTradeCut | NOT USED | Terms ban scraping and reuse |
+| Prospect Actuary's own outputs (both repos) | Everything we publish | CC BY 4.0 (code MIT) since 11-26 (A95, A96); Dynasty Daddy values (`dd.js`, `tm.js`) and DynastyProcess (`dp.js`) excluded, see `value-research/data/NOTICE.md` |
 | NFL Mock Draft Database | Only Kyle's own simulator mocks | Their mocks: ToS bans ML use; R2-7 paywalled; never bypass |
 | StickToTheModel mock | Private project file only | Personal non-commercial use; never in public repos or the site |
 | Renner 2027 mock (analyst) | 30 fantasy picks graded and credited 11-12 to 11-15; private copy in project files | Not committed to public repos |
@@ -1005,8 +1355,6 @@ fine (already in Rookie_Pick_Strategy/README.md).
 4. Sorsby is ungraded (board lists him in the 2026 class).
 5. Dante Moore's 2027 QB row shows only 132 primary-season attempts (likely partial or mismatched data).
 6. Players missing from trade values though the market ranks them: Jayden Higgins, Travis Hunter, Brandon Aiyuk, Carson Beck.
-7. (2026-11-25) Older docs, logs, dev folders and `Football_tm` still mention `Documents\R Studio`; the live scripts no
-   longer depend on it. Research-only `tm_04b`/`tm_06` on the PC were repointed; the repo has no copies of them.
 7. Backup QBs still rate above market (lightly rostered QBs sell ~0.68x our value); old QB survival too high (Stafford
    example in FABLE_REVIEW finding 8).
 8. Current-season small samples get large credibility weight (Stroud QB3 vs market QB11-13); IR players drop sharply.
@@ -1030,14 +1378,14 @@ fine (already in Rookie_Pick_Strategy/README.md).
 19. tm_04's long-run fit stops at its 800-iteration cap (the credibility fit converges); redraft run paused 11-23.
 20. 11-24: Dynasty Daddy 2027 pick prices are blank on Market Check until dv_14 runs on the PC (the cloud cannot reach
     the DD API). Trade market gives one generic (mid) price per round, so early/late picks compare to a round average.
-21. 11-24: the calculator's trade-type coefficients are a frozen 11-24 fit; they are not refit weekly yet (tm_weekly does
+21. CLOSED 11-29 (R30, tm_08 weekly refit). 11-24: the calculator's trade-type coefficients are a frozen 11-24 fit; they are not refit weekly yet (tm_weekly does
     not write them). Round-4 picks sit near the replacement line, so small values in deep leagues.
 22. 11-24: robots.txt cannot live under a GitHub project subpath; submit `sitemap.xml` in Search Console instead.
-23. 11-24: Value History stays on the old method (no smoothing, #1 = 100k), so history and live values are on slightly
+23. CLOSED 11-29 (R32, history rebuilt on the live method). 11-24: Value History stays on the old method (no smoothing, #1 = 100k), so history and live values are on slightly
     different scales from 12-01; the 12-01 movers list shows everyone up ~9-11% once.
 24. 11-24: if `Football2_Dynasty\cppg_state\` is missing on the PC, the refresh publishes unsmoothed values and smoothing
     starts a week later; a same-week rerun replaces that week's state rows (by design).
-25. 11-24: ANCHOR_C was fitted in the reference league only. Across 256 site leagues the week-11 rescale runs 0.95x
+25. CLOSED 11-29 (R34, league-specific anchor). 11-24: ANCHOR_C was fitted in the reference league only. Across 256 site leagues the week-11 rescale runs 0.95x
     (14-team SF TE premium) to 1.40x (8-team, half PPR, FD bonus), so the #1 shows ~95k to ~140k depending on league.
     Ranks and trade verdicts are unaffected (one factor per sheet). Fix if wanted: R34.
 26. 11-25: A vs A- grades are not significantly different in outcomes (adjusted p=.08; pre-draft reversed, noise).
@@ -1049,6 +1397,49 @@ fine (already in Rookie_Pick_Strategy/README.md).
     wants (R36).
 28. 11-25: Class grades (pd_04, guide 'Class grades') still use their own scale (A = top 10%, A-, B, C, C-, D, F); they
     were not part of the change.
+32. 11-25: 2027 prospects that no mock drafts are priced on pre-draft odds x P(declare) with no draft capital (dv_13). In
+    the pocket research they lift Rounds 3-4 noticeably (R3 1.49x vs 1.29x without them); the site's 2027 Round 3-4 pick
+    values may be a little high for the same reason. Fix idea in R40.
+33. 11-25: 2027 prospect ages default to 22.0 for most players (no birthdates yet), so 2027 pick values ignore age
+    differences that history includes.
+29. 11-26: `/rookie-rankings/` and `/rookie-rankings-3-4/` are images rebuilt by a Wednesday scheduled cloud run (S#42),
+    not by the PC refresh; if that run fails they show the previous week (live board: post-draft/#mock-2027).
+30. 11-26: `robots.txt` and `llms.txt` sit at /prospect-actuary/, not at the host root (kylemschyma.github.io), so
+    crawlers do not read them automatically; they are linked from `/use/` and README. Fix: R37.
+31. 11-26: Visible credit lines are added by `shared/nav.js` (JavaScript). Scrapers that do not run JS still get the
+    static JSON-LD license block and footer text. The CSV files have no credit row (by design; `CREDIT.md` sits beside them).
+35. 11-29: The PC's `Football2_PreDraft/pd_03_interpret.R` must be replaced with the repo copy (scores all classes) before
+    the Tuesday refresh; until then pre-2024 TE SHAP in the master file stays blank and QB/RB/WR are rebuilt from the
+    linear models (exact). The SHAP files grow to ~11k prospects x ~22 inputs.
+34. 11-29: `pd_<POS>_shap_prospects.csv` was not rewritten by the weekly refresh, so post-image SHAP bars lagged the
+    current 2027 grades. FIXED in repo refresh.sh 11-29 (pd_03 step); live once the PC `Weekly_Refresh/refresh.sh` is
+    replaced with the repo copy. Separate: CJ Carr's pre-grade is B on the refreshed board but A in the mock file
+    (pd_09 is not rerun weekly), so the scorecard uses the board grade.
+35. 11-28: Archetype labels use stand-ins because slot alignment, routes run and blocking grades are not public:
+    "slot" = short aDOT, targets per snap stands in for targets per route, hybrid TE = every-down TE with targets. 2026
+    has no pbp_participation file yet, so TE run tilt is missing for 2026 (stricter fallback used).
+36. 11-28: Archetype thresholds were set and tested on the same 2016-2025 seasons; freeze them before any step-2 test.
+37. Top values are volatile week to week: top-24 dynasty values drop 10%+ in 25.6% of weeks (2018-2026; 33% in 2026),
+    mostly from one game moving credible PPG, amplified ~2.7x by value over replacement; 15% of big drops are only the
+    #1 player rising (100k rescale). See the 11-24 log entry and A91/A92 (steadier values shipped 11-24).
+38. Elite players' next-season projections are over-separated in hindsight (top-12 calibration slope 0.52), so dynasty
+    gaps between stars (Gibbs 2x Bijan) look larger than realized gaps; no out-of-sample fix found yet (11-24).
+39. Our dynasty values differ from market straight-up prices by ~2x in a typical accepted 1-for-1 (median |ln ratio|
+    0.68, 11-24), larger than the market's package premium; multi-player trades line up with our values better than
+    1-for-1s do. See the 11-24 logged-values entry.
+40. 11-29: the anchor has no scoring terms (half PPR, TE premium, pass TD, first-down bonus): a 65-week refit found
+    effects that flip by season and do not help out of sample. If a scoring setting proves to shift the #1 consistently,
+    the archived weekly presets (refresh step 2, presets_archive/) allow a refit (R56).
+41. 11-29: history snapshots now carry per-player league pieces: 17 MB for 186 snapshots (was 7.3 MB), ~90 KB more per week.
+42. 11-29: the weekly trade-type refit maps trades to our values by name + position (Sleeper ids -> names); unmatched
+    players drop the trade (~15% of compatible trades usable). Same rule as the research.
+43. ~~11-29: the stale C:\Users\kylem\Documents\R Studio copies still exist; tm_02/tm_04 default TM_ROOT and refresh.sh's
+    .Renviron path (CFBD key) still point at C:. Live runs set TM_ROOT; repoint the .Renviron path before deleting C:.~~
+    Fixed 11-29 (PC folder move log entry): tm_0x default to TM_ROOT or the working folder, the key is read from
+    `E:\Claude\.Renviron`, and E: holds everything the runs need. The C: copy can be deleted (section 9, R0).
+44. 11-29: work saved to the old C: folder after the move (mock/mixed step 4a in refresh.sh, the license block in
+    tv_page_template.html, pd_03_interpret.R for all classes, research/history_rebuild) was copied or merged into E:.
+    Threads must work in `E:\Claude` only.
 
 ---
 
@@ -1057,11 +1448,11 @@ fine (already in Rookie_Pick_Strategy/README.md).
 Ranked. Each says why, and which log entry or assumption it comes from. Mark done items with the date. Nothing here is
 approved to build unless Kyle says so (see section 10).
 
-### Added 2026-11-25
+### Added 2026-11-29
 
-- **R0. Delete the old C: project copies only after the Tue 2026-12-01 runs pass from E:\Claude** (both
-  `logs/tm_last_status.txt` and `Weekly_Refresh/logs/last_status.txt` say OK with an E: path in the log). Until then the
-  C: copies are the fallback. From the folder move log entry.
+- **R0. Delete the old C: project folder (`C:\Users\kylem\Documents\R Studio`).** E:\Claude passed a full no-push refresh
+  (11-25 and 11-29) and the trade-market task from Task Scheduler (11-25). Keep R, Git, the R user library and
+  `~/.gitconfig` on C:. From the folder move log entry.
 
 ### As of 2026-11-22
 
@@ -1118,15 +1509,19 @@ approved to build unless Kyle says so (see section 10).
 
 - **R29. Copy the regenerated `tv_page_template.html`, dv_13, dv_14, dv_15 to Football2_Dynasty and tm_07 to the trade
   market folder before Tuesday 12-01.** (issue 10, A90)
-- **R30. Have tm_weekly write the trade-type coefficients** into `shared/trade-adjust.js` so the calculator line refits
+- **R30. DONE 11-29 (tm_08). Have tm_weekly write the trade-type coefficients** into `shared/trade-adjust.js` so the calculator line refits
   weekly. (A89, issue 21)
 - **R31. Dec 5 / Dec 12 phases** per the redesign handoff (tables, league drawer, trade tray; profiles). Weekly usage
   score only after research.
 
-- **R32. Decide whether to rebuild Value History on the new method** (full rebuild in week order, 2016+) so history and
+- **R32. DONE 11-29 (rebuilt). Decide whether to rebuild Value History on the new method** (full rebuild in week order, 2016+) so history and
   live share one scale. Only if Kyle asks. (A91, A92, issue 23)
-- **R34. League-specific anchor:** derive the anchor constant per league setting (or from the league's own #1 / top-10
+- **R34. DONE 11-29 (anchorC / anchor_league). League-specific anchor:** derive the anchor constant per league setting (or from the league's own #1 / top-10
   ratio smoothed over weeks) so the #1 stays near 100k in shallow and deep leagues. (issue 25)
+- **R56. Recheck league-anchor scoring terms each offseason** from the archived weekly presets
+  (`Football2_Dynasty/presets_archive/`, kept by refresh step 2 since 11-29) and scoring_grid.R; add a term only if it
+  helps leave-one-season-out. (A108, issue 40)
+- **R57. Refresh ANCHOR_C and the lineup terms each preseason** from the last three seasons of the rebuilt history (with R33). (A108, A110)
 - **R36. Five-grade follow-ups:** (PC copy + pd_15 run DONE 11-25) watch the 12-01 refresh output for old letters; re-test the
   five groups on the 2024 class after the R3 retrain (the cut was chosen in-sample); decide whether Track Record re-bands
   (issue 27) and whether class grades follow (issue 28). (A94)
@@ -1134,6 +1529,39 @@ approved to build unless Kyle says so (see section 10).
   recheck A vs A- after the R3 retrain adds the 2024 class. If Kyle wants fewer grades, test a data-led scale
   (A+ | A | B (65-85) | C (25-65) | D) on the 2024 class first, since it was chosen in-sample. (A93, issue 26)
 - **R33. Refresh ANCHOR_C each preseason** from the last three seasons (#1 / top-10 mean) and recheck the holdout. (A92)
+
+**Open license follow-ups (11-26)**
+
+- **R37. Root robots.txt / llms.txt:** create a `kylemschyma.github.io` user-site repo holding only `robots.txt` and
+  `llms.txt` that point to /prospect-actuary/, so crawlers find them at the host root. Needs Kyle to create the repo.
+  (issue 30)
+- **R38. "Share image" / "Download" buttons** on boards and the calculator that export a PNG or CSV with the credit
+  line stamped in, so shared screenshots always carry it. Only if Kyle asks. (A95)
+- **R39. Add the license line to future generated images** (x_posts render.js already prints the site URL; add
+  "CC BY 4.0" if Kyle wants). (A95)
+- **R40. 2027 pick pockets follow-ups (research 11-25):** rerun `Pick_Pocket_Research/` after the April draft with real
+  capital (with R4); give unmocked 2027 prospects a Day-3 / undrafted capital assumption in dv_13 before trusting Round 4
+  values (issue 32); test the "2027 picks fell since May" claim with the raw DD trades by month on the PC. A "class by
+  pocket" strip on the rookie board only if Kyle asks. (A97, A98)
+
+**Player archetypes (research 11-28)**
+
+- **R49. (DONE 11-28: approved, two-layer, explosive RB and red-zone TE dropped) Kyle reviews `Archetype_Research/ARCHETYPES.md` and approves or edits the definitions.** Recommended: the
+  two-layer role x style version (A104); drop explosive RB and red-zone TE as stand-alone labels (near-chance stability)
+  or require two seasons; use multi-season labels for veterans. (A103, A104)
+- **R50. (DONE 11-28 for veteran values: no gain, DOUBLE_COUNT.md) Step 2 (only after R49):** test whether archetypes add signal beyond the live models (rookie tier odds,
+  next-season PPG, aging/survival by archetype), thresholds frozen, 2024-2025 out of sample, continuous inputs tested
+  alongside labels. Model parity rule applies if anything feeds a model. (issue 36)
+- **R51. If prospect archetypes are needed:** pull cfbfastR play-by-play for goal-line share, explosive runs and
+  designed runs vs scrambles; RB receiving role is not visible in college box scores (AUC 0.50). (issue 35)
+
+- **R52. Archetype tags on player profiles** as plain-English description only (never in values), only if Kyle asks. (A105)
+- **R53. (DONE 11-29: no holdout gain, AGING_AND_REGRESSION.md) Aging and survival by style** (e.g. receiving vs power backs) on the dynasty curves: the one value use the
+  next-season test did not cover. (A105)
+- **R54. (DONE 11-29: they do not; linear baseline calibrated) "Top producers regress less":** test a curve in PPG (or position-rank-dependent credibility) for WR alphas
+  and every-down TEs, the only residual pattern found (11-28 Part C). Rerun Part B with the live credible PPG on the PC.
+- **R55. (Optional) Retest the two in-sample age leads** (running QBs and receiving backs lose ~0.5-0.6 PPG per year
+  of age faster) with the 2026 season and a multi-year survival model before any dynasty-curve use. (11-29)
 
 **Trade Market (research 11-23)**
 
@@ -1150,6 +1578,14 @@ approved to build unless Kyle says so (see section 10).
   weeks after 11-27. (A76, issue 17)
 - **R25. Use the trade market as a check on our setting effects:** traders price TE premium and SF far less than our
   model does; test which one predicts realised points better before changing anything. Only if Kyle asks. (A77)
+
+- **R46. (Copy DONE 11-29.) Copy the repo `refresh.sh` to the PC's `Weekly_Refresh/` before Tue 12-01**, then regenerate the top-12 post
+  images after each refresh (`Prospect_Posts/pp_01_top12_posts.py`) so bars, grades and values match the site. (issue 34)
+- **R48. Weekly master-file rebuild:** Wednesday 5:47 AM CT cloud run (scheduled 11-29): rerun pp_01, pp_02, pp_03,
+  PR the master file to Football and the compact profile data to the site. (A103)
+- **R49. Copy `PreDraft_Model/pd_03_interpret.R` to the PC's Football2_PreDraft before Tue 12-01** (issue 35).
+- **R47. Comps on the site:** if Kyle likes the 11-29 comps, add the three closest past prospects to each 2027 profile
+  card (same method, A100). Only if Kyle asks.
 
 ---
 
@@ -1193,10 +1629,12 @@ approved to build unless Kyle says so (see section 10).
 | Top-24 boards (points vs tiers) | https://claude.ai/artifact/6UXRNYjU8YddKV9ajiXGej |
 | Rookie pick strategy | https://claude.ai/artifact/WKN1QzTfvdzKTgKzg6rR6T |
 | Trade Market values (Trade_Market; includes the 11-23 additive-scale section) | https://claude.ai/artifact/D57WtFX8mNemAZ647ujpz5 |
+| Value stability backtest (steadier top values) | https://claude.ai/artifact/EAM6b8NqqNa1SB9XuimdQ3 |
 
 **Reports in this repo:** FABLE_REVIEW.md; `Trade_Values/dev_role_layer/FABLE_BUILD_REPORT.md` and
 `ROLE_AND_CALIBRATION_REPORT.md`; `Trade_Values/history/README.md`; `Landing_Spot_Offense/README.md`;
-`Rookie_Pick_Strategy/README.md`; `PostDraft_Model/exp_mixed_model/README.md`; each model folder README and PREDICTORS.md.
+`Rookie_Pick_Strategy/README.md`; `Archetype_Research/ARCHETYPES.md`, `DOUBLE_COUNT.md`, `AGING_AND_REGRESSION.md`; `PostDraft_Model/exp_mixed_model/README.md`; `Trade_Values/research/value_stability/README.md`;
+`Trade_Values/research/trade_adjustment/README.md`; each model folder README and PREDICTORS.md.
 
 **Branches with work not on main**
 
