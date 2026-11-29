@@ -26,8 +26,9 @@ drafted players at the position, 2010-2023 (NFL years 1-3 known). Match = 100 - 
 are skipped for that pair. A profile match, not a prediction. NFL result "never top-60" = best_finish_3yr of 60 or worse.
 
 ### Caveats
-- SHAP file (`pd_<POS>_shap_prospects.csv`) was last written 11-12/11-25, before the 11-23 refresh re-graded 2027 with
-  week-11 stats; bar sizes can lag the current grade a little. Displayed values and percentiles use the current pool.
+- SHAP files (`pd_<POS>_shap_prospects.csv`) are refreshed every Tuesday from 2026-12-01 (Kyle 11-29): refresh.sh runs
+  `pd_03_interpret.R` after the 2027 regrade and pushes the SHAP files and `pd_pool.rds`, so a rerun of this script after
+  the refresh gives current bars. Until the first such run the bars predate the 11-23 regrade.
 - 2026 counting stats are a 12-game pace (pro-rated), not final; regrade after the December re-pull (R2).
 - Big jumps from the mock pick (e.g. Cam Coleman WR12 8% to 46%) are mostly draft slot; post-draft WR odds at early picks
   run hot (handoff issue 32 on F#54).

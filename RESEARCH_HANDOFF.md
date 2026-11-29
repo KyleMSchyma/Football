@@ -192,7 +192,10 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   Jalen Reagor; Parker: Spiller, Mike Davis, Ka'Deem Carey).
 - Possible problems: SHAP file predates the 11-23 regrade (issue 34); 12-game pace stats; draft-slot jumps inherit the
   hot early-pick WR odds (issue 32 on F#54). Solutions/recommendations: R46 (rerun before posting each week), R47.
-- Status: RESEARCH ONLY / content. Nothing live changed.
+- Kyle 11-29 follow-up: "I need the SHAP bars updated weekly as well." `Trade_Values/weekly_refresh/refresh.sh` now runs
+  `pd_03_interpret.R` in step 4 (after pd_06/pd_11/pd_12/pd_14, guarded) and pushes `pd_<POS>_shap_prospects.csv` +
+  `pd_pool.rds` to Football. Needs the PC copy in `Weekly_Refresh/` replaced before Tuesday 12-01 (issue 34).
+- Status: RESEARCH ONLY / content; refresh change goes live once copied to the PC.
 
 ### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
 - Kyle 11-26: "I like open sourcing my stuff, I just want permission. I also don't mind other AI connecting to my site,
@@ -1114,9 +1117,10 @@ fine (already in Rookie_Pick_Strategy/README.md).
     crawlers do not read them automatically; they are linked from `/use/` and README. Fix: R37.
 31. 11-26: Visible credit lines are added by `shared/nav.js` (JavaScript). Scrapers that do not run JS still get the
     static JSON-LD license block and footer text. The CSV files have no credit row (by design; `CREDIT.md` sits beside them).
-34. 11-29: `pd_<POS>_shap_prospects.csv` is not rewritten by the weekly refresh, so post-image SHAP bars lag the
-    current 2027 grades (e.g. CJ Carr: B on the refreshed board, A in the mock file's older pre-grade). Rerun pd_03 on the
-    PC (or in the refresh) before regenerating the images.
+34. 11-29: `pd_<POS>_shap_prospects.csv` was not rewritten by the weekly refresh, so post-image SHAP bars lagged the
+    current 2027 grades. FIXED in repo refresh.sh 11-29 (pd_03 step); live once the PC `Weekly_Refresh/refresh.sh` is
+    replaced with the repo copy. Separate: CJ Carr's pre-grade is B on the refreshed board but A in the mock file
+    (pd_09 is not rerun weekly), so the scorecard uses the board grade.
 
 ---
 
@@ -1223,8 +1227,8 @@ approved to build unless Kyle says so (see section 10).
 - **R25. Use the trade market as a check on our setting effects:** traders price TE premium and SF far less than our
   model does; test which one predicts realised points better before changing anything. Only if Kyle asks. (A77)
 
-- **R46. Regenerate the top-12 post images right before each post** (rerun pd_03 SHAP after the Tuesday refresh, then
-  `Prospect_Posts/pp_01_top12_posts.py`), so bars, grades and values match the site that day. (issue 34)
+- **R46. Copy the repo `refresh.sh` to the PC's `Weekly_Refresh/` before Tue 12-01**, then regenerate the top-12 post
+  images after each refresh (`Prospect_Posts/pp_01_top12_posts.py`) so bars, grades and values match the site. (issue 34)
 - **R47. Comps on the site:** if Kyle likes the 11-29 comps, add the three closest past prospects to each 2027 profile
   card (same method, A100). Only if Kyle asks.
 
