@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-29 (value stability + logged-values research merged, F#43; future ideas listed)
+- Last updated: 2026-11-29 (value stability + logged-values research merged, F#43; R30, R32, R34 approved)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -174,12 +174,12 @@ change (the refresh hardcodes them).
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 
-### 2026-11-29: Value stability and logged-values research merged (F#43); follow-ups parked as future ideas
+### 2026-11-29: Value stability and logged-values research merged (F#43); three follow-ups approved
 - What: Kyle merged the research PR (value stability backtest, Bijan vs Gibbs, anchor and value-system tests, logged
   values + trade-type adjustment). Both approved builds were already live from 11-24 (F#44, F#45, S#37, S#38).
-- Kyle 11-29: list the remaining follow-ups as future ideas, not builds: weekly refit of the calculator's trade-type
-  coefficients (R30), rebuilding Value History on the new method (R32), a league-specific anchor (R34).
-- Status: CLOSED (research) / FUTURE IDEAS (section 5). Housekeeping: this branch's duplicate A87/A88 renumbered A97/A98
+- Kyle 11-29: first "list them as future ideas", then "do all 3 of those follow ups": weekly refit of the calculator's
+  trade-type coefficients (R30), rebuilding Value History on the new method (R32), a league-specific anchor (R34).
+- Status: CLOSED (research); the three follow-ups APPROVED 11-29, being built (section 5). Housekeeping: this branch's duplicate A87/A88 renumbered A97/A98
   (A97 SUPERSEDED by A91/A92; A98 keeps "additive, not logged"); its issues 20-22 renumbered 32-34.
 
 ### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
@@ -938,9 +938,9 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 | Shrink top-tier next-season projections toward each other (Bijan vs Gibbs) | 11-24 | Rejected: in-hindsight slope 0.52 for the top 12, but rolling fixes worsen top-24 next-season RMSE 3.76 -> 3.83 | More seasons, or a market-informed prior |
 | Steadier values: k x 1.25 + EWMA 0.7 + top-10 anchor | 11-24 | BUILT 11-24 in the safer form (k1 unchanged, EWMA 0.7, top-10 anchor) after the PC rerun: F#45, S#38 (A91, A92) | - |
 | Logged values (ln(1 + raw/c)) + trade-type/best-asset-gap adjustment (Kyle's proposal) | 11-24 | Logging rejected (steadier only by compressing the scale; A98). Kyle then approved the type/gap adjustment on ADDITIVE values as a calculator read: BUILT 11-24 (A89, S#37) | - |
-| Weekly refit of the calculator's trade-type adjustment (tm_weekly writes shared/trade-adjust.js) | 11-29 | FUTURE IDEA (Kyle 11-29): coefficients are a frozen fit on trades to 11-20 (R30, issue 21) | Kyle asks |
-| Rebuild Value History on the new method (EWMA + top-10 anchor, 2016+) | 11-29 | FUTURE IDEA (Kyle 11-29): history stays on the old method, so 11-28 shows a one-time method jump (R32, issue 23) | Kyle asks |
-| League-specific 100k anchor so #1 stays near 100k in every league | 11-29 | FUTURE IDEA (Kyle 11-29): #1 shows ~95k-140k by league today (R34, issue 25) | Kyle asks |
+| Weekly refit of the calculator's trade-type adjustment (tm_weekly writes shared/trade-adjust.js) | 11-29 | APPROVED 11-29, in progress: coefficients are a frozen fit on trades to 11-20 (R30, issue 21) | - |
+| Rebuild Value History on the new method (EWMA + top-10 anchor, 2016+) | 11-29 | APPROVED 11-29, in progress: history stays on the old method, so 11-28 shows a one-time method jump (R32, issue 23) | - |
+| League-specific 100k anchor so #1 stays near 100k in every league | 11-29 | APPROVED 11-29, in progress: #1 shows ~95k-140k by league today (R34, issue 25) | - |
 | Prior-year team offense in rookie models | 11-17 | No gain beyond grade | - |
 | Fantasy start rate in PPG | 11-20 | No gain | Archived real start % exists |
 | Market adjusted toggle (ESPN % rostered) | 11-20 | Built then closed: Kyle wants research only | Kyle asks again |
