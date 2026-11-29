@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-29 (top 12 2027 prospect post images, research/content only)
+- Last updated: 2026-11-29 (top 12 2027 prospect post images, weekly SHAP refresh, 2027 prospect master file; S#44 held for 12-05)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -201,8 +201,10 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   little information ... use the default values." Built `Prospect_Posts/pp_02_master_file.py` -> 
   `outputs/prospects_2027_master.csv/.json` + column dictionary: 135 prospects (93 pre-draft board + 42 mock-only), ~480
   columns (A102). Values come from the site engine in the site default league (`pp_values.js`, same numbers as
-  /rookie-rankings/). pp_01 now reads those values too (top 12 unchanged). Site part (per-prospect section + download)
-  prepared for the Saturday 12-05 batch.
+  /rookie-rankings/). pp_01 now reads those values too (top 12 unchanged). Site part prepared for the Saturday 12-05
+  batch in S#44 (not merged): player profile section "Why the model rates him this way" for 2027 prospects (SHAP
+  bars, six percentile tiles, three comps, downloads) + master file in `pre-draft/data/` (`pp_03_site_data.py` writes
+  it). Tested 360/390/1280 px.
 - Status: RESEARCH ONLY / content; refresh change LIVE on the PC from Tue 12-01.
 
 ### 2026-11-26: Open license and credit requirements (S#43, F#52) LIVE
