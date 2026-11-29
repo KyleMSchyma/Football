@@ -10,7 +10,8 @@
 #      and the Dynasty Daddy snapshot for the "Value research" page     (dv_14, called by dv_12)
 #   3c. browser vs R reconciliation data (dv_15)
 #   4. while the college regular season is on: re-pull CFBD 2026 stats and re-grade the 2027 pre-draft
-#      prospects (pd_01 pro-rated + as-is, pd_06, pd_11 drafted recalibration, pd_03 SHAP drivers for the post images)
+#      prospects (pd_01 pro-rated + as-is, pd_06, pd_11 drafted recalibration, pd_03 SHAP drivers for the post images),
+#   4a. then re-grade the 2027 mock picks on those grades (post-draft pd_09 x3, pd_11 mixed, pd_12 range; Kyle 2026-11-29)
 #   4b. after dv_13, every week: swap the data lines of the pre-draft and post-draft grade pages (rf_02, pd_10),
 #      which carry the cross-position Value column (dv_rookie_board_values.csv from dv_13)
 #   G. OUTPUT GATES (rf_03): every team in the latest week, no missing values, replacement lines and pick multiplier in
@@ -23,8 +24,8 @@
 #   5. push: the site (SITE_BRANCH, main for the live site) and the Football repo (FOOTBALL_BRANCH)
 #   On any failure: a FAILED text file on the Desktop and a Windows popup, plus logs/last_status.txt.
 #
-# Post-draft grades are not re-run: they use draft capital and college data only, so new NFL weeks
-# do not change them. The old /dynasty/ page is never published by this script.
+# Post-draft grades of drafted classes are not re-run: they use draft capital and college data only, so new NFL weeks
+# do not change them. The 2027 MOCK grades are re-run in step 4a while the pre-draft grades still move. The old /dynasty/ page is never published by this script.
 #
 # usage:  bash refresh.sh                    full run with pushes (live folders, site main, Football main)
 #         NO_PUSH=1 bash refresh.sh          everything except git push
@@ -77,7 +78,7 @@ if "$HERE/run_r.sh" "$DYN" rl_01_role_build.R "$LOGDIR/01c_role_build.txt"; then
 else say "WARNING: role table build failed, reusing last week's tables (see 01c_role_build.txt)"; fi
 
 # ---------- 4. pre-draft grades (college season only) ----------
-PRE_DONE=0
+PRE_DONE=0; MOCK_DONE=0; POST="$ROOT/Football2_PostDraft"
 if [ -z "${SKIP_PREDRAFT:-}" ] && [[ "$(date +%Y-%m-%d)" < "$PREDRAFT_UNTIL" || "$(date +%Y-%m-%d)" == "$PREDRAFT_UNTIL" ]]; then
   mkdir -p "$LOGDIR/cfbd_prev"
   for f in cfbd_stats_2026.rds cfbd_team_stats_2026.rds; do [ -f "$PRE/cache/$f" ] && mv "$PRE/cache/$f" "$LOGDIR/cfbd_prev/"; done
@@ -96,6 +97,20 @@ if [ -z "${SKIP_PREDRAFT:-}" ] && [[ "$(date +%Y-%m-%d)" < "$PREDRAFT_UNTIL" || 
   cp "$PRE"/pd_player_grades.csv "$PRE"/pd_grade_validation.csv "$PRE"/pd_grade_vs_pick.csv \
      "$PRE"/pd_grade_by_round.csv "$PRE"/pd_grade_scale.csv "$SITE/pre-draft/data/"
   PRE_DONE=1; say "pre-draft 2027 board refreshed"
+  # 4a. 2027 mock + mixed grades follow this week's pre-draft grades (Kyle 2026-11-29). pd_09 copies each prospect's
+  # pre-draft grade into the mock file and pd_11 gives the faller bump to pre-draft A-range players, so without this
+  # step the mock file kept the grades of the last manual pd_09 run (11-25) and stale fallers got the bump.
+  # Order as in pd_12's header: pd_09 x3 (median / best / worst pick), pd_11, pd_12. Runs before dv_13 (pick values)
+  # and pd_13 (mixed PPG). Guarded: any failure restores last week's post-draft files and the run goes on.
+  mkdir -p "$LOGDIR/post_prev"; cp "$POST"/pd_post_*.csv "$POST"/pd_mixed_model_fit.csv "$LOGDIR/post_prev/" 2>/dev/null
+  restore_post() { cp "$LOGDIR"/post_prev/*.csv "$POST/"; }
+  if MOCK_FILE=mock_2027/range/mock_2027_avg.csv "$HERE/run_r.sh" "$POST" pd_09_mock_2027.R "$LOGDIR/05f_pd09.txt" &&
+     MOCK_FILE=mock_2027/range/mock_2027_best.csv OUT_TAG=_best "$HERE/run_r.sh" "$POST" pd_09_mock_2027.R "$LOGDIR/05f_pd09_best.txt" &&
+     MOCK_FILE=mock_2027/range/mock_2027_worst.csv OUT_TAG=_worst "$HERE/run_r.sh" "$POST" pd_09_mock_2027.R "$LOGDIR/05f_pd09_worst.txt" &&
+     "$HERE/run_r.sh" "$POST" pd_11_mixed_model.R "$LOGDIR/05g_pd11_mixed.txt" &&
+     RANGE_FILE=mock_2027/range/mock_2027_range_players.csv "$HERE/run_r.sh" "$POST" pd_12_mock_range.R "$LOGDIR/05h_pd12.txt"; then
+    MOCK_DONE=1; say "2027 mock + mixed grades re-run on this week's pre-draft grades"
+  else restore_post; say "WARNING: 2027 mock/mixed re-run failed, kept last week's mock grades (see 05f-05h logs)"; fi
 else
   say "pre-draft skipped (college regular season over, or SKIP_PREDRAFT)"
 fi
@@ -231,6 +246,10 @@ if [ "$PRE_DONE" = 1 ]; then
      "$PRE"/pd_drafted_calibration_bins.csv "$WT/PreDraft_Model/"
   cp "$PRE"/pd_QB_shap_prospects.csv "$PRE"/pd_RB_shap_prospects.csv "$PRE"/pd_WR_shap_prospects.csv "$PRE"/pd_TE_shap_prospects.csv \
      "$PRE"/pd_pool.rds "$WT/PreDraft_Model/" 2>/dev/null
+  if [ "$MOCK_DONE" = 1 ]; then   # 4a outputs (mock, best/worst, mixed board) so the repo matches what priced the picks
+    cp "$POST"/pd_post_2027_mock_*.csv "$POST"/pd_post_player_grades.csv "$POST"/pd_mixed_model_fit.csv "$POST"/pd_mock_range_udfa_rates.csv \
+       "$POST"/pd_post_grade_validation.csv "$POST"/pd_post_grade_by_round.csv "$POST"/pd_post_grade_vs_pick.csv "$POST"/pd_post_grade_scale.csv \
+       "$POST"/pd_post_proj_ppg.csv "$WT/PostDraft_Model/" 2>/dev/null; fi
   "$HERE/run_r.sh" "$HERE" rf_02_predraft_page.R "$LOGDIR/07_repo_page.txt" "$WT/PreDraft_Model/pd_player_grades.html" || { cleanup_wt; fail "repo pre-draft page"; }
 fi
 cd "$WT"
@@ -238,6 +257,7 @@ KEY="$(sed -n 's/^CFBD_API_KEY=//p' C:/Users/kylem/Documents/.Renviron | tr -d '
 if [ -n "$KEY" ] && git grep -q -I -F "$KEY" -- . ; then cleanup_wt; fail "CFBD key found in repo files; nothing pushed"; fi
 [ "$TM_DONE" = 1 ] && git add -A Trade_Market
 git add -A Trade_Values PreDraft_Model
+[ "$MOCK_DONE" = 1 ] && git add PostDraft_Model/*.csv
 if git diff --cached --quiet; then say "Football repo: no changes"
 else
   git -c user.name="Kyle" -c user.email="329119484+kylejoe05-ai@users.noreply.github.com" commit -q \
