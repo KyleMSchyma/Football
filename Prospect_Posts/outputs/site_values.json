@@ -1,0 +1,1683 @@
+{
+ "league_code": "12_1_0_4_1_2_3_1_2_0_0_0_0",
+ "league": "12 teams, superflex, PPR, 2 RB / 3 WR / 1 TE, 2 FLEX",
+ "asof": "2026 stats through week 11. Updated November 24, 2026.",
+ "mixed": [
+  {
+   "name": "Jeremiah Smith",
+   "pos": "WR",
+   "pick": 2,
+   "v": 56038,
+   "vb": 58540,
+   "vw": 56038,
+   "rookie_rank": 1,
+   "ovr": 14
+  },
+  {
+   "name": "Charlie Becker",
+   "pos": "WR",
+   "pick": 9,
+   "v": 39807,
+   "vb": 43626,
+   "vw": 38056,
+   "rookie_rank": 2,
+   "ovr": 24
+  },
+  {
+   "name": "Cam Coleman",
+   "pos": "WR",
+   "pick": 12,
+   "v": 35706,
+   "vb": 35706,
+   "vw": 31850,
+   "rookie_rank": 3,
+   "ovr": 35
+  },
+  {
+   "name": "Nick Marsh",
+   "pos": "WR",
+   "pick": 16,
+   "v": 30701,
+   "vb": 31850,
+   "vw": 26003,
+   "rookie_rank": 4,
+   "ovr": 44
+  },
+  {
+   "name": "CJ Carr",
+   "pos": "QB",
+   "pick": 4,
+   "v": 26970,
+   "vb": 26970,
+   "vw": 26970,
+   "rookie_rank": 5,
+   "ovr": 49
+  },
+  {
+   "name": "Drew Mestemaker",
+   "pos": "QB",
+   "pick": 3,
+   "v": 26500,
+   "vb": 26500,
+   "vw": 23709,
+   "rookie_rank": 6,
+   "ovr": 49
+  },
+  {
+   "name": "Darian Mensah",
+   "pos": "QB",
+   "pick": 13,
+   "v": 23277,
+   "vb": 29295,
+   "vw": 23277,
+   "rookie_rank": 7,
+   "ovr": 57
+  },
+  {
+   "name": "Jadan Baugh",
+   "pos": "RB",
+   "pick": 48,
+   "v": 22034,
+   "vb": 23594,
+   "vw": 22034,
+   "rookie_rank": 8,
+   "ovr": 58
+  },
+  {
+   "name": "Kewan Lacy",
+   "pos": "RB",
+   "pick": 49,
+   "v": 21560,
+   "vb": 24157,
+   "vw": 15198,
+   "rookie_rank": 9,
+   "ovr": 61
+  },
+  {
+   "name": "KJ Duff",
+   "pos": "WR",
+   "pick": 32,
+   "v": 18935,
+   "vb": 22760,
+   "vw": 18935,
+   "rookie_rank": 10,
+   "ovr": 67
+  },
+  {
+   "name": "Ryan Williams",
+   "pos": "WR",
+   "pick": 34,
+   "v": 18345,
+   "vb": 22463,
+   "vw": 16779,
+   "rookie_rank": 11,
+   "ovr": 68
+  },
+  {
+   "name": "Wayshawn Parker",
+   "pos": "RB",
+   "pick": 122,
+   "v": 15655,
+   "vb": 20419,
+   "vw": 15516,
+   "rookie_rank": 12,
+   "ovr": 82
+  },
+  {
+   "name": "Dylan Riley",
+   "pos": "RB",
+   "pick": 116,
+   "v": 14818,
+   "vb": 19704,
+   "vw": 10504,
+   "rookie_rank": 13,
+   "ovr": 88
+  },
+  {
+   "name": "Jackson Harris",
+   "pos": "WR",
+   "pick": 33,
+   "v": 13470,
+   "vb": 14208,
+   "vw": 11888,
+   "rookie_rank": 14,
+   "ovr": 93
+  },
+  {
+   "name": "LaNorris Sellers",
+   "pos": "QB",
+   "pick": 27,
+   "v": 13038,
+   "vb": 14212,
+   "vw": 7533,
+   "rookie_rank": 15,
+   "ovr": 97
+  },
+  {
+   "name": "Reed Harris",
+   "pos": "WR",
+   "pick": 38,
+   "v": 11888,
+   "vb": 12181,
+   "vw": 10633,
+   "rookie_rank": 16,
+   "ovr": 102
+  },
+  {
+   "name": "Jamari Johnson",
+   "pos": "TE",
+   "pick": 26,
+   "v": 10940,
+   "vb": 11357,
+   "vw": 5764,
+   "rookie_rank": 17,
+   "ovr": 108
+  },
+  {
+   "name": "Mike Matthews",
+   "pos": "WR",
+   "pick": 133,
+   "v": 10191,
+   "vb": 11411,
+   "vw": 9140,
+   "rookie_rank": 18,
+   "ovr": 109
+  },
+  {
+   "name": "Luke Reynolds",
+   "pos": "TE",
+   "pick": 51,
+   "v": 10044,
+   "vb": 10044,
+   "vw": 9046,
+   "rookie_rank": 19,
+   "ovr": 110
+  },
+  {
+   "name": "Trey'Dez Green",
+   "pos": "TE",
+   "pick": 29,
+   "v": 9762,
+   "vb": 14333,
+   "vw": 5733,
+   "rookie_rank": 20,
+   "ovr": 112
+  },
+  {
+   "name": "Mario Craver",
+   "pos": "WR",
+   "pick": 71,
+   "v": 9509,
+   "vb": 10047,
+   "vw": 8719,
+   "rookie_rank": 21,
+   "ovr": 113
+  },
+  {
+   "name": "Ryan Wingo",
+   "pos": "WR",
+   "pick": 71,
+   "v": 9509,
+   "vb": 10327,
+   "vw": 8151,
+   "rookie_rank": 22,
+   "ovr": 113
+  },
+  {
+   "name": "Trinidad Chambliss",
+   "pos": "QB",
+   "pick": 25,
+   "v": 9486,
+   "vb": 9486,
+   "vw": 5355,
+   "rookie_rank": 23,
+   "ovr": 113
+  },
+  {
+   "name": "Deuce Alexander",
+   "pos": "WR",
+   "pick": 49,
+   "v": 9256,
+   "vb": 9997,
+   "vw": 8429,
+   "rookie_rank": 24,
+   "ovr": 115
+  },
+  {
+   "name": "Dante Moore",
+   "pos": "QB",
+   "pick": 26,
+   "v": 9160,
+   "vb": 9160,
+   "vw": 6646,
+   "rookie_rank": 25,
+   "ovr": 116
+  },
+  {
+   "name": "Ahmad Hardy",
+   "pos": "RB",
+   "pick": 93,
+   "v": 9155,
+   "vb": 9417,
+   "vw": 8310,
+   "rookie_rank": 26,
+   "ovr": 116
+  },
+  {
+   "name": "Isaac Brown",
+   "pos": "RB",
+   "pick": 102,
+   "v": 9073,
+   "vb": 12345,
+   "vw": 8965,
+   "rookie_rank": 27,
+   "ovr": 117
+  },
+  {
+   "name": "Wyatt Young",
+   "pos": "WR",
+   "pick": 80,
+   "v": 8528,
+   "vb": 9623,
+   "vw": 6750,
+   "rookie_rank": 28,
+   "ovr": 121
+  },
+  {
+   "name": "Bryant Wesco",
+   "pos": "WR",
+   "pick": 87,
+   "v": 7888,
+   "vb": 9042,
+   "vw": 7480,
+   "rookie_rank": 29,
+   "ovr": 123
+  },
+  {
+   "name": "Arch Manning",
+   "pos": "QB",
+   "pick": 31,
+   "v": 6875,
+   "vb": 7671,
+   "vw": 6266,
+   "rookie_rank": 30,
+   "ovr": 135
+  },
+  {
+   "name": "Nate Frazier",
+   "pos": "RB",
+   "pick": 128,
+   "v": 6120,
+   "vb": 7553,
+   "vw": 5125,
+   "rookie_rank": 31,
+   "ovr": 144
+  },
+  {
+   "name": "Junior Sherrill",
+   "pos": "WR",
+   "pick": 87,
+   "v": 5463,
+   "vb": 7210,
+   "vw": 4718,
+   "rookie_rank": 32,
+   "ovr": 154
+  },
+  {
+   "name": "Mark Fletcher",
+   "pos": "RB",
+   "pick": 131,
+   "v": 5144,
+   "vb": 5710,
+   "vw": 4053,
+   "rookie_rank": 33,
+   "ovr": 156
+  },
+  {
+   "name": "LJ Martin",
+   "pos": "RB",
+   "pick": 129,
+   "v": 5112,
+   "vb": 6382,
+   "vw": 4268,
+   "rookie_rank": 34,
+   "ovr": 157
+  },
+  {
+   "name": "Omarion Miller",
+   "pos": "WR",
+   "pick": 98,
+   "v": 4880,
+   "vb": 5138,
+   "vw": 3876,
+   "rookie_rank": 35,
+   "ovr": 160
+  },
+  {
+   "name": "DeSean Bishop",
+   "pos": "RB",
+   "pick": 146,
+   "v": 4450,
+   "vb": 5294,
+   "vw": 3154,
+   "rookie_rank": 36,
+   "ovr": 165
+  },
+  {
+   "name": "Amare Thomas",
+   "pos": "WR",
+   "pick": 115,
+   "v": 4280,
+   "vb": 4948,
+   "vw": 3551,
+   "rookie_rank": 37,
+   "ovr": 168
+  },
+  {
+   "name": "TJ Moore",
+   "pos": "WR",
+   "pick": 170,
+   "v": 4269,
+   "vb": 4371,
+   "vw": 3777,
+   "rookie_rank": 38,
+   "ovr": 168
+  },
+  {
+   "name": "Daylan Smothers",
+   "pos": "RB",
+   "pick": 154,
+   "v": 4268,
+   "vb": 5625,
+   "vw": 3915,
+   "rookie_rank": 39,
+   "ovr": 168
+  },
+  {
+   "name": "Sam Leavitt",
+   "pos": "QB",
+   "pick": 161,
+   "v": 4078,
+   "vb": 6196,
+   "vw": 4078,
+   "rookie_rank": 40,
+   "ovr": 171
+  },
+  {
+   "name": "Braden Pegan",
+   "pos": "WR",
+   "pick": 142,
+   "v": 4059,
+   "vb": 4212,
+   "vw": 3765,
+   "rookie_rank": 41,
+   "ovr": 171
+  },
+  {
+   "name": "Antwan Raymond",
+   "pos": "RB",
+   "pick": 203,
+   "v": 3806,
+   "vb": 5139,
+   "vw": 3518,
+   "rookie_rank": 42,
+   "ovr": 176
+  },
+  {
+   "name": "Chris Marshall",
+   "pos": "WR",
+   "pick": 120,
+   "v": 3576,
+   "vb": 3854,
+   "vw": 2995,
+   "rookie_rank": 43,
+   "ovr": 179
+  },
+  {
+   "name": "Tre Wisner",
+   "pos": "RB",
+   "pick": 188,
+   "v": 3477,
+   "vb": 3937,
+   "vw": 2790,
+   "rookie_rank": 44,
+   "ovr": 179
+  },
+  {
+   "name": "Jordan Faison",
+   "pos": "WR",
+   "pick": 128,
+   "v": 3372,
+   "vb": 4247,
+   "vw": 2957,
+   "rookie_rank": 45,
+   "ovr": 182
+  },
+  {
+   "name": "Duce Robinson",
+   "pos": "WR",
+   "pick": 148,
+   "v": 3360,
+   "vb": 4039,
+   "vw": 3147,
+   "rookie_rank": 46,
+   "ovr": 182
+  },
+  {
+   "name": "Justin Bowick",
+   "pos": "WR",
+   "pick": 122,
+   "v": 3324,
+   "vb": 4490,
+   "vw": 2895,
+   "rookie_rank": 47,
+   "ovr": 183
+  },
+  {
+   "name": "Jayden Maiava",
+   "pos": "QB",
+   "pick": 72,
+   "v": 3232,
+   "vb": 4134,
+   "vw": 3064,
+   "rookie_rank": 48,
+   "ovr": 185
+  },
+  {
+   "name": "Lincoln Kienholz",
+   "pos": "QB",
+   "pick": 209,
+   "v": 3031,
+   "vb": 3158,
+   "vw": 2096,
+   "rookie_rank": 49,
+   "ovr": 189
+  },
+  {
+   "name": "Griffin Wilde",
+   "pos": "WR",
+   "pick": 188,
+   "v": 2805,
+   "vb": 3551,
+   "vw": 2592,
+   "rookie_rank": 50,
+   "ovr": 196
+  },
+  {
+   "name": "Turbo Richard",
+   "pos": "RB",
+   "pick": 225,
+   "v": 2738,
+   "vb": 3397,
+   "vw": 2308,
+   "rookie_rank": 51,
+   "ovr": 198
+  },
+  {
+   "name": "Justice Haynes",
+   "pos": "RB",
+   "pick": 223,
+   "v": 2737,
+   "vb": 3251,
+   "vw": 2716,
+   "rookie_rank": 52,
+   "ovr": 198
+  },
+  {
+   "name": "Ian Strong",
+   "pos": "WR",
+   "pick": 186,
+   "v": 2512,
+   "vb": 3334,
+   "vw": 2429,
+   "rookie_rank": 53,
+   "ovr": 203
+  },
+  {
+   "name": "Devin McCuin",
+   "pos": "WR",
+   "pick": 216,
+   "v": 2457,
+   "vb": 2592,
+   "vw": 2390,
+   "rookie_rank": 54,
+   "ovr": 206
+  },
+  {
+   "name": "Nyck Harbor",
+   "pos": "WR",
+   "pick": 226,
+   "v": 2390,
+   "vb": 2833,
+   "vw": 2334,
+   "rookie_rank": 55,
+   "ovr": 209
+  },
+  {
+   "name": "Drake Lindsey",
+   "pos": "QB",
+   "pick": 160,
+   "v": 2347,
+   "vb": 2775,
+   "vw": 1944,
+   "rookie_rank": 56,
+   "ovr": 210
+  },
+  {
+   "name": "Conner Weigman",
+   "pos": "QB",
+   "pick": 134,
+   "v": 2326,
+   "vb": 2878,
+   "vw": 2242,
+   "rookie_rank": 57,
+   "ovr": 210
+  },
+  {
+   "name": "DJ Vonnahme",
+   "pos": "TE",
+   "pick": 88,
+   "v": 2278,
+   "vb": 2691,
+   "vw": 2278,
+   "rookie_rank": 58,
+   "ovr": 210
+  },
+  {
+   "name": "Cam Cook",
+   "pos": "RB",
+   "pick": 247,
+   "v": 2263,
+   "vb": 3102,
+   "vw": 1746,
+   "rookie_rank": 59,
+   "ovr": 210
+  },
+  {
+   "name": "Wayne Knight",
+   "pos": "RB",
+   "pick": 201,
+   "v": 2259,
+   "vb": 2897,
+   "vw": 1310,
+   "rookie_rank": 60,
+   "ovr": 210
+  },
+  {
+   "name": "Cooper Barkate",
+   "pos": "WR",
+   "pick": 170,
+   "v": 2245,
+   "vb": 2814,
+   "vw": 2048,
+   "rookie_rank": 61,
+   "ovr": 211
+  },
+  {
+   "name": "Evan Stewart",
+   "pos": "WR",
+   "pick": 205,
+   "v": 2186,
+   "vb": 2224,
+   "vw": 2125,
+   "rookie_rank": 62,
+   "ovr": 215
+  },
+  {
+   "name": "DJ Lagway",
+   "pos": "QB",
+   "pick": 200,
+   "v": 2160,
+   "vb": 2256,
+   "vw": 2088,
+   "rookie_rank": 63,
+   "ovr": 216
+  },
+  {
+   "name": "Eric Singleton Jr.",
+   "pos": "WR",
+   "pick": 231,
+   "v": 2135,
+   "vb": 2224,
+   "vw": 2135,
+   "rookie_rank": 64,
+   "ovr": 217
+  },
+  {
+   "name": "Dylan Raiola",
+   "pos": "QB",
+   "pick": 198,
+   "v": 2124,
+   "vb": 2963,
+   "vw": 1348,
+   "rookie_rank": 65,
+   "ovr": 218
+  },
+  {
+   "name": "Chris Johnson Jr.",
+   "pos": "RB",
+   "pick": 235,
+   "v": 2081,
+   "vb": 2416,
+   "vw": 1746,
+   "rookie_rank": 66,
+   "ovr": 220
+  },
+  {
+   "name": "Isaiah Sategna",
+   "pos": "WR",
+   "pick": 228,
+   "v": 1982,
+   "vb": 2071,
+   "vw": 1847,
+   "rookie_rank": 67,
+   "ovr": 225
+  },
+  {
+   "name": "C.J. Baxter",
+   "pos": "RB",
+   "pick": 236,
+   "v": 1946,
+   "vb": 2545,
+   "vw": 1746,
+   "rookie_rank": 68,
+   "ovr": 228
+  },
+  {
+   "name": "Yannick Smith",
+   "pos": "WR",
+   "pick": 214,
+   "v": 1945,
+   "vb": 3531,
+   "vw": 1414,
+   "rookie_rank": 69,
+   "ovr": 228
+  },
+  {
+   "name": "Kamari Moulton",
+   "pos": "RB",
+   "pick": 234,
+   "v": 1934,
+   "vb": 2501,
+   "vw": 1746,
+   "rookie_rank": 70,
+   "ovr": 229
+  },
+  {
+   "name": "Lawson Luckie",
+   "pos": "TE",
+   "pick": 102,
+   "v": 1840,
+   "vb": 2114,
+   "vw": 1113,
+   "rookie_rank": 71,
+   "ovr": 232
+  },
+  {
+   "name": "Carlos Hernandez",
+   "pos": "WR",
+   "pick": 235,
+   "v": 1735,
+   "vb": 2429,
+   "vw": 1173,
+   "rookie_rank": 72,
+   "ovr": 239
+  },
+  {
+   "name": "Makhi Hughes",
+   "pos": "RB",
+   "pick": 245,
+   "v": 1724,
+   "vb": 2747,
+   "vw": 1310,
+   "rookie_rank": 73,
+   "ovr": 239
+  },
+  {
+   "name": "Terrance Carter",
+   "pos": "TE",
+   "pick": 111,
+   "v": 1615,
+   "vb": 2117,
+   "vw": 1483,
+   "rookie_rank": 74,
+   "ovr": 241
+  },
+  {
+   "name": "Gunner Stockton",
+   "pos": "QB",
+   "pick": 214,
+   "v": 1495,
+   "vb": 2623,
+   "vw": 627,
+   "rookie_rank": 75,
+   "ovr": 247
+  },
+  {
+   "name": "Peter Clarke",
+   "pos": "TE",
+   "pick": 118,
+   "v": 1447,
+   "vb": 1526,
+   "vw": 879,
+   "rookie_rank": 76,
+   "ovr": 249
+  },
+  {
+   "name": "Anthony Evans III",
+   "pos": "WR",
+   "pick": 248,
+   "v": 1437,
+   "vb": 2227,
+   "vw": 1173,
+   "rookie_rank": 77,
+   "ovr": 249
+  },
+  {
+   "name": "Patrick Overmyer",
+   "pos": "TE",
+   "pick": 216,
+   "v": 1307,
+   "vb": 1782,
+   "vw": 1044,
+   "rookie_rank": 78,
+   "ovr": 252
+  },
+  {
+   "name": "Kenny Johnson",
+   "pos": "WR",
+   "pick": 203,
+   "v": 1297,
+   "vb": 2250,
+   "vw": 980,
+   "rookie_rank": 79,
+   "ovr": 253
+  },
+  {
+   "name": "John Mateer",
+   "pos": "QB",
+   "pick": 214,
+   "v": 1108,
+   "vb": 1852,
+   "vw": 458,
+   "rookie_rank": 80,
+   "ovr": 273
+  },
+  {
+   "name": "Eli Finley",
+   "pos": "TE",
+   "pick": 169,
+   "v": 1026,
+   "vb": 2223,
+   "vw": 74,
+   "rookie_rank": 81,
+   "ovr": 280
+  },
+  {
+   "name": "Andrew Rappleyea",
+   "pos": "TE",
+   "pick": 156,
+   "v": 929,
+   "vb": 1070,
+   "vw": 775,
+   "rookie_rank": 82,
+   "ovr": 289
+  },
+  {
+   "name": "Kevin Jennings",
+   "pos": "QB",
+   "pick": 251,
+   "v": 843,
+   "vb": 1990,
+   "vw": 458,
+   "rookie_rank": 83,
+   "ovr": 296
+  },
+  {
+   "name": "Josh Hoover",
+   "pos": "QB",
+   "pick": 218,
+   "v": 766,
+   "vb": 849,
+   "vw": 766,
+   "rookie_rank": 84,
+   "ovr": 301
+  },
+  {
+   "name": "Benjamin Brahmer",
+   "pos": "TE",
+   "pick": 208,
+   "v": 586,
+   "vb": 629,
+   "vw": 482,
+   "rookie_rank": 85,
+   "ovr": 324
+  },
+  {
+   "name": "Willie Rodriguez",
+   "pos": "TE",
+   "pick": 235,
+   "v": 479,
+   "vb": 634,
+   "vw": 425,
+   "rookie_rank": 86,
+   "ovr": 349
+  },
+  {
+   "name": "Walker Eget",
+   "pos": "QB",
+   "pick": 242,
+   "v": 443,
+   "vb": 724,
+   "vw": 351,
+   "rookie_rank": 87,
+   "ovr": 353
+  },
+  {
+   "name": "Chris Corbo",
+   "pos": "TE",
+   "pick": 217,
+   "v": 425,
+   "vb": 646,
+   "vw": 74,
+   "rookie_rank": 88,
+   "ovr": 356
+  },
+  {
+   "name": "Caleb Odom",
+   "pos": "TE",
+   "pick": 220,
+   "v": 302,
+   "vb": 686,
+   "vw": 73,
+   "rookie_rank": 89,
+   "ovr": 390
+  },
+  {
+   "name": "Michael Masunas",
+   "pos": "TE",
+   "pick": 233,
+   "v": 282,
+   "vb": 496,
+   "vw": 74,
+   "rookie_rank": 90,
+   "ovr": 400
+  },
+  {
+   "name": "Alex Honig",
+   "pos": "TE",
+   "pick": 234,
+   "v": 279,
+   "vb": 496,
+   "vw": 74,
+   "rookie_rank": 91,
+   "ovr": 401
+  },
+  {
+   "name": "Decker DeGraaf",
+   "pos": "TE",
+   "pick": 220,
+   "v": 188,
+   "vb": 531,
+   "vw": 73,
+   "rookie_rank": 92,
+   "ovr": 427
+  },
+  {
+   "name": "Rocky Beers",
+   "pos": "TE",
+   "pick": 241,
+   "v": 169,
+   "vb": 453,
+   "vw": 74,
+   "rookie_rank": 93,
+   "ovr": 431
+  }
+ ],
+ "board": [
+  {
+   "name": "Jeremiah Smith",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 56038,
+   "board_rank": 1,
+   "ovr": 14
+  },
+  {
+   "name": "Charlie Becker",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 39807,
+   "board_rank": 2,
+   "ovr": 24
+  },
+  {
+   "name": "Cam Coleman",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 35706,
+   "board_rank": 3,
+   "ovr": 35
+  },
+  {
+   "name": "Nick Marsh",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 30701,
+   "board_rank": 4,
+   "ovr": 44
+  },
+  {
+   "name": "C.J. Carr",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 26970,
+   "board_rank": 5,
+   "ovr": 49
+  },
+  {
+   "name": "Drew Mestemaker",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 26500,
+   "board_rank": 6,
+   "ovr": 49
+  },
+  {
+   "name": "Darian Mensah",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 23277,
+   "board_rank": 7,
+   "ovr": 57
+  },
+  {
+   "name": "Jadan Baugh",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 22034,
+   "board_rank": 8,
+   "ovr": 58
+  },
+  {
+   "name": "Kewan Lacy",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 21560,
+   "board_rank": 9,
+   "ovr": 61
+  },
+  {
+   "name": "KJ Duff",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 18935,
+   "board_rank": 10,
+   "ovr": 67
+  },
+  {
+   "name": "Ryan Williams",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 18345,
+   "board_rank": 11,
+   "ovr": 68
+  },
+  {
+   "name": "Wayshawn Parker",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 15655,
+   "board_rank": 12,
+   "ovr": 82
+  },
+  {
+   "name": "Dylan Riley",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 14818,
+   "board_rank": 13,
+   "ovr": 88
+  },
+  {
+   "name": "Jackson Harris",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 13470,
+   "board_rank": 14,
+   "ovr": 93
+  },
+  {
+   "name": "Reed Harris",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 11888,
+   "board_rank": 15,
+   "ovr": 102
+  },
+  {
+   "name": "Cole Tabb",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 11324,
+   "board_rank": 16,
+   "ovr": 104
+  },
+  {
+   "name": "Jamari Johnson",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 10940,
+   "board_rank": 17,
+   "ovr": 108
+  },
+  {
+   "name": "Mike Matthews",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 10191,
+   "board_rank": 18,
+   "ovr": 109
+  },
+  {
+   "name": "Luke Reynolds",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 10044,
+   "board_rank": 19,
+   "ovr": 110
+  },
+  {
+   "name": "Trey'Dez Green",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 9762,
+   "board_rank": 20,
+   "ovr": 112
+  },
+  {
+   "name": "Ryan Wingo",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 9509,
+   "board_rank": 21,
+   "ovr": 113
+  },
+  {
+   "name": "Mario Craver",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 9509,
+   "board_rank": 22,
+   "ovr": 113
+  },
+  {
+   "name": "Trinidad Chambliss",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 9486,
+   "board_rank": 23,
+   "ovr": 113
+  },
+  {
+   "name": "Deuce Alexander",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 9256,
+   "board_rank": 24,
+   "ovr": 115
+  },
+  {
+   "name": "Dante Moore",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 9160,
+   "board_rank": 25,
+   "ovr": 116
+  },
+  {
+   "name": "Ahmad Hardy",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 9155,
+   "board_rank": 26,
+   "ovr": 116
+  },
+  {
+   "name": "Isaac Brown",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 9073,
+   "board_rank": 27,
+   "ovr": 117
+  },
+  {
+   "name": "Wyatt Young",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 8528,
+   "board_rank": 28,
+   "ovr": 121
+  },
+  {
+   "name": "Bryant Wesco Jr.",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 7888,
+   "board_rank": 29,
+   "ovr": 123
+  },
+  {
+   "name": "Collin Dixon",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 7742,
+   "board_rank": 30,
+   "ovr": 126
+  },
+  {
+   "name": "Devon Dampier",
+   "pos": "QB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 7558,
+   "board_rank": 31,
+   "ovr": 128
+  },
+  {
+   "name": "Jahiem White",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 7041,
+   "board_rank": 32,
+   "ovr": 133
+  },
+  {
+   "name": "Arch Manning",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 6875,
+   "board_rank": 33,
+   "ovr": 135
+  },
+  {
+   "name": "Julian Sayin",
+   "pos": "QB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 6701,
+   "board_rank": 34,
+   "ovr": 138
+  },
+  {
+   "name": "Joseph Williams",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 6669,
+   "board_rank": 35,
+   "ovr": 139
+  },
+  {
+   "name": "Brad Jackson",
+   "pos": "QB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 6625,
+   "board_rank": 36,
+   "ovr": 139
+  },
+  {
+   "name": "Micah Ford",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 6624,
+   "board_rank": 37,
+   "ovr": 139
+  },
+  {
+   "name": "Aiden Flora",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 6567,
+   "board_rank": 38,
+   "ovr": 140
+  },
+  {
+   "name": "Jordan Shipp",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 6493,
+   "board_rank": 39,
+   "ovr": 140
+  },
+  {
+   "name": "Nate Frazier",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 6120,
+   "board_rank": 40,
+   "ovr": 144
+  },
+  {
+   "name": "J'Koby Williams",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5769,
+   "board_rank": 41,
+   "ovr": 150
+  },
+  {
+   "name": "Giovanni Lopez",
+   "pos": "QB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5701,
+   "board_rank": 42,
+   "ovr": 150
+  },
+  {
+   "name": "Junior Sherrill",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 5463,
+   "board_rank": 43,
+   "ovr": 154
+  },
+  {
+   "name": "Cayden Lee",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5451,
+   "board_rank": 44,
+   "ovr": 155
+  },
+  {
+   "name": "Caden Creel",
+   "pos": "QB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5355,
+   "board_rank": 45,
+   "ovr": 155
+  },
+  {
+   "name": "Isaiah Myers",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5317,
+   "board_rank": 46,
+   "ovr": 156
+  },
+  {
+   "name": "Anthony Colandrea",
+   "pos": "QB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5223,
+   "board_rank": 47,
+   "ovr": 156
+  },
+  {
+   "name": "LJ Martin",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 5112,
+   "board_rank": 48,
+   "ovr": 157
+  },
+  {
+   "name": "Dilin Jones",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5100,
+   "board_rank": 49,
+   "ovr": 157
+  },
+  {
+   "name": "Kwazi Gilmer",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5058,
+   "board_rank": 50,
+   "ovr": 157
+  },
+  {
+   "name": "Danny Scudero",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 5027,
+   "board_rank": 51,
+   "ovr": 157
+  },
+  {
+   "name": "Kendrick Raphael",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4684,
+   "board_rank": 52,
+   "ovr": 161
+  },
+  {
+   "name": "Lawayne McCoy",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4680,
+   "board_rank": 53,
+   "ovr": 161
+  },
+  {
+   "name": "Chris Durr Jr.",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4674,
+   "board_rank": 54,
+   "ovr": 161
+  },
+  {
+   "name": "Fame Ijeboi",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4626,
+   "board_rank": 55,
+   "ovr": 162
+  },
+  {
+   "name": "Tre Richardson",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4626,
+   "board_rank": 56,
+   "ovr": 162
+  },
+  {
+   "name": "Micah Gilbert",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4552,
+   "board_rank": 57,
+   "ovr": 164
+  },
+  {
+   "name": "Mario Sanders II",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4529,
+   "board_rank": 58,
+   "ovr": 164
+  },
+  {
+   "name": "DeSean Bishop",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 4450,
+   "board_rank": 59,
+   "ovr": 165
+  },
+  {
+   "name": "Terrell Anderson",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4395,
+   "board_rank": 60,
+   "ovr": 165
+  },
+  {
+   "name": "DeAree Rogers",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4330,
+   "board_rank": 61,
+   "ovr": 167
+  },
+  {
+   "name": "Amare Thomas",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 4280,
+   "board_rank": 62,
+   "ovr": 168
+  },
+  {
+   "name": "T.J. Moore",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 4269,
+   "board_rank": 63,
+   "ovr": 168
+  },
+  {
+   "name": "Daylan Smothers",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 4268,
+   "board_rank": 64,
+   "ovr": 168
+  },
+  {
+   "name": "Micahi Danzy",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4094,
+   "board_rank": 65,
+   "ovr": 171
+  },
+  {
+   "name": "Nitro Tuggle",
+   "pos": "WR",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 4091,
+   "board_rank": 66,
+   "ovr": 171
+  },
+  {
+   "name": "Sam Leavitt",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 4078,
+   "board_rank": 67,
+   "ovr": 171
+  },
+  {
+   "name": "Antwan Raymond",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 3806,
+   "board_rank": 68,
+   "ovr": 176
+  },
+  {
+   "name": "Chris Marshall",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 3576,
+   "board_rank": 69,
+   "ovr": 179
+  },
+  {
+   "name": "Austin Simmons",
+   "pos": "QB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 2840,
+   "board_rank": 70,
+   "ovr": 192
+  },
+  {
+   "name": "Griffin Wilde",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 2805,
+   "board_rank": 71,
+   "ovr": 196
+  },
+  {
+   "name": "Fluff Bothwell",
+   "pos": "RB",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 2799,
+   "board_rank": 72,
+   "ovr": 197
+  },
+  {
+   "name": "Turbo Richard",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 2738,
+   "board_rank": 73,
+   "ovr": 198
+  },
+  {
+   "name": "Justice Haynes",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 2737,
+   "board_rank": 74,
+   "ovr": 198
+  },
+  {
+   "name": "Bruin Fleischmann",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 2600,
+   "board_rank": 75,
+   "ovr": 202
+  },
+  {
+   "name": "Cam Cook",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 2263,
+   "board_rank": 76,
+   "ovr": 210
+  },
+  {
+   "name": "Wayne Knight",
+   "pos": "RB",
+   "source": "post-draft (mock pick)",
+   "v": 2259,
+   "board_rank": 77,
+   "ovr": 210
+  },
+  {
+   "name": "Jelani Thurman",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 2203,
+   "board_rank": 78,
+   "ovr": 213
+  },
+  {
+   "name": "Cade Keith",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 1871,
+   "board_rank": 79,
+   "ovr": 230
+  },
+  {
+   "name": "Carlos Hernandez",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 1735,
+   "board_rank": 80,
+   "ovr": 239
+  },
+  {
+   "name": "Dorian Thomas",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 1628,
+   "board_rank": 81,
+   "ovr": 241
+  },
+  {
+   "name": "Hunter Tipton",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 1564,
+   "board_rank": 82,
+   "ovr": 243
+  },
+  {
+   "name": "Gunner Stockton",
+   "pos": "QB",
+   "source": "post-draft (mock pick)",
+   "v": 1495,
+   "board_rank": 83,
+   "ovr": 247
+  },
+  {
+   "name": "Anthony Evans III",
+   "pos": "WR",
+   "source": "post-draft (mock pick)",
+   "v": 1437,
+   "board_rank": 84,
+   "ovr": 249
+  },
+  {
+   "name": "Eric Olsen",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 1384,
+   "board_rank": 85,
+   "ovr": 252
+  },
+  {
+   "name": "Walker Lyons",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 1380,
+   "board_rank": 86,
+   "ovr": 252
+  },
+  {
+   "name": "Patrick Overmyer",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 1307,
+   "board_rank": 87,
+   "ovr": 252
+  },
+  {
+   "name": "Eli Finley",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 1026,
+   "board_rank": 88,
+   "ovr": 279
+  },
+  {
+   "name": "Jeter Purdy",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 1026,
+   "board_rank": 89,
+   "ovr": 279
+  },
+  {
+   "name": "Joshua Long",
+   "pos": "TE",
+   "source": "pre-draft (drafted-recalibrated) x P(declare)",
+   "v": 975,
+   "board_rank": 90,
+   "ovr": 285
+  },
+  {
+   "name": "Willie Rodriguez",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 479,
+   "board_rank": 91,
+   "ovr": 349
+  },
+  {
+   "name": "Caleb Odom",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 302,
+   "board_rank": 92,
+   "ovr": 390
+  },
+  {
+   "name": "Rocky Beers",
+   "pos": "TE",
+   "source": "post-draft (mock pick)",
+   "v": 169,
+   "board_rank": 93,
+   "ovr": 431
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+position,outcome,ref_group,style_main_effects,style_x_age_terms,p_style_x_age
+QB,qual_next,Pocket,Mobile -0.363 (p=0.474) ; Runner -1.321 (p=0.011),Mobile_x_age +0.016 ; Runner_x_age -0.260,0.2427
+QB,dppg,Pocket,Mobile +0.502 (p=0.445) ; Runner +0.808 (p=0.292),Mobile_x_age -0.294 ; Runner_x_age -0.587,0.0305
+RB,qual_next,Balanced,Power +0.454 (p=0.067) ; Receiving -0.344 (p=0.194),Power_x_age +0.022 ; Receiving_x_age -0.122,0.3694
+RB,dppg,Balanced,Power -0.326 (p=0.474) ; Receiving -0.149 (p=0.764),Power_x_age -0.188 ; Receiving_x_age -0.524,0.0348
+WR,qual_next,Intermediate outside,Big red zone -0.597 (p=0.052) ; Deep -0.132 (p=0.620) ; Short / slot -0.423 (p=0.031) ; YAC / gadget -0.619 (p=0.081),Big red zone_x_age -0.105 ; Deep_x_age +0.030 ; Short / slot_x_age +0.132 ; YAC / gadget_x_age +0.050,0.15
+WR,dppg,Intermediate outside,Big red zone -0.176 (p=0.707) ; Deep +0.038 (p=0.925) ; Short / slot -0.442 (p=0.121) ; YAC / gadget +0.400 (p=0.443),Big red zone_x_age -0.299 ; Deep_x_age -0.016 ; Short / slot_x_age +0.065 ; YAC / gadget_x_age -0.156,0.3168
+TE,qual_next,Balanced,Blocker +0.742 (p=0.006) ; Receiver -0.453 (p=0.121),Blocker_x_age +0.043 ; Receiver_x_age +0.043,0.7877
+TE,dppg,Balanced,Blocker +0.062 (p=0.843) ; Receiver -0.003 (p=0.992),Blocker_x_age -0.013 ; Receiver_x_age -0.123,0.2925
