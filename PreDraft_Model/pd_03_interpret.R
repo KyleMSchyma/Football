@@ -6,7 +6,7 @@
 #   3. SHAP values: exact TreeSHAP from the xgboost component (log-odds scale), or
 #      exact linear contributions when the chosen model is the elastic net. These
 #      drive the per-player deep dives.
-# Outputs per position: pd_<pos>_importance.csv, pd_<pos>_shap_prospects.csv,
+# Outputs per position: pd_<pos>_importance.csv, pd_<pos>_shap_prospects.csv (every pool prospect, all classes),
 #   plots plot_<pos>_importance.png, plot_<pos>_pdp_ice.png, plot_<pos>_shap.png
 # =============================================================================
 source("pd_common.R"); source("pd_model_fns.R")
@@ -17,7 +17,7 @@ for (POS in POSITIONS) {
   S <- readRDS(sprintf("pd_%s_models.rds", POS))
   pool  <- readRDS("pd_pool.rds") %>% filter(position == POS)
   train <- pool %>% filter(outcome_known, class %in% TRAIN_CLASSES) %>% mutate(y3 = as.integer(tier <= 3))
-  score <- pool %>% filter(class >= 2024)
+  score <- pool   # every class 2010-2027 (Kyle 2026-11-29: master file for all prospects); was class >= 2024
   cat("\n=====", POS, ": chosen model", S$chosen, "=====\n")
 
   # --- 1. permutation importance ------------------------------------------------------
@@ -74,8 +74,11 @@ for (POS in POSITIONS) {
     theme_minimal() + labs(x = "SHAP value (log-odds of any-tier season)", y = NULL,
                            title = sprintf("%s: SHAP summary (%s)", POS, method))
   ggsave(sprintf("plot_%s_shap.png", POS), g, width = 8, height = 5, dpi = 120)
-  out <- as.data.frame(sh_sc) %>% mutate(athlete_id = score$athlete_id, class = score$class) %>%
-    pivot_longer(-c(athlete_id, class), names_to = "variable", values_to = "shap") %>%
-    mutate(value = mapply(function(a, v) score[[v]][match(a, score$athlete_id)], athlete_id, variable), method = method)
+  # value lookup by row (vectorised per variable): matching on athlete_id was O(n^2) once all classes are scored
+  out <- as.data.frame(sh_sc) %>% mutate(.row = row_number(), athlete_id = score$athlete_id, class = score$class) %>%
+    pivot_longer(-c(.row, athlete_id, class), names_to = "variable", values_to = "shap")
+  out$value <- NA_real_
+  for (v in unique(out$variable)) { k <- out$variable == v; out$value[k] <- as.numeric(score[[v]])[out$.row[k]] }
+  out <- out %>% select(-.row) %>% mutate(method = method)
   write.csv(out, sprintf("pd_%s_shap_prospects.csv", POS), row.names = FALSE)
 }

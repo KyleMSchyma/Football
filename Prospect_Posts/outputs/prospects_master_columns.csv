@@ -4,19 +4,17 @@ id_position,identity
 id_school,identity
 id_class,identity
 id_athlete_id,identity
+id_status,identity
 id_on_predraft_board,identity
 id_in_mock,identity
 val_league,site default league value (site engine)
 val_asof,site default league value (site engine)
-val_mixed_value,site default league value (site engine)
-val_mixed_value_best_pick,site default league value (site engine)
-val_mixed_value_worst_pick,site default league value (site engine)
-val_rookie_rank,site default league value (site engine)
-val_overall_dynasty_rank,site default league value (site engine)
-val_board_value,site default league value (site engine)
-val_board_value_source,site default league value (site engine)
-val_board_value_rank,site default league value (site engine)
-val_board_overall_dynasty_rank,site default league value (site engine)
+val_dynasty_value,site default league value (site engine)
+val_dynasty_rank,site default league value (site engine)
+val_redraft_value,site default league value (site engine)
+val_nfl_team,site default league value (site engine)
+val_age,site default league value (site engine)
+val_credible_ppg,site default league value (site engine)
 pre_position,pre-draft board / college-only model
 pre_pos_rank_all,pre-draft board / college-only model
 pre_class,pre-draft board / college-only model
@@ -49,8 +47,239 @@ pre_community_list,pre-draft board / college-only model
 pre_p_top_drafted,pre-draft board / college-only model
 pre_p_top2_drafted,pre-draft board / college-only model
 pre_p_any_drafted,pre-draft board / college-only model
-pre_p_declare_refit,pre-draft board / college-only model
 pre_proj_ppg3,pre-draft board / college-only model
+pre_actual_ppg3,pre-draft board / college-only model
+pre_games_3yr,pre-draft board / college-only model
+post_position,post-draft grade (drafted classes)
+post_post_rank_all,post-draft grade (drafted classes)
+post_class,post-draft grade (drafted classes)
+post_post_rank_class,post-draft grade (drafted classes)
+post_pre_rank_class,post-draft grade (drafted classes)
+post_name,post-draft grade (drafted classes)
+post_college,post-draft grade (drafted classes)
+post_round,post-draft grade (drafted classes)
+post_pick,post-draft grade (drafted classes)
+post_post_grade,post-draft grade (drafted classes)
+post_post_score,post-draft grade (drafted classes)
+post_post_pctile,post-draft grade (drafted classes)
+post_pre_grade,post-draft grade (drafted classes)
+post_pre_score,post-draft grade (drafted classes)
+post_pre_pctile,post-draft grade (drafted classes)
+post_grade_move,post-draft grade (drafted classes)
+post_p_top,post-draft grade (drafted classes)
+post_p_top2,post-draft grade (drafted classes)
+post_p_any,post-draft grade (drafted classes)
+post_nfl_outcome,post-draft grade (drafted classes)
+post_nfl_best_finish,post-draft grade (drafted classes)
+post_nfl_tier,post-draft grade (drafted classes)
+post_nfl_ppr_pts,post-draft grade (drafted classes)
+post_outcome_complete,post-draft grade (drafted classes)
+post_score_source,post-draft grade (drafted classes)
+post_data_flag,post-draft grade (drafted classes)
+post_p_top_draft,post-draft grade (drafted classes)
+post_p_top2_draft,post-draft grade (drafted classes)
+post_p_any_draft,post-draft grade (drafted classes)
+post_post_score_draft,post-draft grade (drafted classes)
+post_post_pctile_draft,post-draft grade (drafted classes)
+post_post_grade_draft,post-draft grade (drafted classes)
+post_grade_move_draft,post-draft grade (drafted classes)
+post_mixed_faller,post-draft grade (drafted classes)
+post_proj_ppg3_post,post-draft grade (drafted classes)
+post_proj_ppg3_mixed,post-draft grade (drafted classes)
+col_first_season,college pool field (2026 season pro-rated to 12 games)
+col_last_season,college pool field (2026 season pro-rated to 12 games)
+col_final_cfb_pos,college pool field (2026 season pro-rated to 12 games)
+col_hs_year,college pool field (2026 season pro-rated to 12 games)
+col_recruit_rating,college pool field (2026 season pro-rated to 12 games)
+col_recruit_stars,college pool field (2026 season pro-rated to 12 games)
+col_recruit_pos,college pool field (2026 season pro-rated to 12 games)
+col_best_finish_3yr,college pool field (2026 season pro-rated to 12 games)
+col_total_pts_3yr,college pool field (2026 season pro-rated to 12 games)
+col_drafted,college pool field (2026 season pro-rated to 12 games)
+col_recruit_missing,college pool field (2026 season pro-rated to 12 games)
+col_hs_est,college pool field (2026 season pro-rated to 12 games)
+col_p_year,college pool field (2026 season pro-rated to 12 games)
+col_p_team,college pool field (2026 season pro-rated to 12 games)
+col_power5,college pool field (2026 season pro-rated to 12 games)
+col_fbs,college pool field (2026 season pro-rated to 12 games)
+col_level,college pool field (2026 season pro-rated to 12 games)
+col_conf,college pool field (2026 season pro-rated to 12 games)
+col_max_vol,college pool field (2026 season pro-rated to 12 games)
+col_final_short,college pool field (2026 season pro-rated to 12 games)
+col_college_seasons,college pool field (2026 season pro-rated to 12 games)
+col_transferred,college pool field (2026 season pro-rated to 12 games)
+col_p_att,college pool field (2026 season pro-rated to 12 games)
+col_p_comp_pct,college pool field (2026 season pro-rated to 12 games)
+col_p_ypa,college pool field (2026 season pro-rated to 12 games)
+col_p_aya,college pool field (2026 season pro-rated to 12 games)
+col_p_td_rate,college pool field (2026 season pro-rated to 12 games)
+col_p_int_rate,college pool field (2026 season pro-rated to 12 games)
+col_p_pass_share,college pool field (2026 season pro-rated to 12 games)
+col_best_aya,college pool field (2026 season pro-rated to 12 games)
+col_career_att,college pool field (2026 season pro-rated to 12 games)
+col_starter_seasons,college pool field (2026 season pro-rated to 12 games)
+col_p_car,college pool field (2026 season pro-rated to 12 games)
+col_p_rush_yds,college pool field (2026 season pro-rated to 12 games)
+col_p_rush_td,college pool field (2026 season pro-rated to 12 games)
+col_p_ypc,college pool field (2026 season pro-rated to 12 games)
+col_p_car_share,college pool field (2026 season pro-rated to 12 games)
+col_p_scrim_share,college pool field (2026 season pro-rated to 12 games)
+col_p_td_share,college pool field (2026 season pro-rated to 12 games)
+col_best_scrim_share,college pool field (2026 season pro-rated to 12 games)
+col_career_rush_yds,college pool field (2026 season pro-rated to 12 games)
+col_featured_seasons,college pool field (2026 season pro-rated to 12 games)
+col_p_rec,college pool field (2026 season pro-rated to 12 games)
+col_p_rec_yds,college pool field (2026 season pro-rated to 12 games)
+col_p_rec_td,college pool field (2026 season pro-rated to 12 games)
+col_p_ypr,college pool field (2026 season pro-rated to 12 games)
+col_p_rec_share,college pool field (2026 season pro-rated to 12 games)
+col_p_dominator,college pool field (2026 season pro-rated to 12 games)
+col_p_ypta,college pool field (2026 season pro-rated to 12 games)
+col_best_dominator,college pool field (2026 season pro-rated to 12 games)
+col_career_rec,college pool field (2026 season pro-rated to 12 games)
+col_career_rec_yds,college pool field (2026 season pro-rated to 12 games)
+col_breakout_no,college pool field (2026 season pro-rated to 12 games)
+col_last_no,college pool field (2026 season pro-rated to 12 games)
+col_ever_breakout,college pool field (2026 season pro-rated to 12 games)
+col_breakout_yrs,college pool field (2026 season pro-rated to 12 games)
+col_yrs_since_hs,college pool field (2026 season pro-rated to 12 games)
+col_early,college pool field (2026 season pro-rated to 12 games)
+col_nfl_linked,college pool field (2026 season pro-rated to 12 games)
+col_eligible,college pool field (2026 season pro-rated to 12 games)
+col_productive,college pool field (2026 season pro-rated to 12 games)
+col_outcome_known,college pool field (2026 season pro-rated to 12 games)
+col_best,college pool field (2026 season pro-rated to 12 games)
+col_tier,college pool field (2026 season pro-rated to 12 games)
+col_p_scrim_yds,college pool field (2026 season pro-rated to 12 games)
+col_p_pass_yds,college pool field (2026 season pro-rated to 12 games)
+in_yrs_since_hs_value,model input raw value: Years out of high school
+in_yrs_since_hs_pct,percentile vs past prospects at the position: Years out of high school
+in_yrs_since_hs_better,percentile oriented 100 = best for the grade: Years out of high school
+in_yrs_since_hs_shap,"SHAP, log-odds of any-tier season: Years out of high school"
+in_recruit_rating_value,model input raw value: Recruiting rating
+in_recruit_rating_pct,percentile vs past prospects at the position: Recruiting rating
+in_recruit_rating_better,percentile oriented 100 = best for the grade: Recruiting rating
+in_recruit_rating_shap,"SHAP, log-odds of any-tier season: Recruiting rating"
+in_college_seasons_value,model input raw value: College seasons
+in_college_seasons_pct,percentile vs past prospects at the position: College seasons
+in_college_seasons_better,percentile oriented 100 = best for the grade: College seasons
+in_college_seasons_shap,"SHAP, log-odds of any-tier season: College seasons"
+in_power5_value,model input raw value: Power 5 school
+in_power5_pct,percentile vs past prospects at the position: Power 5 school
+in_power5_better,percentile oriented 100 = best for the grade: Power 5 school
+in_power5_shap,"SHAP, log-odds of any-tier season: Power 5 school"
+in_transferred_value,model input raw value: Transferred
+in_transferred_pct,percentile vs past prospects at the position: Transferred
+in_transferred_better,percentile oriented 100 = best for the grade: Transferred
+in_transferred_shap,"SHAP, log-odds of any-tier season: Transferred"
+in_early_value,model input raw value: Early declare
+in_early_pct,percentile vs past prospects at the position: Early declare
+in_early_better,percentile oriented 100 = best for the grade: Early declare
+in_early_shap,"SHAP, log-odds of any-tier season: Early declare"
+in_final_short_value,model input raw value: Short final season
+in_final_short_pct,percentile vs past prospects at the position: Short final season
+in_final_short_better,percentile oriented 100 = best for the grade: Short final season
+in_final_short_shap,"SHAP, log-odds of any-tier season: Short final season"
+in_recruit_missing_value,model input raw value: No recruiting rating
+in_recruit_missing_pct,percentile vs past prospects at the position: No recruiting rating
+in_recruit_missing_better,percentile oriented 100 = best for the grade: No recruiting rating
+in_recruit_missing_shap,"SHAP, log-odds of any-tier season: No recruiting rating"
+in_ever_breakout_value,model input raw value: Broke out
+in_ever_breakout_pct,percentile vs past prospects at the position: Broke out
+in_ever_breakout_better,percentile oriented 100 = best for the grade: Broke out
+in_ever_breakout_shap,"SHAP, log-odds of any-tier season: Broke out"
+in_p_att_value,model input raw value: Pass attempts
+in_p_att_pct,percentile vs past prospects at the position: Pass attempts
+in_p_att_better,percentile oriented 100 = best for the grade: Pass attempts
+in_p_att_shap,"SHAP, log-odds of any-tier season: Pass attempts"
+in_p_comp_pct_value,model input raw value: Completion %
+in_p_comp_pct_pct,percentile vs past prospects at the position: Completion %
+in_p_comp_pct_better,percentile oriented 100 = best for the grade: Completion %
+in_p_comp_pct_shap,"SHAP, log-odds of any-tier season: Completion %"
+in_p_ypa_value,model input raw value: Yards per attempt
+in_p_ypa_pct,percentile vs past prospects at the position: Yards per attempt
+in_p_ypa_better,percentile oriented 100 = best for the grade: Yards per attempt
+in_p_ypa_shap,"SHAP, log-odds of any-tier season: Yards per attempt"
+in_p_aya_value,model input raw value: Adj. yards/attempt
+in_p_aya_pct,percentile vs past prospects at the position: Adj. yards/attempt
+in_p_aya_better,percentile oriented 100 = best for the grade: Adj. yards/attempt
+in_p_aya_shap,"SHAP, log-odds of any-tier season: Adj. yards/attempt"
+in_p_td_rate_value,model input raw value: TD rate
+in_p_td_rate_pct,percentile vs past prospects at the position: TD rate
+in_p_td_rate_better,percentile oriented 100 = best for the grade: TD rate
+in_p_td_rate_shap,"SHAP, log-odds of any-tier season: TD rate"
+in_p_int_rate_value,model input raw value: INT rate
+in_p_int_rate_pct,percentile vs past prospects at the position: INT rate
+in_p_int_rate_better,percentile oriented 100 = best for the grade: INT rate
+in_p_int_rate_shap,"SHAP, log-odds of any-tier season: INT rate"
+in_p_pass_share_value,model input raw value: Share of team passes
+in_p_pass_share_pct,percentile vs past prospects at the position: Share of team passes
+in_p_pass_share_better,percentile oriented 100 = best for the grade: Share of team passes
+in_p_pass_share_shap,"SHAP, log-odds of any-tier season: Share of team passes"
+in_p_rush_yds_value,model input raw value: Rushing yards
+in_p_rush_yds_pct,percentile vs past prospects at the position: Rushing yards
+in_p_rush_yds_better,percentile oriented 100 = best for the grade: Rushing yards
+in_p_rush_yds_shap,"SHAP, log-odds of any-tier season: Rushing yards"
+in_p_rush_td_value,model input raw value: Rushing TDs
+in_p_rush_td_pct,percentile vs past prospects at the position: Rushing TDs
+in_p_rush_td_better,percentile oriented 100 = best for the grade: Rushing TDs
+in_p_rush_td_shap,"SHAP, log-odds of any-tier season: Rushing TDs"
+in_best_aya_value,model input raw value: Best-season adj. yards/att
+in_best_aya_pct,percentile vs past prospects at the position: Best-season adj. yards/att
+in_best_aya_better,percentile oriented 100 = best for the grade: Best-season adj. yards/att
+in_best_aya_shap,"SHAP, log-odds of any-tier season: Best-season adj. yards/att"
+in_career_att_value,model input raw value: Career pass attempts
+in_career_att_pct,percentile vs past prospects at the position: Career pass attempts
+in_career_att_better,percentile oriented 100 = best for the grade: Career pass attempts
+in_career_att_shap,"SHAP, log-odds of any-tier season: Career pass attempts"
+in_career_rush_yds_value,model input raw value: Career rushing yards
+in_career_rush_yds_pct,percentile vs past prospects at the position: Career rushing yards
+in_career_rush_yds_better,percentile oriented 100 = best for the grade: Career rushing yards
+in_career_rush_yds_shap,"SHAP, log-odds of any-tier season: Career rushing yards"
+in_starter_seasons_value,model input raw value: Starting seasons
+in_starter_seasons_pct,percentile vs past prospects at the position: Starting seasons
+in_starter_seasons_better,percentile oriented 100 = best for the grade: Starting seasons
+in_starter_seasons_shap,"SHAP, log-odds of any-tier season: Starting seasons"
+in_breakout_yrs_value,model input raw value: Breakout seasons
+in_breakout_yrs_pct,percentile vs past prospects at the position: Breakout seasons
+in_breakout_yrs_better,percentile oriented 100 = best for the grade: Breakout seasons
+in_breakout_yrs_shap,"SHAP, log-odds of any-tier season: Breakout seasons"
+shap_source,summary
+shap_total,summary
+hm_production,heatmap percentile (100 = best)
+hm_share_of_offense,heatmap percentile (100 = best)
+hm_efficiency,heatmap percentile (100 = best)
+hm_youth,heatmap percentile (100 = best)
+hm_recruiting,heatmap percentile (100 = best)
+hm_draft_slot,heatmap percentile (100 = best)
+why_top_up,top drivers (SHAP)
+why_top_down,top drivers (SHAP)
+comp1_name,closest past prospect (A100)
+comp1_class,closest past prospect (A100)
+comp1_pick,closest past prospect (A100)
+comp1_match_pct,closest past prospect (A100)
+comp1_result,closest past prospect (A100)
+comp2_name,closest past prospect (A100)
+comp2_class,closest past prospect (A100)
+comp2_pick,closest past prospect (A100)
+comp2_match_pct,closest past prospect (A100)
+comp2_result,closest past prospect (A100)
+comp3_name,closest past prospect (A100)
+comp3_class,closest past prospect (A100)
+comp3_pick,closest past prospect (A100)
+comp3_match_pct,closest past prospect (A100)
+comp3_result,closest past prospect (A100)
+comp_basis,closest past prospect (A100)
+val_mixed_value,site default league value (site engine)
+val_mixed_value_best_pick,site default league value (site engine)
+val_mixed_value_worst_pick,site default league value (site engine)
+val_rookie_rank,site default league value (site engine)
+val_overall_dynasty_rank,site default league value (site engine)
+val_board_value,site default league value (site engine)
+val_board_value_source,site default league value (site engine)
+val_board_value_rank,site default league value (site engine)
+val_board_overall_dynasty_rank,site default league value (site engine)
+pre_p_declare_refit,pre-draft board / college-only model
 mock_position,"mock grading: post-draft, mixed, best/worst mock pick"
 mock_post_rank_class,"mock grading: post-draft, mixed, best/worst mock pick"
 mock_pre_rank_class,"mock grading: post-draft, mixed, best/worst mock pick"
@@ -170,182 +399,6 @@ postin_combine_invited,post-draft model input at his mock pick
 postin_miss_forty,post-draft model input at his mock pick
 postin_final_short,post-draft model input at his mock pick
 postin_recruit_dual,post-draft model input at his mock pick
-col_first_season,college pool field (2026 season pro-rated to 12 games)
-col_last_season,college pool field (2026 season pro-rated to 12 games)
-col_final_cfb_pos,college pool field (2026 season pro-rated to 12 games)
-col_hs_year,college pool field (2026 season pro-rated to 12 games)
-col_recruit_rating,college pool field (2026 season pro-rated to 12 games)
-col_recruit_stars,college pool field (2026 season pro-rated to 12 games)
-col_recruit_pos,college pool field (2026 season pro-rated to 12 games)
-col_recruit_missing,college pool field (2026 season pro-rated to 12 games)
-col_hs_est,college pool field (2026 season pro-rated to 12 games)
-col_p_year,college pool field (2026 season pro-rated to 12 games)
-col_p_team,college pool field (2026 season pro-rated to 12 games)
-col_power5,college pool field (2026 season pro-rated to 12 games)
-col_fbs,college pool field (2026 season pro-rated to 12 games)
-col_level,college pool field (2026 season pro-rated to 12 games)
-col_conf,college pool field (2026 season pro-rated to 12 games)
-col_max_vol,college pool field (2026 season pro-rated to 12 games)
-col_final_short,college pool field (2026 season pro-rated to 12 games)
-col_college_seasons,college pool field (2026 season pro-rated to 12 games)
-col_transferred,college pool field (2026 season pro-rated to 12 games)
-col_p_att,college pool field (2026 season pro-rated to 12 games)
-col_p_comp_pct,college pool field (2026 season pro-rated to 12 games)
-col_p_ypa,college pool field (2026 season pro-rated to 12 games)
-col_p_aya,college pool field (2026 season pro-rated to 12 games)
-col_p_td_rate,college pool field (2026 season pro-rated to 12 games)
-col_p_int_rate,college pool field (2026 season pro-rated to 12 games)
-col_p_pass_share,college pool field (2026 season pro-rated to 12 games)
-col_best_aya,college pool field (2026 season pro-rated to 12 games)
-col_career_att,college pool field (2026 season pro-rated to 12 games)
-col_starter_seasons,college pool field (2026 season pro-rated to 12 games)
-col_p_car,college pool field (2026 season pro-rated to 12 games)
-col_p_rush_yds,college pool field (2026 season pro-rated to 12 games)
-col_p_rush_td,college pool field (2026 season pro-rated to 12 games)
-col_p_ypc,college pool field (2026 season pro-rated to 12 games)
-col_p_car_share,college pool field (2026 season pro-rated to 12 games)
-col_p_scrim_share,college pool field (2026 season pro-rated to 12 games)
-col_p_td_share,college pool field (2026 season pro-rated to 12 games)
-col_best_scrim_share,college pool field (2026 season pro-rated to 12 games)
-col_career_rush_yds,college pool field (2026 season pro-rated to 12 games)
-col_featured_seasons,college pool field (2026 season pro-rated to 12 games)
-col_p_rec,college pool field (2026 season pro-rated to 12 games)
-col_p_rec_yds,college pool field (2026 season pro-rated to 12 games)
-col_p_rec_td,college pool field (2026 season pro-rated to 12 games)
-col_p_ypr,college pool field (2026 season pro-rated to 12 games)
-col_p_rec_share,college pool field (2026 season pro-rated to 12 games)
-col_p_dominator,college pool field (2026 season pro-rated to 12 games)
-col_p_ypta,college pool field (2026 season pro-rated to 12 games)
-col_best_dominator,college pool field (2026 season pro-rated to 12 games)
-col_career_rec,college pool field (2026 season pro-rated to 12 games)
-col_career_rec_yds,college pool field (2026 season pro-rated to 12 games)
-col_breakout_no,college pool field (2026 season pro-rated to 12 games)
-col_last_no,college pool field (2026 season pro-rated to 12 games)
-col_ever_breakout,college pool field (2026 season pro-rated to 12 games)
-col_breakout_yrs,college pool field (2026 season pro-rated to 12 games)
-col_yrs_since_hs,college pool field (2026 season pro-rated to 12 games)
-col_early,college pool field (2026 season pro-rated to 12 games)
-col_eligible,college pool field (2026 season pro-rated to 12 games)
-col_productive,college pool field (2026 season pro-rated to 12 games)
-col_p_scrim_yds,college pool field (2026 season pro-rated to 12 games)
-col_p_pass_yds,college pool field (2026 season pro-rated to 12 games)
-in_yrs_since_hs_value,model input raw value: Years out of high school
-in_yrs_since_hs_pct,percentile vs past prospects at the position: Years out of high school
-in_yrs_since_hs_better,percentile oriented 100 = best for the grade: Years out of high school
-in_yrs_since_hs_shap,"SHAP, log-odds of any-tier season: Years out of high school"
-in_recruit_rating_value,model input raw value: Recruiting rating
-in_recruit_rating_pct,percentile vs past prospects at the position: Recruiting rating
-in_recruit_rating_better,percentile oriented 100 = best for the grade: Recruiting rating
-in_recruit_rating_shap,"SHAP, log-odds of any-tier season: Recruiting rating"
-in_college_seasons_value,model input raw value: College seasons
-in_college_seasons_pct,percentile vs past prospects at the position: College seasons
-in_college_seasons_better,percentile oriented 100 = best for the grade: College seasons
-in_college_seasons_shap,"SHAP, log-odds of any-tier season: College seasons"
-in_power5_value,model input raw value: Power 5 school
-in_power5_pct,percentile vs past prospects at the position: Power 5 school
-in_power5_better,percentile oriented 100 = best for the grade: Power 5 school
-in_power5_shap,"SHAP, log-odds of any-tier season: Power 5 school"
-in_transferred_value,model input raw value: Transferred
-in_transferred_pct,percentile vs past prospects at the position: Transferred
-in_transferred_better,percentile oriented 100 = best for the grade: Transferred
-in_transferred_shap,"SHAP, log-odds of any-tier season: Transferred"
-in_early_value,model input raw value: Early declare
-in_early_pct,percentile vs past prospects at the position: Early declare
-in_early_better,percentile oriented 100 = best for the grade: Early declare
-in_early_shap,"SHAP, log-odds of any-tier season: Early declare"
-in_final_short_value,model input raw value: Short final season
-in_final_short_pct,percentile vs past prospects at the position: Short final season
-in_final_short_better,percentile oriented 100 = best for the grade: Short final season
-in_final_short_shap,"SHAP, log-odds of any-tier season: Short final season"
-in_recruit_missing_value,model input raw value: No recruiting rating
-in_recruit_missing_pct,percentile vs past prospects at the position: No recruiting rating
-in_recruit_missing_better,percentile oriented 100 = best for the grade: No recruiting rating
-in_recruit_missing_shap,"SHAP, log-odds of any-tier season: No recruiting rating"
-in_ever_breakout_value,model input raw value: Broke out
-in_ever_breakout_pct,percentile vs past prospects at the position: Broke out
-in_ever_breakout_better,percentile oriented 100 = best for the grade: Broke out
-in_ever_breakout_shap,"SHAP, log-odds of any-tier season: Broke out"
-in_p_att_value,model input raw value: Pass attempts
-in_p_att_pct,percentile vs past prospects at the position: Pass attempts
-in_p_att_better,percentile oriented 100 = best for the grade: Pass attempts
-in_p_att_shap,"SHAP, log-odds of any-tier season: Pass attempts"
-in_p_comp_pct_value,model input raw value: Completion %
-in_p_comp_pct_pct,percentile vs past prospects at the position: Completion %
-in_p_comp_pct_better,percentile oriented 100 = best for the grade: Completion %
-in_p_comp_pct_shap,"SHAP, log-odds of any-tier season: Completion %"
-in_p_ypa_value,model input raw value: Yards per attempt
-in_p_ypa_pct,percentile vs past prospects at the position: Yards per attempt
-in_p_ypa_better,percentile oriented 100 = best for the grade: Yards per attempt
-in_p_ypa_shap,"SHAP, log-odds of any-tier season: Yards per attempt"
-in_p_aya_value,model input raw value: Adj. yards/attempt
-in_p_aya_pct,percentile vs past prospects at the position: Adj. yards/attempt
-in_p_aya_better,percentile oriented 100 = best for the grade: Adj. yards/attempt
-in_p_aya_shap,"SHAP, log-odds of any-tier season: Adj. yards/attempt"
-in_p_td_rate_value,model input raw value: TD rate
-in_p_td_rate_pct,percentile vs past prospects at the position: TD rate
-in_p_td_rate_better,percentile oriented 100 = best for the grade: TD rate
-in_p_td_rate_shap,"SHAP, log-odds of any-tier season: TD rate"
-in_p_int_rate_value,model input raw value: INT rate
-in_p_int_rate_pct,percentile vs past prospects at the position: INT rate
-in_p_int_rate_better,percentile oriented 100 = best for the grade: INT rate
-in_p_int_rate_shap,"SHAP, log-odds of any-tier season: INT rate"
-in_p_pass_share_value,model input raw value: Share of team passes
-in_p_pass_share_pct,percentile vs past prospects at the position: Share of team passes
-in_p_pass_share_better,percentile oriented 100 = best for the grade: Share of team passes
-in_p_pass_share_shap,"SHAP, log-odds of any-tier season: Share of team passes"
-in_p_rush_yds_value,model input raw value: Rushing yards
-in_p_rush_yds_pct,percentile vs past prospects at the position: Rushing yards
-in_p_rush_yds_better,percentile oriented 100 = best for the grade: Rushing yards
-in_p_rush_yds_shap,"SHAP, log-odds of any-tier season: Rushing yards"
-in_p_rush_td_value,model input raw value: Rushing TDs
-in_p_rush_td_pct,percentile vs past prospects at the position: Rushing TDs
-in_p_rush_td_better,percentile oriented 100 = best for the grade: Rushing TDs
-in_p_rush_td_shap,"SHAP, log-odds of any-tier season: Rushing TDs"
-in_best_aya_value,model input raw value: Best-season adj. yards/att
-in_best_aya_pct,percentile vs past prospects at the position: Best-season adj. yards/att
-in_best_aya_better,percentile oriented 100 = best for the grade: Best-season adj. yards/att
-in_best_aya_shap,"SHAP, log-odds of any-tier season: Best-season adj. yards/att"
-in_career_att_value,model input raw value: Career pass attempts
-in_career_att_pct,percentile vs past prospects at the position: Career pass attempts
-in_career_att_better,percentile oriented 100 = best for the grade: Career pass attempts
-in_career_att_shap,"SHAP, log-odds of any-tier season: Career pass attempts"
-in_career_rush_yds_value,model input raw value: Career rushing yards
-in_career_rush_yds_pct,percentile vs past prospects at the position: Career rushing yards
-in_career_rush_yds_better,percentile oriented 100 = best for the grade: Career rushing yards
-in_career_rush_yds_shap,"SHAP, log-odds of any-tier season: Career rushing yards"
-in_starter_seasons_value,model input raw value: Starting seasons
-in_starter_seasons_pct,percentile vs past prospects at the position: Starting seasons
-in_starter_seasons_better,percentile oriented 100 = best for the grade: Starting seasons
-in_starter_seasons_shap,"SHAP, log-odds of any-tier season: Starting seasons"
-in_breakout_yrs_value,model input raw value: Breakout seasons
-in_breakout_yrs_pct,percentile vs past prospects at the position: Breakout seasons
-in_breakout_yrs_better,percentile oriented 100 = best for the grade: Breakout seasons
-in_breakout_yrs_shap,"SHAP, log-odds of any-tier season: Breakout seasons"
-shap_total,summary
-hm_production,heatmap percentile (100 = best)
-hm_share_of_offense,heatmap percentile (100 = best)
-hm_efficiency,heatmap percentile (100 = best)
-hm_youth,heatmap percentile (100 = best)
-hm_recruiting,heatmap percentile (100 = best)
-hm_draft_slot,heatmap percentile (100 = best)
-why_top_up,top drivers (SHAP)
-why_top_down,top drivers (SHAP)
-comp1_name,closest past prospect (A100)
-comp1_class,closest past prospect (A100)
-comp1_pick,closest past prospect (A100)
-comp1_match_pct,closest past prospect (A100)
-comp1_result,closest past prospect (A100)
-comp2_name,closest past prospect (A100)
-comp2_class,closest past prospect (A100)
-comp2_pick,closest past prospect (A100)
-comp2_match_pct,closest past prospect (A100)
-comp2_result,closest past prospect (A100)
-comp3_name,closest past prospect (A100)
-comp3_class,closest past prospect (A100)
-comp3_pick,closest past prospect (A100)
-comp3_match_pct,closest past prospect (A100)
-comp3_result,closest past prospect (A100)
-comp_basis,closest past prospect (A100)
 in_p_car_value,model input raw value: Carries
 in_p_car_pct,percentile vs past prospects at the position: Carries
 in_p_car_better,percentile oriented 100 = best for the grade: Carries
@@ -420,23 +473,6 @@ postin_na_vertical,post-draft model input at his mock pick
 postin_vertical,post-draft model input at his mock pick
 postin_vacated_touch_share,post-draft model input at his mock pick
 postin_ever_breakout,post-draft model input at his mock pick
-postin_na_p_rec_yds,post-draft model input at his mock pick
-postin_p_rec_yds,post-draft model input at his mock pick
-postin_na_p_rec_td,post-draft model input at his mock pick
-postin_p_rec_td,post-draft model input at his mock pick
-postin_na_p_ypr,post-draft model input at his mock pick
-postin_p_ypr,post-draft model input at his mock pick
-postin_na_p_dominator,post-draft model input at his mock pick
-postin_p_dominator,post-draft model input at his mock pick
-postin_na_p_ypta,post-draft model input at his mock pick
-postin_p_ypta,post-draft model input at his mock pick
-postin_na_best_dominator,post-draft model input at his mock pick
-postin_best_dominator,post-draft model input at his mock pick
-postin_na_career_rec_yds,post-draft model input at his mock pick
-postin_career_rec_yds,post-draft model input at his mock pick
-postin_na_cone,post-draft model input at his mock pick
-postin_cone,post-draft model input at his mock pick
-postin_vacated_tgt_share,post-draft model input at his mock pick
 in_p_rec_td_value,model input raw value: Receiving TDs
 in_p_rec_td_pct,percentile vs past prospects at the position: Receiving TDs
 in_p_rec_td_better,percentile oriented 100 = best for the grade: Receiving TDs
@@ -461,6 +497,23 @@ in_career_rec_yds_value,model input raw value: Career receiving yards
 in_career_rec_yds_pct,percentile vs past prospects at the position: Career receiving yards
 in_career_rec_yds_better,percentile oriented 100 = best for the grade: Career receiving yards
 in_career_rec_yds_shap,"SHAP, log-odds of any-tier season: Career receiving yards"
+postin_na_p_rec_yds,post-draft model input at his mock pick
+postin_p_rec_yds,post-draft model input at his mock pick
+postin_na_p_rec_td,post-draft model input at his mock pick
+postin_p_rec_td,post-draft model input at his mock pick
+postin_na_p_ypr,post-draft model input at his mock pick
+postin_p_ypr,post-draft model input at his mock pick
+postin_na_p_dominator,post-draft model input at his mock pick
+postin_p_dominator,post-draft model input at his mock pick
+postin_na_p_ypta,post-draft model input at his mock pick
+postin_p_ypta,post-draft model input at his mock pick
+postin_na_best_dominator,post-draft model input at his mock pick
+postin_best_dominator,post-draft model input at his mock pick
+postin_na_career_rec_yds,post-draft model input at his mock pick
+postin_career_rec_yds,post-draft model input at his mock pick
+postin_na_cone,post-draft model input at his mock pick
+postin_cone,post-draft model input at his mock pick
+postin_vacated_tgt_share,post-draft model input at his mock pick
 postin_na_final_dominator,post-draft model input at his mock pick
 postin_final_dominator,post-draft model input at his mock pick
 postin_na_final_yptpa,post-draft model input at his mock pick

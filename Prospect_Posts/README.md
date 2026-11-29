@@ -34,20 +34,26 @@ are skipped for that pair. A profile match, not a prediction. NFL result "never 
 - Big jumps from the mock pick (e.g. Cam Coleman WR12 8% to 46%) are mostly draft slot; post-draft WR odds at early picks
   run hot (handoff issue 32 on F#54).
 
-## 2027 prospect master file (2026-11-29)
+## Prospect master file, all classes (2026-11-29)
 
 Kyle: "a single master file that has all the prospect information within it including the shap values and every little
-information", values in the site default league. `pp_02_master_file.py` (imports `pp_01_top12_posts.py`, which only draws
-images when run directly) writes:
+information", values in the site default league; then "All prospects" and "Only on football repo but it should be CSV
+with JSON". `pp_02_master_file.py` (imports `pp_01_top12_posts.py`, which only draws images when run directly) writes:
 
-- `outputs/prospects_2027_master.csv`: one row per 2027 prospect (pre-draft board + everyone in Kyle's mock, 135 on
-  11-29), ~480 columns. Prefixes: `id_`, `val_` (site default league values via the site engine), `pre_` (pre-draft board,
-  drafted recalibration, P(declare), proj PPG), `mock_` (post-draft, mixed, best/worst mock pick, proj PPG), `postin_`
-  (post-draft model inputs at his mock pick), `col_` (every college pool field), `in_<var>_value/_pct/_better/_shap`
-  (every pre-draft model input: value, percentile, oriented percentile, SHAP), `hm_` (heatmap percentiles), `why_`
-  (top drivers), `comp1-3_` (comps; college profile only for prospects not in the mock).
-- `outputs/prospects_2027_master.json`: the same, nested per prospect, with a `meta` block (league, as-of, license, notes).
-- `outputs/prospects_2027_columns.csv`: data dictionary.
+- `outputs/prospects_master.csv`: one row per graded prospect, every class 2010-2027 (1,424 on 11-29: the pre-draft
+  board's drafted QB/RB/WR/TE 2010-2026, the 93 projected 2027 prospects and 42 more from Kyle's mock), ~530 columns.
+  Prefixes: `id_`, `val_` (site default league via the site engine: 2027 projected rookie value; earlier classes today's
+  dynasty/redraft value and rank), `pre_` (pre-draft board incl. NFL outcome, drafted recalibration, proj/actual PPG),
+  `post_` (post-draft grade row), `mock_` and `postin_` (2027 mock), `col_` (every college pool field),
+  `in_<var>_value/_pct/_better/_shap` (every pre-draft model input), `hm_`, `why_`, `comp1-3_` (never the player himself),
+  `shap_source`.
+- `outputs/prospects_master.json`: the same, nested per prospect, with a `meta` block.
+- `outputs/prospects_master_columns.csv`: data dictionary.
 
-Weekly: after the Tuesday refresh pushes new grades and SHAP files, run
-`SITE=<site> python3 pp_01_top12_posts.py && python3 pp_02_master_file.py`.
+SHAP for classes before 2024: `pd_03_interpret.R` now scores every class (11-29). Until the PC runs it, QB/RB/WR rows
+before 2024 are rebuilt exactly from the linear models and TE rows before 2024 are blank (`shap_source` says which).
+
+`pp_03_site_data.py` writes only the compact 2027 file the site's player profiles read (`pre-draft/data/prospects_2027.json`).
+
+Weekly: after the Tuesday refresh, `SITE=<site> python3 pp_01_top12_posts.py && python3 pp_02_master_file.py &&
+SITE=<site> python3 pp_03_site_data.py`.
