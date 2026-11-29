@@ -103,6 +103,9 @@ fi
 # ---------- 2-3. trade values (after the pre-draft grades: 2027 rookie picks come from them) ----------
 rr "$DYN" dv_13_league_presets.R 02_values.txt       # runs dv_11 (and dv_10) once per scoring preset group; default run writes the usual boards
 cp "$LOGDIR/02_values.txt" "$DYN/dv_13_log.txt"      # read by the reconciliation gate
+# keep a dated copy of the per-scoring presets so the league anchor's scoring terms can be refit on many weeks (R56, 11-29)
+mkdir -p "$DYN/presets_archive" && cp "$DYN/dv_league_presets.rds" "$DYN/presets_archive/dv_league_presets_$(date +%Y-%m-%d).rds" 2>/dev/null \
+  || say "WARNING: could not archive dv_league_presets.rds"
 rr "$DYN" dv_12_trade_values_page.R 03_page.txt
 cat "$LOGDIR/03_page.txt" >> "$LOG"
 rr "$DYN" dv_15_board_value_check.R 03c_dv15.txt     # board values + browser reconciliation data (dv_15_expected.js)
