@@ -99,3 +99,48 @@ QB is the one position where the model beats draft slot (matches the top-N study
 `cm_threshold_sweep.csv`, `cm_4tier_metrics.csv`, `cm_4tier_confusion_<model>.csv`, `cm_predraft_full_pool.csv`,
 `cm_grade_flag_metrics.csv`, `plot_five_metrics.png`, `plot_confusion_any.png`, `plot_threshold_sweep.png`,
 `plot_pr_curves.png`, `plot_by_position.png`, `plot_confusion_4tier.png`, `plot_accuracy_trap.png`, `plot_grade_flag.png`.
+
+---
+
+# Part 2: Each class's top prospects by position, model vs draft slot (2026-11-30)
+
+Kyle: "does my model or draft slot do better at predicting which of the top 10 WRs have a better chance?", then "should
+be top 5 TE, 5 QB, 8 RB, and 10 WR". Script `cm_02_top10_by_position.py`.
+
+**Pool:** each class's first 5 QBs, 8 RBs, 10 WRs and 5 TEs drafted (by pick). **Question:** inside that pool, who sorts
+the hits from the misses better? Ranking accuracy = AUC with pairs compared only inside the same class (0.5 = coin flip,
+1.0 = perfect); also Brier (odds accuracy) and the hit rate of each side's 3 favourites per class. Class bootstrap
+(500 draws) of model minus slot. Two tests: **strict** (class Y trained on classes <= Y - 3, 2016-2023, 8 classes) and
+**LOCO** (leave one class out, 2010-2023, 14 classes, a little optimistic).
+
+## Any tier (QB24/RB24/WR36/TE18), ranking accuracy (AUC)
+
+| Pool | Players (strict / LOCO) | Slot strict | Mixed strict | Pre-draft strict | Slot LOCO | Mixed LOCO | Reading |
+|---|---|---|---|---|---|---|---|
+| Top 5 QB | 40 / 70 | 0.73 | 0.73 | 0.70 | 0.74 | 0.78 | Tie strict; model ahead LOCO and on Brier (-0.020, CI just touches 0) |
+| Top 8 RB | 64 / 112 | 0.85 | 0.81 | 0.69 | 0.76 | 0.77 | Slot slightly ahead strict (-0.036, CI to 0); tie LOCO |
+| Top 10 WR | 80 / 140 | 0.73 | 0.73 | 0.59 | 0.74 | 0.76 | Tie on any tier |
+| Top 5 TE | 40 / 70 | 0.93 | 0.86 | 0.66 | 0.83 | 0.83 | Slot ahead strict (-0.068, CI to 0); tie LOCO |
+
+## WRs, the question Kyle asked first (top 10 per class)
+
+| Outcome | Slot AUC | Mixed AUC | Mixed - slot [95%] | Brier slot / mixed | Favourite-3 hit rate slot / mixed |
+|---|---|---|---|---|---|
+| Top tier (WR12), strict | 0.70 | 0.72 | +0.02 [-0.08, +0.09] | 0.167 / 0.163 | 42% / 38% |
+| Top two (WR24), strict | 0.70 | **0.75** | **+0.05 [+0.01, +0.11]** | 0.235 / 0.220 | 63% / 58% |
+| Any tier (WR36), strict | 0.73 | 0.73 | -0.01 [-0.09, +0.07] | 0.233 / 0.228 | 75% / 71% |
+| Top two (WR24), LOCO | 0.70 | **0.74** | **+0.04 [+0.00, +0.07]** | 0.218 / 0.210 (sig.) | 60% / 57% |
+
+**Answer for WRs:** among the first 10 WRs drafted each year, the model is better than draft slot at sorting who becomes
+a **WR24 or better** (significant in both tests). For "any WR36 season" it is a tie, and slot's three earliest picks hit
+slightly more often than the model's three favourites (75% vs 71%, not significant). In plain terms: draft slot tells
+you who will be useful; the model is a bit better at telling which of the top 10 will be a real starter.
+
+**Other positions:** QB is a tie or model edge; RB and TE lean to draft slot in the strict test (the earliest-drafted
+RBs and TEs really do hit more), a tie in LOCO. The pre-draft model, which does not know the pick, is clearly behind at
+every position inside these pools (as expected: inside the top 10, draft slot carries most of the information).
+
+Caveat: 40-80 players per pool in the strict test, so CIs are wide; only the WR top-two-tier gap is significant.
+
+Files: `cm_02_top10_by_position.py`, `cm_top10_by_position.csv` (all outcomes, AUC/Brier/top-3/Spearman),
+`cm_top10_bootstrap.csv`, `plot_top10_by_position.png`.
