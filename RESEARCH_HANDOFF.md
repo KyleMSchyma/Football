@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-30 (M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-30 (veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,27 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-30: Veteran next-season tier odds LIVE (M4 part, R63; S#49, F#63)
+- What: Kyle 11-29 8:10 PM CT approved adding the M7 blend to the M4 export, then "Do it now, not tonight".
+- Built (Football): `Trade_Values/dv_16a_vet_tier_fit.R` = the research method ported to R (fit on snapshots 2016-2024,
+  outcomes 2017-2025; the held-out check reproduces the research exactly: engine 0.4054, last finish 0.4064, blend 0.3898);
+  writes `vt_model.json` (PPG spread, tier lines, games-share pools, recalibration, last-finish table). Refit once a year
+  after the season (past seasons do not change in-season), not weekly. `dv_16_vet_tier_odds.R` = weekly step: reads this
+  week's dynasty snapshot `history/values/values_2026.csv` + vt_model.json, scales mid-season inputs to a full season
+  (games x 17 / team games so far for the games band; finish band = rank by points so far), writes
+  `<site>/trade-values/data/vt.js` (window.TVT, by gsis id). Gate: rows sum to 1, no top-5 player under 30% Elite +
+  Starter, >= 200 players; a failure keeps last week's file. `weekly_refresh/refresh.sh` step H2 (after the value history
+  step; failure only warns) and the copy-back list.
+- Built (site): `shared/horizon.js` vet() / vetSeason(); profile summary card "his 2027 season finish (next season)" bar
+  for every NFL player (2026 class keeps the draft model's years 1-3 bar under it) and a next-season odds table in the
+  actuarial drawer; search rows "2027 odds" (data.js also loads vt.js + horizon.js); calculator package odds now count
+  players (next season) and 2027 picks (years 1-3) together, labelled as different windows and independent.
+- First run (2026 week 11 snapshot, 588 players): e.g. Chase 43/17/12/28, Gibbs 50/21/12/17, Burrow 53/22/12/14.
+  Tested at 360/390/1280 px on 15 pages: no errors, no horizontal overflow.
+- Status: LIVE (S#49, F#63). A117 ACTIVE, A116 SUPERSEDED by A118, issue 51 new, R63 done. PC copy needed:
+  dv_16_vet_tier_odds.R, dv_16a_vet_tier_fit.R, vt_model.json to E:\Claude Football2_Dynasty; refresh.sh to
+  E:\Claude Weekly_Refresh, before Tue 12-01 10 AM CT.
 
 ### 2026-11-30: M7 veteran tier odds research (RESEARCH ONLY)
 - What: Kyle 11-30 "Do M7 now". Can NFL veterans get Elite / Starter / Flex / Bench odds for next season (same cut-offs
@@ -1172,7 +1193,7 @@ Profiles (11-30, S#48, A115-A116): summary card, Win-Now / Balanced / Rebuild vi
 now/future table and package readout. Workbench (11-30, S#47, A114): bottom trade/compare tray on every page (shared/workbench.js), quick league bar with
 data freshness under the menu, Ctrl/Cmd+K search, + Trade / + Compare in search and on profiles. UX spec milestones
 M2-M8 in section 9 (R59-R62). Veteran tier odds (M7, 11-30, research only): blend of recalibrated engine
-simulation and last-finish table beats either alone; ship plan R63, A117 proposed.
+simulation and last-finish table beats either alone; shipped 11-30 (dv_16, vt.js; A117, A118): next-season bars on every NFL profile, search rows, calculator package odds.
 Trade Calculator (gap-fill suggestions, "Too close to call" inside 10%), Sleeper league page (needs, partners), Contending /
 Rebuild moves, Buy/Sell page, Team Analytics, profiles with NFL comparables, compare, saved leagues, data status, phone
 layout, homepage movers ("What changed this week"). Calculator "Adjusted for trade type" line (11-24, A89). Share tags,
@@ -1354,8 +1375,9 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A113 | PC project root is `E:\Claude` (from 2026-11-25) and the CFBD key file is `E:\Claude\.Renviron`; scripts locate siblings relative to their own folder, only Task Scheduler entries and register_task.ps1 name the drive | refresh.sh, run_r.sh, run.sh, tm_weekly.sh, tm_0x | Keep C:\...\Documents\R Studio; hardcode E: in every script; leave the key on C: | C: was out of space; relative paths survive another move with only the two task entries to change | ACTIVE 2026-11-29 |
 | A114 | The workbench tray keeps trades in the calculator's link format ("Name|POS", "pick-1.01") and compare items as players.json ids, in this browser only; totals use the saved league and mode with the calculator's 10% rule; no per-row table buttons | shared/workbench.js | Spec's new js/state.js and pa_league_v1 / pa_workbench_v1 keys; ES modules; per-row buttons on every table | Keeps saved leagues and shared links working, one engine and one verdict rule, Kyle's 11-14 one-button-per-table rule (11-30 default, not overruled) | ACTIVE |
 | A115 | Win-Now / Balanced / Rebuild = rest-of-2026 part / full dynasty value / 2027-2031 part of the same engine value; picks are all future; additive | shared/horizon.js | Spec's per-horizon discount rates (higher/baseline/lower r) | Kyle 11-30: "basically now/future values; don't include the discount value"; keeps one value, R parity and the 100k anchor | ACTIVE |
-| A116 | Elite / Starter / Flex / Bench names = the models' top / second / third / no tier season in years 1-3, shown only for 2027 prospects, the 2026 class and 2027 picks; percentages by largest remainder; package odds use picks only, assuming independence | shared/horizon.js, calculator | Veteran tier odds from a normal approximation of PPG; show draft-time odds for every drafted player | Only current forecasts are shown; no veteran tier model exists yet (R62); independence is a simplification | ACTIVE |
-| A117 | (PROPOSED 11-30, not live) Veteran next-season tier odds = 0.5 x engine Monte Carlo recalibrated on earlier seasons + 0.5 x last-finish frequency table; year 1 only, labelled "next season" | Trade_Values/research/vet_tier_odds/ | Engine simulation alone (under-confident, log loss 0.405); last-finish table alone (0.406); tuned blend weight (overfit risk on 5 seasons) | Lowest held-out log loss (0.390) in 4 of 5 seasons and at every position, calibration near the diagonal | PROPOSED |
+| A116 | (SUPERSEDED 11-30 by A118) Elite / Starter / Flex / Bench names = the models' top / second / third / no tier season in years 1-3, shown only for 2027 prospects, the 2026 class and 2027 picks; percentages by largest remainder; package odds use picks only, assuming independence | shared/horizon.js, calculator | Veteran tier odds from a normal approximation of PPG; show draft-time odds for every drafted player | Only current forecasts are shown; no veteran tier model exists yet (R62); independence is a simplification | SUPERSEDED 11-30 (A118) |
+| A117 | (ACTIVE 11-30, dv_16) Veteran next-season tier odds = 0.5 x engine Monte Carlo recalibrated on earlier seasons + 0.5 x last-finish frequency table; year 1 only, labelled "next season" | Trade_Values/research/vet_tier_odds/ | Engine simulation alone (under-confident, log loss 0.405); last-finish table alone (0.406); tuned blend weight (overfit risk on 5 seasons) | Lowest held-out log loss (0.390) in 4 of 5 seasons and at every position, calibration near the diagonal; fit once a year (dv_16a), applied weekly (dv_16) | ACTIVE |
+| A118 | Tier names on the site: prospects, the 2026 class and 2027 picks = best finish in years 1-3 (draft models); every NFL player = next season's finish (A117, vt.js), the 2026 class shows both, labelled. Calculator package odds count players and picks together: P(at least one Elite or Starter) = 1 - product(1 - p), labelled as different windows and independent. Mid-season inputs scaled to a full season | shared/horizon.js, player/, shared/search.js, trade-calculator/ | Players only after the season ends; picks-only package odds (A116); a correlation adjustment for teammates | Kyle 11-29 wanted veterans and picks side by side now; independence noted on the page | ACTIVE |
 
 ### 6.5 History, research and site
 
@@ -1560,6 +1582,11 @@ fine (already in Rookie_Pick_Strategy/README.md).
 50. 11-30 (M7): the engine's games-played draw is pessimistic for proven starters (stars get 30-40% chance of a Bench
     season next year, ~15-20% happens). Values use expected games, not tiers, so values are not shown to be wrong, but
     any tier odds must use the recalibrated blend (A117). Worth checking the games projection's effect on values later.
+51. 11-30: mid-season, the last-finish half uses the rank by points so far, so a good player who missed games is placed in a
+    low band (Jeremiyah Love, IR, 6 games, RB48 so far: 84% Bench next season while the draft model gives 99% Elite in
+    years 1-3). The research tested end-of-season ranks, which have the same effect, so this is the tested method, but a
+    per-game band for partial seasons could be tested (research first). Also: the games scale assumes the busiest player
+    has played every team game.
 
 ---
 
@@ -1583,7 +1610,7 @@ approved to build unless Kyle says so (see section 10).
 
 ### Added 2026-11-30 (M7)
 
-- **R63. Ship veteran tier odds with M4 (needs Kyle's OK):** weekly R step writes each veteran's blend odds (A117) into
+- **R63. (DONE 11-30, S#49/F#63.) Ship veteran tier odds with M4:** weekly R step writes each veteran's blend odds (A117) into
   tv.js, refit on all past seasons each week; tier bars on veteran profiles labelled "next season", search rows and the
   calculator's package odds then cover players; gate: odds sum to 1 and no top-5 player under 30% Elite + Starter. PC copy
   before a Tuesday. (A117, issue 50)
