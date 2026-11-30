@@ -1,0 +1,89 @@
+cached: cache/cfbd_stats_2026.rds 
+cached: cache/cfbd_team_stats_2026.rds 
+2026 rows: 16946  team-stat columns with 'games': games 
+2026 scale factor (12 / games played) quantiles:
+      0%      10%      50%      90%     100% 
+1.000000 1.090909 1.090909 1.200000 1.200000 
+translation rec_m: FCS->FBS transfers n = 134, FBS->FBS n =  364, factor = 0.690
+translation rush_m: FCS->FBS transfers n =  63, FBS->FBS n =  208, factor = 0.682
+translation pass_m: FCS->FBS transfers n =  27, FBS->FBS n =  109, factor = 0.776
+FCS player-seasons translated (2022+): 13326 
+Warning message:
+In log(tr_pairs[[paste0(m, "_n")]]/tr_pairs[[m]]) : NaNs produced
+seasons rebuilt: 71842 
+usage seasons: 2013-2025  PPA seasons: 2013-2025 
+
+===== Coverage (share of pool players with a value), by class =====
+ class   n ni_slope ni_jump ni_young ni_peak_before  ni_u ni_u_best ni_u_trend
+  2010  68    0.956   0.750    0.853          0.750 0.000     0.000      0.000
+  2011  55    0.945   0.800    0.909          0.800 0.000     0.000      0.000
+  2012  61    0.984   0.918    0.984          0.918 0.000     0.000      0.000
+  2013  83    0.988   0.892    0.964          0.892 0.000     0.000      0.000
+  2014  78    0.974   0.846    0.949          0.846 0.603     0.974      0.000
+  2015  73    0.904   0.836    0.890          0.849 0.877     0.986      0.644
+  2016  66    0.939   0.833    0.955          0.833 0.939     0.985      0.727
+  2017  73    0.973   0.863    0.918          0.863 0.945     0.986      0.822
+  2018  64    0.922   0.781    0.953          0.781 0.969     0.969      0.797
+  2019  73    0.959   0.836    0.932          0.836 0.945     0.973      0.822
+  2020  77    0.935   0.870    0.935          0.870 0.987     0.987      0.896
+  2021  41    0.976   0.902    0.951          0.902 1.000     1.000      0.902
+  2022  84    0.952   0.798    0.952          0.798 1.000     1.000      0.821
+  2023 101    0.851   0.792    0.842          0.792 0.990     1.000      0.911
+ ni_e1 ni_e2 ni_e3 ni_early_x
+ 0.000 0.000 0.000          1
+ 0.000 0.000 0.000          1
+ 0.000 0.000 0.000          1
+ 0.000 0.000 0.000          1
+ 0.423 0.423 0.269          1
+ 0.740 0.740 0.575          1
+ 0.864 0.864 0.621          1
+ 0.836 0.836 0.644          1
+ 0.828 0.828 0.672          1
+ 0.781 0.781 0.603          1
+ 0.753 0.753 0.597          1
+ 0.805 0.805 0.659          1
+ 0.857 0.857 0.631          1
+ 0.832 0.832 0.515          1
+
+Spearman of each new input with any-tier hit (non-missing, 2010-2023):
+      ni_slope        ni_jump       ni_young ni_peak_before           ni_u 
+         0.137         -0.022          0.251          0.260          0.255 
+     ni_u_best     ni_u_trend          ni_e1          ni_e2          ni_e3 
+         0.232          0.058          0.149          0.114          0.095 
+    ni_early_x 
+         0.105 
+TE pool 997 hits 13 34 47 
+TE Rolling 2016 train 267 test 66 3 s
+TE Rolling 2017 train 345 test 73 6 s
+TE Rolling 2018 train 418 test 64 11 s
+TE Rolling 2019 train 484 test 73 17 s
+TE Rolling 2020 train 557 test 77 18 s
+TE Rolling 2021 train 621 test 41 17 s
+TE Rolling 2022 train 694 test 84 21 s
+TE Rolling 2023 train 771 test 101 25 s
+TE LOCO 2010 train 929 test 68 35 s
+TE LOCO 2011 train 942 test 55 33 s
+TE LOCO 2012 train 936 test 61 31 s
+TE LOCO 2013 train 914 test 83 34 s
+TE LOCO 2014 train 919 test 78 27 s
+TE LOCO 2015 train 924 test 73 29 s
+TE LOCO 2016 train 931 test 66 29 s
+TE LOCO 2017 train 924 test 73 49 s
+TE LOCO 2018 train 933 test 64 38 s
+TE LOCO 2019 train 924 test 73 34 s
+TE LOCO 2020 train 920 test 77 34 s
+TE LOCO 2021 train 956 test 41 31 s
+TE LOCO 2022 train 913 test 84 30 s
+TE LOCO 2023 train 896 test 101 28 s
+TE LOCO14 2014 train 652 test 78 24 s
+TE LOCO14 2015 train 657 test 73 28 s
+TE LOCO14 2016 train 664 test 66 25 s
+TE LOCO14 2017 train 657 test 73 25 s
+TE LOCO14 2018 train 666 test 64 26 s
+TE LOCO14 2019 train 657 test 73 23 s
+TE LOCO14 2020 train 653 test 77 26 s
+TE LOCO14 2021 train 689 test 41 25 s
+TE LOCO14 2022 train 646 test 84 30 s
+TE LOCO14 2023 train 629 test 101 27 s
+done TE 
+exit 0 elapsed 858s

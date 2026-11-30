@@ -1,0 +1,87 @@
+cached: cache/cfbd_stats_2026.rds 
+cached: cache/cfbd_team_stats_2026.rds 
+2026 rows: 16946  team-stat columns with 'games': games 
+2026 scale factor (12 / games played) quantiles:
+      0%      10%      50%      90%     100% 
+1.000000 1.090909 1.090909 1.200000 1.200000 
+translation rec_m: FCS->FBS transfers n = 134, FBS->FBS n =  364, factor = 0.690
+translation rush_m: FCS->FBS transfers n =  63, FBS->FBS n =  208, factor = 0.682
+translation pass_m: FCS->FBS transfers n =  27, FBS->FBS n =  109, factor = 0.776
+FCS player-seasons translated (2022+): 13326 
+Warning message:
+In log(tr_pairs[[paste0(m, "_n")]]/tr_pairs[[m]]) : NaNs produced
+seasons rebuilt: 71842 
+usage seasons: 2013-2025  PPA seasons: 2013-2025 
+
+===== Coverage (share of pool players with a value), by class =====
+ class   n ni_slope ni_jump ni_young ni_peak_before  ni_u ni_u_best ni_u_trend
+  2010  91    0.945   0.802    0.747          0.802 0.000     0.000      0.000
+  2011 109    0.991   0.908    0.917          0.917 0.000     0.000      0.000
+  2012  85    1.000   0.953    0.988          0.953 0.000     0.000      0.000
+  2013 114    0.991   0.895    1.000          0.895 0.000     0.000      0.000
+  2014 116    0.948   0.922    0.948          0.922 0.716     0.922      0.000
+  2015 130    0.977   0.915    0.977          0.915 0.846     0.969      0.677
+  2016 124    0.960   0.863    0.968          0.863 0.903     0.944      0.782
+  2017 117    0.966   0.897    0.957          0.897 0.897     0.915      0.829
+  2018 128    0.969   0.906    0.961          0.906 0.922     0.930      0.859
+  2019 128    0.977   0.891    1.000          0.891 0.953     0.953      0.859
+  2020 137    0.971   0.934    0.964          0.942 0.993     0.993      0.942
+  2021  72    0.972   0.917    0.944          0.917 0.972     0.972      0.917
+  2022 115    0.983   0.974    0.965          0.974 0.965     1.000      0.965
+  2023 152    0.763   0.737    0.809          0.737 0.993     1.000      0.934
+ ni_e1 ni_e2 ni_early_x
+ 0.000 0.000          1
+ 0.000 0.000          1
+ 0.000 0.000          1
+ 0.000 0.000          1
+ 0.690 0.716          1
+ 0.838 0.846          1
+ 0.903 0.903          1
+ 0.880 0.897          1
+ 0.906 0.922          1
+ 0.930 0.953          1
+ 0.985 0.993          1
+ 0.972 0.972          1
+ 0.939 0.965          1
+ 0.980 0.993          1
+
+Spearman of each new input with any-tier hit (non-missing, 2010-2023):
+      ni_slope        ni_jump       ni_young ni_peak_before           ni_u 
+         0.153          0.090          0.209          0.178          0.245 
+     ni_u_best     ni_u_trend          ni_e1          ni_e2     ni_early_x 
+         0.229          0.088          0.198          0.237          0.169 
+RB pool 1618 hits 36 58 81 
+RB Rolling 2016 train 399 test 124 12 s
+RB Rolling 2017 train 515 test 117 22 s
+RB Rolling 2018 train 645 test 128 29 s
+RB Rolling 2019 train 769 test 128 29 s
+RB Rolling 2020 train 886 test 137 26 s
+RB Rolling 2021 train 1014 test 72 27 s
+RB Rolling 2022 train 1142 test 115 31 s
+RB Rolling 2023 train 1279 test 152 34 s
+RB LOCO 2010 train 1527 test 91 35 s
+RB LOCO 2011 train 1509 test 109 32 s
+RB LOCO 2012 train 1533 test 85 32 s
+RB LOCO 2013 train 1504 test 114 35 s
+RB LOCO 2014 train 1502 test 116 47 s
+RB LOCO 2015 train 1488 test 130 41 s
+RB LOCO 2016 train 1494 test 124 39 s
+RB LOCO 2017 train 1501 test 117 40 s
+RB LOCO 2018 train 1490 test 128 39 s
+RB LOCO 2019 train 1490 test 128 35 s
+RB LOCO 2020 train 1481 test 137 32 s
+RB LOCO 2021 train 1546 test 72 31 s
+RB LOCO 2022 train 1503 test 115 30 s
+RB LOCO 2023 train 1466 test 152 30 s
+RB LOCO14 2014 train 1103 test 116 21 s
+RB LOCO14 2015 train 1089 test 130 21 s
+RB LOCO14 2016 train 1095 test 124 19 s
+RB LOCO14 2017 train 1102 test 117 21 s
+RB LOCO14 2018 train 1091 test 128 26 s
+RB LOCO14 2019 train 1091 test 128 23 s
+RB LOCO14 2020 train 1082 test 137 22 s
+RB LOCO14 2021 train 1147 test 72 20 s
+RB LOCO14 2022 train 1104 test 115 21 s
+RB LOCO14 2023 train 1067 test 152 19 s
+done RB 
+exit 0 elapsed 943s
