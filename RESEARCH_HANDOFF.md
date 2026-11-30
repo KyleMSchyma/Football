@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-30 (strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-30 (classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,23 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-30: Classification metrics for the prospect models (RESEARCH ONLY)
+- What: Kyle asked how "my model" does on accuracy, precision, sensitivity (recall), specificity and F1.
+  `Classification_Metrics/` (cm_01_metrics.py, CSVs, 8 charts, README).
+- How: strict rolling predictions (class Y trained on classes <= Y - 3, tests 2016-2023) for pre-draft, draft slot only,
+  post-draft and mixed, on the 615 drafted QB/RB/WR/TE all four scored; pre-draft also on its full 3,703-player pool;
+  site grades (LOCO 2010-23) as yes/no. Positives: top tier, top two, any tier. Cut-offs: flag as many as the model
+  expects to hit per class x position (headline, A125), 50%, grade A/A+ or B+, and most likely tier (4 x 4).
+- Result (any tier, base rate 26%): always "miss" accuracy 74%; mixed accuracy 82%, precision 66%, sensitivity 60%,
+  specificity 89%, F1 0.63 (AUC 0.84); slot F1 0.64; post 0.62; pre-draft 0.44. Mixed minus slot F1 -0.011 [-0.045,
+  +0.024], tie at every tier. QB is the one position the model beats slot (F1 0.68 vs 0.63); WR weakest (0.56). F1 peaks
+  at odds of about 25-35%; 50% is too strict (F1 0.54). Most-likely-tier calls never pick the middle tiers (macro-F1 0.32).
+  Pre-draft full pool: "always miss" 95.6% accuracy vs model 95.3% while catching 45% of hits (the accuracy trap).
+  Site "A or A+" as a hit call: precision 64%, sensitivity 49%, F1 0.55.
+- Reading: matches R64 (ties slot on draft day; edge at QB and in ranking the top 12). Quote precision and sensitivity,
+  not accuracy.
+- Status: RESEARCH ONLY (models and site unchanged). A125 PROPOSED. R66-R67 new. Issue 55.
 
 ### 2026-11-30: Strict rolling rerun of the top-N draft-slot test (R64, RESEARCH ONLY)
 - What: Kyle 11-29 9:03 PM CT "Do 1". Same pools as the entry below, but each test class 2016-2023 is predicted only from
@@ -1170,6 +1187,9 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - **Proj. PPG (2026-11-23):** pd_13_proj_ppg.R writes projected 3-year PPG (plain and mixed) for the board and the 2027
   mock; pd_14_proj_ppg.R does the same for the pre-draft board. Display column only (A72, A73).
 
+- **Classification metrics (11-30, research):** strict rolling, 615 drafted 2016-23, any tier, expected-count cut-off
+  (A125): mixed precision 66%, sensitivity 60%, specificity 89%, F1 0.63, accuracy 82% vs 74% for always "miss"; ties
+  draft slot (F1 0.64); pre-draft F1 0.44 (`Classification_Metrics/README.md`).
 - **Model vs draft slot on top prospects (11-30, research):** on each class's top 12 / 24 / 48 by pick, the post and
   mixed models beat a log(pick) baseline on any-tier Brier (edge 4.1% / 3.3% / 2.2% vs 1.7% on all players); slot is
   slightly better on the elite step. Strict rolling rerun (classes 3+ years earlier only): live mixed ties slot on accuracy
@@ -1287,6 +1307,7 @@ favicon, sitemap (11-24). 2027 rookie rankings pages `/rookie-rankings/` (top 24
 | 11-28 | Player archetypes (definitions, step 1) | Clear rules, but a continuum, not natural clusters; one real split per position; labels 2x more stable than chance; explosive RB and red-zone TE are noise; role x style two-layer version steadier; QB rushing readable from college (AUC 0.89), RB receiving role not (0.50) | Research only (Archetype_Research/); definitions approved 11-28 |
 | 11-28 | Archetypes vs production (step 2) | Kyle's double-counting hypothesis confirmed: role layer ~ production (AUC .80-.96), no holdout gain from any archetype or usage add-on; only lead: alpha WR / every-down TE regress less | Research only (DOUBLE_COUNT.md); not used in values |
 | 11-29 | Archetype aging/survival; top-producer regression | No holdout gain from style or style x age; top producers do not regress less than a straight line (top QBs regress more) | Research only (AGING_AND_REGRESSION.md); no change |
+| 11-30 | Classification metrics (accuracy, precision, sensitivity, specificity, F1) | Mixed any-tier: precision 66%, sensitivity 60%, specificity 89%, F1 0.63 vs always-miss accuracy 74%; ties draft slot (F1 0.64); QB the only clear model win; pre-draft F1 0.44 | Research only (Classification_Metrics/) |
 
 Earlier one-offs inside model work: conference as predictor (rejected), college usage/PPA (not adopted; only 2014+), WR
 value score (Day-3 tiebreaker only), WR finish/hurdle/tier ladder (no gain vs pick), UDFAs (no conclusion changes).
@@ -1451,6 +1472,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A122 | Search filter words (qb/rb/wr/te, age < N / under N / over N, a class year, risers/fallers) filter instead of matching names; filters alone rank by dynasty value in the visitor's league; without a class or move filter only current players and 2027 prospects are listed | shared/search.js | A separate filter UI; a query language with field:value | Typing stays the one interaction (spec M2); words that read naturally | ACTIVE |
 | A123 | Live league change contract: nav.js fires cancelable "pa:league-apply" {S}; a page that redraws itself calls preventDefault, otherwise the page reloads. Player Values and the Trade Calculator handle it; profiles, boards and home reload | shared/nav.js, trade-calculator/, tv_page_template.html | Re-render every page; a global state store with subscriptions (spec's state.js) | Smallest change that keeps one engine call per render; pages opt in one at a time | ACTIVE |
 | A124 | Draft-model checks are reported on each class's top 12 / 24 / 48 by draft pick as well as on all drafted players; the pool is chosen by pick so neither model picks its own players | PostDraft_Model/exp_top_n_vs_slot | All players only (late picks dominate); pools chosen by each model's own rank (biased); fantasy ADP (no licensed data) | Kyle 11-29: the players worth targeting are the top of each class | PROPOSED |
+| A125 | Yes/no metrics for the prospect models use a cut-off that flags, per class and position, as many players as the model itself expects to hit (sum of its odds); 50% and grade cut-offs reported alongside | Classification_Metrics | 50% (too strict for 12-26% events); F1-optimal cut-off (picked with hindsight); grade A/A+ (LOCO only) | Uses no outcomes, so stays out-of-sample; lands near the F1 peak (odds 25-35%) | PROPOSED |
 
 ### 6.5 History, research and site
 
@@ -1673,12 +1695,24 @@ fine (already in Rookie_Pick_Strategy/README.md).
     models, targets and splits; the guide card describes only the first (R65). 11-30 strict rolling rerun (tn_03): the
     guide's source was the older penalized post model, significantly worse than slot; the live form ties slot and ranks
     the top 12 better. Guide card still describes the old model until R65.
+
+55. 11-30: the prospect boards show odds and grades, never a yes/no "hit" call, so precision / sensitivity depend on a
+    chosen cut-off (A125). The most-likely-tier call never picks the middle tiers (Starter/Flex), so a 4-tier "predicted
+    tier" label would mislead; use odds. Classification metrics are on 615 drafted players, 8 classes (F1 CI about +/-0.05).
 ---
 
 ## 9. Future recommendations
 
 Ranked. Each says why, and which log entry or assumption it comes from. Mark done items with the date. Nothing here is
 approved to build unless Kyle says so (see section 10).
+
+### Added 2026-11-30 (classification metrics)
+
+- **R66. Plain-language accuracy card:** if Kyle wants it on the guide, show "when we flag a hit he hits 2 in 3 (precision
+  66%), we catch 6 in 10 hits (sensitivity 60%)" next to the always-miss 74% accuracy, alongside R65. Site change; Kyle's
+  call. (A125, issue 55)
+- **R67. Recheck after the 2024 class completes:** rerun `Classification_Metrics/cm_01_metrics.py` once 2024 outcomes are
+  final (needs the strict rolling odds file extended). Research.
 
 ### Added 2026-11-30 (draft slot on top prospects)
 
