@@ -45,3 +45,33 @@ By position inside the top 48 (`tn_by_position.csv`): QB is where the model clea
 ## Files
 `tn_01_top_n_vs_slot.R` (all numbers), `tn_02_charts.R`, `tn_metrics.csv`, `tn_bootstrap.csv`, `tn_by_position.csv`,
 `tn_player_odds.csv`, `tn_brier_gap.png`, `tn_calibration.png`.
+
+## Stricter test: each class trained only on classes 3+ years earlier (tn_03, 2026-11-29, R64)
+Test classes 2016-2023 (635 players). For class Y every model was trained on classes <= Y - 3 only (what was known on
+draft day), using pd_20's rolling predictions (`../exp_pick_penalty/pd20_oof_*.csv`). Slot = ordinal logit on log(pick);
+post = the live form (log_pick unpenalized); post_old = the earlier penalized version quoted in MODELS_TECHNICAL_REFERENCE
+2.6 / the guide; mixed = post + faller bump refit for each Y on classes <= Y - 3 (`tn_rolling_bump.csv`, odds x1.7-5.0).
+
+| Pool | Any-tier Brier slot / post / mixed / old | Mixed - slot [95% class boot] | Any-tier AUC slot / post / mixed |
+|---|---|---|---|
+| Top 12 (96) | 0.200 / 0.195 / 0.189 / 0.215 | -0.011 [-0.027, +0.001] | 0.659 / 0.708 / 0.714 (model better *) |
+| Top 24 (192) | 0.212 / 0.214 / 0.210 / 0.230 | -0.003 [-0.011, +0.006] | 0.732 / 0.736 / 0.744 |
+| Top 48 (384) | 0.181 / 0.184 / 0.179 / 0.195 | -0.002 [-0.008, +0.006] | 0.780 / 0.766 / 0.780 |
+| All (635) | 0.128 / 0.130 / 0.128 / 0.138 | -0.001 [-0.004, +0.003] | 0.844 / 0.828 / 0.835 |
+
+- With honest training windows the edge from tn_01 mostly goes away: the live mixed model **ties draft slot** on accuracy
+  in every pool. The one place it is ahead is the **top 12 per class**, where it ranks players better (AUC +0.05,
+  significant by class bootstrap, not by player bootstrap) and is slightly ahead on Brier (not significant).
+- Elite tier: a tie everywhere (top 12 Brier 0.222 mixed vs 0.221 slot).
+- The older penalized version (the guide's source) is significantly worse than slot (top 24 +0.018, all +0.010), which is
+  why the guide reads "slot as good or better". The live version fixed most of that gap.
+- By position (top 24): QB model ahead (0.200 mixed vs 0.221 slot); RB even; WR and TE slot a little ahead.
+- Every model under-predicts the top 12's any-tier rate (73% actual vs 64-67%): hit rates for top picks rose after the
+  older training classes.
+- mixed_strict (bump fit only on rolling odds, 2019-2023): weaker than mixed (too few fallers to fit 3 steps), file
+  `tn_rolling_strict_mixed_2019_2023.csv`.
+- Caveats: 8 test classes; the faller flag uses the pre-draft grade, which is itself leave-one-class-out.
+
+Files: `tn_03_rolling.R`, `tn_04_rolling_charts.R`, `tn_rolling_metrics.csv`, `tn_rolling_bootstrap.csv`,
+`tn_rolling_by_position.csv`, `tn_rolling_bump.csv`, `tn_rolling_strict_mixed_2019_2023.csv`, `tn_rolling_player_odds.csv`,
+`tn_rolling_gap.png`.
