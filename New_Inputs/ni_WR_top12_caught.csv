@@ -1,0 +1,18 @@
+method,label,wr36_hits_in_top12,wr36_hits_total
+glm5,glm5,29,59
+enet,enet,31,59
+glm5_ni_slope,Share trend (slope over seasons),28,59
+glm5_ni_jump,Jump into final season,33,59
+glm5_ni_young,Production in first 2 years,33,59
+glm5_ni_peak_before,Earlier peak share,32,59
+glm5_ni_u,Target share (final season),29,59
+glm5_ni_u_best,Best target share,30,59
+glm5_ni_u_trend,Target-share trend,30,59
+glm5_ni_e1,Yards per target,28,59
+glm5_ni_e2,Catch rate,28,59
+glm5_ni_e3,PPA per target,31,59
+glm5_ni_early_x,Early declare x production,29,59
+enet_traj,+ trajectory block,31,59
+enet_usage,+ target-share block,31,59
+enet_early,+ early x production,30,59
+enet_all,+ all new inputs,30,59

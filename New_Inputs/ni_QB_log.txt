@@ -1,0 +1,87 @@
+cached: cache/cfbd_stats_2026.rds 
+cached: cache/cfbd_team_stats_2026.rds 
+2026 rows: 16946  team-stat columns with 'games': games 
+2026 scale factor (12 / games played) quantiles:
+      0%      10%      50%      90%     100% 
+1.000000 1.090909 1.090909 1.200000 1.200000 
+translation rec_m: FCS->FBS transfers n = 134, FBS->FBS n =  364, factor = 0.690
+translation rush_m: FCS->FBS transfers n =  63, FBS->FBS n =  208, factor = 0.682
+translation pass_m: FCS->FBS transfers n =  27, FBS->FBS n =  109, factor = 0.776
+FCS player-seasons translated (2022+): 13326 
+Warning message:
+In log(tr_pairs[[paste0(m, "_n")]]/tr_pairs[[m]]) : NaNs produced
+seasons rebuilt: 71842 
+usage seasons: 2013-2025  PPA seasons: 2013-2025 
+
+===== Coverage (share of pool players with a value), by class =====
+ class  n ni_slope ni_jump ni_young ni_peak_before  ni_u ni_u_best ni_u_trend
+  2010 63    0.778   0.746    0.810          0.746 0.000     0.000      0.000
+  2011 51    0.902   0.784    0.824          0.784 0.000     0.000      0.000
+  2012 46    0.783   0.739    0.761          0.739 0.000     0.000      0.000
+  2013 65    0.892   0.831    0.862          0.831 0.000     0.000      0.000
+  2014 76    0.776   0.763    0.803          0.763 0.816     0.987      0.000
+  2015 66    0.742   0.682    0.788          0.682 0.848     1.000      0.652
+  2016 60    0.800   0.767    0.700          0.767 1.000     1.000      0.833
+  2017 67    0.731   0.687    0.716          0.687 1.000     1.000      0.940
+  2018 73    0.849   0.808    0.781          0.808 0.986     0.986      0.959
+  2019 70    0.757   0.700    0.857          0.700 1.000     1.000      0.900
+  2020 76    0.737   0.711    0.776          0.711 0.987     0.987      0.895
+  2021 33    0.727   0.667    0.758          0.667 0.939     0.939      0.818
+  2022 50    0.800   0.760    0.800          0.760 1.000     1.000      0.920
+  2023 86    0.721   0.709    0.628          0.709 1.000     1.000      0.977
+ ni_e1 ni_e2 ni_early_x
+ 0.000 0.000          1
+ 0.000 0.000          1
+ 0.000 0.000          1
+ 0.000 0.000          1
+ 0.816 0.618          1
+ 0.848 0.682          1
+ 1.000 0.783          1
+ 1.000 0.836          1
+ 0.986 0.822          1
+ 1.000 0.843          1
+ 0.987 0.789          1
+ 0.939 0.697          1
+ 1.000 0.780          1
+ 1.000 0.721          1
+
+Spearman of each new input with any-tier hit (non-missing, 2010-2023):
+      ni_slope        ni_jump       ni_young ni_peak_before           ni_u 
+         0.051          0.025          0.234          0.246          0.208 
+     ni_u_best     ni_u_trend          ni_e1          ni_e2     ni_early_x 
+         0.160          0.010          0.249          0.176          0.097 
+QB pool 882 hits 20 31 44 
+QB Rolling 2016 train 225 test 60 3 s
+QB Rolling 2017 train 301 test 67 8 s
+QB Rolling 2018 train 367 test 73 13 s
+QB Rolling 2019 train 427 test 70 21 s
+QB Rolling 2020 train 494 test 76 21 s
+QB Rolling 2021 train 567 test 33 19 s
+QB Rolling 2022 train 637 test 50 16 s
+QB Rolling 2023 train 713 test 86 19 s
+QB LOCO 2010 train 819 test 63 20 s
+QB LOCO 2011 train 831 test 51 21 s
+QB LOCO 2012 train 836 test 46 26 s
+QB LOCO 2013 train 817 test 65 21 s
+QB LOCO 2014 train 806 test 76 19 s
+QB LOCO 2015 train 816 test 66 20 s
+QB LOCO 2016 train 822 test 60 19 s
+QB LOCO 2017 train 815 test 67 19 s
+QB LOCO 2018 train 809 test 73 20 s
+QB LOCO 2019 train 812 test 70 18 s
+QB LOCO 2020 train 806 test 76 21 s
+QB LOCO 2021 train 849 test 33 27 s
+QB LOCO 2022 train 832 test 50 27 s
+QB LOCO 2023 train 796 test 86 24 s
+QB LOCO14 2014 train 581 test 76 18 s
+QB LOCO14 2015 train 591 test 66 23 s
+QB LOCO14 2016 train 597 test 60 22 s
+QB LOCO14 2017 train 590 test 67 18 s
+QB LOCO14 2018 train 584 test 73 20 s
+QB LOCO14 2019 train 587 test 70 19 s
+QB LOCO14 2020 train 581 test 76 17 s
+QB LOCO14 2021 train 624 test 33 20 s
+QB LOCO14 2022 train 607 test 50 17 s
+QB LOCO14 2023 train 571 test 86 15 s
+done QB 
+exit 0 elapsed 632s
