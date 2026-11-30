@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-30 (UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-30 (M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,32 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-30: M3 profiles, now-vs-future view, calculator package readout (S#48, F#61)
+- What: Kyle asked for the Dec 12 milestone before the Tue 12-01 refresh ("Go"). Front-end only; nothing needing new R
+  work was built (credibility weight badge, veteran tier odds, value drivers, 2028 picks stay in R61/R62).
+- Built: `shared/horizon.js` (new): Win-Now / Balanced / Rebuild = rest-of-2026 part / full dynasty value / 2027-2031 part
+  of the same engine value (parts[0], the /moves/ split), saved in `pa-horizon` and `?horizon=`; no discount rate is
+  shown or changed (Kyle 11-30); tier bar with Elite / Starter / Flex / Bench = top / second / third / no tier season
+  (QB 8/16/24, RB 8/16/24, WR 12/24/36, TE 6/12/18), whole percentages summing to 100 (largest remainder).
+  `player/index.html`: summary card (value in the chosen view, weekly change from data/movers.csv or data/history in the
+  reference league and labelled so, rank gap vs Dynasty Daddy from the existing market block, outcome bar for 2027
+  prospects and the 2026 class only, value-shape badge = share of value in rest of 2026 + 2027 (>=60% front-loaded,
+  42-59% balanced, <42% long-tail), survival badge = P(playing in 2030)); "See actuarial breakdown" drawer (open on
+  desktop, closed on phones, remembered in `pa_tier2_open`): SVG bars of each season's share of dynasty value with a line
+  for expected games, tier table for prospects, links to comparables and guide anchors. `guide/index.html`: anchors
+  #points-over-replacement, #credibility, #survival-aging, #present-value, #tier-definitions. `trade-calculator/`:
+  dynasty-mode "View" toggle with a now/future/all table per side and a secondary verdict for the chosen view (10% rule;
+  the main verdict stays on the full value); package readout per side: concentration tag (rookie picks >= 50% "Future
+  pick variance", biggest asset >= 60% or one asset "Consolidated stud", else "Multi-asset depth") and, for 2027 picks
+  only, P(at least one Elite or Starter) = 1 - product(1 - p) and expected Elite/Starter count. `shared/theme.css` styles.
+- Tested: Playwright at 360/390/430/1280 px: profiles of a veteran (Chase: Win-Now 13,200 + Rebuild 56,700 = 70,000),
+  a 2026 rookie and a 2027 prospect; calculator with players and picks; 21-page regression: no script errors, no
+  sideways scroll. Refresh untouched (it does not write player/, trade-calculator/, guide/ or shared/); no PC copy.
+- Status: LIVE (S#48, F#61). Assumptions A115, A116 new. Issue 49 new. R60 done; R61/R62 unchanged.
+- Possible problems: the weekly-change pill is the reference league (no flex, full PPR), not the visitor's league; the
+  first non-mover profile view downloads data/history (~2 MB) when the browser is idle; tier odds for drafted rookies
+  are draft-time forecasts (shown only for the 2026 class); concentration cut-offs are proposals, not fitted.
 
 ### 2026-11-30: UX spec audit; M1 workbench tray, quick league bar, freshness badge, Ctrl+K (S#47, F#60)
 - What: Kyle pasted a 5-phase "UX, workflow and actuarial UI" spec (shared state store, league-context bar, command
@@ -1123,7 +1149,8 @@ hindsight model design.
 
 ### 4.8 Site features (beyond the boards)
 
-Workbench (11-30, S#47, A114): bottom trade/compare tray on every page (shared/workbench.js), quick league bar with
+Profiles (11-30, S#48, A115-A116): summary card, Win-Now / Balanced / Rebuild view, actuarial breakdown drawer; calculator
+now/future table and package readout. Workbench (11-30, S#47, A114): bottom trade/compare tray on every page (shared/workbench.js), quick league bar with
 data freshness under the menu, Ctrl/Cmd+K search, + Trade / + Compare in search and on profiles. UX spec milestones
 M2-M8 in section 9 (R59-R62).
 Trade Calculator (gap-fill suggestions, "Too close to call" inside 10%), Sleeper league page (needs, partners), Contending /
@@ -1305,6 +1332,8 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A110 | Value History uses the live method (EWMA 0.7 per-season state, top-10 anchor), rebuilt in week order 2016-2026 | Trade_Values/history (hv_01, run_chain.sh, METHOD, state/) | Keep the old method for history (11-24 choice) | Kyle 11-29; same accuracy (Spearman 0.678 both), history and live on one scale | ACTIVE 11-29 |
 | A113 | PC project root is `E:\Claude` (from 2026-11-25) and the CFBD key file is `E:\Claude\.Renviron`; scripts locate siblings relative to their own folder, only Task Scheduler entries and register_task.ps1 name the drive | refresh.sh, run_r.sh, run.sh, tm_weekly.sh, tm_0x | Keep C:\...\Documents\R Studio; hardcode E: in every script; leave the key on C: | C: was out of space; relative paths survive another move with only the two task entries to change | ACTIVE 2026-11-29 |
 | A114 | The workbench tray keeps trades in the calculator's link format ("Name|POS", "pick-1.01") and compare items as players.json ids, in this browser only; totals use the saved league and mode with the calculator's 10% rule; no per-row table buttons | shared/workbench.js | Spec's new js/state.js and pa_league_v1 / pa_workbench_v1 keys; ES modules; per-row buttons on every table | Keeps saved leagues and shared links working, one engine and one verdict rule, Kyle's 11-14 one-button-per-table rule (11-30 default, not overruled) | ACTIVE |
+| A115 | Win-Now / Balanced / Rebuild = rest-of-2026 part / full dynasty value / 2027-2031 part of the same engine value; picks are all future; additive | shared/horizon.js | Spec's per-horizon discount rates (higher/baseline/lower r) | Kyle 11-30: "basically now/future values; don't include the discount value"; keeps one value, R parity and the 100k anchor | ACTIVE |
+| A116 | Elite / Starter / Flex / Bench names = the models' top / second / third / no tier season in years 1-3, shown only for 2027 prospects, the 2026 class and 2027 picks; percentages by largest remainder; package odds use picks only, assuming independence | shared/horizon.js, calculator | Veteran tier odds from a normal approximation of PPG; show draft-time odds for every drafted player | Only current forecasts are shown; no veteran tier model exists yet (R62); independence is a simplification | ACTIVE |
 
 ### 6.5 History, research and site
 
@@ -1503,6 +1532,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
     Threads must work in `E:\Claude` only.
 48. 11-30: the workbench tray stores trade items by "Name|POS"; a player renamed or dropped from tv.js stays in a
     saved tray at value 0 until removed. The calculator has the same rule for shared links.
+49. 11-30: the profile's weekly change pill uses the reference league's snapshots (no flex, full PPR), not the visitor's
+    league, and a player outside data/movers.csv makes the page fetch data/history (~2 MB) when idle. A small per-player
+    weekly-change file from the refresh would fix both (fold into R62).
 
 ---
 
@@ -1515,7 +1547,7 @@ approved to build unless Kyle says so (see section 10).
 
 - **R59. M2 search upgrade:** query filters (age < 24, position, 2027, pick, risers/fallers from movers.csv), tier mini
   bar for prospects and picks only. Front-end. (A114)
-- **R60. M3 profiles (Dec 12):** summary card, Elite/Starter/Flex/Bench bar for prospects and picks, value-shape badge,
+- **R60. (DONE 11-30, S#48.) M3 profiles (Dec 12):** summary card, Elite/Starter/Flex/Bench bar for prospects and picks, value-shape badge,
   per-year value chart with P(playing) line, Win-Now / Balanced / Rebuild toggle as a now-vs-future split (Kyle 11-30, no
   discount change), research anchors. Front-end.
 - **R61. M4 R exports:** credibility Z and k per player (dv_ scripts) for a credibility badge; market value on our scale
