@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-30 (draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-30 (strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,18 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-30: Strict rolling rerun of the top-N draft-slot test (R64, RESEARCH ONLY)
+- What: Kyle 11-29 9:03 PM CT "Do 1". Same pools as the entry below, but each test class 2016-2023 is predicted only from
+  classes 3+ years earlier (pd_20 rolling odds), with the mixed faller bump refit per year. `exp_top_n_vs_slot/tn_03`.
+- Result: the leave-one-class-out edge mostly disappears. Any-tier Brier mixed - slot: top 12 -0.011 [-0.027, +0.001],
+  top 24 -0.003, top 48 -0.002, all -0.001 (none significant); plain post-draft +0.002 on all players. Top 12 ranking:
+  AUC 0.714 mixed vs 0.659 slot (class bootstrap significant). Elite step: tie. The older penalized post model (the
+  guide's source) is significantly worse than slot (all +0.010), which explains the guide's "slot as good or better".
+  QB model ahead; WR/TE slot slightly ahead in the top 24.
+- Reading: on draft day the live model is about as good as draft slot, and a little better at sorting the top 12. The
+  LOCO edge (entry below) was partly from training on later classes.
+- Status: RESEARCH ONLY. R64 DONE. Issue 54 updated. R65 (guide card) ready for Kyle.
 
 ### 2026-11-30: Draft slot vs the post-draft and mixed models on each class's top 12 / 24 / 48 (RESEARCH ONLY)
 - What: Kyle 11-29 8:51 PM CT asked to rerun the guide's "draft slot vs model" comparison on each class's top 12, 24 and 48
@@ -1160,7 +1172,8 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 
 - **Model vs draft slot on top prospects (11-30, research):** on each class's top 12 / 24 / 48 by pick, the post and
   mixed models beat a log(pick) baseline on any-tier Brier (edge 4.1% / 3.3% / 2.2% vs 1.7% on all players); slot is
-  slightly better on the elite step. `exp_top_n_vs_slot/README.md`.
+  slightly better on the elite step. Strict rolling rerun (classes 3+ years earlier only): live mixed ties slot on accuracy
+  in every pool, ranks the top 12 better (AUC 0.71 vs 0.66). `exp_top_n_vs_slot/README.md`.
 
 ### 4.4 The 2027 class: mocks and pick range
 
@@ -1657,7 +1670,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
 54. 11-30: two draft-slot comparisons disagree. Phase 3 rolling test (MODELS_TECHNICAL_REFERENCE 2.6, guide baseline
     strip): slot as good or better at WR/RB/TE. Live-model ladder test, LOCO 2010-23 (`exp_top_n_vs_slot`): post and mixed
     a little better on any tier, more so on the top 12-48 per class; slot slightly better on the elite step. Different
-    models, targets and splits; the guide card describes only the first (R65).
+    models, targets and splits; the guide card describes only the first (R65). 11-30 strict rolling rerun (tn_03): the
+    guide's source was the older penalized post model, significantly worse than slot; the live form ties slot and ranks
+    the top 12 better. Guide card still describes the old model until R65.
 ---
 
 ## 9. Future recommendations
@@ -1667,10 +1682,10 @@ approved to build unless Kyle says so (see section 10).
 
 ### Added 2026-11-30 (draft slot on top prospects)
 
-- **R64. Rolling-origin rerun of the top-N test:** repeat `exp_top_n_vs_slot` with training on earlier classes only
+- **R64. (DONE 11-30, tn_03: mixed ties slot, ahead on top-12 ranking.) Rolling-origin rerun of the top-N test:** repeat `exp_top_n_vs_slot` with training on earlier classes only
   (2016-2023 tests) and the mixed bump refit per fold, so the mixed number is not optimistic. Research. (A124)
-- **R65. Guide baseline card:** if Kyle wants, replace the Phase 3 WR number with the live-model, top-24-per-class result
-  (model ahead on any tier, slot slightly ahead on elite), or show both. Site change; Kyle's call. (issue 54)
+- **R65. Guide baseline card:** replace the old-model WR number with the strict rolling result (live mixed model ties
+  draft slot overall, ranks each class's top 12 better: AUC 0.71 vs 0.66; elite a tie). Site change; Kyle's call. (issue 54)
 
 ### Added 2026-11-30 (UX spec, audit doc https://claude.ai/artifact/E1hoEq2Sduhpz24GjoKcj3)
 
