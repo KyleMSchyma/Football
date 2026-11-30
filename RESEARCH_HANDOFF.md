@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-29 (mock/mixed weekly re-run A111; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-29 (PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -129,7 +129,11 @@ Research that lives only on unmerged branches: see [section 11](#11-index-of-rep
 R model runs happen on Kyle's PC through Remote Control sessions, because the cloud container cannot install some
 CRAN packages (ordinalNet) and cannot reach some hosts. Some research ran in the cloud with R from apt or in Python.
 
-| PC folder (Documents\R Studio\) | Role |
+Since 2026-11-25 every folder below lives in `E:\Claude\` (moved from `C:\Users\kylem\Documents\R Studio\`, which ran
+low on space). Scripts find each other by relative path from their own folder, so only the Task Scheduler entries and
+`register_task.ps1` name the drive. R 4.6.1, Git Bash and the R user library stay on C:.
+
+| PC folder (`E:\Claude\`, formerly `Documents\R Studio\`) | Role |
 |---|---|
 | `Football2` | Rookie WR model + shared `cache/` (cfbd and nflverse pulls) |
 | `Football2_QB`, `_RB`, `_TE` | Position models (repo copies read `../Football2/cache`) |
@@ -142,7 +146,8 @@ CRAN packages (ordinalNet) and cannot reach some hosts. Some research ran in the
 | `_backup_*` folders | Backups before risky changes (TE tiers, Fable switch-over, mixed model) |
 | Dev copies (`*_dev`) | Used for the Fable build; never edit live folders in place for experiments |
 
-The cfbd API key lives only in `Documents\.Renviron` (`R_ENVIRON_USER`); never commit it.
+The cfbd API key lives in `E:\Claude\.Renviron` (since 2026-11-29; `run_r.sh` and each `run.sh` set `R_ENVIRON_USER` to
+`<project root>/.Renviron`, falling back to `C:\Users\kylem\Documents\.Renviron`); never commit it.
 
 ### 2.4 Weekly refresh (Tuesdays 10:00 AM Central, 2026-11-17 to 2027-01-05)
 
@@ -185,10 +190,28 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   pd_12 right after the pre-draft grades, before dv_13 prices the picks; guarded with restore of last week's files.
   The refresh now also copies the post-draft outputs into the Football repo. PC `Weekly_Refresh/refresh.sh` replaced
   (backup in project files) and checked against the repo copy. `pd_03_interpret.R` copied to Football2_PreDraft (R49 done).
-- Status: LIVE from Tue 12-01 (F# this PR). Assumption A111 new; duplicate A103 (master file) renumbered A112;
+- Status: LIVE from Tue 12-01 (F#57). Assumption A111 new; duplicate A103 (master file) renumbered A112;
   issues 44 (renumbered from duplicate 35), 45, 46; recommendation R58.
 - Possible problems: first real test is Tuesday (ordinalNet cannot install in the cloud); adds ~7 minutes; 2027 college
   inputs to the post model still come from the 11-13 board export (issue 46).
+
+### 2026-11-25 to 11-29: PC project folders moved to E:\Claude (F#48)
+- What: Kyle copied every project folder from `C:\Users\kylem\Documents\R Studio\` to `E:\Claude\` (C: low on space),
+  asked for everything to be repointed and tested before the Dec 1 refresh (11-25), then for E: to hold everything so
+  C: can be deleted (11-29). 11-25: re-synced 316 files changed on C: after the copy; repaired the git worktree links
+  (`Football_tm`, `Football_repo_rolewt`, `ProspectActuary_wt`) to the E: clones; both Task Scheduler tasks (trade
+  market Tue 5 AM, weekly refresh Tue 10 AM) run the E: copies. 11-29: threads had kept writing to C: after the move;
+  merged the C:-only step 4a (2027 mock + mixed re-run) into E:'s refresh.sh (which already had R30/R32/R56), copied
+  the C:-only tv_page_template.html (license block, F#52), pd_03_interpret.R (all classes) and research/history_rebuild;
+  copied the CFBD key file to `E:\Claude\.Renviron` and pointed run_r.sh, every run.sh and refresh.sh's key check at it.
+  The Tuesday R56 check routine now reads E:\Claude logs.
+- Result: no-push refresh from E: passed every gate on 11-25 and on 11-29 with the merged script (4a, R32 method swap,
+  R30 ta_fit.js copy all ran); the trade-market task passed from Task Scheduler on 11-25. Live folders were backed up
+  before each test and restored after. No model output changes.
+- Status: LIVE (PC paths). Known issue 43 fixed; 47 new.
+- Files: Trade_Market/tm_01, tm_02, tm_04, tm_weekly.sh; Trade_Values/weekly_refresh/refresh.sh, run_r.sh; this file.
+- Assumptions: A113 new (numbered A111 on the branch; A111 went to the mock/mixed re-run, F#57).
+- Recommendations: R0 (delete the C: folder); threads work only in E:\Claude.
 
 ### 2026-11-29: R30/R32/R34 installed on the PC (E:\Claude); tm_weekly.sh keeps TM_ROOT
 - What: Kyle said ship now instead of overnight. F#58 + S#46 merged; the PC copy went to the live E:\Claude folders (both
@@ -1248,6 +1271,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A108 | 100k anchor constant set per league: c = ANCHOR_C x exp(sum beta (x - x_ref)) over teams, SF, RB, WR, TE, FLEX (scoring terms 0: a 65-week refit did not help out of sample); reference league exactly 1.33 / 1.31 | shared/engine.js anchorC, dv_10 anchor_league, dv_15 | One constant for all leagues (A92); a lookup table of 192 lineups; a weekly ratio to the reference league; scoring terms from one week or from 65 weeks | 11-29: league-to-league #1 spread smaller out of sample in 17 of 18 season x sheet checks; constant per league keeps steadiness; weekly ratio rejected (scale jumps 10%+ in 8.6% of weeks vs 1.2%) | ACTIVE 11-29 (refines A92) |
 | A109 | Calculator trade-type coefficients refit weekly on the last 42 days of trades; a type with < 200 trades or a curve > 0.35 from the 11-24 fit keeps the 11-24 numbers | tm_08, trade-calculator/data/ta_fit.js, shared/trade-adjust.js | Frozen 11-24 fit; all trades since Sep 8; half-life 10/21 days; last 4 weeks | ta_06 rolling backtest: last 6 weeks 0.1899 vs frozen 0.1911 (last 4 weeks 0.1898 but noisier week to week) | ACTIVE 11-29 (updates A89) |
 | A110 | Value History uses the live method (EWMA 0.7 per-season state, top-10 anchor), rebuilt in week order 2016-2026 | Trade_Values/history (hv_01, run_chain.sh, METHOD, state/) | Keep the old method for history (11-24 choice) | Kyle 11-29; same accuracy (Spearman 0.678 both), history and live on one scale | ACTIVE 11-29 |
+| A113 | PC project root is `E:\Claude` (from 2026-11-25) and the CFBD key file is `E:\Claude\.Renviron`; scripts locate siblings relative to their own folder, only Task Scheduler entries and register_task.ps1 name the drive | refresh.sh, run_r.sh, run.sh, tm_weekly.sh, tm_0x | Keep C:\...\Documents\R Studio; hardcode E: in every script; leave the key on C: | C: was out of space; relative paths survive another move with only the two task entries to change | ACTIVE 2026-11-29 |
 
 ### 6.5 History, research and site
 
@@ -1437,8 +1461,13 @@ fine (already in Rookie_Pick_Strategy/README.md).
 41. 11-29: history snapshots now carry per-player league pieces: 17 MB for 186 snapshots (was 7.3 MB), ~90 KB more per week.
 42. 11-29: the weekly trade-type refit maps trades to our values by name + position (Sleeper ids -> names); unmatched
     players drop the trade (~15% of compatible trades usable). Same rule as the research.
-43. 11-29: the stale C:\Users\kylem\Documents\R Studio copies still exist; tm_02/tm_04 default TM_ROOT and refresh.sh's
-    .Renviron path (CFBD key) still point at C:. Live runs set TM_ROOT; repoint the .Renviron path before deleting C:.
+43. ~~11-29: the stale C:\Users\kylem\Documents\R Studio copies still exist; tm_02/tm_04 default TM_ROOT and refresh.sh's
+    .Renviron path (CFBD key) still point at C:. Live runs set TM_ROOT; repoint the .Renviron path before deleting C:.~~
+    Fixed 11-29 (PC folder move log entry): tm_0x default to TM_ROOT or the working folder, the key is read from
+    `E:\Claude\.Renviron`, and E: holds everything the runs need. The C: copy can be deleted (section 9, R0).
+47. 11-29: work saved to the old C: folder after the move (mock/mixed step 4a in refresh.sh, the license block in
+    tv_page_template.html, pd_03_interpret.R for all classes, research/history_rebuild) was copied or merged into E:.
+    Threads must work in `E:\Claude` only.
 
 ---
 
@@ -1446,6 +1475,12 @@ fine (already in Rookie_Pick_Strategy/README.md).
 
 Ranked. Each says why, and which log entry or assumption it comes from. Mark done items with the date. Nothing here is
 approved to build unless Kyle says so (see section 10).
+
+### Added 2026-11-29
+
+- **R0. Delete the old C: project folder (`C:\Users\kylem\Documents\R Studio`).** E:\Claude passed a full no-push refresh
+  (11-25 and 11-29) and the trade-market task from Task Scheduler (11-25). Keep R, Git, the R user library and
+  `~/.gitconfig` on C:. From the folder move log entry.
 
 ### As of 2026-11-22
 

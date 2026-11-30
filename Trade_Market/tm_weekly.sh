@@ -8,18 +8,17 @@
 #   4. tm_08 (R30, Kyle 2026-11-29): refit the Trade Calculator's trade-type adjustment on the last 42 days -> out/ta_fit.js
 #      (needs the Value History values, Weekly_Refresh/history/values/values_2026.csv). A failure here keeps last week's file.
 # Raw trades (with league ids) stay in dd_trades/raw and are never copied anywhere.
-# Folder: R Studio/Football2/research/dd_trades (scripts copied there). Log: logs/tm_<date>.txt; status: logs/tm_last_status.txt
+# Folder: <project root>/Football2/research/dd_trades (E:/Claude on Kyle's PC since 2026-11-25; scripts copied there). Log: logs/tm_<date>.txt; status: logs/tm_last_status.txt
 # =============================================================================
 set -u
 export PATH="/c/Program Files/R/R-4.6.1/bin:$PATH"   # Rscript is not on Git Bash's PATH on Kyle's PC
 DDT="$(cd "$(dirname "$0")" && pwd)"
-ROOT="$(cd "$DDT/../../.." && pwd)"            # R Studio
+ROOT="$(cd "$DDT/../../.." && pwd)"            # project root (E:/Claude)
 SITE="${SITE_DIR:-$ROOT/ProspectActuary}"
 mkdir -p "$DDT/logs"; LOG="$DDT/logs/tm_$(date +%Y-%m-%d_%H%M).txt"
 say() { echo "$(date +%H:%M:%S) $*" | tee -a "$LOG"; }
 fail() { say "FAILED: $*"; echo "FAILED $(date +%F) $*" > "$DDT/logs/tm_last_status.txt"; exit 1; }
-cd "$DDT"
-export TM_ROOT="$DDT"   # R scripts read raw/ and out/ here (default path is the old C: folder)
+cd "$DDT"; export TM_ROOT="$(cygpath -m "$DDT" 2>/dev/null || echo "$DDT")"   # the R scripts read and write raw/ and out/ here
 say "pull"; TM_TYPES=Dynasty Rscript tm_01_pull_dd_trades.R >> "$LOG" 2>&1 || fail "tm_01 pull"
 say "fit";  TM_SHAPES=1-1,1-2,2-2,2-3 TM_TAG=add4 Rscript tm_04_additive_calibrated.R dynasty >> "$LOG" 2>&1 || fail "tm_04 fit"
 say "site data"

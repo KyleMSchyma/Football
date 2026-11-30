@@ -253,7 +253,7 @@ if [ "$PRE_DONE" = 1 ]; then
   "$HERE/run_r.sh" "$HERE" rf_02_predraft_page.R "$LOGDIR/07_repo_page.txt" "$WT/PreDraft_Model/pd_player_grades.html" || { cleanup_wt; fail "repo pre-draft page"; }
 fi
 cd "$WT"
-KEY="$(sed -n 's/^CFBD_API_KEY=//p' C:/Users/kylem/Documents/.Renviron | tr -d '\r\n"')"
+KEY="$(sed -n 's/^CFBD_API_KEY=//p' "$ROOT/.Renviron" | tr -d '\r\n"')"
 if [ -n "$KEY" ] && git grep -q -I -F "$KEY" -- . ; then cleanup_wt; fail "CFBD key found in repo files; nothing pushed"; fi
 [ "$TM_DONE" = 1 ] && git add -A Trade_Market
 git add -A Trade_Values PreDraft_Model
