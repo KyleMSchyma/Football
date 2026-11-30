@@ -188,6 +188,8 @@ function showMode(){
 const lgBox = document.getElementById("lg");
 const panel = L.panel(lgBox, ()=>S, (k,v)=>{ S[k] = v; save(); update(); }, S2=>{ Object.assign(S, S2); save(); update(); });
 document.getElementById("lgReset").addEventListener("click", ()=>{ S = Object.assign({}, DEF); save(); update(); });
+// quick league bar / league panel in the site bar: redraw in place instead of reloading (UX spec M5)
+window.addEventListener("pa:league-apply", e=>{ e.preventDefault(); S = Object.assign({}, e.detail.S); save(); update(); if (panel.mark) panel.mark(); });
 document.getElementById("mode").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; MODE = b.dataset.v; save(); showMode(); });
 showMode();
 (function(){ let o = null; try { o = new URLSearchParams(location.search).get("open"); } catch(e){}
