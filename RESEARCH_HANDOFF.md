@@ -186,7 +186,7 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   pools to the first 5 QB, 8 RB, 10 WR, 5 TE drafted. `Classification_Metrics/cm_02_top10_by_position.py` (README part 2).
 - How: within-class AUC, Brier, favourite-3 hit rate; strict rolling (2016-23) and LOCO (2010-23); class bootstrap.
 - Result: WR top 10: mixed better at WR24 (AUC .75 vs .70 strict, CI +.01 to +.11; LOCO +.04, Brier sig.), tie at WR36
-  (.73 vs .73), slot's 3 earliest picks hit WR36 a bit more (75% vs 71%, n.s.). QB tie (LOCO model ahead). RB and TE lean
+  (.72 vs .73), slot's 3 earliest picks hit WR36 a bit more (75% vs 71%, n.s.). QB tie (LOCO model ahead). RB and TE lean
   slot in the strict test (AUC .85 vs .81, .93 vs .86, CIs touch 0), tie LOCO. Pre-draft behind everywhere in these pools.
 - Status: RESEARCH ONLY. Same PR as the entry below (F#68). R68 new.
 
