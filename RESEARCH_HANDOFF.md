@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-30 (M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-30 (M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,23 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-30: M2 search filters, M5 live re-render, M6 research polish LIVE (S#51, S#52, S#53, F#65)
+- What: Kyle 11-29 8:36 PM CT "Go" (M2, then M5, then M6). Front-end only; nothing re-modelled.
+- M2 (S#51, `shared/search.js`): filter words in the site search: qb / rb / wr / te, age < 24 / under 24 / over 30,
+  a class year (2027), risers / fallers (data/movers.csv, dynasty, reference league). Filters alone list the top 8 by
+  dynasty value in the visitor's league (prospects by projected value; age from birth date, board age if missing);
+  combined with name words; pick queries unchanged. Years 1-3 tier bar for 2027 prospects and the 2026 class in results.
+- M5 (S#52, `shared/nav.js`, trade-calculator, trade-values + `Trade_Values/tv_page_template.html`): the quick league bar
+  and the site-bar league panel fire a cancelable "pa:league-apply"; Player Values and the Trade Calculator redraw in place
+  (recompute, re-render, panel marks), other pages reload as before. Template change copied to the PC (Football2_Dynasty).
+- M6 (S#53): guide #calibration SVG chart (post-draft grades + veteran next-season odds vs the diagonal) and a baseline
+  strip (veteran odds 0.390 vs last finish 0.406 vs base rate 0.579; dynasty rank match vs "current pace" live from
+  data/history/index.json; post-draft model vs draft slot alone, WR top-24 Brier 0.117 vs 0.111, slot as good or better
+  at WR/RB/TE, model better at QB); Value History "The board on any past Tuesday" (top 25 of any of the 186 snapshots,
+  with end-of-season and latest value).
+- Status: LIVE. A122 (search filter words), A123 (live re-render contract). UX spec milestones M1-M8 all shipped; open:
+  2028 picks (only if Kyle wants), profile/home live re-render (reload kept), issue 53.
 
 ### 2026-11-30: M4 exports (credibility, market value on our scale) + M8 homepage snapshot LIVE (S#50, F#64)
 - What: Kyle 11-29 8:24 PM CT "Do M4 and M8 now" (planned for Monday night). 2028 picks left out (only if Kyle wants them).
@@ -1401,6 +1418,8 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A119 | Credibility shown per player = the dv_10 weight Z = n / (n + k1) on 2026 PPG (k1 already includes the 11-24 steadiness multiplier), with games and PPG of both parts, reference league; credible PPG also carries the week-to-week smoothing, so Z x 2026 + (1 - Z) x history is close to, not exactly, the credible PPG | dv_12b_credibility.R, cred.js, player/ | Recompute Z in the browser from tv.js games and k1; show k2 (prior) weights too | One source of truth from the R model; k2 detail is in the drawer formula only | ACTIVE |
 | A120 | Homepage snapshot: the refresh writes each tab's top 5 into index.html (templates between SNAP markers), reference-league values; the live script redraws for the visitor's league | rf_05_home_snapshot.R, index.html | Separate JSON file (still needs a fetch); server-side rendering per league (no backend) | Instant and no-JS content with one small step; markers keep the rest of the page hand-edited | ACTIVE |
 | A121 | Market value on our scale = our value of the player at the market's (Dynasty Daddy) rank, in the fixed Market Check league | player/ (front-end) | Power-curve fit of market values to ours (A83, superseded); export from R | Same rank mapping as A98; shape-free; no new R export needed | ACTIVE |
+| A122 | Search filter words (qb/rb/wr/te, age < N / under N / over N, a class year, risers/fallers) filter instead of matching names; filters alone rank by dynasty value in the visitor's league; without a class or move filter only current players and 2027 prospects are listed | shared/search.js | A separate filter UI; a query language with field:value | Typing stays the one interaction (spec M2); words that read naturally | ACTIVE |
+| A123 | Live league change contract: nav.js fires cancelable "pa:league-apply" {S}; a page that redraws itself calls preventDefault, otherwise the page reloads. Player Values and the Trade Calculator handle it; profiles, boards and home reload | shared/nav.js, trade-calculator/, tv_page_template.html | Re-render every page; a global state store with subscriptions (spec's state.js) | Smallest change that keeps one engine call per render; pages opt in one at a time | ACTIVE |
 
 ### 6.5 History, research and site
 
@@ -1613,6 +1632,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
 52. 11-30: the homepage snapshot is in the reference league, so a visitor with a saved league sees the 2027-prospect
     values change (e.g. 49.1K -> 57.1K) when the live script finishes; the footer says so. Value movers and Breakout Watch
     are reference-league / fixed lists anyway.
+53. 11-30: the M6 baseline strip quotes the WR post-draft vs draft-slot Brier from MODELS_TECHNICAL_REFERENCE (rolling
+    test) as static text; if the rookie models are refit, update guide/index.html by hand. The search "risers" filter
+    uses this week's movers file only (top movers, so often few risers).
 
 ---
 
@@ -1623,14 +1645,14 @@ approved to build unless Kyle says so (see section 10).
 
 ### Added 2026-11-30 (UX spec, audit doc https://claude.ai/artifact/E1hoEq2Sduhpz24GjoKcj3)
 
-- **R59. M2 search upgrade:** query filters (age < 24, position, 2027, pick, risers/fallers from movers.csv), tier mini
+- **R59. (DONE 11-30, S#51.) M2 search upgrade:** query filters (age < 24, position, 2027, pick, risers/fallers from movers.csv), tier mini
   bar for prospects and picks only. Front-end. (A114)
 - **R60. (DONE 11-30, S#48.) M3 profiles (Dec 12):** summary card, Elite/Starter/Flex/Bench bar for prospects and picks, value-shape badge,
   per-year value chart with P(playing) line, Win-Now / Balanced / Rebuild toggle as a now-vs-future split (Kyle 11-30, no
   discount change), research anchors. Front-end.
 - **R61. (DONE 11-30 except 2028 picks, S#50/F#64.) M4 R exports:** credibility Z and k per player (dv_ scripts) for a credibility badge; market value on our scale
   in the Market Check league; 2028 picks only if Kyle wants them. PC copy before a Tuesday.
-- **R62. M5-M8:** live re-render without reload (Values page via the template), SVG calibration chart and benchmark
+- **R62. (DONE 11-30: M5 S#52, M6 S#53, M8 S#50; NFL tier odds S#49.) M5-M8:** live re-render without reload (Values page via the template), SVG calibration chart and benchmark
   strip (no ADP data: use draft pick / naive baseline), snapshot explorer, homepage inline snapshot via refresh.sh;
   NFL-player tier odds only as research first.
 
