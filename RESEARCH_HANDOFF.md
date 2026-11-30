@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-29 (PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-11-30 (UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,35 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-11-30: UX spec audit; M1 workbench tray, quick league bar, freshness badge, Ctrl+K (S#47, F#60)
+- What: Kyle pasted a 5-phase "UX, workflow and actuarial UI" spec (shared state store, league-context bar, command
+  search, workbench tray, 3-tier profiles, research calibration). Audit first (doc
+  https://claude.ai/artifact/E1hoEq2Sduhpz24GjoKcj3): about 40% was already live; the spec's values.html / js/state.js /
+  pa_league_v1 do not exist, so everything is built inside the folder-per-page URLs and shared/*.js, keeping
+  `pa-tv-league` and `?league=`. Kyle chose M1 for the Dec 5 batch, then (11-30) "Go early", before the Tue 12-01 refresh.
+- Built (site only, no R, no template change): `shared/workbench.js` (new; trade + compare store in localStorage
+  `pa-workbench`, `pa:state-change` event, bottom tray with live totals from shared/engine.js and the calculator's 10%
+  too-close-to-call rule, "Open in Trade Calculator" / "Compare side by side", minimize remembered in `pa-wb-min`, hidden
+  on the calculator; compare part hidden on compare/); `shared/nav.js` (quick league bar: 1QB/Superflex, 0.5 PPR/PPR,
+  TEP none/+0.5/+1.0, 8/10/12/14 teams, "More settings" opens the full panel; changes save the same league and reload
+  like Apply; not on Market Check (fixed league) or Research; "Updated YYYY-MM-DD · Week N" from data/manifest.json;
+  Ctrl/Cmd+K opens search; loads workbench.js); `shared/search.js` (+ Trade / + Compare buttons in results; fixed the
+  pick result's "+ Add to trade" link, which sent `k:1.01` that the calculator could not read); `player/index.html`
+  (+ Compare / + Trade buttons); `shared/theme.css` (styles, phone layout above the bottom bar).
+- Decisions (Kyle 11-30): no per-row trade buttons (11-14 rule kept); values stay to the nearest 100; Win-Now /
+  Balanced / Rebuild toggle approved as a now-vs-future split of existing value (rest of 2026 / 2027-2031 / full), never
+  a discount-rate change, planned with the profile work (M3). Tier names Elite/Starter/Flex/Bench only for prospects and
+  picks (existing tier odds), not yet built.
+- Tested: Playwright at 360/390/430 and 1280 px on 21 pages: no script errors, no sideways scroll; tray totals equal the
+  calculator's for the same trade (165,800 vs 17,400); quick bar writes `?league=` and `pa-tv-league`; Ctrl+K focuses
+  search. Real iOS/Android not testable from the cloud (checklist sent to Kyle).
+- Weekly refresh: untouched. refresh.sh rewrites pre-draft/, post-draft/ and trade-values/ (from the template), which
+  load shared/nav.js, so they get the bar and tray without edits; no PC copy needed.
+- Status: LIVE (S#47, F#60). Assumption A114 new. Issue 48 new. R31 partly done; R59-R62 new.
+- Possible problems: tray takes ~150 px on phones (minimize to one line); the quick bar scrolls away rather than
+  sticking (deliberate, phone space); the tray reads tv.js (~0.9 MB) on pages that did not load it before, only when a
+  trade is in the tray; items saved before a player leaves the trade values show 0 until removed.
 
 ### 2026-11-29: 2027 mock and mixed grades re-run every Tuesday (refresh step 4a)
 - What: Kyle asked why CJ Carr is B on the pre-draft board but A in the mock file. Cause: pd_09 copies the pre-draft
@@ -1094,6 +1123,9 @@ hindsight model design.
 
 ### 4.8 Site features (beyond the boards)
 
+Workbench (11-30, S#47, A114): bottom trade/compare tray on every page (shared/workbench.js), quick league bar with
+data freshness under the menu, Ctrl/Cmd+K search, + Trade / + Compare in search and on profiles. UX spec milestones
+M2-M8 in section 9 (R59-R62).
 Trade Calculator (gap-fill suggestions, "Too close to call" inside 10%), Sleeper league page (needs, partners), Contending /
 Rebuild moves, Buy/Sell page, Team Analytics, profiles with NFL comparables, compare, saved leagues, data status, phone
 layout, homepage movers ("What changed this week"). Calculator "Adjusted for trade type" line (11-24, A89). Share tags,
@@ -1272,6 +1304,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A109 | Calculator trade-type coefficients refit weekly on the last 42 days of trades; a type with < 200 trades or a curve > 0.35 from the 11-24 fit keeps the 11-24 numbers | tm_08, trade-calculator/data/ta_fit.js, shared/trade-adjust.js | Frozen 11-24 fit; all trades since Sep 8; half-life 10/21 days; last 4 weeks | ta_06 rolling backtest: last 6 weeks 0.1899 vs frozen 0.1911 (last 4 weeks 0.1898 but noisier week to week) | ACTIVE 11-29 (updates A89) |
 | A110 | Value History uses the live method (EWMA 0.7 per-season state, top-10 anchor), rebuilt in week order 2016-2026 | Trade_Values/history (hv_01, run_chain.sh, METHOD, state/) | Keep the old method for history (11-24 choice) | Kyle 11-29; same accuracy (Spearman 0.678 both), history and live on one scale | ACTIVE 11-29 |
 | A113 | PC project root is `E:\Claude` (from 2026-11-25) and the CFBD key file is `E:\Claude\.Renviron`; scripts locate siblings relative to their own folder, only Task Scheduler entries and register_task.ps1 name the drive | refresh.sh, run_r.sh, run.sh, tm_weekly.sh, tm_0x | Keep C:\...\Documents\R Studio; hardcode E: in every script; leave the key on C: | C: was out of space; relative paths survive another move with only the two task entries to change | ACTIVE 2026-11-29 |
+| A114 | The workbench tray keeps trades in the calculator's link format ("Name|POS", "pick-1.01") and compare items as players.json ids, in this browser only; totals use the saved league and mode with the calculator's 10% rule; no per-row table buttons | shared/workbench.js | Spec's new js/state.js and pa_league_v1 / pa_workbench_v1 keys; ES modules; per-row buttons on every table | Keeps saved leagues and shared links working, one engine and one verdict rule, Kyle's 11-14 one-button-per-table rule (11-30 default, not overruled) | ACTIVE |
 
 ### 6.5 History, research and site
 
@@ -1468,6 +1501,8 @@ fine (already in Rookie_Pick_Strategy/README.md).
 47. 11-29: work saved to the old C: folder after the move (mock/mixed step 4a in refresh.sh, the license block in
     tv_page_template.html, pd_03_interpret.R for all classes, research/history_rebuild) was copied or merged into E:.
     Threads must work in `E:\Claude` only.
+48. 11-30: the workbench tray stores trade items by "Name|POS"; a player renamed or dropped from tv.js stays in a
+    saved tray at value 0 until removed. The calculator has the same rule for shared links.
 
 ---
 
@@ -1475,6 +1510,19 @@ fine (already in Rookie_Pick_Strategy/README.md).
 
 Ranked. Each says why, and which log entry or assumption it comes from. Mark done items with the date. Nothing here is
 approved to build unless Kyle says so (see section 10).
+
+### Added 2026-11-30 (UX spec, audit doc https://claude.ai/artifact/E1hoEq2Sduhpz24GjoKcj3)
+
+- **R59. M2 search upgrade:** query filters (age < 24, position, 2027, pick, risers/fallers from movers.csv), tier mini
+  bar for prospects and picks only. Front-end. (A114)
+- **R60. M3 profiles (Dec 12):** summary card, Elite/Starter/Flex/Bench bar for prospects and picks, value-shape badge,
+  per-year value chart with P(playing) line, Win-Now / Balanced / Rebuild toggle as a now-vs-future split (Kyle 11-30, no
+  discount change), research anchors. Front-end.
+- **R61. M4 R exports:** credibility Z and k per player (dv_ scripts) for a credibility badge; market value on our scale
+  in the Market Check league; 2028 picks only if Kyle wants them. PC copy before a Tuesday.
+- **R62. M5-M8:** live re-render without reload (Values page via the template), SVG calibration chart and benchmark
+  strip (no ADP data: use draft pick / naive baseline), snapshot explorer, homepage inline snapshot via refresh.sh;
+  NFL-player tier odds only as research first.
 
 ### Added 2026-11-29
 
@@ -1539,7 +1587,7 @@ approved to build unless Kyle says so (see section 10).
   market folder before Tuesday 12-01.** (issue 10, A90)
 - **R30. DONE 11-29 (tm_08). Have tm_weekly write the trade-type coefficients** into `shared/trade-adjust.js` so the calculator line refits
   weekly. (A89, issue 21)
-- **R31. Dec 5 / Dec 12 phases** per the redesign handoff (tables, league drawer, trade tray; profiles). Weekly usage
+- **R31. (Trade tray + quick league bar DONE 11-30, S#47.) Dec 5 / Dec 12 phases** per the redesign handoff (tables, league drawer, trade tray; profiles). Weekly usage
   score only after research.
 
 - **R32. DONE 11-29 (rebuilt). Decide whether to rebuild Value History on the new method** (full rebuild in week order, 2016+) so history and
