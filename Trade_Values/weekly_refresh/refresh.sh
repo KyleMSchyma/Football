@@ -186,6 +186,17 @@ if [ -d "$SITE/value-history" ] && [ -f "$HIST/hv_01_snapshot.R" ]; then
   fi
 else say "value history skipped (no value-history page on the site yet, or no $HIST/hv_01_snapshot.R)"; fi
 
+# ---------- H2. veteran next-season tier odds (UX spec M4, Kyle 2026-11-29; Football A117, R63) ----------
+# dv_16 reads this week's dynasty snapshot (the history CSV just written; last week's if the history step failed) and the
+# fitted model vt_model.json (dv_16a, refit once a year after the season), and writes trade-values/data/vt.js. Its gate
+# (rows sum to 1, no top-5 player under 30% Elite + Starter) or any failure keeps last week's vt.js; the refresh goes on.
+VTV="$(ls -1 "$HIST"/values/values_20*.csv 2>/dev/null | sort | tail -1)"
+if [ -f "$DYN/dv_16_vet_tier_odds.R" ] && [ -f "$DYN/vt_model.json" ] && [ -n "$VTV" ]; then
+  if "$HERE/run_r.sh" "$DYN" dv_16_vet_tier_odds.R "$LOGDIR/10e_vet_tier_odds.txt" "$VTV" "$SITE"; then say "veteran tier odds: $(grep -m1 '^wrote vt.js' "$LOGDIR/10e_vet_tier_odds.txt")"
+  else say "WARNING: veteran tier odds failed or failed the gate (see 10e_vet_tier_odds.txt); last week's vt.js kept"
+    git -C "$SITE" checkout -q -- trade-values/data/vt.js 2>/dev/null; fi
+else say "veteran tier odds skipped (no dv_16_vet_tier_odds.R / vt_model.json in $DYN, or no history CSV)"; fi
+
 # ---------- 4c. Market Check "Trade market" source (tm_weekly.sh in Football2/research/dd_trades runs at 5 AM) ----------
 DDT="$ROOT/Football2/research/dd_trades"; TM_DONE=0
 if [ -f "$DDT/out/tm.js" ] && [ -d "$SITE/value-research/data" ]; then
@@ -234,6 +245,7 @@ cp "$DYN"/dv_common.R "$DYN"/dv_10_ros_value.R "$DYN"/dv_11_dynasty_v4.R "$DYN"/
    "$DYN"/dv_scoring_backtest.csv "$DYN"/dv_anchor_check.csv "$DYN"/dv_rookie_board_values.csv "$WT/Trade_Values/"
 cp "$DYN"/rl_00_pull_role_data.R "$DYN"/rl_01_role_build.R "$DYN"/rl_common.R "$DYN"/rl_dv10.R "$DYN"/rl_dv11_ext.R "$DYN"/rl_dv11_qb.R \
    "$DYN"/dv_15_board_value_check.R "$DYN"/dv_15_check.js "$WT/Trade_Values/" 2>/dev/null
+cp "$DYN"/dv_16_vet_tier_odds.R "$DYN"/dv_16a_vet_tier_fit.R "$DYN"/vt_model.json "$WT/Trade_Values/" 2>/dev/null   # veteran tier odds (A117)
 cp "$ARCH"/*.csv "$ARCH"/snapshots.json "$WT/Trade_Values/archive/" 2>/dev/null
 if [ "$TM_DONE" = 1 ]; then mkdir -p "$WT/Trade_Market/out"   # aggregates only (no league ids); raw trades never leave the PC
   cp "$DDT"/out/dynasty_add4_*.csv "$WT/Trade_Market/out/" 2>/dev/null
