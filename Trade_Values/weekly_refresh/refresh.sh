@@ -122,6 +122,9 @@ cp "$LOGDIR/02_values.txt" "$DYN/dv_13_log.txt"      # read by the reconciliatio
 mkdir -p "$DYN/presets_archive" && cp "$DYN/dv_league_presets.rds" "$DYN/presets_archive/dv_league_presets_$(date +%Y-%m-%d).rds" 2>/dev/null \
   || say "WARNING: could not archive dv_league_presets.rds"
 rr "$DYN" dv_12_trade_values_page.R 03_page.txt
+# credibility weights per player for profiles (UX spec M4, A119); a failure keeps last week's cred.js
+if [ -f "$DYN/dv_12b_credibility.R" ]; then "$HERE/run_r.sh" "$DYN" dv_12b_credibility.R "$LOGDIR/03b_credibility.txt" "$SITE" \
+  || { say "WARNING: credibility export failed (see 03b_credibility.txt); last week's cred.js kept"; git -C "$SITE" checkout -q -- trade-values/data/cred.js 2>/dev/null; }; fi
 cat "$LOGDIR/03_page.txt" >> "$LOG"
 rr "$DYN" dv_15_board_value_check.R 03c_dv15.txt     # board values + browser reconciliation data (dv_15_expected.js)
 
@@ -197,6 +200,13 @@ if [ -f "$DYN/dv_16_vet_tier_odds.R" ] && [ -f "$DYN/vt_model.json" ] && [ -n "$
     git -C "$SITE" checkout -q -- trade-values/data/vt.js 2>/dev/null; fi
 else say "veteran tier odds skipped (no dv_16_vet_tier_odds.R / vt_model.json in $DYN, or no history CSV)"; fi
 
+# ---------- H3. homepage snapshot (UX spec M8, A120): top 5 rows of each "What changed this week" tab into index.html ----------
+# Runs after the movers, grade and value files are in $SITE. A failure restores index.html and the refresh goes on.
+if [ -f "$HERE/rf_05_home_snapshot.R" ]; then
+  if "$HERE/run_r.sh" "$HERE" rf_05_home_snapshot.R "$LOGDIR/10f_home_snapshot.txt" "$SITE"; then say "homepage snapshot: $(tail -1 "$LOGDIR/10f_home_snapshot.txt")"
+  else say "WARNING: homepage snapshot failed (see 10f_home_snapshot.txt); index.html unchanged"; git -C "$SITE" checkout -q -- index.html 2>/dev/null; fi
+fi
+
 # ---------- 4c. Market Check "Trade market" source (tm_weekly.sh in Football2/research/dd_trades runs at 5 AM) ----------
 DDT="$ROOT/Football2/research/dd_trades"; TM_DONE=0
 if [ -f "$DDT/out/tm.js" ] && [ -d "$SITE/value-research/data" ]; then
@@ -215,7 +225,7 @@ else say "trade-type adjustment skipped (no $DDT/out/ta_fit.js)"; fi
 # ---------- 5a. publish the site ----------
 cd "$SITE"
 [ -e dynasty ] && fail "a dynasty/ folder is on the site; it must stay unpublished. Nothing pushed."
-git add trade-values trade-calculator/data pre-draft post-draft value-research data   # value-research/data/tm.js: Trade market (step 4c); value-research/data/dd.js: Dynasty Daddy snapshot (dv_14, run by dv_12); data/movers.csv: Dashboard
+git add trade-values trade-calculator/data pre-draft post-draft value-research data index.html   # index.html: homepage snapshot (H3); value-research/data/tm.js: Trade market (step 4c); value-research/data/dd.js: Dynasty Daddy snapshot (dv_14, run by dv_12); data/movers.csv: Dashboard
 WK="$(grep -o 'through week [0-9]*' "$SITE/trade-values/index.html" | head -1)"
 WHAT=""; [ "$PRE_DONE" = 1 ] && WHAT=" and 2027 pre-draft grades"
 if git diff --cached --quiet; then say "site: no changes"
@@ -245,12 +255,12 @@ cp "$DYN"/dv_common.R "$DYN"/dv_10_ros_value.R "$DYN"/dv_11_dynasty_v4.R "$DYN"/
    "$DYN"/dv_scoring_backtest.csv "$DYN"/dv_anchor_check.csv "$DYN"/dv_rookie_board_values.csv "$WT/Trade_Values/"
 cp "$DYN"/rl_00_pull_role_data.R "$DYN"/rl_01_role_build.R "$DYN"/rl_common.R "$DYN"/rl_dv10.R "$DYN"/rl_dv11_ext.R "$DYN"/rl_dv11_qb.R \
    "$DYN"/dv_15_board_value_check.R "$DYN"/dv_15_check.js "$WT/Trade_Values/" 2>/dev/null
-cp "$DYN"/dv_16_vet_tier_odds.R "$DYN"/dv_16a_vet_tier_fit.R "$DYN"/vt_model.json "$WT/Trade_Values/" 2>/dev/null   # veteran tier odds (A117)
+cp "$DYN"/dv_12b_credibility.R "$DYN"/dv_16_vet_tier_odds.R "$DYN"/dv_16a_vet_tier_fit.R "$DYN"/vt_model.json "$WT/Trade_Values/" 2>/dev/null   # veteran tier odds (A117)
 cp "$ARCH"/*.csv "$ARCH"/snapshots.json "$WT/Trade_Values/archive/" 2>/dev/null
 if [ "$TM_DONE" = 1 ]; then mkdir -p "$WT/Trade_Market/out"   # aggregates only (no league ids); raw trades never leave the PC
   cp "$DDT"/out/dynasty_add4_*.csv "$WT/Trade_Market/out/" 2>/dev/null
   cp "$DDT"/tm_weekly.sh "$DDT"/tm_weekly.cmd "$DDT"/tm_01_pull_dd_trades.R "$DDT"/tm_04_additive_calibrated.R "$DDT"/tm_07_site_data.R "$DDT"/tm_08_trade_adjust.R "$WT/Trade_Market/" 2>/dev/null; fi
-cp "$HERE"/refresh.sh "$HERE"/run_r.sh "$HERE"/rf_01_pull_nfl.R "$HERE"/rf_02_predraft_page.R "$HERE"/rf_03_gates.R "$HERE"/rf_04_archive.R \
+cp "$HERE"/refresh.sh "$HERE"/run_r.sh "$HERE"/rf_01_pull_nfl.R "$HERE"/rf_02_predraft_page.R "$HERE"/rf_03_gates.R "$HERE"/rf_04_archive.R "$HERE"/rf_05_home_snapshot.R \
    "$HERE"/rf_gate_limits.csv "$HERE"/run_weekly.cmd "$HERE"/README.md "$WT/Trade_Values/weekly_refresh/" 2>/dev/null
 if [ "$PRE_DONE" = 1 ]; then
   cp "$PRE"/pd_player_grades.csv "$PRE"/pd_grade_validation.csv "$PRE"/pd_grade_vs_pick.csv "$PRE"/pd_grade_by_round.csv \
