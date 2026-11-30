@@ -1,0 +1,1025 @@
+{
+ "seasons": [
+  {
+   "target": 2019,
+   "n": 592,
+   "sd": {
+    "QB": 3.99,
+    "RB": 4.28,
+    "WR": 3.36,
+    "TE": 2.66
+   }
+  },
+  {
+   "target": 2020,
+   "n": 587,
+   "sd": {
+    "QB": 4.35,
+    "RB": 4.07,
+    "WR": 3.38,
+    "TE": 2.82
+   }
+  },
+  {
+   "target": 2021,
+   "n": 618,
+   "sd": {
+    "QB": 4.38,
+    "RB": 4.02,
+    "WR": 3.34,
+    "TE": 2.93
+   }
+  },
+  {
+   "target": 2022,
+   "n": 648,
+   "sd": {
+    "QB": 4.38,
+    "RB": 3.96,
+    "WR": 3.33,
+    "TE": 2.86
+   }
+  },
+  {
+   "target": 2023,
+   "n": 619,
+   "sd": {
+    "QB": 4.22,
+    "RB": 3.84,
+    "WR": 3.26,
+    "TE": 2.74
+   }
+  },
+  {
+   "target": 2024,
+   "n": 587,
+   "sd": {
+    "QB": 4.49,
+    "RB": 3.89,
+    "WR": 3.31,
+    "TE": 2.66
+   }
+  },
+  {
+   "target": 2025,
+   "n": 597,
+   "sd": {
+    "QB": 4.4,
+    "RB": 3.82,
+    "WR": 3.34,
+    "TE": 2.64
+   }
+  }
+ ],
+ "calibration": {
+  "A_engine": {
+   "elite": [
+    {
+     "lo": 0.0,
+     "n": 3745,
+     "pred": 0.01,
+     "obs": 0.018
+    },
+    {
+     "lo": 0.1,
+     "n": 248,
+     "pred": 0.146,
+     "obs": 0.242
+    },
+    {
+     "lo": 0.2,
+     "n": 137,
+     "pred": 0.248,
+     "obs": 0.299
+    },
+    {
+     "lo": 0.3,
+     "n": 62,
+     "pred": 0.346,
+     "obs": 0.387
+    },
+    {
+     "lo": 0.4,
+     "n": 36,
+     "pred": 0.447,
+     "obs": 0.472
+    },
+    {
+     "lo": 0.5,
+     "n": 19,
+     "pred": 0.544,
+     "obs": 0.632
+    },
+    {
+     "lo": 0.6,
+     "n": 1,
+     "pred": 0.642,
+     "obs": 0.0
+    }
+   ],
+   "starter_plus": [
+    {
+     "lo": 0.0,
+     "n": 3317,
+     "pred": 0.014,
+     "obs": 0.019
+    },
+    {
+     "lo": 0.1,
+     "n": 373,
+     "pred": 0.145,
+     "obs": 0.244
+    },
+    {
+     "lo": 0.2,
+     "n": 187,
+     "pred": 0.245,
+     "obs": 0.39
+    },
+    {
+     "lo": 0.3,
+     "n": 161,
+     "pred": 0.35,
+     "obs": 0.453
+    },
+    {
+     "lo": 0.4,
+     "n": 118,
+     "pred": 0.446,
+     "obs": 0.568
+    },
+    {
+     "lo": 0.5,
+     "n": 56,
+     "pred": 0.542,
+     "obs": 0.714
+    },
+    {
+     "lo": 0.6,
+     "n": 27,
+     "pred": 0.637,
+     "obs": 0.556
+    },
+    {
+     "lo": 0.7,
+     "n": 9,
+     "pred": 0.749,
+     "obs": 0.889
+    }
+   ],
+   "flex_plus": [
+    {
+     "lo": 0.0,
+     "n": 2874,
+     "pred": 0.023,
+     "obs": 0.019
+    },
+    {
+     "lo": 0.1,
+     "n": 433,
+     "pred": 0.146,
+     "obs": 0.155
+    },
+    {
+     "lo": 0.2,
+     "n": 327,
+     "pred": 0.248,
+     "obs": 0.352
+    },
+    {
+     "lo": 0.3,
+     "n": 182,
+     "pred": 0.347,
+     "obs": 0.582
+    },
+    {
+     "lo": 0.4,
+     "n": 161,
+     "pred": 0.452,
+     "obs": 0.547
+    },
+    {
+     "lo": 0.5,
+     "n": 154,
+     "pred": 0.54,
+     "obs": 0.721
+    },
+    {
+     "lo": 0.6,
+     "n": 57,
+     "pred": 0.648,
+     "obs": 0.754
+    },
+    {
+     "lo": 0.7,
+     "n": 39,
+     "pred": 0.747,
+     "obs": 0.769
+    },
+    {
+     "lo": 0.8,
+     "n": 21,
+     "pred": 0.837,
+     "obs": 0.857
+    }
+   ]
+  },
+  "B_last_finish": {
+   "elite": [
+    {
+     "lo": 0.0,
+     "n": 3497,
+     "pred": 0.013,
+     "obs": 0.012
+    },
+    {
+     "lo": 0.1,
+     "n": 380,
+     "pred": 0.141,
+     "obs": 0.147
+    },
+    {
+     "lo": 0.2,
+     "n": 121,
+     "pred": 0.249,
+     "obs": 0.182
+    },
+    {
+     "lo": 0.3,
+     "n": 68,
+     "pred": 0.333,
+     "obs": 0.324
+    },
+    {
+     "lo": 0.4,
+     "n": 83,
+     "pred": 0.458,
+     "obs": 0.446
+    },
+    {
+     "lo": 0.5,
+     "n": 99,
+     "pred": 0.517,
+     "obs": 0.424
+    }
+   ],
+   "starter_plus": [
+    {
+     "lo": 0.0,
+     "n": 3163,
+     "pred": 0.027,
+     "obs": 0.014
+    },
+    {
+     "lo": 0.1,
+     "n": 337,
+     "pred": 0.146,
+     "obs": 0.157
+    },
+    {
+     "lo": 0.2,
+     "n": 133,
+     "pred": 0.258,
+     "obs": 0.248
+    },
+    {
+     "lo": 0.3,
+     "n": 215,
+     "pred": 0.346,
+     "obs": 0.344
+    },
+    {
+     "lo": 0.4,
+     "n": 100,
+     "pred": 0.439,
+     "obs": 0.41
+    },
+    {
+     "lo": 0.5,
+     "n": 62,
+     "pred": 0.536,
+     "obs": 0.452
+    },
+    {
+     "lo": 0.6,
+     "n": 146,
+     "pred": 0.649,
+     "obs": 0.671
+    },
+    {
+     "lo": 0.7,
+     "n": 84,
+     "pred": 0.749,
+     "obs": 0.643
+    }
+   ],
+   "flex_plus": [
+    {
+     "lo": 0.0,
+     "n": 2976,
+     "pred": 0.047,
+     "obs": 0.026
+    },
+    {
+     "lo": 0.1,
+     "n": 187,
+     "pred": 0.123,
+     "obs": 0.037
+    },
+    {
+     "lo": 0.2,
+     "n": 353,
+     "pred": 0.241,
+     "obs": 0.258
+    },
+    {
+     "lo": 0.3,
+     "n": 32,
+     "pred": 0.346,
+     "obs": 0.344
+    },
+    {
+     "lo": 0.4,
+     "n": 182,
+     "pred": 0.445,
+     "obs": 0.489
+    },
+    {
+     "lo": 0.5,
+     "n": 125,
+     "pred": 0.533,
+     "obs": 0.464
+    },
+    {
+     "lo": 0.6,
+     "n": 29,
+     "pred": 0.669,
+     "obs": 0.655
+    },
+    {
+     "lo": 0.7,
+     "n": 184,
+     "pred": 0.746,
+     "obs": 0.772
+    },
+    {
+     "lo": 0.8,
+     "n": 172,
+     "pred": 0.84,
+     "obs": 0.785
+    }
+   ]
+  },
+  "C_base_rate": {
+   "elite": [
+    {
+     "lo": 0.0,
+     "n": 3778,
+     "pred": 0.049,
+     "obs": 0.047
+    },
+    {
+     "lo": 0.1,
+     "n": 470,
+     "pred": 0.103,
+     "obs": 0.094
+    }
+   ],
+   "starter_plus": [
+    {
+     "lo": 0.0,
+     "n": 3009,
+     "pred": 0.09,
+     "obs": 0.087
+    },
+    {
+     "lo": 0.1,
+     "n": 850,
+     "pred": 0.122,
+     "obs": 0.106
+    },
+    {
+     "lo": 0.2,
+     "n": 389,
+     "pred": 0.201,
+     "obs": 0.195
+    }
+   ],
+   "flex_plus": [
+    {
+     "lo": 0.1,
+     "n": 3700,
+     "pred": 0.135,
+     "obs": 0.13
+    },
+    {
+     "lo": 0.2,
+     "n": 548,
+     "pred": 0.278,
+     "obs": 0.277
+    }
+   ]
+  }
+ },
+ "scores": [
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": "all",
+   "n": 4248,
+   "brier_elite": 0.03902258850282497,
+   "brier_starter_plus": 0.06395158648069672,
+   "brier_flex_plus": 0.07961475885122409,
+   "logloss": 0.41159988674320275
+  },
+  {
+   "method": "A_engine",
+   "pos": "QB",
+   "target": "all",
+   "n": 548,
+   "brier_elite": 0.06930040558394167,
+   "brier_starter_plus": 0.11469253708029188,
+   "brier_flex_plus": 0.13288406009124093,
+   "logloss": 0.730332268971658
+  },
+  {
+   "method": "A_engine",
+   "pos": "RB",
+   "target": "all",
+   "n": 1161,
+   "brier_elite": 0.03594590486649443,
+   "brier_starter_plus": 0.05752351776055128,
+   "brier_flex_plus": 0.07351176470284246,
+   "logloss": 0.3712109221935444
+  },
+  {
+   "method": "A_engine",
+   "pos": "WR",
+   "target": "all",
+   "n": 1647,
+   "brier_elite": 0.03495378891317562,
+   "brier_starter_plus": 0.05591828977534933,
+   "brier_flex_plus": 0.06864737846387371,
+   "logloss": 0.3548686971715702
+  },
+  {
+   "method": "A_engine",
+   "pos": "TE",
+   "target": "all",
+   "n": 892,
+   "brier_elite": 0.03193861862107619,
+   "brier_starter_plus": 0.055978252993273483,
+   "brier_flex_plus": 0.07508255551569502,
+   "logloss": 0.37310494459683324
+  },
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": 2019,
+   "n": 592,
+   "brier_elite": 0.04401661778716214,
+   "brier_starter_plus": 0.06537980851351347,
+   "brier_flex_plus": 0.08311701336148664,
+   "logloss": 0.4252222920161436
+  },
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": 2020,
+   "n": 587,
+   "brier_elite": 0.04044003776831341,
+   "brier_starter_plus": 0.06760787258943785,
+   "brier_flex_plus": 0.07987252073253844,
+   "logloss": 0.4302052573626184
+  },
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": 2021,
+   "n": 618,
+   "brier_elite": 0.03832974867313905,
+   "brier_starter_plus": 0.06214062357605191,
+   "brier_flex_plus": 0.07841578731391584,
+   "logloss": 0.4018425196749678
+  },
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": 2022,
+   "n": 648,
+   "brier_elite": 0.0376544060648148,
+   "brier_starter_plus": 0.05981525202160491,
+   "brier_flex_plus": 0.07301533126543205,
+   "logloss": 0.3860032435995828
+  },
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": 2023,
+   "n": 619,
+   "brier_elite": 0.03500264924071075,
+   "brier_starter_plus": 0.06247324006462045,
+   "brier_flex_plus": 0.07838314300484646,
+   "logloss": 0.4050567259498498
+  },
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": 2024,
+   "n": 587,
+   "brier_elite": 0.03707411415672907,
+   "brier_starter_plus": 0.06839123025553659,
+   "brier_flex_plus": 0.08545996816013625,
+   "logloss": 0.42940496768875
+  },
+  {
+   "method": "A_engine",
+   "pos": "ALL",
+   "target": 2025,
+   "n": 597,
+   "brier_elite": 0.04096286659966493,
+   "brier_starter_plus": 0.062472186063651736,
+   "brier_flex_plus": 0.07982243881072022,
+   "logloss": 0.4069591750951392
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": "all",
+   "n": 4248,
+   "brier_elite": 0.03902670059557599,
+   "brier_starter_plus": 0.06024054066384176,
+   "brier_flex_plus": 0.07208707753766602,
+   "logloss": 0.4067546275473525
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "QB",
+   "target": "all",
+   "n": 548,
+   "brier_elite": 0.06632199781021898,
+   "brier_starter_plus": 0.10004467815693449,
+   "brier_flex_plus": 0.10793410817518226,
+   "logloss": 0.6487402690420911
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "RB",
+   "target": "all",
+   "n": 1161,
+   "brier_elite": 0.03662007706287689,
+   "brier_starter_plus": 0.05591053766580531,
+   "brier_flex_plus": 0.06830191198966463,
+   "logloss": 0.37654483736358446
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "WR",
+   "target": "all",
+   "n": 1647,
+   "brier_elite": 0.03566687200364181,
+   "brier_starter_plus": 0.052685637710990045,
+   "brier_flex_plus": 0.0644404362598674,
+   "logloss": 0.36535683278090775
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "TE",
+   "target": "all",
+   "n": 892,
+   "brier_elite": 0.03159385837443921,
+   "brier_starter_plus": 0.05537214525784761,
+   "brier_flex_plus": 0.06910997282511214,
+   "logloss": 0.37384835270942873
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": 2019,
+   "n": 592,
+   "brier_elite": 0.041352333868243316,
+   "brier_starter_plus": 0.055875197466216,
+   "brier_flex_plus": 0.06978009640202744,
+   "logloss": 0.40106902653329535
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": 2020,
+   "n": 587,
+   "brier_elite": 0.039294016371379734,
+   "brier_starter_plus": 0.0676285843952295,
+   "brier_flex_plus": 0.07294069705281041,
+   "logloss": 0.4145418350985916
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": 2021,
+   "n": 618,
+   "brier_elite": 0.03791723236245955,
+   "brier_starter_plus": 0.05579191135922285,
+   "brier_flex_plus": 0.0723545261165049,
+   "logloss": 0.4074080382039407
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": 2022,
+   "n": 648,
+   "brier_elite": 0.038771469228394986,
+   "brier_starter_plus": 0.05524032316358029,
+   "brier_flex_plus": 0.06526847104938308,
+   "logloss": 0.38232540637547247
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": 2023,
+   "n": 619,
+   "brier_elite": 0.03624257550888555,
+   "brier_starter_plus": 0.061677919240711615,
+   "brier_flex_plus": 0.07400868294022589,
+   "logloss": 0.406387740450623
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": 2024,
+   "n": 587,
+   "brier_elite": 0.03836316741056233,
+   "brier_starter_plus": 0.06488753877342367,
+   "brier_flex_plus": 0.07423892223168713,
+   "logloss": 0.4195788140198806
+  },
+  {
+   "method": "B_last_finish",
+   "pos": "ALL",
+   "target": 2025,
+   "n": 597,
+   "brier_elite": 0.04142237805695134,
+   "brier_starter_plus": 0.06127801155778908,
+   "brier_flex_plus": 0.07655144165829038,
+   "logloss": 0.41834661775648546
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": "all",
+   "n": 4248,
+   "brier_elite": 0.048861786570150875,
+   "brier_starter_plus": 0.08968781878059781,
+   "brier_flex_plus": 0.12466463044727122,
+   "logloss": 0.5780481031717044
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "QB",
+   "target": "all",
+   "n": 548,
+   "brier_elite": 0.08594578012773738,
+   "brier_starter_plus": 0.15384433921532792,
+   "brier_flex_plus": 0.20051931111313753,
+   "logloss": 0.8963316383200897
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "RB",
+   "target": "all",
+   "n": 1161,
+   "brier_elite": 0.0435873043496992,
+   "brier_starter_plus": 0.08015392399655474,
+   "brier_flex_plus": 0.11187886613264411,
+   "logloss": 0.5243739046743441
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "WR",
+   "target": "all",
+   "n": 1647,
+   "brier_elite": 0.04460590404371589,
+   "brier_starter_plus": 0.08189919438980041,
+   "brier_flex_plus": 0.11556568268366953,
+   "logloss": 0.5391967323014383
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "TE",
+   "target": "all",
+   "n": 892,
+   "brier_elite": 0.04080246359865436,
+   "brier_starter_plus": 0.07706331543722035,
+   "brier_flex_plus": 0.11150529673766882,
+   "logloss": 0.5241070437742252
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": 2019,
+   "n": 592,
+   "brier_elite": 0.05245203527026987,
+   "brier_starter_plus": 0.09138408641891808,
+   "brier_flex_plus": 0.12289043993243258,
+   "logloss": 0.5722026395165317
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": 2020,
+   "n": 587,
+   "brier_elite": 0.049794694718910244,
+   "brier_starter_plus": 0.0902622239352634,
+   "brier_flex_plus": 0.12479525824531655,
+   "logloss": 0.5789373264756604
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": 2021,
+   "n": 618,
+   "brier_elite": 0.0458854846601939,
+   "brier_starter_plus": 0.08763583407766956,
+   "brier_flex_plus": 0.12341020711974206,
+   "logloss": 0.5723996574015254
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": 2022,
+   "n": 648,
+   "brier_elite": 0.049419084891975405,
+   "brier_starter_plus": 0.09147096783950695,
+   "brier_flex_plus": 0.12434257455246925,
+   "logloss": 0.5772189472547431
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": 2023,
+   "n": 619,
+   "brier_elite": 0.047256419693053164,
+   "brier_starter_plus": 0.0852369473344106,
+   "brier_flex_plus": 0.12096319363489356,
+   "logloss": 0.5624405331541057
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": 2024,
+   "n": 587,
+   "brier_elite": 0.04698579824531481,
+   "brier_starter_plus": 0.09143889362861855,
+   "brier_flex_plus": 0.12991772695059492,
+   "logloss": 0.598565374297752
+  },
+  {
+   "method": "C_base_rate",
+   "pos": "ALL",
+   "target": 2025,
+   "n": 597,
+   "brier_elite": 0.050369505494136796,
+   "brier_starter_plus": 0.09052280735343546,
+   "brier_flex_plus": 0.12661637222780658,
+   "logloss": 0.5857265296616634
+  }
+ ],
+ "examples": [
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "WR",
+   "name": "Ja'Marr Chase",
+   "value": 109657,
+   "p": [
+    0.5785,
+    0.054,
+    0.0578,
+    0.3097
+   ],
+   "y": 0
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "WR",
+   "name": "Malik Nabers",
+   "value": 95433,
+   "p": [
+    0.4468,
+    0.1043,
+    0.0942,
+    0.3548
+   ],
+   "y": 3
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "RB",
+   "name": "Jahmyr Gibbs",
+   "value": 75420,
+   "p": [
+    0.4748,
+    0.1048,
+    0.0693,
+    0.3512
+   ],
+   "y": 0
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "QB",
+   "name": "Lamar Jackson",
+   "value": 75393,
+   "p": [
+    0.5152,
+    0.1318,
+    0.0647,
+    0.2882
+   ],
+   "y": 2
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "QB",
+   "name": "Josh Allen",
+   "value": 72023,
+   "p": [
+    0.5135,
+    0.136,
+    0.0683,
+    0.2822
+   ],
+   "y": 0
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "RB",
+   "name": "Bijan Robinson",
+   "value": 70178,
+   "p": [
+    0.4485,
+    0.125,
+    0.079,
+    0.3475
+   ],
+   "y": 0
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "TE",
+   "name": "Brock Bowers",
+   "value": 69621,
+   "p": [
+    0.642,
+    0.0577,
+    0.0438,
+    0.2565
+   ],
+   "y": 1
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "WR",
+   "name": "Brian Thomas Jr.",
+   "value": 63733,
+   "p": [
+    0.336,
+    0.1235,
+    0.1315,
+    0.409
+   ],
+   "y": 3
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "WR",
+   "name": "Justin Jefferson",
+   "value": 61769,
+   "p": [
+    0.4388,
+    0.1,
+    0.0983,
+    0.363
+   ],
+   "y": 1
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "QB",
+   "name": "Joe Burrow",
+   "value": 58654,
+   "p": [
+    0.446,
+    0.1622,
+    0.1085,
+    0.2832
+   ],
+   "y": 3
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "QB",
+   "name": "Jayden Daniels",
+   "value": 58373,
+   "p": [
+    0.4402,
+    0.2268,
+    0.1442,
+    0.1887
+   ],
+   "y": 3
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "WR",
+   "name": "Amon-Ra St. Brown",
+   "value": 54544,
+   "p": [
+    0.4055,
+    0.1062,
+    0.1108,
+    0.3775
+   ],
+   "y": 0
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "WR",
+   "name": "Puka Nacua",
+   "value": 53679,
+   "p": [
+    0.1472,
+    0.0688,
+    0.1017,
+    0.6822
+   ],
+   "y": 0
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "QB",
+   "name": "Jalen Hurts",
+   "value": 49610,
+   "p": [
+    0.4148,
+    0.1802,
+    0.1173,
+    0.2877
+   ],
+   "y": 0
+  },
+  {
+   "target": 2025,
+   "method": "A_engine",
+   "pos": "WR",
+   "name": "Drake London",
+   "value": 48865,
+   "p": [
+    0.2995,
+    0.1233,
+    0.1475,
+    0.4298
+   ],
+   "y": 1
+  }
+ ],
+ "n_snapshots": 5402,
+ "base_rates": {
+  "0": {
+   "QB": 0.097,
+   "RB": 0.043,
+   "TE": 0.043,
+   "WR": 0.049
+  },
+  "1": {
+   "QB": 0.094,
+   "RB": 0.042,
+   "TE": 0.042,
+   "WR": 0.044
+  },
+  "2": {
+   "QB": 0.082,
+   "RB": 0.041,
+   "TE": 0.039,
+   "WR": 0.045
+  },
+  "3": {
+   "QB": 0.727,
+   "RB": 0.874,
+   "TE": 0.875,
+   "WR": 0.862
+  }
+ }
+}
