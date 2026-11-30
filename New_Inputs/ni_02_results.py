@@ -122,3 +122,10 @@ np.atleast_1d(axs)[0].set_ylabel("% any-tier hit"); np.atleast_1d(axs)[0].legend
 fig.suptitle("Early declares vs 4+ year players, by production (any-tier hit rate, 2010-23 pool)"); fig.tight_layout()
 fig.savefig(f"{HERE}/plot_early_declare.png", dpi=130); plt.close(fig)
 pd.concat(er).to_csv(f"{HERE}/ni_early_declare.csv", index=False); print(pd.concat(er).round(3).to_string(index=False))
+
+# --- WR: any-tier hits caught by each class's top 12 (strict rolling) ---------------------------------------------------
+s = pd.read_csv(f"{HERE}/ni_WR_oof.csv"); s = s[s.scheme == "Rolling"]; tk = []
+for m in ["glm5", "enet"] + [c[3:] for c in s.columns if c.startswith("p3_glm5_") or c.startswith("p3_enet_")]:
+    caught = sum(g.nlargest(12, f"p3_{m}").y3.sum() for _, g in s.groupby("class"))
+    tk.append(dict(method=m, label=lab("WR", m), wr36_hits_in_top12=caught, wr36_hits_total=int(s.y3.sum())))
+T = pd.DataFrame(tk); T.to_csv(f"{HERE}/ni_WR_top12_caught.csv", index=False); print(T.to_string(index=False))
