@@ -1,787 +1,792 @@
 asset,name,pos,grp,pick_year,pick_tier,pick_round,n_trades,theta,theta_unstretched
-9488,Jaxon Smith-Njigba,WR,WR,,,,2778,2.3571,0.9658
-4984,Josh Allen,QB,QB,,,,2854,2.1714,0.8897
-9221,Jahmyr Gibbs,RB,RB,,,,2217,2.0549,0.842
-7564,Ja'Marr Chase,WR,WR,,,,3585,2.0486,0.8394
-9509,Bijan Robinson,RB,RB,,,,2366,1.9518,0.7997
-6786,CeeDee Lamb,WR,WR,,,,7218,1.7322,0.7097
-7547,Amon-Ra St. Brown,WR,WR,,,,5390,1.7298,0.7088
-6770,Joe Burrow,QB,QB,,,,5745,1.7172,0.7036
-2026.1.1.pi,2026 pick 1.1,,PICK,2026,early,1,5393,1.7072,0.6995
-11560,Caleb Williams,QB,QB,,,,4201,1.5777,0.6464
-9493,Puka Nacua,WR,WR,,,,7408,1.562,0.64
-11604,Brock Bowers,TE,TE,,,,3821,1.5512,0.6356
-8151,Kenneth Walker III,RB,RB,,,,9477,1.5306,0.6271
-11632,Malik Nabers,WR,WR,,,,8593,1.5174,0.6217
-8130,Trey McBride,TE,TE,,,,4659,1.3855,0.5677
-6794,Justin Jefferson,WR,WR,,,,9249,1.3669,0.5601
-11564,Drake Maye,QB,QB,,,,5663,1.307,0.5355
-8183,Brock Purdy,QB,QB,,,,5901,1.2897,0.5285
-7523,Trevor Lawrence,QB,QB,,,,6870,1.2195,0.4997
-8138,James Cook,RB,RB,,,,8010,1.199,0.4913
-2026.1.2.pi,2026 pick 1.2,,PICK,2026,early,1,9158,1.1625,0.4763
-11566,Jayden Daniels,QB,QB,,,,6405,1.1179,0.4581
-4046,Patrick Mahomes,QB,QB,,,,6097,1.0917,0.4473
-8112,Drake London,WR,WR,,,,9170,1.0544,0.432
-12501,Matthew Golden,WR,WR,,,,12288,0.9781,0.4008
-4034,Christian McCaffrey,RB,RB,,,,10765,0.9374,0.3841
-6804,Jordan Love,QB,QB,,,,7720,0.9369,0.3839
-4881,Lamar Jackson,QB,QB,,,,7828,0.9224,0.378
-2026.1.3.pi,2026 pick 1.3,,PICK,2026,early,1,10464,0.9072,0.3717
-13287,Jeremiyah Love,RB,RB,,,,5216,0.904,0.3704
-12519,Luther Burden,WR,WR,,,,11770,0.8935,0.3661
-6813,Jonathan Taylor,RB,RB,,,,8470,0.8651,0.3545
-8144,Chris Olave,WR,WR,,,,10376,0.8594,0.3521
-11584,Bucky Irving,RB,RB,,,,13374,0.8514,0.3488
-6801,Tee Higgins,WR,WR,,,,12489,0.8438,0.3457
-8167,Christian Watson,WR,WR,,,,13747,0.783,0.3208
-9487,Parker Washington,WR,WR,,,,15897,0.7812,0.3201
-12527,Ashton Jeanty,RB,RB,,,,7620,0.7757,0.3178
-9997,Zay Flowers,WR,WR,,,,11348,0.7753,0.3177
-12526,Tetairoa McMillan,WR,WR,,,,8988,0.7694,0.3152
-7569,Nico Collins,WR,WR,,,,11669,0.7605,0.3116
-9758,C.J. Stroud,QB,QB,,,,8595,0.7021,0.2877
-2026.1.4.pi,2026 pick 1.4,,PICK,2026,early,1,11329,0.6962,0.2853
-8146,Garrett Wilson,WR,WR,,,,12607,0.6555,0.2686
-8137,George Pickens,WR,WR,,,,12437,0.6238,0.2556
-12517,Colston Loveland,TE,TE,,,,7266,0.5842,0.2394
-12490,Bhayshul Tuten,RB,RB,,,,16156,0.5841,0.2393
-9226,De'Von Achane,RB,RB,,,,13569,0.558,0.2286
-3294,Dak Prescott,QB,QB,,,,7546,0.5347,0.2191
-2026.1.5.pi,2026 pick 1.5,,PICK,2026,mid,1,12434,0.5327,0.2183
-13269,Fernando Mendoza,QB,QB,,,,4520,0.5114,0.2095
-7588,Javonte Williams,RB,RB,,,,12439,0.507,0.2077
-2026mid1stpi,2026 mid 1st,,PICK,2026,mid,1,256,0.4914,0.2013
-8150,Kyren Williams,RB,RB,,,,11613,0.4172,0.171
-12508,Jaxson Dart,QB,QB,,,,9175,0.4013,0.1644
-11563,Bo Nix,QB,QB,,,,7108,0.3668,0.1503
-13279,Carnell Tate,WR,WR,,,,6803,0.3639,0.1491
-2026.1.6.pi,2026 pick 1.6,,PICK,2026,mid,1,13124,0.3603,0.1476
-3163,Jared Goff,QB,QB,,,,7353,0.3416,0.14
-8155,Breece Hall,RB,RB,,,,13354,0.3351,0.1373
-8131,Isaiah Likely,TE,TE,,,,11374,0.3339,0.1368
-9228,Bryce Young,QB,QB,,,,9667,0.3151,0.1291
-7594,Chuba Hubbard,RB,RB,,,,15547,0.3093,0.1267
-13281,Jordyn Tyson,WR,WR,,,,7458,0.3055,0.1252
-6790,D'Andre Swift,RB,RB,,,,14675,0.3008,0.1232
-12545,Tyler Shough,QB,QB,,,,11276,0.2787,0.1142
-9224,Chase Brown,RB,RB,,,,12995,0.2535,0.1039
-13345,Jonah Coleman,RB,RB,,,,7398,0.2355,0.0965
-12506,Harold Fannin,TE,TE,,,,8431,0.1805,0.074
-12518,Tyler Warren,TE,TE,,,,6688,0.1721,0.0705
-2026.1.7.pi,2026 pick 1.7,,PICK,2026,mid,1,12990,0.1562,0.064
-6797,Justin Herbert,QB,QB,,,,8104,0.1332,0.0546
-8228,Jaylen Warren,RB,RB,,,,12915,0.1048,0.0429
-12507,Omarion Hampton,RB,RB,,,,12481,0.0834,0.0342
-12514,Emeka Egbuka,WR,WR,,,,12560,0.0809,0.0331
-10229,Rashee Rice,WR,WR,,,,14622,0.0586,0.024
-2026.1.8.pi,2026 pick 1.8,,PICK,2026,mid,1,13205,0.0336,0.0138
-7525,DeVonta Smith,WR,WR,,,,11932,0.0249,0.0102
-2027mid1stpi,2027 mid 1st,,PICK,2027,mid,1,171539,0,0
-6904,Jalen Hurts,QB,QB,,,,7786,-0.0121,-0.0049
-12481,Cam Skattebo,RB,RB,,,,13252,-0.0249,-0.0102
-3198,Derrick Henry,RB,RB,,,,12998,-0.0452,-0.0185
-10859,Sam LaPorta,TE,TE,,,,7673,-0.0513,-0.021
-8148,Jameson Williams,WR,WR,,,,12890,-0.0643,-0.0263
-12512,Quinshon Judkins,RB,RB,,,,12890,-0.0932,-0.0382
-12522,Cam Ward,QB,QB,,,,8992,-0.0977,-0.04
-9484,Tucker Kraft,TE,TE,,,,8767,-0.1065,-0.0436
-4217,George Kittle,TE,TE,,,,9907,-0.1281,-0.0525
-2026.1.9.pi,2026 pick 1.9,,PICK,2026,late,1,12621,-0.1327,-0.0544
-13298,KC Concepcion,WR,WR,,,,7293,-0.1558,-0.0638
-4866,Saquon Barkley,RB,RB,,,,13827,-0.2024,-0.0829
-11620,Rome Odunze,WR,WR,,,,14392,-0.2126,-0.0871
-2026.1.10.pi,2026 pick 1.10,,PICK,2026,late,1,12825,-0.2222,-0.091
-13363,,,OTH,,,,129,-0.2536,-0.1039
-10892,Will Anderson,DE,OTH,,,,171,-0.2615,-0.1071
-13377,Arvell Reese,LB,OTH,,,,187,-0.2728,-0.1118
-13286,Jadarian Price,RB,RB,,,,8461,-0.2845,-0.1166
-2026.1.11.pi,2026 pick 1.11,,PICK,2026,late,1,7959,-0.2881,-0.118
-11635,Ladd McConkey,WR,WR,,,,14234,-0.291,-0.1192
-2028mid1stpi,2028 mid 1st,,PICK,2028,mid,1,67046,-0.3041,-0.1246
-13346,Denzel Boston,WR,WR,,,,7300,-0.3163,-0.1296
-13276,Omar Cooper Jr.,WR,WR,,,,5224,-0.3545,-0.1453
-5850,Josh Jacobs,RB,RB,,,,14428,-0.3586,-0.1469
-13294,Makai Lemon,WR,WR,,,,7729,-0.3595,-0.1473
-2026.1.13.pi,2026 pick 1.13,,PICK,2026,late,1,478,-0.3866,-0.1584
-2026.1.12.pi,2026 pick 1.12,,PICK,2026,late,1,8244,-0.3917,-0.1605
-11586,Blake Corum,RB,RB,,,,10983,-0.4003,-0.164
-13337,Emmett Johnson,RB,RB,,,,5353,-0.4061,-0.1664
-10232,Michael Wilson,WR,WR,,,,14403,-0.4088,-0.1675
-4983,D.J. Moore,WR,WR,,,,15587,-0.4182,-0.1713
-5859,A.J. Brown,WR,WR,,,,15606,-0.466,-0.191
-2029mid1stpi,2029 mid 1st,,PICK,2029,mid,1,20704,-0.4698,-0.1925
-421,Matthew Stafford,QB,QB,,,,9822,-0.4827,-0.1978
-9500,Josh Downs,WR,WR,,,,16651,-0.4988,-0.2044
-8267,Nakobe Dean,LB,OTH,,,,186,-0.512,-0.2098
-2026.2.1.pi,2026 pick 2.1,,PICK,2026,early,2,12041,-0.5158,-0.2113
-4943,Sam Darnold,QB,QB,,,,8022,-0.5159,-0.2114
-3973,Myles Garrett,DE,OTH,,,,325,-0.5176,-0.2121
-2026.1.14.pi,2026 pick 1.14,,PICK,2026,late,1,425,-0.5177,-0.2121
-4892,Baker Mayfield,QB,QB,,,,7540,-0.5447,-0.2232
-2133,Davante Adams,WR,WR,,,,13327,-0.5603,-0.2296
-11667,Dallas Turner,DE,OTH,,,,167,-0.5693,-0.2333
-7648,Nick Bolton,LB,OTH,,,,159,-0.5707,-0.2338
-2026.2.2.pi,2026 pick 2.2,,PICK,2026,early,2,11617,-0.596,-0.2442
-11646,Jalen Coker,WR,WR,,,,12571,-0.5999,-0.2458
-5967,Tony Pollard,RB,RB,,,,15822,-0.6124,-0.2509
-13453,Jacob Rodriguez,LB,OTH,,,,135,-0.6298,-0.2581
-7526,Jaylen Waddle,WR,WR,,,,14090,-0.6306,-0.2584
-12578,Carson Schwesinger,LB,OTH,,,,183,-0.6348,-0.2601
-11559,Michael Penix Jr.,QB,QB,,,,7100,-0.6477,-0.2654
-12495,Ollie Gordon II,RB,RB,,,,11921,-0.663,-0.2716
-8289,Aidan Hutchinson,DE,OTH,,,,191,-0.6719,-0.2753
-12529,TreVeyon Henderson,RB,RB,,,,12208,-0.6784,-0.278
-9753,Zach Charbonnet,RB,RB,,,,9493,-0.6793,-0.2783
-13330,Kenyon Sadiq,TE,TE,,,,4857,-0.684,-0.2803
-13275,Ty Simpson,QB,QB,,,,3096,-0.684,-0.2803
-1166,Kirk Cousins,QB,QB,,,,16406,-0.6861,-0.2811
-2026.2.3.pi,2026 pick 2.3,,PICK,2026,early,2,11673,-0.6908,-0.2831
-10236,Dalton Kincaid,TE,TE,,,,7840,-0.6999,-0.2868
-12574,Abdul Carter,DE,OTH,,,,171,-0.7067,-0.2896
-13375,Sonny Styles,LB,OTH,,,,150,-0.7109,-0.2913
-7543,Travis Etienne,RB,RB,,,,11999,-0.7119,-0.2917
-11565,J.J. McCarthy,QB,QB,,,,7794,-0.7121,-0.2918
-2216,Mike Evans,WR,WR,,,,13760,-0.7185,-0.2944
-12534,Kyle Monangai,RB,RB,,,,12150,-0.7289,-0.2986
-13365,Anthony Hill Jr.,LB,OTH,,,,99,-0.732,-0.2999
-7627,Gregory Rousseau,DE,OTH,,,,144,-0.7579,-0.3105
-13296,Caleb Douglas,WR,WR,,,,6917,-0.766,-0.3139
-2026.2.4.pi,2026 pick 2.4,,PICK,2026,early,2,11402,-0.7706,-0.3157
-11576,Braelon Allen,RB,RB,,,,8638,-0.7837,-0.3211
-13376,,,OTH,,,,138,-0.8001,-0.3278
-5041,Fred Warner,LB,OTH,,,,225,-0.8001,-0.3278
-13388,CJ Allen,LB,OTH,,,,77,-0.8011,-0.3283
-6125,Jeffery Simmons,DT,OTH,,,,179,-0.8067,-0.3306
-7640,Micah Parsons,DE,OTH,,,,246,-0.8348,-0.3421
-11628,Marvin Harrison Jr.,WR,WR,,,,19632,-0.8368,-0.3429
-13379,Josiah Trotter,LB,OTH,,,,99,-0.8465,-0.3468
-13371,,,OTH,,,,77,-0.8484,-0.3476
-2026mid2ndpi,2026 mid 2nd,,PICK,2026,mid,2,214,-0.8578,-0.3515
-13274,Germie Bernard,WR,WR,,,,4539,-0.8584,-0.3517
-7611,Rhamondre Stevenson,RB,RB,,,,12605,-0.873,-0.3577
-13417,De'Zhaun Stribling,WR,WR,,,,7598,-0.8736,-0.358
-2026.2.5.pi,2026 pick 2.5,,PICK,2026,mid,2,11550,-0.874,-0.3581
-5991,Maxx Crosby,DE,OTH,,,,291,-0.8884,-0.364
-9756,Jordan Addison,WR,WR,,,,11438,-0.8996,-0.3686
-7553,Kyle Pitts,TE,TE,,,,9009,-0.9016,-0.3694
-13301,Antonio Williams,WR,WR,,,,5814,-0.9264,-0.3796
-8161,Malik Willis,QB,QB,,,,11684,-0.9336,-0.3825
-2026.2.6.pi,2026 pick 2.6,,PICK,2026,mid,2,11561,-0.9438,-0.3867
-8142,Alec Pierce,WR,WR,,,,9520,-0.9594,-0.3931
-4017,Deshaun Watson,QB,QB,,,,9943,-0.962,-0.3942
-4070,T.J. Watt,DE,OTH,,,,251,-0.9861,-0.4041
-11631,Brian Thomas Jr.,WR,WR,,,,16975,-0.9862,-0.4041
-2026.2.7.pi,2026 pick 2.7,,PICK,2026,mid,2,11337,-0.9967,-0.4084
-5846,DK Metcalf,WR,WR,,,,12841,-0.9978,-0.4088
-13414,Kaelon Black,RB,RB,,,,5718,-1.0176,-0.417
-2027mid2ndpi,2027 mid 2nd,,PICK,2027,mid,2,230306,-1.0196,-0.4178
-8329,Devin Lloyd,LB,OTH,,,,145,-1.0339,-0.4236
-8339,Kyle Hamilton,S,OTH,,,,137,-1.0478,-0.4293
-7672,Ernest Jones,LB,OTH,,,,110,-1.0487,-0.4297
-5849,Kyler Murray,QB,QB,,,,9524,-1.0594,-0.4341
-5892,David Montgomery,RB,RB,,,,13536,-1.0607,-0.4346
-2449,Stefon Diggs,WR,WR,,,,12322,-1.077,-0.4413
-5844,T.J. Hockenson,TE,TE,,,,6887,-1.0777,-0.4416
-10888,Jalen Carter,DT,OTH,,,,83,-1.0799,-0.4425
-10880,Jack Campbell,LB,OTH,,,,174,-1.0816,-0.4432
-MIN,,,OTH,,,,550,-1.0831,-0.4438
-2026.2.8.pi,2026 pick 2.8,,PICK,2026,mid,2,11210,-1.0872,-0.4455
-12489,RJ Harvey,RB,RB,,,,10698,-1.1171,-0.4577
-8385,George Karlaftis,DE,OTH,,,,81,-1.1259,-0.4613
-9480,Brenton Strange,TE,TE,,,,7205,-1.1307,-0.4633
-5862,Brian Burns,DE,OTH,,,,139,-1.1309,-0.4634
-2026.2.9.pi,2026 pick 2.9,,PICK,2026,late,2,10773,-1.1326,-0.4641
-13272,Carson Beck,QB,QB,,,,3207,-1.1335,-0.4644
-4960,Roquan Smith,LB,OTH,,,,194,-1.1405,-0.4673
-6217,Blake Cashman,LB,OTH,,,,142,-1.1467,-0.4699
-8392,Nick Cross,S,OTH,,,,86,-1.1558,-0.4736
-1466,Travis Kelce,TE,TE,,,,9859,-1.158,-0.4745
-6949,Jordyn Brooks,LB,OTH,,,,177,-1.1634,-0.4767
-12487,Terrance Ferguson,TE,TE,,,,5239,-1.1769,-0.4822
-11678,Cooper DeJean,CB,OTH,,,,106,-1.1782,-0.4828
-13385,,,OTH,,,,25,-1.1968,-0.4904
-2026.2.10.pi,2026 pick 2.10,,PICK,2026,late,2,11186,-1.1999,-0.4916
-6183,Andrew Van Ginkel,DE,OTH,,,,121,-1.2064,-0.4943
-8280,Nik Bonitto,DE,OTH,,,,141,-1.2147,-0.4977
-10905,Brian Branch,S,OTH,,,,111,-1.2237,-0.5014
-13482,Kendal Daniels,LB,OTH,,,,39,-1.2338,-0.5055
-5843,Devin Bush,LB,OTH,,,,114,-1.2407,-0.5084
-2028mid2ndpi,2028 mid 2nd,,PICK,2028,mid,2,89886,-1.2413,-0.5086
-2026.2.11.pi,2026 pick 2.11,,PICK,2026,late,2,6923,-1.2489,-0.5117
-13340,,,OTH,,,,95,-1.2556,-0.5145
-5816,Nick Bosa,DE,OTH,,,,176,-1.256,-0.5146
-2027mid7pi,,,OTH,,,,25,-1.2604,-0.5164
-10917,Byron Young,DE,OTH,,,,99,-1.2633,-0.5176
-12474,Woody Marks,RB,RB,,,,10379,-1.2677,-0.5194
-12492,Pat Bryant,WR,WR,,,,5290,-1.2679,-0.5195
-JAX,,,OTH,,,,316,-1.2695,-0.5201
-13305,Mike Washington Jr.,RB,RB,,,,5621,-1.2696,-0.5202
-11739,Evan Williams,S,OTH,,,,68,-1.2764,-0.523
-5872,Deebo Samuel,WR,WR,,,,8220,-1.2801,-0.5245
-13348,J'Mari Taylor,RB,RB,,,,193,-1.2811,-0.5249
-1373,Geno Smith,QB,QB,,,,9007,-1.2828,-0.5256
-5346,Zaire Franklin,LB,OTH,,,,95,-1.2879,-0.5277
-11687,Edgerrin Cooper,LB,OTH,,,,146,-1.2884,-0.5279
-2026.2.14.pi,2026 pick 2.14,,PICK,2026,late,2,425,-1.2904,-0.5287
-2026.3.1.pi,2026 pick 3.1,,PICK,2026,early,3,10259,-1.2972,-0.5315
-12568,Jalon Walker,DE,OTH,,,,44,-1.2993,-0.5324
-11665,Jared Verse,DE,OTH,,,,181,-1.2998,-0.5326
-2026.2.13.pi,2026 pick 2.13,,PICK,2026,late,2,420,-1.3046,-0.5345
-12646,Barrett Carter,LB,OTH,,,,122,-1.3051,-0.5348
-2029mid2ndpi,2029 mid 2nd,,PICK,2029,mid,2,26393,-1.3123,-0.5377
-8126,Wan'Dale Robinson,WR,WR,,,,8676,-1.3144,-0.5386
-2026.2.12.pi,2026 pick 2.12,,PICK,2026,late,2,7152,-1.3183,-0.5402
-12524,Shedeur Sanders,QB,QB,,,,3549,-1.3195,-0.5406
-2617,Alex Singleton,LB,OTH,,,,157,-1.3232,-0.5422
-8134,Khalil Shakir,WR,WR,,,,7233,-1.3237,-0.5424
-9502,Tank Dell,WR,WR,,,,5502,-1.3239,-0.5425
-9229,Anthony Richardson,QB,QB,,,,2993,-1.3264,-0.5435
-10898,Tuli Tuipulotu,DE,OTH,,,,95,-1.3275,-0.5439
-12617,Demetrius Knight,LB,OTH,,,,96,-1.3278,-0.5441
-13293,Ja'Kobi Lane,WR,WR,,,,5144,-1.3297,-0.5448
-11625,Adonai Mitchell,WR,WR,,,,5872,-1.3393,-0.5488
-13285,Malachi Fields,WR,WR,,,,4130,-1.3417,-0.5497
-5870,Daniel Jones,QB,QB,,,,7989,-1.3445,-0.5509
-8132,Tyler Allgeier,RB,RB,,,,9757,-1.3484,-0.5525
-2026.3.2.pi,2026 pick 3.2,,PICK,2026,early,3,9847,-1.3511,-0.5536
-7136,Kamren Curl,S,OTH,,,,47,-1.3592,-0.5569
-96,Aaron Rodgers,QB,QB,,,,12736,-1.3637,-0.5588
-10213,Tre Tucker,WR,WR,,,,6268,-1.3642,-0.559
-12484,Jayden Higgins,WR,WR,,,,6348,-1.3644,-0.559
-7839,Evan McPherson,PK,OTH,,,,164,-1.3769,-0.5642
-11583,Jonathon Brooks,RB,RB,,,,10683,-1.3795,-0.5652
-11786,Cam Little,PK,OTH,,,,378,-1.3821,-0.5663
-138,Ben Roethlisberger,QB,QB,,,,25,-1.39,-0.5695
-7021,Rico Dowdle,RB,RB,,,,9255,-1.3929,-0.5707
-5332,Foyesade Oluokun,LB,OTH,,,,126,-1.3955,-0.5718
-3257,Jacoby Brissett,QB,QB,,,,11241,-1.3966,-0.5723
-2393,Danielle Hunter,DE,OTH,,,,114,-1.4066,-0.5763
-12530,Travis Hunter,WR,WR,,,,5808,-1.4089,-0.5773
-6807,Patrick Queen,LB,OTH,,,,102,-1.412,-0.5786
-12533,Jacory Croskey-Merritt,RB,RB,,,,11606,-1.4154,-0.5799
-13421,Eli Raridon,TE,TE,,,,3103,-1.4252,-0.584
-11727,Payton Wilson,LB,OTH,,,,101,-1.426,-0.5843
-11792,Will Reichard,PK,OTH,,,,289,-1.4266,-0.5846
-9482,Michael Mayer,TE,TE,,,,4009,-1.4271,-0.5847
-13349,Eli Stowers,TE,TE,,,,3417,-1.4306,-0.5862
-11533,Brandon Aubrey,PK,OTH,,,,506,-1.4337,-0.5874
-2026.3.3.pi,2026 pick 3.3,,PICK,2026,early,3,9666,-1.4386,-0.5894
-11669,Laiatu Latu,DE,OTH,,,,81,-1.4397,-0.5899
-7016,Jeremy Chinn,S,OTH,,,,75,-1.4461,-0.5925
-5927,Terry McLaurin,WR,WR,,,,10000,-1.4463,-0.5926
-PIT,,,OTH,,,,315,-1.4476,-0.5931
-8917,KaVontae Turpin,WR,WR,,,,113,-1.4483,-0.5934
-7042,Tyler Bass,PK,OTH,,,,77,-1.4502,-0.5942
-3451,Ka'imi Fairbairn,PK,OTH,,,,242,-1.4519,-0.5949
-11624,Xavier Worthy,WR,WR,,,,9783,-1.4647,-0.6002
-LAR,,,OTH,,,,604,-1.471,-0.6027
-8210,Chigoziem Okonkwo,TE,TE,,,,6186,-1.4803,-0.6065
-5840,Josh Hines-Allen,DE,OTH,,,,104,-1.4816,-0.6071
-12185,Spencer Shrader,PK,OTH,,,,220,-1.4827,-0.6075
-5022,Dallas Goedert,TE,TE,,,,6190,-1.4856,-0.6087
-8408,Jordan Mason,RB,RB,,,,10339,-1.4856,-0.6087
-SEA,,,OTH,,,,401,-1.4859,-0.6088
-2026mid3rdpi,2026 mid 3rd,,PICK,2026,mid,3,152,-1.4932,-0.6118
-2026.3.4.pi,2026 pick 3.4,,PICK,2026,early,3,9808,-1.4974,-0.6135
-SF,,,OTH,,,,227,-1.498,-0.6138
-8259,Cameron Dicker,PK,OTH,,,,209,-1.4986,-0.614
-167,Tom Brady,QB,QB,,,,140,-1.4988,-0.6141
-11783,Ryan Flournoy,WR,WR,,,,3135,-1.5078,-0.6178
-8121,Romeo Doubs,WR,WR,,,,7346,-1.5085,-0.6181
-11638,Ricky Pearsall,WR,WR,,,,7348,-1.5113,-0.6193
-8330,Quentin Lake,S,OTH,,,,71,-1.5131,-0.62
-11539,Jake Bates,PK,OTH,,,,159,-1.5136,-0.6202
-13289,Drew Allar,QB,QB,,,,1937,-1.5166,-0.6214
-DEN,,,OTH,,,,433,-1.5232,-0.6241
-5012,Mark Andrews,TE,TE,,,,7138,-1.527,-0.6257
-5947,Jakobi Meyers,WR,WR,,,,7387,-1.5275,-0.6259
-7841,Jamien Sherwood,LB,OTH,,,,156,-1.528,-0.6261
-8136,Rachaad White,RB,RB,,,,8784,-1.5289,-0.6264
-11685,Kamari Lassiter,CB,OTH,,,,61,-1.533,-0.6281
-7527,Mac Jones,QB,QB,,,,2355,-1.5433,-0.6323
-12566,Jihaad Campbell,LB,OTH,,,,118,-1.5435,-0.6324
-12469,Dylan Sampson,RB,RB,,,,4910,-1.5462,-0.6335
-12597,Nick Emmanwori,S,OTH,,,,117,-1.553,-0.6363
-13311,Chris Bell,WR,WR,,,,3753,-1.5531,-0.6364
-11705,Tykee Smith,S,OTH,,,,72,-1.5599,-0.6391
-289,Drew Brees,QB,QB,,,,27,-1.5628,-0.6404
-6118,Quinnen Williams,DT,OTH,,,,71,-1.5632,-0.6405
-12585,James Pearce,DE,OTH,,,,73,-1.5657,-0.6415
-2026.3.5.pi,2026 pick 3.5,,PICK,2026,mid,3,9746,-1.5678,-0.6424
-13424,Seth McGowan,RB,RB,,,,2858,-1.5709,-0.6436
-7600,Pat Freiermuth,TE,TE,,,,3325,-1.5727,-0.6444
-6302,Kaden Elliss,LB,OTH,,,,63,-1.5777,-0.6465
-2311,Leonard Williams,DT,OTH,,,,29,-1.5783,-0.6467
-6815,Zack Baun,LB,OTH,,,,152,-1.584,-0.649
-7811,Talanoa Hufanga,S,OTH,,,,77,-1.5917,-0.6522
-6819,Michael Pittman,WR,WR,,,,7984,-1.592,-0.6523
-8266,Quay Walker,LB,OTH,,,,121,-1.5926,-0.6526
-10222,Jayden Reed,WR,WR,,,,7184,-1.5953,-0.6537
-4199,Aaron Jones,RB,RB,,,,11290,-1.5985,-0.655
-11637,Keon Coleman,WR,WR,,,,6126,-1.5998,-0.6555
-11742,Cedric Gray,LB,OTH,,,,153,-1.6001,-0.6556
-11610,Malik Washington,WR,WR,,,,6117,-1.6016,-0.6562
-10923,Dorian Williams,LB,OTH,,,,29,-1.608,-0.6588
-13359,,,OTH,,,,25,-1.6123,-0.6606
-11557,Joe Milton,QB,QB,,,,3672,-1.6169,-0.6625
-7726,Derrick Barnes,LB,OTH,,,,43,-1.6261,-0.6663
-11668,Byron Murphy,DT,OTH,,,,33,-1.6282,-0.6671
-4971,Derwin James,S,OTH,,,,88,-1.6321,-0.6687
-7567,Kenneth Gainwell,RB,RB,,,,7559,-1.6378,-0.6711
-2026.3.6.pi,2026 pick 3.6,,PICK,2026,mid,3,9629,-1.6386,-0.6714
-2227,Aaron Donald,DT,OTH,,,,103,-1.648,-0.6753
-11017,Dee Winters,LB,OTH,,,,63,-1.648,-0.6753
-9501,Demario Douglas,WR,WR,,,,2268,-1.6503,-0.6762
-13384,,,OTH,,,,31,-1.6513,-0.6766
-KC,,,OTH,,,,161,-1.6585,-0.6796
-12499,Elic Ayomanor,WR,WR,,,,2633,-1.6592,-0.6798
-3214,Hunter Henry,TE,TE,,,,4359,-1.6674,-0.6832
-4135,Trey Hendrickson,DE,OTH,,,,95,-1.6682,-0.6835
-5908,Amani Hooker,S,OTH,,,,55,-1.6689,-0.6838
-6860,Akeem Davis-Gaither,LB,OTH,,,,27,-1.6736,-0.6857
-9754,Quentin Johnston,WR,WR,,,,9081,-1.6749,-0.6863
-4968,Tremaine Edmunds,LB,OTH,,,,100,-1.6778,-0.6875
-5045,Courtland Sutton,WR,WR,,,,8383,-1.6827,-0.6895
-CHI,,,OTH,,,,176,-1.6832,-0.6897
-8110,Jake Ferguson,TE,TE,,,,6565,-1.6878,-0.6916
-7647,Pete Werner,LB,OTH,,,,42,-1.6886,-0.6919
-CIN,,,OTH,,,,134,-1.6934,-0.6939
-5912,Carl Granderson,DE,OTH,,,,31,-1.7,-0.6966
-HOU,,,OTH,,,,450,-1.7031,-0.6978
-6806,J.K. Dobbins,RB,RB,,,,9848,-1.7048,-0.6985
-2306,Jameis Winston,QB,QB,,,,4667,-1.7051,-0.6987
-2026.3.7.pi,2026 pick 3.7,,PICK,2026,mid,3,9612,-1.7057,-0.6989
-5944,Bobby Okereke,LB,OTH,,,,58,-1.7099,-0.7006
-7002,Juwan Johnson,TE,TE,,,,6052,-1.713,-0.7019
-12562,Nic Scourton,DE,OTH,,,,28,-1.7157,-0.703
-DET,,,OTH,,,,160,-1.716,-0.7031
-TB,,,OTH,,,,170,-1.7196,-0.7046
-10219,Chris Rodriguez,RB,RB,,,,6353,-1.7201,-0.7048
-9230,Tanner McKee,QB,QB,,,,4029,-1.7223,-0.7057
-12591,Xavier Watts,S,OTH,,,,64,-1.7225,-0.7058
-12510,Jalen Milroe,QB,QB,,,,1193,-1.7242,-0.7065
-7635,Jaelan Phillips,DE,OTH,,,,60,-1.7298,-0.7088
-CLE,,,OTH,,,,174,-1.7309,-0.7092
-10891,Devon Witherspoon,CB,OTH,,,,41,-1.736,-0.7113
-11435,Emanuel Wilson,RB,RB,,,,4348,-1.7384,-0.7123
-13341,,,OTH,,,,36,-1.7435,-0.7144
-12509,Tre Harris,WR,WR,,,,4518,-1.7436,-0.7144
-3160,Jalen Ramsey,CB,OTH,,,,26,-1.7438,-0.7145
-8154,Brian Robinson,RB,RB,,,,6200,-1.7451,-0.715
-8311,Terrel Bernard,LB,OTH,,,,62,-1.7543,-0.7188
-13602,,,OTH,,,,233,-1.7634,-0.7225
-2027mid3rdpi,2027 mid 3rd,,PICK,2027,mid,3,199132,-1.7644,-0.7229
-6083,Matt Gay,PK,OTH,,,,66,-1.7687,-0.7247
-1945,Chris Boswell,PK,OTH,,,,120,-1.7723,-0.7262
-13425,Jalon Daniels,QB,QB,,,,3116,-1.7786,-0.7288
-3321,Tyreek Hill,WR,WR,,,,3100,-1.78,-0.7293
-6650,Chase McLaughlin,PK,OTH,,,,153,-1.7812,-0.7298
-11618,Jalen McMillan,WR,WR,,,,3909,-1.7815,-0.73
-1479,Keenan Allen,WR,WR,,,,4957,-1.7823,-0.7303
-13415,Haynes King,QB,QB,,,,58,-1.7838,-0.7309
-745,Marshawn Lynch,RB,RB,,,,26,-1.7851,-0.7314
-6485,Azeez Al-Shaair,LB,OTH,,,,79,-1.7853,-0.7315
-DAL,,,OTH,,,,100,-1.7875,-0.7324
-13303,Cade Klubnik,QB,QB,,,,1163,-1.7899,-0.7334
-2026.3.8.pi,2026 pick 3.8,,PICK,2026,mid,3,9817,-1.7907,-0.7337
-12483,Jack Bech,WR,WR,,,,2880,-1.7921,-0.7343
-6803,Brandon Aiyuk,WR,WR,,,,3656,-1.7925,-0.7344
-8355,Kayvon Thibodeaux,DE,OTH,,,,44,-1.7943,-0.7352
-WAS,,,OTH,,,,60,-1.7962,-0.736
-6788,Xavier McKinney,S,OTH,,,,77,-1.7985,-0.7369
-12567,Malaki Starks,S,OTH,,,,78,-1.7989,-0.7371
-13288,Nicholas Singleton,RB,RB,,,,3081,-1.7993,-0.7373
-6888,Antoine Winfield,S,OTH,,,,73,-1.7995,-0.7373
-TEN,,,OTH,,,,52,-1.8044,-0.7393
-11834,Devaughn Vele,WR,WR,,,,5369,-1.8058,-0.7399
-12536,Jaylin Noel,WR,WR,,,,3589,-1.8063,-0.7401
-7641,Patrick Surtain II,CB,OTH,,,,42,-1.8137,-0.7432
-10927,Jordan Battle,S,OTH,,,,52,-1.8172,-0.7446
-7659,Trevon Moehrig,S,OTH,,,,37,-1.8191,-0.7454
-13488,Kaleb Elarms-Orr,LB,OTH,,,,30,-1.8194,-0.7455
-5839,Rashan Gary,DE,OTH,,,,26,-1.8196,-0.7456
-13381,Jaishawn Barham,LB,OTH,,,,42,-1.8219,-0.7465
-8659,Nate Landman,LB,OTH,,,,136,-1.8261,-0.7482
-4993,Mike Gesicki,TE,TE,,,,1987,-1.8269,-0.7486
-13317,Ted Hurst,WR,WR,,,,2919,-1.8271,-0.7486
-4035,Alvin Kamara,RB,RB,,,,7847,-1.828,-0.749
-11760,Austin Booker,DE,OTH,,,,47,-1.8281,-0.749
-6011,Gardner Minshew,QB,QB,,,,1752,-1.8328,-0.751
-10881,Christian Gonzalez,CB,OTH,,,,35,-1.8407,-0.7542
-2078,Odell Beckham,WR,WR,,,,358,-1.8411,-0.7544
-12504,Kaleb Johnson,RB,RB,,,,5567,-1.8433,-0.7553
-11603,AJ Barner,TE,TE,,,,5359,-1.8443,-0.7557
-5854,Drew Lock,QB,QB,,,,2905,-1.8465,-0.7566
-12713,Andres Borregales,PK,OTH,,,,60,-1.8476,-0.757
-GB,,,OTH,,,,183,-1.8481,-0.7572
-12493,Oronde Gadsden,TE,TE,,,,7538,-1.8482,-0.7573
-8396,Micah McFadden,LB,OTH,,,,26,-1.8505,-0.7582
-8205,Isiah Pacheco,RB,RB,,,,4172,-1.8551,-0.7601
-4037,Chris Godwin,WR,WR,,,,8127,-1.8586,-0.7615
-10949,Chamarri Conner,S,OTH,,,,40,-1.8588,-0.7616
-4081,Budda Baker,S,OTH,,,,127,-1.859,-0.7617
-12015,Harrison Mevis,PK,OTH,,,,45,-1.8593,-0.7618
-BUF,,,OTH,,,,174,-1.8607,-0.7624
-4227,Harrison Butker,PK,OTH,,,,99,-1.8631,-0.7634
-3172,DeForest Buckner,DT,OTH,,,,57,-1.8651,-0.7642
-2026.3.9.pi,2026 pick 3.9,,PICK,2026,late,3,9292,-1.8657,-0.7644
-10940,Nick Herbig,DE,OTH,,,,53,-1.8784,-0.7697
-8364,Trent McDuffie,CB,OTH,,,,31,-1.8789,-0.7699
-11237,Jacob Saylors,RB,RB,,,,210,-1.879,-0.7699
-11630,Roman Wilson,WR,WR,,,,2105,-1.8795,-0.7701
-12540,Chimere Dike,WR,WR,,,,2027,-1.8818,-0.771
-10218,Xavier Hutchinson,WR,WR,,,,888,-1.8822,-0.7712
-10933,DeMarvion Overshown,LB,OTH,,,,71,-1.8827,-0.7714
-CAR,,,OTH,,,,77,-1.8857,-0.7726
-12498,Mason Taylor,TE,TE,,,,2141,-1.8859,-0.7727
-BAL,,,OTH,,,,267,-1.8862,-0.7728
-13545,,,OTH,,,,120,-1.8866,-0.773
-9504,Kayshon Boutte,WR,WR,,,,4292,-1.8877,-0.7735
-7677,Divine Deablo,LB,OTH,,,,29,-1.8887,-0.7739
-12571,Mike Green,DE,OTH,,,,36,-1.8892,-0.7741
-4195,Jake Elliott,PK,OTH,,,,38,-1.8904,-0.7746
-10914,Daiyan Henley,LB,OTH,,,,109,-1.8965,-0.7771
-7591,Justin Fields,QB,QB,,,,2091,-1.8975,-0.7775
-13075,Myles Price,WR,WR,,,,77,-1.9021,-0.7794
-9225,Tank Bigsby,RB,RB,,,,4559,-1.9068,-0.7813
-7715,Camryn Bynum,S,OTH,,,,34,-1.908,-0.7818
-12494,Kyle McCord,QB,QB,,,,1655,-1.9085,-0.782
-13726,Camden Brown,WR,WR,,,,57,-1.9099,-0.7826
-13360,,,OTH,,,,30,-1.9103,-0.7827
-2027mid6pi,,,OTH,,,,52,-1.9162,-0.7852
-6056,Dre Greenlaw,LB,OTH,,,,38,-1.9213,-0.7872
-12511,Will Howard,QB,QB,,,,767,-1.9215,-0.7873
-2028mid3rdpi,2028 mid 3rd,,PICK,2028,mid,3,80067,-1.9233,-0.788
-4018,Joe Mixon,RB,RB,,,,501,-1.9237,-0.7882
-8188,Tyquan Thornton,WR,WR,,,,610,-1.9321,-0.7916
-13302,Adam Randall,RB,RB,,,,1513,-1.9346,-0.7927
-7113,Alex Highsmith,DE,OTH,,,,58,-1.936,-0.7933
-2026.4.1.pi,2026 pick 4.1,,PICK,2026,early,4,5817,-1.937,-0.7936
-LV,,,OTH,,,,83,-1.938,-0.7941
-12502,Gunnar Helm,TE,TE,,,,3815,-1.9385,-0.7943
-6119,Devin White,LB,OTH,,,,50,-1.9438,-0.7965
-5847,Dexter Lawrence,DT,OTH,,,,39,-1.9439,-0.7965
-2029mid3rdpi,2029 mid 3rd,,PICK,2029,mid,3,28620,-1.9445,-0.7967
-11581,MarShawn Lloyd,RB,RB,,,,10159,-1.9447,-0.7968
-2026.3.10.pi,2026 pick 3.10,,PICK,2026,late,3,9090,-1.9448,-0.7969
-12491,Corey Kiner,RB,RB,,,,1192,-1.946,-0.7973
-9486,Dontayvion Wicks,WR,WR,,,,5720,-1.9539,-0.8006
-6782,Chase Young,DE,OTH,,,,89,-1.9549,-0.801
-13338,Kevin Coleman,WR,WR,,,,530,-1.9586,-0.8025
-3161,Carson Wentz,QB,QB,,,,1598,-1.9592,-0.8028
-536,Antonio Brown,WR,WR,,,,28,-1.9605,-0.8033
-6900,Jonathan Greenard,DE,OTH,,,,53,-1.9607,-0.8034
-6789,Henry Ruggs,WR,WR,,,,62,-1.9665,-0.8057
-6214,Quincy Williams,LB,OTH,,,,70,-1.9697,-0.8071
-IND,,,OTH,,,,84,-1.9699,-0.8071
-8265,Travon Walker,DE,OTH,,,,52,-1.971,-0.8076
-2026.4.2.pi,2026 pick 4.2,,PICK,2026,early,4,5616,-1.9727,-0.8083
-13413,Cyrus Allen,WR,WR,,,,4095,-1.9775,-0.8103
-4040,JuJu Smith-Schuster,WR,WR,,,,25,-1.981,-0.8117
-7083,Tyler Huntley,QB,QB,,,,2286,-1.9824,-0.8123
-10935,Trenton Simpson,LB,OTH,,,,25,-1.984,-0.8129
-2307,Marcus Mariota,QB,QB,,,,2042,-1.9872,-0.8142
-1737,Case Keenum,QB,QB,,,,233,-1.9874,-0.8143
-13533,Barion Brown,WR,WR,,,,362,-1.99,-0.8154
-13320,Zachariah Branch,WR,WR,,,,2492,-1.9934,-0.8168
-5001,Dalton Schultz,TE,TE,,,,4243,-1.9956,-0.8177
-11655,Tyrone Tracy,RB,RB,,,,4672,-1.9964,-0.818
-12535,Isaac TeSlaa,WR,WR,,,,4209,-1.9969,-0.8182
-6315,Tyrel Dodson,LB,OTH,,,,57,-1.9991,-0.8191
-9506,Sean Tucker,RB,RB,,,,1570,-2.0001,-0.8195
-8323,Jaquan Brisker,S,OTH,,,,39,-2.0041,-0.8212
-4950,Christian Kirk,WR,WR,,,,959,-2.0045,-0.8213
-7587,Dyami Brown,WR,WR,,,,32,-2.0051,-0.8216
-13404,Garrett Nussmeier,QB,QB,,,,206,-2.0086,-0.823
-2026mid4thpi,2026 mid 4th,,PICK,2026,mid,4,75,-2.0118,-0.8243
-9479,Darnell Washington,TE,TE,,,,970,-2.0154,-0.8258
-13423,Eli Heidenreich,RB,RB,,,,681,-2.0173,-0.8266
-8362,Leo Chenal,LB,OTH,,,,27,-2.0173,-0.8266
-12588,Kevin Winston,S,OTH,,,,29,-2.0183,-0.827
-5960,T.J. Edwards,LB,OTH,,,,55,-2.0201,-0.8277
-NE,,,OTH,,,,275,-2.0203,-0.8278
-13353,Chris Brazzell II,WR,WR,,,,1489,-2.0223,-0.8286
-5995,Justice Hill,RB,RB,,,,1048,-2.0243,-0.8294
-5189,Eddy Pineiro,PK,OTH,,,,53,-2.0259,-0.8301
-2026.3.11.pi,2026 pick 3.11,,PICK,2026,late,3,5990,-2.0276,-0.8308
-9511,Keaton Mitchell,RB,RB,,,,5400,-2.0278,-0.8309
-8343,Boye Mafe,DE,OTH,,,,42,-2.028,-0.831
-13405,Kaytron Allen,RB,RB,,,,1681,-2.0306,-0.832
-6130,Devin Singletary,RB,RB,,,,1230,-2.0314,-0.8324
-3271,Tyler Higbee,TE,TE,,,,1120,-2.0336,-0.8333
-13833,,,OTH,,,,41,-2.0344,-0.8336
-5726,Robert Spillane,LB,OTH,,,,67,-2.0353,-0.8339
-11629,Devontez Walker,WR,WR,,,,60,-2.0358,-0.8341
-4574,Cooper Rush,QB,QB,,,,211,-2.0374,-0.8348
-8676,Rashid Shaheed,WR,WR,,,,5218,-2.0407,-0.8361
-12718,Konata Mumpfield,WR,WR,,,,910,-2.0411,-0.8363
-13427,Diego Pavia,QB,QB,,,,25,-2.0472,-0.8388
-2026.4.3.pi,2026 pick 4.3,,PICK,2026,early,4,5441,-2.0504,-0.8401
-7049,Jauan Jennings,WR,WR,,,,3231,-2.0521,-0.8408
-2020,Cairo Santos,PK,OTH,,,,31,-2.0526,-0.841
-5017,Jessie Bates,S,OTH,,,,70,-2.0536,-0.8415
-11570,Rasheen Ali,RB,RB,,,,38,-2.0542,-0.8417
-12634,Jordan Watkins,WR,WR,,,,321,-2.0551,-0.8421
-6124,Montez Sweat,DE,OTH,,,,45,-2.0551,-0.8421
-1052,Demario Davis,LB,OTH,,,,49,-2.0567,-0.8427
-11663,Chop Robinson,DE,OTH,,,,38,-2.0571,-0.8429
-13268,Elijah Sarratt,WR,WR,,,,1461,-2.0597,-0.8439
-7571,Rashod Bateman,WR,WR,,,,2048,-2.066,-0.8465
-12648,Cody Simon,LB,OTH,,,,25,-2.0696,-0.848
-13278,Max Klare,TE,TE,,,,1084,-2.0703,-0.8483
-9508,Tyjae Spears,RB,RB,,,,4989,-2.0721,-0.849
-11256,Tyson Bagent,QB,QB,,,,1406,-2.0734,-0.8496
-7921,Christian Elliss,LB,OTH,,,,30,-2.0734,-0.8496
-7585,Davis Mills,QB,QB,,,,307,-2.0747,-0.8501
-2026.3.12.pi,2026 pick 3.12,,PICK,2026,late,3,5990,-2.0756,-0.8505
-2026.3.14.pi,2026 pick 3.14,,PICK,2026,late,3,362,-2.0756,-0.8505
-9497,Jalin Hyatt,WR,WR,,,,30,-2.0759,-0.8506
-2747,Jason Myers,PK,OTH,,,,183,-2.0771,-0.8511
-3634,Kalif Raymond,WR,WR,,,,1221,-2.0795,-0.8521
-1426,DeAndre Hopkins,WR,WR,,,,39,-2.0809,-0.8526
-13391,Jake Golday,LB,OTH,,,,39,-2.082,-0.8531
-13270,,,OTH,,,,296,-2.083,-0.8535
-4039,Cooper Kupp,WR,WR,,,,2199,-2.0861,-0.8548
-10970,Henry To'oTo'o,LB,OTH,,,,41,-2.0867,-0.855
-12556,Donovan Ezeiruaku,DE,OTH,,,,40,-2.0873,-0.8552
-12500,Quinn Ewers,QB,QB,,,,617,-2.0891,-0.856
-NYG,,,OTH,,,,103,-2.0923,-0.8573
-8314,Jalen Pitre,S,OTH,,,,42,-2.0926,-0.8574
-LAC,,,OTH,,,,120,-2.0949,-0.8583
-8162,Sam Howell,QB,QB,,,,101,-2.0994,-0.8602
-4454,Kendrick Bourne,WR,WR,,,,683,-2.0999,-0.8604
-PHI,,,OTH,,,,249,-2.1027,-0.8616
-6826,Cole Kmet,TE,TE,,,,753,-2.1034,-0.8618
-2505,Darren Waller,TE,TE,,,,2424,-2.1074,-0.8635
-5871,Zach Allen,DT,OTH,,,,28,-2.1083,-0.8638
-2026.4.4.pi,2026 pick 4.4,,PICK,2026,early,4,5362,-2.1088,-0.8641
-2026.3.13.pi,2026 pick 3.13,,PICK,2026,late,3,336,-2.1143,-0.8663
-11589,Trey Benson,RB,RB,,,,2022,-2.1162,-0.8671
-13277,CJ Donaldson,RB,RB,,,,77,-2.1172,-0.8675
-13297,Reggie Virgil,WR,WR,,,,212,-2.1183,-0.868
-8800,Malik Davis,RB,RB,,,,738,-2.1233,-0.87
-8111,Cade Otton,TE,TE,,,,2810,-2.1241,-0.8703
-4118,Alex Anzalone,LB,OTH,,,,40,-2.1273,-0.8716
-12573,Mason Graham,DT,OTH,,,,69,-2.1279,-0.8719
-11682,Cole Bishop,S,OTH,,,,36,-2.1297,-0.8726
-MIA,,,OTH,,,,46,-2.1322,-0.8736
-19,Joe Flacco,QB,QB,,,,752,-2.1343,-0.8745
-6783,Jerry Jeudy,WR,WR,,,,4159,-2.1381,-0.8761
-12531,Trevor Etienne,RB,RB,,,,773,-2.1389,-0.8764
-13350,Joe Fagnano,QB,QB,,,,260,-2.1412,-0.8774
-13394,Josh Cameron,WR,WR,,,,644,-2.1442,-0.8786
-3678,Wil Lutz,PK,OTH,,,,37,-2.1466,-0.8796
-12978,Elijah Ponder,LB,OTH,,,,31,-2.1499,-0.8809
-10921,YaYa Diaby,DE,OTH,,,,40,-2.1523,-0.8819
-8129,Dameon Pierce,RB,RB,,,,1172,-2.153,-0.8822
-9757,Kendre Miller,RB,RB,,,,1913,-2.1539,-0.8825
-10857,Stetson Bennett,QB,QB,,,,42,-2.1569,-0.8838
-7090,Darnell Mooney,WR,WR,,,,1330,-2.1591,-0.8847
-5876,Julian Love,S,OTH,,,,57,-2.1598,-0.885
-13307,Marlin Klein,TE,TE,,,,306,-2.1616,-0.8857
-8135,Treylon Burks,WR,WR,,,,621,-2.1696,-0.889
-12482,Savion Williams,WR,WR,,,,603,-2.1701,-0.8892
-11579,Audric Estime,RB,RB,,,,651,-2.1719,-0.8899
-13347,Demond Claiborne,RB,RB,,,,2016,-2.1732,-0.8905
-12523,Jimmy Horn,WR,WR,,,,119,-2.1762,-0.8917
-7528,Najee Harris,RB,RB,,,,1465,-2.1819,-0.894
-11729,Sione Vaki,RB,RB,,,,489,-2.1841,-0.8949
-12470,Riley Leonard,QB,QB,,,,568,-2.1866,-0.8959
-6828,AJ Dillon,RB,RB,,,,74,-2.1891,-0.897
-12711,Tyler Loop,PK,OTH,,,,148,-2.1904,-0.8975
-13411,Zavion Thomas,WR,WR,,,,1236,-2.1905,-0.8976
-11647,Kimani Vidal,RB,RB,,,,2766,-2.1937,-0.8989
-7538,Zach Wilson,QB,QB,,,,42,-2.1943,-0.8991
-2026.4.5.pi,2026 pick 4.5,,PICK,2026,mid,4,5165,-2.1959,-0.8997
-13402,Skyler Bell,WR,WR,,,,1539,-2.1967,-0.9001
-6768,Tua Tagovailoa,QB,QB,,,,4240,-2.1969,-0.9002
-8180,Jalen Nailor,WR,WR,,,,3567,-2.1984,-0.9008
-13329,Malik Benson,WR,WR,,,,379,-2.1998,-0.9013
-12457,Jaydon Blue,RB,RB,,,,1846,-2.2001,-0.9015
-5127,Kyle Allen,QB,QB,,,,28,-2.2002,-0.9015
-12497,Tory Horton,WR,WR,,,,2788,-2.2018,-0.9022
-12505,Jalen Royals,WR,WR,,,,767,-2.202,-0.9023
-827,Tyrod Taylor,QB,QB,,,,175,-2.2029,-0.9026
-6111,Jake Browning,QB,QB,,,,67,-2.2037,-0.903
-8160,Kenny Pickett,QB,QB,,,,126,-2.2053,-0.9036
-12539,Arian Smith,WR,WR,,,,29,-2.2062,-0.904
-6865,Colby Parkinson,TE,TE,,,,1255,-2.2128,-0.9067
-12476,Devin Neal,RB,RB,,,,913,-2.2169,-0.9084
-7610,Trey Lance,QB,QB,,,,187,-2.2192,-0.9093
-11470,Drake Thomas,LB,OTH,,,,66,-2.2205,-0.9098
-12485,Tez Johnson,WR,WR,,,,1177,-2.2206,-0.9099
-NYJ,,,OTH,,,,70,-2.2212,-0.9101
-8172,Greg Dulcich,TE,TE,,,,2493,-2.2234,-0.911
-13401,Michael Trigg,TE,TE,,,,223,-2.2234,-0.911
-12472,Raheim Sanders,RB,RB,,,,405,-2.2251,-0.9117
-13299,Nate Boerkircher,TE,TE,,,,86,-2.2253,-0.9118
-5906,Dawson Knox,TE,TE,,,,332,-2.2276,-0.9127
-6271,Olamide Zaccheaus,WR,WR,,,,93,-2.2276,-0.9127
-11608,Isaiah Williams,WR,WR,,,,165,-2.2348,-0.9157
-260,Josh Johnson,QB,QB,,,,113,-2.2349,-0.9157
-13333,Deion Burks,WR,WR,,,,299,-2.2385,-0.9172
-11577,Will Shipley,RB,RB,,,,1104,-2.2389,-0.9174
-4147,Samaje Perine,RB,RB,,,,795,-2.24,-0.9178
-13264,Dohnte Meyers,WR,WR,,,,549,-2.2419,-0.9186
-13150,Darius Cooper,WR,WR,,,,695,-2.2427,-0.9189
-7670,Joshua Palmer,WR,WR,,,,203,-2.2432,-0.9191
-11626,Xavier Legette,WR,WR,,,,1355,-2.2445,-0.9197
-829,Andy Dalton,QB,QB,,,,36,-2.245,-0.9199
-5580,Frankie Luvu,LB,OTH,,,,30,-2.2456,-0.9201
-12520,Xavier Restrepo,WR,WR,,,,51,-2.2457,-0.9201
-8698,Jake Tonges,TE,TE,,,,1563,-2.2494,-0.9217
-11292,Tommy DeVito,QB,QB,,,,208,-2.2511,-0.9223
-12541,Dont'e Thornton,WR,WR,,,,873,-2.2511,-0.9224
-6141,Drue Tranquill,LB,OTH,,,,35,-2.2512,-0.9224
-9999,Will Levis,QB,QB,,,,157,-2.2521,-0.9228
-13403,Jam Miller,RB,RB,,,,85,-2.2527,-0.923
-2027mid4thpi,2027 mid 4th,,PICK,2027,mid,4,87933,-2.2532,-0.9232
-6136,Jarrett Stidham,QB,QB,,,,62,-2.2544,-0.9237
-7828,Noah Gray,TE,TE,,,,300,-2.255,-0.9239
-13306,Taylen Green,QB,QB,,,,405,-2.256,-0.9244
-12467,Jordan James,RB,RB,,,,1656,-2.2629,-0.9272
-4137,James Conner,RB,RB,,,,1583,-2.2648,-0.928
-4098,Kareem Hunt,RB,RB,,,,82,-2.2655,-0.9283
-7562,Tutu Atwell,WR,WR,,,,205,-2.2657,-0.9283
-9481,Luke Musgrave,TE,TE,,,,241,-2.2664,-0.9286
-13400,Justin Joly,TE,TE,,,,889,-2.2672,-0.929
-4066,Evan Engram,TE,TE,,,,1585,-2.2688,-0.9296
-7561,Elijah Mitchell,RB,RB,,,,112,-2.269,-0.9297
-4972,Mason Rudolph,QB,QB,,,,72,-2.2718,-0.9309
-13380,Brenen Thompson,WR,WR,,,,500,-2.2757,-0.9324
-12547,Kyle Williams,WR,WR,,,,2130,-2.2777,-0.9333
-12738,Phil Mafah,RB,RB,,,,129,-2.2777,-0.9333
-9494,Marvin Mims,WR,WR,,,,990,-2.2792,-0.9339
-2026.4.6.pi,2026 pick 4.6,,PICK,2026,mid,4,5190,-2.285,-0.9363
-4177,Mack Hollins,WR,WR,,,,438,-2.2872,-0.9371
-6427,Ashton Dulin,WR,WR,,,,30,-2.2923,-0.9393
-10444,Cedric Tillman,WR,WR,,,,329,-2.2954,-0.9405
-11643,Jaylen Wright,RB,RB,,,,2855,-2.2954,-0.9405
-12048,George Holani,RB,RB,,,,1104,-2.2957,-0.9407
-12542,Efton Chism,WR,WR,,,,598,-2.2995,-0.9422
-2029mid4thpi,2029 mid 4th,,PICK,2029,mid,4,12696,-2.3006,-0.9426
-2197,Brandin Cooks,WR,WR,,,,130,-2.3012,-0.9429
-13392,Jeff Caldwell,WR,WR,,,,95,-2.3019,-0.9432
-2029mid5pi,,,OTH,,,,2246,-2.3021,-0.9433
-13435,Joe Royer,TE,TE,,,,33,-2.306,-0.9449
-12521,Elijah Arroyo,TE,TE,,,,1579,-2.3062,-0.9449
-4413,Eric Wilson,LB,OTH,,,,47,-2.308,-0.9457
-5848,Marquise Brown,WR,WR,,,,565,-2.3089,-0.946
-6901,Josh Metellus,S,OTH,,,,28,-2.3167,-0.9492
-13319,Oscar Delp,TE,TE,,,,1214,-2.3171,-0.9494
-11370,Chris Brooks,RB,RB,,,,782,-2.3172,-0.9495
-12969,Lan Larison,RB,RB,,,,32,-2.3185,-0.95
-12471,DJ Giddens,RB,RB,,,,1309,-2.3217,-0.9513
-6131,Mack Wilson,LB,OTH,,,,35,-2.3226,-0.9516
-11562,Spencer Rattler,QB,QB,,,,335,-2.3232,-0.9519
-6039,Ty Johnson,RB,RB,,,,253,-2.3257,-0.9529
-3286,Demarcus Robinson,WR,WR,,,,145,-2.3263,-0.9532
-8122,Bam Knight,RB,RB,,,,409,-2.3267,-0.9533
-ATL,,,OTH,,,,61,-2.332,-0.9555
-13418,Robert Henry,RB,RB,,,,53,-2.3328,-0.9558
-11575,Ray Davis,RB,RB,,,,1990,-2.3333,-0.956
-12544,LeQuint Allen,RB,RB,,,,1026,-2.335,-0.9568
-11592,Erick All,TE,TE,,,,225,-2.3363,-0.9573
-8117,Jalen Tolbert,WR,WR,,,,483,-2.3419,-0.9596
-10235,Roschon Johnson,RB,RB,,,,537,-2.343,-0.96
-7608,Khalil Herbert,RB,RB,,,,35,-2.3431,-0.96
-13335,Cole Payton,QB,QB,,,,186,-2.3443,-0.9605
-8168,Skyy Moore,WR,WR,,,,60,-2.3467,-0.9615
-2026.5.1.pi,2026 pick 5.1,,PICK,2026,early,5,1387,-2.3473,-0.9618
-13477,Colbie Young,WR,WR,,,,218,-2.3475,-0.9619
-2028mid4thpi,2028 mid 4th,,PICK,2028,mid,4,32412,-2.3484,-0.9622
-NO,,,OTH,,,,78,-2.3494,-0.9626
-12503,Isaiah Bond,WR,WR,,,,1050,-2.3519,-0.9637
-10885,Lukas Van Ness,DE,OTH,,,,48,-2.3559,-0.9653
-8143,Jerome Ford,RB,RB,,,,182,-2.3579,-0.9661
-3155,Laquon Treadwell,WR,WR,,,,65,-2.3642,-0.9687
-8125,Calvin Austin III,WR,WR,,,,232,-2.3687,-0.9705
-8207,Tyler Goodson,RB,RB,,,,154,-2.3698,-0.971
-2026.4.7.pi,2026 pick 4.7,,PICK,2026,mid,4,5015,-2.3701,-0.9711
-13420,Bryce Lance,WR,WR,,,,1002,-2.3704,-0.9712
-4988,Nick Chubb,RB,RB,,,,82,-2.3752,-0.9732
-ARI,,,OTH,,,,36,-2.3753,-0.9733
-11627,Troy Franklin,WR,WR,,,,2562,-2.3882,-0.9785
-11651,Isaac Guerendo,RB,RB,,,,196,-2.3904,-0.9794
-11650,Luke McCaffrey,WR,WR,,,,255,-2.3944,-0.9811
-13416,Roman Hemby,RB,RB,,,,25,-2.3968,-0.9821
-8147,John Metchie,WR,WR,,,,242,-2.3997,-0.9833
-8225,Daniel Bellinger,TE,TE,,,,58,-2.4017,-0.9841
-11439,Jaleel McLaughlin,RB,RB,,,,211,-2.4023,-0.9843
-4981,Calvin Ridley,WR,WR,,,,1760,-2.4031,-0.9846
-13324,,,OTH,,,,656,-2.4037,-0.9849
-2027mid5pi,,,OTH,,,,13925,-2.4057,-0.9857
-4663,Austin Ekeler,RB,RB,,,,415,-2.4112,-0.988
-10980,SirVocea Dennis,LB,OTH,,,,60,-2.4113,-0.988
-2026.5.2.pi,2026 pick 5.2,,PICK,2026,early,5,1296,-2.4113,-0.988
-4179,Joshua Dobbs,QB,QB,,,,27,-2.4186,-0.991
-3976,Mitchell Trubisky,QB,QB,,,,47,-2.4206,-0.9918
-8119,Jahan Dotson,WR,WR,,,,693,-2.4224,-0.9925
-10231,Elijah Higgins,TE,TE,,,,45,-2.4334,-0.9971
-7891,Brock Wright,TE,TE,,,,25,-2.4411,-1.0002
-11199,Emari Demercado,RB,RB,,,,368,-2.4412,-1.0002
-1837,Jimmy Garoppolo,QB,QB,,,,32,-2.4431,-1.0011
-12641,Jaylin Lane,WR,WR,,,,399,-2.4477,-1.0029
-11619,Ja'Lynn Polk,WR,WR,,,,121,-2.4498,-1.0038
-13434,Will Kacmarek,TE,TE,,,,174,-2.4523,-1.0048
-2026.4.8.pi,2026 pick 4.8,,PICK,2026,mid,4,5158,-2.4524,-1.0048
-11569,Jarquez Hunter,RB,RB,,,,329,-2.4549,-1.0059
-10216,Kenny McIntosh,RB,RB,,,,36,-2.4631,-1.0092
-2026.5.3.pi,2026 pick 5.3,,PICK,2026,early,5,1158,-2.4746,-1.0139
-12543,Tahj Brooks,RB,RB,,,,640,-2.4789,-1.0157
-6931,DeeJay Dallas,RB,RB,,,,30,-2.4811,-1.0166
-11597,Theo Johnson,TE,TE,,,,1320,-2.4831,-1.0174
-11600,Ja'Tavion Sanders,TE,TE,,,,685,-2.4838,-1.0177
-10947,Ventrell Miller,LB,OTH,,,,41,-2.502,-1.0252
-7607,Michael Carter,RB,RB,,,,58,-2.5023,-1.0253
-11623,Jordan Whittington,WR,WR,,,,77,-2.5037,-1.0259
-11593,Brevyn Spann-Ford,TE,TE,,,,116,-2.5051,-1.0264
-4033,David Njoku,TE,TE,,,,2636,-2.5142,-1.0302
-2026.4.13.pi,2026 pick 4.13,,PICK,2026,late,4,163,-2.5175,-1.0315
-11616,Jacob Cowing,WR,WR,,,,50,-2.5346,-1.0385
-11571,Isaiah Davis,RB,RB,,,,915,-2.5403,-1.0409
-13273,Josh Cuevas,TE,TE,,,,96,-2.5427,-1.0419
-12455,Brashard Smith,RB,RB,,,,547,-2.5432,-1.042
-13342,John Michael Gyllenborg,TE,TE,,,,34,-2.5437,-1.0423
-2026.4.9.pi,2026 pick 4.9,,PICK,2026,late,4,4928,-2.5458,-1.0431
-2028mid5pi,,,OTH,,,,4795,-2.5522,-1.0457
-1339,Zach Ertz,TE,TE,,,,243,-2.5527,-1.0459
-10226,Andrei Iosivas,WR,WR,,,,373,-2.5536,-1.0463
-12473,Mitchell Evans,TE,TE,,,,57,-2.5629,-1.0501
-4144,Jonnu Smith,TE,TE,,,,95,-2.5663,-1.0515
-13079,Jahdae Walker,WR,WR,,,,98,-2.5671,-1.0518
-11588,Jawhar Jordan,RB,RB,,,,43,-2.5678,-1.0521
-13322,Sam Roush,TE,TE,,,,130,-2.573,-1.0543
-2026.5.5.pi,2026 pick 5.5,,PICK,2026,mid,5,1088,-2.5739,-1.0546
-12462,Damien Martinez,RB,RB,,,,77,-2.5755,-1.0553
-12640,Teddye Buchanan,LB,OTH,,,,36,-2.5782,-1.0564
-2026.4.10.pi,2026 pick 4.10,,PICK,2026,late,4,4983,-2.5796,-1.057
-2026.5.4.pi,2026 pick 5.4,,PICK,2026,early,5,1150,-2.5797,-1.057
-12486,Dillon Gabriel,QB,QB,,,,199,-2.583,-1.0583
-11596,Ben Sinnott,TE,TE,,,,459,-2.5965,-1.0639
-2026.4.14.pi,2026 pick 4.14,,PICK,2026,late,4,176,-2.5996,-1.0651
-6149,Darius Slayton,WR,WR,,,,266,-2.6023,-1.0663
-8127,Charlie Kolar,TE,TE,,,,136,-2.6047,-1.0673
-5857,Noah Fant,TE,TE,,,,238,-2.6109,-1.0698
-12670,KeAndre Lambert-Smith,WR,WR,,,,206,-2.6146,-1.0713
-5970,Greg Dortch,WR,WR,,,,42,-2.6355,-1.0799
-12496,Tai Felton,WR,WR,,,,168,-2.651,-1.0862
-2026.4.11.pi,2026 pick 4.11,,PICK,2026,late,4,3060,-2.6588,-1.0894
-7039,Cody White,WR,WR,,,,40,-2.6589,-1.0895
-2026.4.12.pi,2026 pick 4.12,,PICK,2026,late,4,3246,-2.6641,-1.0916
-8116,Pierre Strong Jr.,RB,RB,,,,67,-2.6726,-1.0951
-2026.5.6.pi,2026 pick 5.6,,PICK,2026,mid,5,1165,-2.6754,-1.0962
-7694,Tommy Tremble,TE,TE,,,,107,-2.6802,-1.0982
-13282,Jack Endries,TE,TE,,,,135,-2.7014,-1.1069
-11599,Cade Stover,TE,TE,,,,56,-2.7379,-1.1218
-12516,Kalel Mullings,RB,RB,,,,31,-2.7432,-1.124
-2026.5.13.pi,2026 pick 5.13,,PICK,2026,late,5,53,-2.7446,-1.1246
-2026.5.14.pi,2026 pick 5.14,,PICK,2026,late,5,35,-2.7947,-1.1451
-2026.5.8.pi,2026 pick 5.8,,PICK,2026,mid,5,1213,-2.802,-1.1481
-2026.5.7.pi,2026 pick 5.7,,PICK,2026,mid,5,1132,-2.8043,-1.149
-13408,Tanner Koziol,TE,TE,,,,181,-2.8053,-1.1494
-2026.5.9.pi,2026 pick 5.9,,PICK,2026,late,5,1166,-2.9119,-1.1931
-2026.5.10.pi,2026 pick 5.10,,PICK,2026,late,5,1225,-2.9237,-1.198
-2026.5.12.pi,2026 pick 5.12,,PICK,2026,late,5,745,-2.9616,-1.2135
-2026.5.11.pi,2026 pick 5.11,,PICK,2026,late,5,699,-2.9807,-1.2213
+9488,Jaxon Smith-Njigba,WR,WR,,,,2802,2.2969,0.9467
+7564,Ja'Marr Chase,WR,WR,,,,3646,2.1215,0.8744
+4984,Josh Allen,QB,QB,,,,2911,2.097,0.8643
+9221,Jahmyr Gibbs,RB,RB,,,,2227,2.0624,0.8501
+9509,Bijan Robinson,RB,RB,,,,2408,1.9738,0.8136
+7547,Amon-Ra St. Brown,WR,WR,,,,5470,1.7419,0.718
+6786,CeeDee Lamb,WR,WR,,,,7285,1.7325,0.7141
+6770,Joe Burrow,QB,QB,,,,5802,1.7041,0.7024
+2026.1.1.pi,2026 pick 1.1,,PICK,2026,early,1,5393,1.6988,0.7002
+11560,Caleb Williams,QB,QB,,,,4252,1.5794,0.651
+9493,Puka Nacua,WR,WR,,,,7817,1.543,0.636
+11604,Brock Bowers,TE,TE,,,,3866,1.5374,0.6337
+11632,Malik Nabers,WR,WR,,,,8689,1.5286,0.6301
+8151,Kenneth Walker III,RB,RB,,,,9575,1.4826,0.6111
+6794,Justin Jefferson,WR,WR,,,,9443,1.3789,0.5683
+8130,Trey McBride,TE,TE,,,,4726,1.3652,0.5627
+11564,Drake Maye,QB,QB,,,,5834,1.2836,0.5291
+8183,Brock Purdy,QB,QB,,,,5985,1.2399,0.5111
+8138,James Cook,RB,RB,,,,8103,1.2352,0.5091
+7523,Trevor Lawrence,QB,QB,,,,6979,1.2283,0.5063
+2026.1.2.pi,2026 pick 1.2,,PICK,2026,early,1,9158,1.1578,0.4772
+11566,Jayden Daniels,QB,QB,,,,6505,1.1096,0.4574
+4046,Patrick Mahomes,QB,QB,,,,6170,1.0929,0.4505
+8112,Drake London,WR,WR,,,,9326,1.0358,0.4269
+4034,Christian McCaffrey,RB,RB,,,,10956,0.9504,0.3917
+12501,Matthew Golden,WR,WR,,,,12398,0.9495,0.3914
+13287,Jeremiyah Love,RB,RB,,,,5316,0.9338,0.3849
+6804,Jordan Love,QB,QB,,,,7808,0.9238,0.3808
+4881,Lamar Jackson,QB,QB,,,,7971,0.9208,0.3796
+2026.1.3.pi,2026 pick 1.3,,PICK,2026,early,1,10464,0.9044,0.3728
+11584,Bucky Irving,RB,RB,,,,13548,0.8948,0.3688
+8144,Chris Olave,WR,WR,,,,10536,0.8906,0.3671
+6813,Jonathan Taylor,RB,RB,,,,8668,0.8547,0.3523
+12519,Luther Burden,WR,WR,,,,11881,0.8399,0.3462
+6801,Tee Higgins,WR,WR,,,,12647,0.8336,0.3436
+12527,Ashton Jeanty,RB,RB,,,,7729,0.8333,0.3435
+9487,Parker Washington,WR,WR,,,,16115,0.7956,0.3279
+9997,Zay Flowers,WR,WR,,,,11487,0.7913,0.3262
+12526,Tetairoa McMillan,WR,WR,,,,9166,0.7877,0.3247
+7569,Nico Collins,WR,WR,,,,11904,0.7773,0.3204
+8167,Christian Watson,WR,WR,,,,13860,0.7693,0.3171
+9758,C.J. Stroud,QB,QB,,,,8719,0.7592,0.3129
+2026.1.4.pi,2026 pick 1.4,,PICK,2026,early,1,11329,0.6954,0.2866
+8146,Garrett Wilson,WR,WR,,,,12820,0.664,0.2737
+8137,George Pickens,WR,WR,,,,12571,0.6586,0.2715
+9226,De'Von Achane,RB,RB,,,,13791,0.6021,0.2482
+12490,Bhayshul Tuten,RB,RB,,,,16305,0.5763,0.2375
+13269,Fernando Mendoza,QB,QB,,,,4621,0.5713,0.2355
+3294,Dak Prescott,QB,QB,,,,7668,0.5701,0.235
+7588,Javonte Williams,RB,RB,,,,12567,0.5468,0.2254
+2026.1.5.pi,2026 pick 1.5,,PICK,2026,mid,1,12434,0.5329,0.2196
+12517,Colston Loveland,TE,TE,,,,7449,0.52,0.2143
+2026mid1stpi,2026 mid 1st,,PICK,2026,mid,1,256,0.4802,0.1979
+12508,Jaxson Dart,QB,QB,,,,9272,0.4222,0.174
+8150,Kyren Williams,RB,RB,,,,11745,0.4007,0.1651
+13279,Carnell Tate,WR,WR,,,,6921,0.3924,0.1618
+8131,Isaiah Likely,TE,TE,,,,11570,0.371,0.1529
+7594,Chuba Hubbard,RB,RB,,,,15775,0.3678,0.1516
+13345,Jonah Coleman,RB,RB,,,,7681,0.3648,0.1504
+2026.1.6.pi,2026 pick 1.6,,PICK,2026,mid,1,13124,0.3614,0.149
+3163,Jared Goff,QB,QB,,,,7495,0.3498,0.1442
+8155,Breece Hall,RB,RB,,,,13559,0.3365,0.1387
+11563,Bo Nix,QB,QB,,,,7234,0.328,0.1352
+13281,Jordyn Tyson,WR,WR,,,,7553,0.3138,0.1293
+6790,D'Andre Swift,RB,RB,,,,14835,0.3124,0.1288
+9228,Bryce Young,QB,QB,,,,9793,0.29,0.1195
+12545,Tyler Shough,QB,QB,,,,11400,0.2484,0.1024
+9224,Chase Brown,RB,RB,,,,13222,0.238,0.0981
+12506,Harold Fannin,TE,TE,,,,8609,0.2358,0.0972
+2026.1.7.pi,2026 pick 1.7,,PICK,2026,mid,1,12990,0.159,0.0655
+6797,Justin Herbert,QB,QB,,,,8228,0.1345,0.0554
+12518,Tyler Warren,TE,TE,,,,6859,0.1289,0.0531
+7525,DeVonta Smith,WR,WR,,,,12140,0.1176,0.0485
+12507,Omarion Hampton,RB,RB,,,,12701,0.0983,0.0405
+12514,Emeka Egbuka,WR,WR,,,,12792,0.074,0.0305
+8228,Jaylen Warren,RB,RB,,,,13058,0.0723,0.0298
+10229,Rashee Rice,WR,WR,,,,14790,0.0551,0.0227
+2026.1.8.pi,2026 pick 1.8,,PICK,2026,mid,1,13205,0.0383,0.0158
+2027mid1stpi,2027 mid 1st,,PICK,2027,mid,1,174276,0,0
+12481,Cam Skattebo,RB,RB,,,,13432,-0.0069,-0.0028
+12512,Quinshon Judkins,RB,RB,,,,13076,-0.013,-0.0054
+6904,Jalen Hurts,QB,QB,,,,7885,-0.0175,-0.0072
+10859,Sam LaPorta,TE,TE,,,,7761,-0.0259,-0.0107
+8148,Jameson Williams,WR,WR,,,,13060,-0.0396,-0.0163
+3198,Derrick Henry,RB,RB,,,,13258,-0.0504,-0.0208
+12522,Cam Ward,QB,QB,,,,9167,-0.0827,-0.0341
+13298,KC Concepcion,WR,WR,,,,7425,-0.0955,-0.0394
+4217,George Kittle,TE,TE,,,,10177,-0.1162,-0.0479
+2026.1.9.pi,2026 pick 1.9,,PICK,2026,late,1,12621,-0.1271,-0.0524
+11620,Rome Odunze,WR,WR,,,,14573,-0.1566,-0.0646
+9484,Tucker Kraft,TE,TE,,,,8889,-0.1607,-0.0662
+13377,Arvell Reese,LB,OTH,,,,191,-0.161,-0.0664
+10892,Will Anderson,DE,OTH,,,,176,-0.1736,-0.0715
+2026.1.10.pi,2026 pick 1.10,,PICK,2026,late,1,12825,-0.2161,-0.0891
+4866,Saquon Barkley,RB,RB,,,,14028,-0.226,-0.0932
+11635,Ladd McConkey,WR,WR,,,,14426,-0.2507,-0.1033
+11586,Blake Corum,RB,RB,,,,11220,-0.2605,-0.1074
+13286,Jadarian Price,RB,RB,,,,8600,-0.2809,-0.1158
+2026.1.11.pi,2026 pick 1.11,,PICK,2026,late,1,7959,-0.282,-0.1162
+2028mid1stpi,2028 mid 1st,,PICK,2028,mid,1,68263,-0.2895,-0.1193
+13346,Denzel Boston,WR,WR,,,,7426,-0.3262,-0.1345
+13337,Emmett Johnson,RB,RB,,,,5501,-0.3296,-0.1359
+13294,Makai Lemon,WR,WR,,,,7850,-0.3351,-0.1381
+2026.1.13.pi,2026 pick 1.13,,PICK,2026,late,1,478,-0.3674,-0.1514
+5850,Josh Jacobs,RB,RB,,,,14636,-0.3739,-0.1541
+2026.1.12.pi,2026 pick 1.12,,PICK,2026,late,1,8244,-0.3845,-0.1585
+4983,D.J. Moore,WR,WR,,,,15821,-0.3903,-0.1609
+13276,Omar Cooper Jr.,WR,WR,,,,5324,-0.4139,-0.1706
+10232,Michael Wilson,WR,WR,,,,14623,-0.4301,-0.1773
+2029mid1stpi,2029 mid 1st,,PICK,2029,mid,1,21146,-0.4648,-0.1916
+13363,,,OTH,,,,131,-0.4731,-0.195
+4943,Sam Darnold,QB,QB,,,,8185,-0.4816,-0.1985
+9500,Josh Downs,WR,WR,,,,16874,-0.4953,-0.2042
+2026.2.1.pi,2026 pick 2.1,,PICK,2026,early,2,12041,-0.5061,-0.2086
+2026.1.14.pi,2026 pick 1.14,,PICK,2026,late,1,425,-0.5066,-0.2088
+4892,Baker Mayfield,QB,QB,,,,7707,-0.5145,-0.2121
+5859,A.J. Brown,WR,WR,,,,15807,-0.531,-0.2189
+2133,Davante Adams,WR,WR,,,,13691,-0.5336,-0.22
+421,Matthew Stafford,QB,QB,,,,9982,-0.5452,-0.2247
+3973,Myles Garrett,DE,OTH,,,,330,-0.5624,-0.2318
+5967,Tony Pollard,RB,RB,,,,16242,-0.5652,-0.2329
+8267,Nakobe Dean,LB,OTH,,,,193,-0.5772,-0.2379
+2026.2.2.pi,2026 pick 2.2,,PICK,2026,early,2,11617,-0.5839,-0.2407
+8289,Aidan Hutchinson,DE,OTH,,,,196,-0.5914,-0.2438
+13453,Jacob Rodriguez,LB,OTH,,,,136,-0.6139,-0.2531
+12495,Ollie Gordon II,RB,RB,,,,12162,-0.6162,-0.254
+12578,Carson Schwesinger,LB,OTH,,,,185,-0.6236,-0.257
+7648,Nick Bolton,LB,OTH,,,,161,-0.6298,-0.2596
+7526,Jaylen Waddle,WR,WR,,,,14253,-0.6313,-0.2602
+13375,Sonny Styles,LB,OTH,,,,153,-0.6378,-0.2629
+11646,Jalen Coker,WR,WR,,,,12756,-0.6387,-0.2633
+2216,Mike Evans,WR,WR,,,,14208,-0.6424,-0.2648
+9753,Zach Charbonnet,RB,RB,,,,9709,-0.6469,-0.2666
+13330,Kenyon Sadiq,TE,TE,,,,4938,-0.6576,-0.271
+1166,Kirk Cousins,QB,QB,,,,16850,-0.6644,-0.2739
+11565,J.J. McCarthy,QB,QB,,,,7987,-0.6764,-0.2788
+12529,TreVeyon Henderson,RB,RB,,,,12340,-0.6776,-0.2793
+2026.2.3.pi,2026 pick 2.3,,PICK,2026,early,2,11673,-0.6782,-0.2795
+11559,Michael Penix Jr.,QB,QB,,,,7229,-0.6852,-0.2824
+13301,Antonio Williams,WR,WR,,,,6015,-0.6915,-0.285
+10236,Dalton Kincaid,TE,TE,,,,7952,-0.703,-0.2898
+12534,Kyle Monangai,RB,RB,,,,12299,-0.7044,-0.2903
+11576,Braelon Allen,RB,RB,,,,8787,-0.7057,-0.2909
+7543,Travis Etienne,RB,RB,,,,12176,-0.707,-0.2914
+13275,Ty Simpson,QB,QB,,,,3149,-0.743,-0.3062
+2026.2.4.pi,2026 pick 2.4,,PICK,2026,early,2,11402,-0.758,-0.3124
+13296,Caleb Douglas,WR,WR,,,,7110,-0.7716,-0.318
+12574,Abdul Carter,DE,OTH,,,,172,-0.7907,-0.3259
+11628,Marvin Harrison Jr.,WR,WR,,,,19789,-0.7997,-0.3296
+13417,De'Zhaun Stribling,WR,WR,,,,7710,-0.7999,-0.3297
+11667,Dallas Turner,DE,OTH,,,,168,-0.8052,-0.3319
+7611,Rhamondre Stevenson,RB,RB,,,,12878,-0.8102,-0.3339
+7627,Gregory Rousseau,DE,OTH,,,,146,-0.8127,-0.335
+13388,CJ Allen,LB,OTH,,,,78,-0.8164,-0.3365
+13365,Anthony Hill Jr.,LB,OTH,,,,100,-0.8283,-0.3414
+5041,Fred Warner,LB,OTH,,,,229,-0.8285,-0.3415
+2026mid2ndpi,2026 mid 2nd,,PICK,2026,mid,2,214,-0.8397,-0.3461
+7553,Kyle Pitts,TE,TE,,,,9133,-0.8551,-0.3524
+2026.2.5.pi,2026 pick 2.5,,PICK,2026,mid,2,11550,-0.8609,-0.3548
+13274,Germie Bernard,WR,WR,,,,4640,-0.8792,-0.3624
+4960,Roquan Smith,LB,OTH,,,,196,-0.8848,-0.3647
+6125,Jeffery Simmons,DT,OTH,,,,183,-0.8855,-0.365
+9756,Jordan Addison,WR,WR,,,,11570,-0.8995,-0.3708
+13371,,,OTH,,,,79,-0.91,-0.3751
+8142,Alec Pierce,WR,WR,,,,9631,-0.9228,-0.3804
+2026.2.6.pi,2026 pick 2.6,,PICK,2026,mid,2,11561,-0.93,-0.3833
+4070,T.J. Watt,DE,OTH,,,,253,-0.9301,-0.3834
+4017,Deshaun Watson,QB,QB,,,,10313,-0.9312,-0.3838
+8329,Devin Lloyd,LB,OTH,,,,146,-0.9393,-0.3871
+13379,Josiah Trotter,LB,OTH,,,,100,-0.9505,-0.3918
+7640,Micah Parsons,DE,OTH,,,,251,-0.9537,-0.3931
+5991,Maxx Crosby,DE,OTH,,,,296,-0.9551,-0.3937
+8161,Malik Willis,QB,QB,,,,11740,-0.9642,-0.3974
+5844,T.J. Hockenson,TE,TE,,,,7329,-0.965,-0.3978
+13414,Kaelon Black,RB,RB,,,,5849,-0.9676,-0.3988
+7672,Ernest Jones,LB,OTH,,,,112,-0.9821,-0.4048
+2026.2.7.pi,2026 pick 2.7,,PICK,2026,mid,2,11337,-0.9823,-0.4049
+11631,Brian Thomas Jr.,WR,WR,,,,17157,-0.9845,-0.4058
+13376,,,OTH,,,,142,-0.9845,-0.4058
+2027mid2ndpi,2027 mid 2nd,,PICK,2027,mid,2,234221,-0.9894,-0.4078
+10880,Jack Campbell,LB,OTH,,,,175,-1.0038,-0.4137
+8280,Nik Bonitto,DE,OTH,,,,142,-1.005,-0.4142
+5892,David Montgomery,RB,RB,,,,13746,-1.0283,-0.4238
+5846,DK Metcalf,WR,WR,,,,12978,-1.0337,-0.4261
+8339,Kyle Hamilton,S,OTH,,,,141,-1.0392,-0.4283
+9480,Brenton Strange,TE,TE,,,,7335,-1.052,-0.4336
+2449,Stefon Diggs,WR,WR,,,,12630,-1.0712,-0.4415
+2026.2.8.pi,2026 pick 2.8,,PICK,2026,mid,2,11210,-1.072,-0.4418
+12489,RJ Harvey,RB,RB,,,,10778,-1.0783,-0.4444
+MIN,,,OTH,,,,558,-1.0783,-0.4444
+1466,Travis Kelce,TE,TE,,,,10219,-1.0919,-0.45
+5849,Kyler Murray,QB,QB,,,,9561,-1.1014,-0.454
+10888,Jalen Carter,DT,OTH,,,,83,-1.1161,-0.46
+2026.2.9.pi,2026 pick 2.9,,PICK,2026,late,2,10773,-1.1174,-0.4606
+6217,Blake Cashman,LB,OTH,,,,145,-1.1303,-0.4659
+13272,Carson Beck,QB,QB,,,,3259,-1.136,-0.4682
+13482,Kendal Daniels,LB,OTH,,,,41,-1.1587,-0.4776
+10905,Brian Branch,S,OTH,,,,114,-1.184,-0.488
+12487,Terrance Ferguson,TE,TE,,,,5328,-1.185,-0.4884
+2026.2.10.pi,2026 pick 2.10,,PICK,2026,late,2,11186,-1.1852,-0.4885
+2028mid2ndpi,2028 mid 2nd,,PICK,2028,mid,2,91839,-1.2011,-0.4951
+12533,Jacory Croskey-Merritt,RB,RB,,,,11861,-1.2067,-0.4974
+9229,Anthony Richardson,QB,QB,,,,3337,-1.2067,-0.4974
+11687,Edgerrin Cooper,LB,OTH,,,,148,-1.2084,-0.4981
+11678,Cooper DeJean,CB,OTH,,,,106,-1.2134,-0.5001
+13305,Mike Washington Jr.,RB,RB,,,,5690,-1.2141,-0.5004
+8392,Nick Cross,S,OTH,,,,87,-1.2146,-0.5006
+12524,Shedeur Sanders,QB,QB,,,,3637,-1.2169,-0.5016
+8385,George Karlaftis,DE,OTH,,,,85,-1.2172,-0.5017
+5862,Brian Burns,DE,OTH,,,,140,-1.22,-0.5029
+5843,Devin Bush,LB,OTH,,,,114,-1.2275,-0.5059
+2026.2.11.pi,2026 pick 2.11,,PICK,2026,late,2,6923,-1.2323,-0.5079
+12646,Barrett Carter,LB,OTH,,,,127,-1.2466,-0.5138
+1373,Geno Smith,QB,QB,,,,9247,-1.2512,-0.5157
+5872,Deebo Samuel,WR,WR,,,,8408,-1.2529,-0.5164
+6949,Jordyn Brooks,LB,OTH,,,,181,-1.2543,-0.517
+13340,,,OTH,,,,96,-1.2577,-0.5184
+13385,,,OTH,,,,25,-1.2661,-0.5219
+2026.2.14.pi,2026 pick 2.14,,PICK,2026,late,2,425,-1.271,-0.5239
+2617,Alex Singleton,LB,OTH,,,,164,-1.2754,-0.5257
+2029mid2ndpi,2029 mid 2nd,,PICK,2029,mid,2,27083,-1.2757,-0.5258
+10917,Byron Young,DE,OTH,,,,100,-1.279,-0.5272
+2027mid7pi,,,OTH,,,,25,-1.279,-0.5272
+12474,Woody Marks,RB,RB,,,,10465,-1.2798,-0.5275
+2026.3.1.pi,2026 pick 3.1,,PICK,2026,early,3,10259,-1.2798,-0.5275
+2026.2.13.pi,2026 pick 2.13,,PICK,2026,late,2,420,-1.2849,-0.5296
+7839,Evan McPherson,PK,OTH,,,,165,-1.2952,-0.5339
+8126,Wan'Dale Robinson,WR,WR,,,,8747,-1.3002,-0.5359
+2026.2.12.pi,2026 pick 2.12,,PICK,2026,late,2,7152,-1.3013,-0.5364
+PIT,,,OTH,,,,320,-1.302,-0.5366
+12597,Nick Emmanwori,S,OTH,,,,121,-1.3028,-0.537
+6815,Zack Baun,LB,OTH,,,,153,-1.3062,-0.5384
+11739,Evan Williams,S,OTH,,,,71,-1.311,-0.5404
+12492,Pat Bryant,WR,WR,,,,5368,-1.3157,-0.5423
+5816,Nick Bosa,DE,OTH,,,,177,-1.3157,-0.5423
+5947,Jakobi Meyers,WR,WR,,,,7721,-1.3172,-0.5429
+JAX,,,OTH,,,,319,-1.3174,-0.543
+8134,Khalil Shakir,WR,WR,,,,7315,-1.3298,-0.5481
+2026.3.2.pi,2026 pick 3.2,,PICK,2026,early,3,9847,-1.3338,-0.5498
+8132,Tyler Allgeier,RB,RB,,,,9849,-1.3354,-0.5504
+11625,Adonai Mitchell,WR,WR,,,,5976,-1.3355,-0.5505
+12566,Jihaad Campbell,LB,OTH,,,,120,-1.3372,-0.5512
+11665,Jared Verse,DE,OTH,,,,182,-1.3406,-0.5526
+7136,Kamren Curl,S,OTH,,,,47,-1.3449,-0.5543
+13293,Ja'Kobi Lane,WR,WR,,,,5245,-1.3487,-0.5559
+11557,Joe Milton,QB,QB,,,,4284,-1.35,-0.5565
+96,Aaron Rodgers,QB,QB,,,,12812,-1.3506,-0.5567
+SEA,,,OTH,,,,408,-1.3519,-0.5572
+13285,Malachi Fields,WR,WR,,,,4212,-1.3537,-0.558
+5870,Daniel Jones,QB,QB,,,,8048,-1.3554,-0.5587
+9502,Tank Dell,WR,WR,,,,5583,-1.3596,-0.5604
+3257,Jacoby Brissett,QB,QB,,,,11460,-1.367,-0.5634
+7527,Mac Jones,QB,QB,,,,2705,-1.3678,-0.5638
+3451,Ka'imi Fairbairn,PK,OTH,,,,244,-1.3684,-0.564
+DEN,,,OTH,,,,439,-1.3792,-0.5685
+5346,Zaire Franklin,LB,OTH,,,,95,-1.3832,-0.5701
+13349,Eli Stowers,TE,TE,,,,3465,-1.3859,-0.5713
+7021,Rico Dowdle,RB,RB,,,,9325,-1.3893,-0.5727
+11705,Tykee Smith,S,OTH,,,,73,-1.3901,-0.573
+12484,Jayden Higgins,WR,WR,,,,6394,-1.3907,-0.5732
+10898,Tuli Tuipulotu,DE,OTH,,,,96,-1.3914,-0.5735
+11786,Cam Little,PK,OTH,,,,392,-1.4017,-0.5777
+10213,Tre Tucker,WR,WR,,,,6369,-1.4022,-0.578
+138,Ben Roethlisberger,QB,QB,,,,26,-1.4033,-0.5784
+9482,Michael Mayer,TE,TE,,,,4134,-1.4044,-0.5788
+11727,Payton Wilson,LB,OTH,,,,103,-1.4053,-0.5792
+12185,Spencer Shrader,PK,OTH,,,,221,-1.4108,-0.5815
+8210,Chigoziem Okonkwo,TE,TE,,,,6342,-1.4114,-0.5817
+2026.3.3.pi,2026 pick 3.3,,PICK,2026,early,3,9666,-1.4207,-0.5856
+11638,Ricky Pearsall,WR,WR,,,,7436,-1.4214,-0.5859
+5840,Josh Hines-Allen,DE,OTH,,,,104,-1.4232,-0.5866
+12585,James Pearce,DE,OTH,,,,74,-1.4265,-0.588
+6807,Patrick Queen,LB,OTH,,,,104,-1.4304,-0.5896
+5332,Foyesade Oluokun,LB,OTH,,,,129,-1.4338,-0.591
+11533,Brandon Aubrey,PK,OTH,,,,508,-1.4384,-0.5929
+11583,Jonathon Brooks,RB,RB,,,,10781,-1.4395,-0.5933
+7841,Jamien Sherwood,LB,OTH,,,,157,-1.4432,-0.5949
+LAR,,,OTH,,,,609,-1.4473,-0.5966
+12530,Travis Hunter,WR,WR,,,,5833,-1.4481,-0.5969
+11669,Laiatu Latu,DE,OTH,,,,83,-1.4488,-0.5972
+8259,Cameron Dicker,PK,OTH,,,,209,-1.4539,-0.5993
+13421,Eli Raridon,TE,TE,,,,3189,-1.4552,-0.5998
+6183,Andrew Van Ginkel,DE,OTH,,,,124,-1.457,-0.6005
+13289,Drew Allar,QB,QB,,,,1978,-1.4577,-0.6008
+7042,Tyler Bass,PK,OTH,,,,81,-1.4578,-0.6009
+6118,Quinnen Williams,DT,OTH,,,,74,-1.4585,-0.6011
+8121,Romeo Doubs,WR,WR,,,,7394,-1.4731,-0.6072
+11792,Will Reichard,PK,OTH,,,,290,-1.4744,-0.6077
+8408,Jordan Mason,RB,RB,,,,10448,-1.4751,-0.608
+2026mid3rdpi,2026 mid 3rd,,PICK,2026,mid,3,152,-1.4772,-0.6089
+2026.3.4.pi,2026 pick 3.4,,PICK,2026,early,3,9808,-1.4788,-0.6095
+11624,Xavier Worthy,WR,WR,,,,9866,-1.4803,-0.6101
+5927,Terry McLaurin,WR,WR,,,,10047,-1.4841,-0.6117
+13348,J'Mari Taylor,RB,RB,,,,193,-1.486,-0.6125
+5022,Dallas Goedert,TE,TE,,,,6219,-1.4936,-0.6156
+11783,Ryan Flournoy,WR,WR,,,,3200,-1.5024,-0.6192
+7600,Pat Freiermuth,TE,TE,,,,3392,-1.5072,-0.6212
+5012,Mark Andrews,TE,TE,,,,7216,-1.5118,-0.6231
+HOU,,,OTH,,,,456,-1.5165,-0.6251
+10219,Chris Rodriguez,RB,RB,,,,7103,-1.5166,-0.6251
+4199,Aaron Jones,RB,RB,,,,11454,-1.5209,-0.6269
+12617,Demetrius Knight,LB,OTH,,,,97,-1.5221,-0.6274
+8136,Rachaad White,RB,RB,,,,8822,-1.5232,-0.6278
+8330,Quentin Lake,S,OTH,,,,72,-1.5331,-0.6319
+11685,Kamari Lassiter,CB,OTH,,,,62,-1.5353,-0.6328
+11610,Malik Washington,WR,WR,,,,6219,-1.5355,-0.6329
+6803,Brandon Aiyuk,WR,WR,,,,3826,-1.5359,-0.6331
+11539,Jake Bates,PK,OTH,,,,160,-1.5383,-0.6341
+11742,Cedric Gray,LB,OTH,,,,154,-1.539,-0.6343
+13424,Seth McGowan,RB,RB,,,,2951,-1.5429,-0.636
+12469,Dylan Sampson,RB,RB,,,,5004,-1.5437,-0.6363
+4968,Tremaine Edmunds,LB,OTH,,,,104,-1.5443,-0.6365
+2393,Danielle Hunter,DE,OTH,,,,115,-1.5461,-0.6373
+13311,Chris Bell,WR,WR,,,,3816,-1.5466,-0.6375
+8266,Quay Walker,LB,OTH,,,,123,-1.5473,-0.6377
+2026.3.5.pi,2026 pick 3.5,,PICK,2026,mid,3,9746,-1.5488,-0.6384
+SF,,,OTH,,,,233,-1.5551,-0.641
+4971,Derwin James,S,OTH,,,,88,-1.559,-0.6426
+13488,Kaleb Elarms-Orr,LB,OTH,,,,31,-1.5648,-0.645
+3214,Hunter Henry,TE,TE,,,,4419,-1.5697,-0.647
+6819,Michael Pittman,WR,WR,,,,8040,-1.5697,-0.647
+10222,Jayden Reed,WR,WR,,,,7231,-1.5756,-0.6494
+7811,Talanoa Hufanga,S,OTH,,,,77,-1.5773,-0.6501
+7016,Jeremy Chinn,S,OTH,,,,80,-1.5778,-0.6503
+2227,Aaron Donald,DT,OTH,,,,103,-1.5793,-0.6509
+11637,Keon Coleman,WR,WR,,,,6173,-1.5828,-0.6524
+CHI,,,OTH,,,,180,-1.5846,-0.6531
+7726,Derrick Barnes,LB,OTH,,,,43,-1.5852,-0.6534
+167,Tom Brady,QB,QB,,,,142,-1.5871,-0.6541
+12568,Jalon Walker,DE,OTH,,,,46,-1.5913,-0.6559
+7567,Kenneth Gainwell,RB,RB,,,,7629,-1.5922,-0.6563
+8917,KaVontae Turpin,WR,WR,,,,114,-1.6035,-0.6609
+2311,Leonard Williams,DT,OTH,,,,29,-1.6057,-0.6619
+6302,Kaden Elliss,LB,OTH,,,,65,-1.6097,-0.6635
+2026.3.6.pi,2026 pick 3.6,,PICK,2026,mid,3,9629,-1.6189,-0.6673
+TB,,,OTH,,,,177,-1.6253,-0.6699
+13359,,,OTH,,,,25,-1.6346,-0.6738
+13602,,,OTH,,,,235,-1.6423,-0.6769
+289,Drew Brees,QB,QB,,,,30,-1.6436,-0.6774
+5944,Bobby Okereke,LB,OTH,,,,58,-1.6541,-0.6818
+9754,Quentin Johnston,WR,WR,,,,9143,-1.6569,-0.6829
+13317,Ted Hurst,WR,WR,,,,2988,-1.6718,-0.6891
+8110,Jake Ferguson,TE,TE,,,,6613,-1.6811,-0.6929
+11668,Byron Murphy,DT,OTH,,,,33,-1.6817,-0.6931
+2026.3.7.pi,2026 pick 3.7,,PICK,2026,mid,3,9612,-1.6856,-0.6947
+5908,Amani Hooker,S,OTH,,,,57,-1.686,-0.6949
+6650,Chase McLaughlin,PK,OTH,,,,154,-1.6865,-0.6951
+9501,Demario Douglas,WR,WR,,,,2322,-1.6869,-0.6953
+4135,Trey Hendrickson,DE,OTH,,,,96,-1.6875,-0.6956
+10923,Dorian Williams,LB,OTH,,,,29,-1.6938,-0.6982
+5045,Courtland Sutton,WR,WR,,,,8423,-1.6958,-0.699
+9230,Tanner McKee,QB,QB,,,,4033,-1.6964,-0.6992
+12483,Jack Bech,WR,WR,,,,2995,-1.6972,-0.6996
+8311,Terrel Bernard,LB,OTH,,,,62,-1.6973,-0.6996
+6806,J.K. Dobbins,RB,RB,,,,9878,-1.7029,-0.7019
+12591,Xavier Watts,S,OTH,,,,64,-1.7039,-0.7023
+12499,Elic Ayomanor,WR,WR,,,,2672,-1.7069,-0.7035
+7635,Jaelan Phillips,DE,OTH,,,,61,-1.7069,-0.7035
+4993,Mike Gesicki,TE,TE,,,,2112,-1.7081,-0.704
+13384,,,OTH,,,,31,-1.7093,-0.7045
+DET,,,OTH,,,,160,-1.7116,-0.7055
+2027mid3rdpi,2027 mid 3rd,,PICK,2027,mid,3,202866,-1.7142,-0.7066
+2306,Jameis Winston,QB,QB,,,,4672,-1.7183,-0.7083
+5912,Carl Granderson,DE,OTH,,,,31,-1.7189,-0.7085
+6485,Azeez Al-Shaair,LB,OTH,,,,79,-1.7224,-0.7099
+7647,Pete Werner,LB,OTH,,,,42,-1.7229,-0.7101
+12510,Jalen Milroe,QB,QB,,,,1201,-1.7265,-0.7116
+11017,Dee Winters,LB,OTH,,,,63,-1.7276,-0.7121
+10891,Devon Witherspoon,CB,OTH,,,,41,-1.7344,-0.7149
+13288,Nicholas Singleton,RB,RB,,,,3103,-1.7368,-0.7159
+7002,Juwan Johnson,TE,TE,,,,6083,-1.7415,-0.7178
+12536,Jaylin Noel,WR,WR,,,,3630,-1.7422,-0.7181
+CLE,,,OTH,,,,177,-1.7429,-0.7184
+12562,Nic Scourton,DE,OTH,,,,28,-1.7468,-0.72
+13415,Haynes King,QB,QB,,,,58,-1.7538,-0.7229
+13425,Jalon Daniels,QB,QB,,,,3138,-1.7541,-0.723
+8659,Nate Landman,LB,OTH,,,,137,-1.7555,-0.7236
+11435,Emanuel Wilson,RB,RB,,,,4354,-1.7563,-0.7239
+12718,Konata Mumpfield,WR,WR,,,,1026,-1.7617,-0.7261
+745,Marshawn Lynch,RB,RB,,,,26,-1.7653,-0.7276
+11603,AJ Barner,TE,TE,,,,5408,-1.7678,-0.7286
+2026.3.8.pi,2026 pick 3.8,,PICK,2026,mid,3,9817,-1.769,-0.7291
+12493,Oronde Gadsden,TE,TE,,,,7615,-1.7698,-0.7295
+KC,,,OTH,,,,166,-1.7715,-0.7302
+6860,Akeem Davis-Gaither,LB,OTH,,,,28,-1.7738,-0.7311
+11655,Tyrone Tracy,RB,RB,,,,4689,-1.7743,-0.7313
+3160,Jalen Ramsey,CB,OTH,,,,26,-1.7827,-0.7348
+1479,Keenan Allen,WR,WR,,,,5027,-1.7836,-0.7351
+8154,Brian Robinson,RB,RB,,,,6220,-1.7874,-0.7367
+11834,Devaughn Vele,WR,WR,,,,5425,-1.7905,-0.738
+3321,Tyreek Hill,WR,WR,,,,3115,-1.7915,-0.7384
+6011,Gardner Minshew,QB,QB,,,,1752,-1.7958,-0.7402
+12509,Tre Harris,WR,WR,,,,4584,-1.7966,-0.7405
+4035,Alvin Kamara,RB,RB,,,,7894,-1.7988,-0.7414
+12540,Chimere Dike,WR,WR,,,,2121,-1.7989,-0.7415
+CAR,,,OTH,,,,78,-1.7996,-0.7418
+9225,Tank Bigsby,RB,RB,,,,4586,-1.8013,-0.7424
+5854,Drew Lock,QB,QB,,,,2943,-1.8015,-0.7426
+10927,Jordan Battle,S,OTH,,,,52,-1.8021,-0.7428
+13341,,,OTH,,,,37,-1.8036,-0.7434
+11618,Jalen McMillan,WR,WR,,,,3934,-1.8116,-0.7467
+13381,Jaishawn Barham,LB,OTH,,,,42,-1.8167,-0.7488
+13545,,,OTH,,,,120,-1.817,-0.7489
+12470,Riley Leonard,QB,QB,,,,576,-1.8172,-0.749
+4037,Chris Godwin,WR,WR,,,,8167,-1.8182,-0.7494
+8205,Isiah Pacheco,RB,RB,,,,4178,-1.823,-0.7514
+11760,Austin Booker,DE,OTH,,,,47,-1.8235,-0.7516
+CIN,,,OTH,,,,140,-1.8244,-0.752
+12504,Kaleb Johnson,RB,RB,,,,5605,-1.8244,-0.752
+GB,,,OTH,,,,185,-1.8247,-0.7521
+7641,Patrick Surtain II,CB,OTH,,,,42,-1.8247,-0.7521
+2078,Odell Beckham,WR,WR,,,,358,-1.8272,-0.7531
+7659,Trevon Moehrig,S,OTH,,,,37,-1.8278,-0.7534
+6083,Matt Gay,PK,OTH,,,,67,-1.8315,-0.7549
+4227,Harrison Butker,PK,OTH,,,,99,-1.8316,-0.755
+13303,Cade Klubnik,QB,QB,,,,1181,-1.8317,-0.755
+DAL,,,OTH,,,,101,-1.8327,-0.7554
+10881,Christian Gonzalez,CB,OTH,,,,36,-1.8329,-0.7555
+8343,Boye Mafe,DE,OTH,,,,43,-1.8336,-0.7558
+4081,Budda Baker,S,OTH,,,,128,-1.8353,-0.7565
+6782,Chase Young,DE,OTH,,,,89,-1.8364,-0.7569
+6888,Antoine Winfield,S,OTH,,,,74,-1.8371,-0.7572
+5580,Frankie Luvu,LB,OTH,,,,31,-1.8377,-0.7575
+BAL,,,OTH,,,,269,-1.838,-0.7576
+2026.3.9.pi,2026 pick 3.9,,PICK,2026,late,3,9292,-1.8433,-0.7598
+3172,DeForest Buckner,DT,OTH,,,,57,-1.8434,-0.7598
+TEN,,,OTH,,,,52,-1.844,-0.7601
+5839,Rashan Gary,DE,OTH,,,,26,-1.8461,-0.7609
+10940,Nick Herbig,DE,OTH,,,,54,-1.8509,-0.7629
+12015,Harrison Mevis,PK,OTH,,,,45,-1.8526,-0.7636
+13394,Josh Cameron,WR,WR,,,,817,-1.853,-0.7638
+4972,Mason Rudolph,QB,QB,,,,332,-1.8554,-0.7647
+10933,DeMarvion Overshown,LB,OTH,,,,71,-1.8567,-0.7653
+6788,Xavier McKinney,S,OTH,,,,77,-1.8612,-0.7672
+10914,Daiyan Henley,LB,OTH,,,,110,-1.8734,-0.7722
+12713,Andres Borregales,PK,OTH,,,,60,-1.8782,-0.7742
+13726,Camden Brown,WR,WR,,,,58,-1.8798,-0.7748
+2028mid3rdpi,2028 mid 3rd,,PICK,2028,mid,3,81874,-1.8807,-0.7752
+8355,Kayvon Thibodeaux,DE,OTH,,,,45,-1.8818,-0.7756
+10949,Chamarri Conner,S,OTH,,,,40,-1.8819,-0.7757
+4195,Jake Elliott,PK,OTH,,,,38,-1.8821,-0.7758
+10218,Xavier Hutchinson,WR,WR,,,,940,-1.883,-0.7761
+13075,Myles Price,WR,WR,,,,81,-1.8834,-0.7763
+11581,MarShawn Lloyd,RB,RB,,,,10181,-1.8871,-0.7778
+536,Antonio Brown,WR,WR,,,,29,-1.8899,-0.779
+7677,Divine Deablo,LB,OTH,,,,29,-1.8908,-0.7793
+11630,Roman Wilson,WR,WR,,,,2147,-1.8911,-0.7795
+PHI,,,OTH,,,,249,-1.8955,-0.7813
+10935,Trenton Simpson,LB,OTH,,,,27,-1.8959,-0.7814
+12494,Kyle McCord,QB,QB,,,,1763,-1.8975,-0.7821
+8188,Tyquan Thornton,WR,WR,,,,614,-1.8983,-0.7824
+BUF,,,OTH,,,,176,-1.9006,-0.7834
+8364,Trent McDuffie,CB,OTH,,,,31,-1.9021,-0.784
+9504,Kayshon Boutte,WR,WR,,,,4318,-1.9045,-0.785
+12571,Mike Green,DE,OTH,,,,37,-1.9051,-0.7852
+2027mid6pi,,,OTH,,,,52,-1.9087,-0.7867
+12500,Quinn Ewers,QB,QB,,,,621,-1.9097,-0.7871
+7591,Justin Fields,QB,QB,,,,2100,-1.9128,-0.7884
+5847,Dexter Lawrence,DT,OTH,,,,39,-1.9128,-0.7884
+2026.4.1.pi,2026 pick 4.1,,PICK,2026,early,4,5817,-1.9136,-0.7887
+12498,Mason Taylor,TE,TE,,,,2178,-1.9147,-0.7892
+WAS,,,OTH,,,,63,-1.9157,-0.7896
+13278,Max Klare,TE,TE,,,,1096,-1.918,-0.7906
+3161,Carson Wentz,QB,QB,,,,1601,-1.9181,-0.7906
+2029mid3rdpi,2029 mid 3rd,,PICK,2029,mid,3,29348,-1.9187,-0.7908
+7715,Camryn Bynum,S,OTH,,,,34,-1.9191,-0.791
+12567,Malaki Starks,S,OTH,,,,79,-1.9202,-0.7915
+2026.3.10.pi,2026 pick 3.10,,PICK,2026,late,3,9090,-1.9231,-0.7926
+1945,Chris Boswell,PK,OTH,,,,123,-1.9232,-0.7927
+IND,,,OTH,,,,85,-1.9253,-0.7936
+7113,Alex Highsmith,DE,OTH,,,,58,-1.9304,-0.7957
+6900,Jonathan Greenard,DE,OTH,,,,53,-1.9309,-0.7959
+11237,Jacob Saylors,RB,RB,,,,210,-1.9314,-0.7961
+6789,Henry Ruggs,WR,WR,,,,62,-1.9361,-0.798
+NE,,,OTH,,,,278,-1.9366,-0.7982
+7083,Tyler Huntley,QB,QB,,,,2288,-1.9372,-0.7985
+6214,Quincy Williams,LB,OTH,,,,71,-1.9376,-0.7987
+7571,Rashod Bateman,WR,WR,,,,2066,-1.9378,-0.7987
+13360,,,OTH,,,,30,-1.9432,-0.801
+5726,Robert Spillane,LB,OTH,,,,68,-1.9441,-0.8013
+13402,Skyler Bell,WR,WR,,,,1552,-1.9466,-0.8024
+2026.4.2.pi,2026 pick 4.2,,PICK,2026,early,4,5616,-1.9492,-0.8034
+1737,Case Keenum,QB,QB,,,,233,-1.9499,-0.8037
+13533,Barion Brown,WR,WR,,,,366,-1.9506,-0.804
+13302,Adam Randall,RB,RB,,,,1541,-1.9525,-0.8048
+12535,Isaac TeSlaa,WR,WR,,,,4235,-1.9577,-0.8069
+LV,,,OTH,,,,84,-1.959,-0.8074
+12491,Corey Kiner,RB,RB,,,,1242,-1.959,-0.8075
+8396,Micah McFadden,LB,OTH,,,,27,-1.9599,-0.8078
+5995,Justice Hill,RB,RB,,,,1178,-1.9599,-0.8078
+6056,Dre Greenlaw,LB,OTH,,,,39,-1.9604,-0.808
+2026mid4thpi,2026 mid 4th,,PICK,2026,mid,4,75,-1.963,-0.8091
+5001,Dalton Schultz,TE,TE,,,,4284,-1.9643,-0.8097
+11256,Tyson Bagent,QB,QB,,,,1412,-1.9656,-0.8102
+13413,Cyrus Allen,WR,WR,,,,4150,-1.9664,-0.8105
+13423,Eli Heidenreich,RB,RB,,,,682,-1.9668,-0.8107
+8265,Travon Walker,DE,OTH,,,,52,-1.9682,-0.8112
+6119,Devin White,LB,OTH,,,,50,-1.9698,-0.8119
+4040,JuJu Smith-Schuster,WR,WR,,,,25,-1.9703,-0.8121
+4018,Joe Mixon,RB,RB,,,,501,-1.9721,-0.8129
+7587,Dyami Brown,WR,WR,,,,32,-1.9743,-0.8138
+13320,Zachariah Branch,WR,WR,,,,2514,-1.9746,-0.8139
+13353,Chris Brazzell II,WR,WR,,,,1516,-1.9748,-0.814
+13833,,,OTH,,,,41,-1.9755,-0.8143
+13268,Elijah Sarratt,WR,WR,,,,1473,-1.9779,-0.8153
+6768,Tua Tagovailoa,QB,QB,,,,4251,-1.9783,-0.8154
+4950,Christian Kirk,WR,WR,,,,959,-1.9792,-0.8158
+9486,Dontayvion Wicks,WR,WR,,,,5743,-1.9801,-0.8161
+12773,DJ Uiagalelei,QB,QB,,,,97,-1.9816,-0.8168
+12502,Gunnar Helm,TE,TE,,,,3860,-1.9843,-0.8179
+11589,Trey Benson,RB,RB,,,,2028,-1.9864,-0.8188
+6315,Tyrel Dodson,LB,OTH,,,,57,-1.9899,-0.8202
+6124,Montez Sweat,DE,OTH,,,,45,-1.9946,-0.8221
+13322,Sam Roush,TE,TE,,,,176,-1.9955,-0.8225
+11629,Devontez Walker,WR,WR,,,,61,-1.996,-0.8227
+12634,Jordan Watkins,WR,WR,,,,331,-1.9982,-0.8236
+5189,Eddy Pineiro,PK,OTH,,,,53,-2.0001,-0.8244
+2505,Darren Waller,TE,TE,,,,2528,-2.0022,-0.8253
+6130,Devin Singletary,RB,RB,,,,1240,-2.0031,-0.8256
+12541,Dont'e Thornton,WR,WR,,,,876,-2.0031,-0.8256
+8111,Cade Otton,TE,TE,,,,2826,-2.0032,-0.8257
+2747,Jason Myers,PK,OTH,,,,183,-2.0037,-0.8259
+2026.3.11.pi,2026 pick 3.11,,PICK,2026,late,3,5990,-2.0045,-0.8262
+19,Joe Flacco,QB,QB,,,,757,-2.0052,-0.8265
+4574,Cooper Rush,QB,QB,,,,211,-2.0086,-0.8279
+12531,Trevor Etienne,RB,RB,,,,785,-2.0089,-0.828
+11752,Jeremiah Trotter Jr.,LB,OTH,,,,25,-2.0105,-0.8287
+NYG,,,OTH,,,,106,-2.0162,-0.831
+12485,Tez Johnson,WR,WR,,,,1189,-2.0203,-0.8327
+8323,Jaquan Brisker,S,OTH,,,,39,-2.0208,-0.8329
+11292,Tommy DeVito,QB,QB,,,,426,-2.0248,-0.8346
+11570,Rasheen Ali,RB,RB,,,,38,-2.0255,-0.8349
+2026.4.3.pi,2026 pick 4.3,,PICK,2026,early,4,5441,-2.0266,-0.8353
+13404,Garrett Nussmeier,QB,QB,,,,207,-2.0268,-0.8354
+5960,T.J. Edwards,LB,OTH,,,,55,-2.029,-0.8363
+9479,Darnell Washington,TE,TE,,,,982,-2.031,-0.8371
+13427,Diego Pavia,QB,QB,,,,25,-2.0314,-0.8373
+7585,Davis Mills,QB,QB,,,,311,-2.0319,-0.8375
+11663,Chop Robinson,DE,OTH,,,,38,-2.0337,-0.8383
+9511,Keaton Mitchell,RB,RB,,,,5424,-2.0368,-0.8395
+8362,Leo Chenal,LB,OTH,,,,27,-2.0389,-0.8404
+1052,Demario Davis,LB,OTH,,,,50,-2.0399,-0.8408
+7049,Jauan Jennings,WR,WR,,,,3238,-2.0416,-0.8415
+3271,Tyler Higbee,TE,TE,,,,1135,-2.0423,-0.8418
+2026.3.14.pi,2026 pick 3.14,,PICK,2026,late,3,362,-2.0468,-0.8437
+3634,Kalif Raymond,WR,WR,,,,1227,-2.0478,-0.8441
+13264,Dohnte Meyers,WR,WR,,,,570,-2.0483,-0.8443
+5017,Jessie Bates,S,OTH,,,,70,-2.0494,-0.8447
+MIA,,,OTH,,,,46,-2.0523,-0.8459
+2026.3.12.pi,2026 pick 3.12,,PICK,2026,late,3,5990,-2.0528,-0.8461
+9506,Sean Tucker,RB,RB,,,,1574,-2.0551,-0.8471
+1426,DeAndre Hopkins,WR,WR,,,,39,-2.0572,-0.8479
+13405,Kaytron Allen,RB,RB,,,,1690,-2.0576,-0.8481
+12511,Will Howard,QB,QB,,,,777,-2.0594,-0.8489
+13391,Jake Golday,LB,OTH,,,,39,-2.06,-0.8491
+10921,YaYa Diaby,DE,OTH,,,,41,-2.0602,-0.8492
+10970,Henry To'oTo'o,LB,OTH,,,,41,-2.0604,-0.8492
+LAC,,,OTH,,,,122,-2.0612,-0.8496
+13347,Demond Claiborne,RB,RB,,,,2028,-2.0618,-0.8498
+12457,Jaydon Blue,RB,RB,,,,1847,-2.0631,-0.8504
+9497,Jalin Hyatt,WR,WR,,,,30,-2.0635,-0.8505
+12573,Mason Graham,DT,OTH,,,,70,-2.0664,-0.8517
+2020,Cairo Santos,PK,OTH,,,,31,-2.0665,-0.8518
+4454,Kendrick Bourne,WR,WR,,,,685,-2.0722,-0.8541
+13270,,,OTH,,,,298,-2.0779,-0.8565
+12523,Jimmy Horn,WR,WR,,,,119,-2.0783,-0.8566
+8676,Rashid Shaheed,WR,WR,,,,5243,-2.0797,-0.8572
+8800,Malik Davis,RB,RB,,,,738,-2.0808,-0.8577
+8698,Jake Tonges,TE,TE,,,,1564,-2.0812,-0.8578
+4147,Samaje Perine,RB,RB,,,,879,-2.0842,-0.8591
+2026.4.4.pi,2026 pick 4.4,,PICK,2026,early,4,5362,-2.0845,-0.8592
+2026.3.13.pi,2026 pick 3.13,,PICK,2026,late,3,336,-2.0855,-0.8596
+5876,Julian Love,S,OTH,,,,57,-2.0873,-0.8603
+7090,Darnell Mooney,WR,WR,,,,1330,-2.0876,-0.8605
+8162,Sam Howell,QB,QB,,,,101,-2.0897,-0.8613
+8314,Jalen Pitre,S,OTH,,,,42,-2.0914,-0.862
+13350,Joe Fagnano,QB,QB,,,,262,-2.0926,-0.8625
+12588,Kevin Winston,S,OTH,,,,30,-2.0929,-0.8626
+9508,Tyjae Spears,RB,RB,,,,5015,-2.0942,-0.8632
+8129,Dameon Pierce,RB,RB,,,,1172,-2.0955,-0.8637
+6865,Colby Parkinson,TE,TE,,,,1265,-2.0995,-0.8654
+12648,Cody Simon,LB,OTH,,,,25,-2.0999,-0.8655
+12556,Donovan Ezeiruaku,DE,OTH,,,,41,-2.1032,-0.8669
+13338,Kevin Coleman,WR,WR,,,,540,-2.1037,-0.8671
+11577,Will Shipley,RB,RB,,,,1120,-2.1059,-0.868
+4039,Cooper Kupp,WR,WR,,,,2221,-2.1064,-0.8682
+4118,Alex Anzalone,LB,OTH,,,,40,-2.1105,-0.8699
+5127,Kyle Allen,QB,QB,,,,29,-2.1107,-0.87
+13297,Reggie Virgil,WR,WR,,,,219,-2.116,-0.8722
+13411,Zavion Thomas,WR,WR,,,,1258,-2.1166,-0.8724
+5871,Zach Allen,DT,OTH,,,,28,-2.1171,-0.8726
+11470,Drake Thomas,LB,OTH,,,,67,-2.1182,-0.8731
+3678,Wil Lutz,PK,OTH,,,,37,-2.1204,-0.874
+NO,,,OTH,,,,80,-2.1216,-0.8745
+8135,Treylon Burks,WR,WR,,,,636,-2.122,-0.8746
+12711,Tyler Loop,PK,OTH,,,,148,-2.1231,-0.8751
+12505,Jalen Royals,WR,WR,,,,771,-2.1239,-0.8754
+4066,Evan Engram,TE,TE,,,,1604,-2.1262,-0.8764
+8180,Jalen Nailor,WR,WR,,,,3571,-2.1274,-0.8769
+6828,AJ Dillon,RB,RB,,,,74,-2.1392,-0.8817
+12472,Raheim Sanders,RB,RB,,,,414,-2.1403,-0.8822
+12497,Tory Horton,WR,WR,,,,2814,-2.142,-0.8829
+8160,Kenny Pickett,QB,QB,,,,126,-2.1455,-0.8843
+11682,Cole Bishop,S,OTH,,,,36,-2.1478,-0.8853
+11579,Audric Estime,RB,RB,,,,661,-2.1487,-0.8857
+11729,Sione Vaki,RB,RB,,,,501,-2.1492,-0.8858
+2307,Marcus Mariota,QB,QB,,,,2049,-2.1514,-0.8868
+260,Josh Johnson,QB,QB,,,,164,-2.1525,-0.8872
+8172,Greg Dulcich,TE,TE,,,,2518,-2.1555,-0.8884
+7528,Najee Harris,RB,RB,,,,1468,-2.1597,-0.8902
+7538,Zach Wilson,QB,QB,,,,42,-2.1622,-0.8912
+10857,Stetson Bennett,QB,QB,,,,45,-2.1632,-0.8916
+NYJ,,,OTH,,,,70,-2.1675,-0.8934
+11626,Xavier Legette,WR,WR,,,,1358,-2.1683,-0.8937
+2026.4.5.pi,2026 pick 4.5,,PICK,2026,mid,4,5165,-2.1708,-0.8948
+829,Andy Dalton,QB,QB,,,,36,-2.1717,-0.8951
+4137,James Conner,RB,RB,,,,1586,-2.1719,-0.8952
+827,Tyrod Taylor,QB,QB,,,,175,-2.172,-0.8953
+11647,Kimani Vidal,RB,RB,,,,2794,-2.1738,-0.896
+13401,Michael Trigg,TE,TE,,,,223,-2.1761,-0.8969
+12482,Savion Williams,WR,WR,,,,610,-2.1762,-0.897
+4413,Eric Wilson,LB,OTH,,,,47,-2.1782,-0.8978
+ATL,,,OTH,,,,61,-2.1792,-0.8982
+6111,Jake Browning,QB,QB,,,,67,-2.1808,-0.8989
+9757,Kendre Miller,RB,RB,,,,1919,-2.1833,-0.8999
+12978,Elijah Ponder,LB,OTH,,,,32,-2.1834,-0.8999
+4663,Austin Ekeler,RB,RB,,,,431,-2.1852,-0.9007
+13392,Jeff Caldwell,WR,WR,,,,95,-2.1875,-0.9016
+13333,Deion Burks,WR,WR,,,,305,-2.1897,-0.9026
+13150,Darius Cooper,WR,WR,,,,709,-2.1902,-0.9028
+4098,Kareem Hunt,RB,RB,,,,82,-2.1909,-0.903
+2029mid5pi,,,OTH,,,,2303,-2.1913,-0.9032
+3155,Laquon Treadwell,WR,WR,,,,66,-2.1918,-0.9034
+7670,Joshua Palmer,WR,WR,,,,203,-2.1921,-0.9035
+6783,Jerry Jeudy,WR,WR,,,,4179,-2.1945,-0.9045
+12539,Arian Smith,WR,WR,,,,29,-2.1966,-0.9054
+13277,CJ Donaldson,RB,RB,,,,80,-2.1973,-0.9057
+5906,Dawson Knox,TE,TE,,,,336,-2.1988,-0.9063
+13307,Marlin Klein,TE,TE,,,,315,-2.1993,-0.9065
+6136,Jarrett Stidham,QB,QB,,,,63,-2.2026,-0.9079
+13306,Taylen Green,QB,QB,,,,408,-2.204,-0.9084
+12476,Devin Neal,RB,RB,,,,914,-2.2053,-0.909
+12520,Xavier Restrepo,WR,WR,,,,51,-2.2066,-0.9095
+13477,Colbie Young,WR,WR,,,,218,-2.2071,-0.9097
+9999,Will Levis,QB,QB,,,,158,-2.2111,-0.9114
+13329,Malik Benson,WR,WR,,,,382,-2.2112,-0.9114
+7828,Noah Gray,TE,TE,,,,305,-2.2154,-0.9131
+2027mid4thpi,2027 mid 4th,,PICK,2027,mid,4,89740,-2.2163,-0.9135
+7608,Khalil Herbert,RB,RB,,,,36,-2.2171,-0.9138
+2029mid4thpi,2029 mid 4th,,PICK,2029,mid,4,13030,-2.2195,-0.9148
+9481,Luke Musgrave,TE,TE,,,,243,-2.2213,-0.9156
+7610,Trey Lance,QB,QB,,,,187,-2.2251,-0.9171
+2197,Brandin Cooks,WR,WR,,,,130,-2.2271,-0.9179
+13435,Joe Royer,TE,TE,,,,33,-2.2277,-0.9182
+7921,Christian Elliss,LB,OTH,,,,31,-2.2299,-0.9191
+7561,Elijah Mitchell,RB,RB,,,,112,-2.2307,-0.9194
+12521,Elijah Arroyo,TE,TE,,,,1588,-2.2347,-0.9211
+13403,Jam Miller,RB,RB,,,,85,-2.2354,-0.9214
+11370,Chris Brooks,RB,RB,,,,782,-2.237,-0.922
+11651,Isaac Guerendo,RB,RB,,,,199,-2.2375,-0.9222
+6427,Ashton Dulin,WR,WR,,,,31,-2.2386,-0.9227
+3286,Demarcus Robinson,WR,WR,,,,147,-2.2464,-0.9259
+10226,Andrei Iosivas,WR,WR,,,,381,-2.247,-0.9262
+12048,George Holani,RB,RB,,,,1105,-2.2482,-0.9267
+10885,Lukas Van Ness,DE,OTH,,,,48,-2.2499,-0.9274
+8125,Calvin Austin III,WR,WR,,,,233,-2.2541,-0.9291
+10444,Cedric Tillman,WR,WR,,,,329,-2.2556,-0.9297
+12547,Kyle Williams,WR,WR,,,,2140,-2.2558,-0.9298
+2026.4.6.pi,2026 pick 4.6,,PICK,2026,mid,4,5190,-2.2593,-0.9312
+6826,Cole Kmet,TE,TE,,,,760,-2.2629,-0.9327
+13400,Justin Joly,TE,TE,,,,892,-2.2646,-0.9334
+13418,Robert Henry,RB,RB,,,,53,-2.2646,-0.9334
+12544,LeQuint Allen,RB,RB,,,,1033,-2.2656,-0.9338
+4177,Mack Hollins,WR,WR,,,,456,-2.2657,-0.9339
+6271,Olamide Zaccheaus,WR,WR,,,,94,-2.2678,-0.9347
+13380,Brenen Thompson,WR,WR,,,,502,-2.2685,-0.935
+11608,Isaiah Williams,WR,WR,,,,166,-2.2709,-0.936
+5848,Marquise Brown,WR,WR,,,,566,-2.2711,-0.9361
+13335,Cole Payton,QB,QB,,,,186,-2.2723,-0.9366
+11575,Ray Davis,RB,RB,,,,1998,-2.2798,-0.9397
+13299,Nate Boerkircher,TE,TE,,,,91,-2.2803,-0.9399
+11592,Erick All,TE,TE,,,,225,-2.285,-0.9418
+7782,Isaiah McDuffie,LB,OTH,,,,25,-2.2895,-0.9437
+11600,Ja'Tavion Sanders,TE,TE,,,,686,-2.2948,-0.9458
+8207,Tyler Goodson,RB,RB,,,,154,-2.295,-0.9459
+2028mid4thpi,2028 mid 4th,,PICK,2028,mid,4,33129,-2.2992,-0.9477
+9494,Marvin Mims,WR,WR,,,,992,-2.3002,-0.9481
+12467,Jordan James,RB,RB,,,,1662,-2.3043,-0.9498
+3976,Mitchell Trubisky,QB,QB,,,,47,-2.3087,-0.9516
+8117,Jalen Tolbert,WR,WR,,,,483,-2.3135,-0.9536
+11643,Jaylen Wright,RB,RB,,,,2871,-2.3152,-0.9543
+10235,Roschon Johnson,RB,RB,,,,538,-2.3155,-0.9544
+2026.5.1.pi,2026 pick 5.1,,PICK,2026,early,5,1387,-2.3166,-0.9548
+6141,Drue Tranquill,LB,OTH,,,,36,-2.3175,-0.9552
+8122,Bam Knight,RB,RB,,,,439,-2.3175,-0.9552
+13319,Oscar Delp,TE,TE,,,,1232,-2.3181,-0.9555
+6039,Ty Johnson,RB,RB,,,,258,-2.3196,-0.9561
+7562,Tutu Atwell,WR,WR,,,,208,-2.3205,-0.9565
+11439,Jaleel McLaughlin,RB,RB,,,,212,-2.3213,-0.9568
+12738,Phil Mafah,RB,RB,,,,129,-2.3232,-0.9576
+8168,Skyy Moore,WR,WR,,,,60,-2.3269,-0.9591
+12542,Efton Chism,WR,WR,,,,604,-2.3323,-0.9613
+6131,Mack Wilson,LB,OTH,,,,35,-2.3345,-0.9622
+12969,Lan Larison,RB,RB,,,,34,-2.3349,-0.9624
+12503,Isaiah Bond,WR,WR,,,,1054,-2.3389,-0.964
+2026.4.7.pi,2026 pick 4.7,,PICK,2026,mid,4,5015,-2.3433,-0.9659
+11650,Luke McCaffrey,WR,WR,,,,255,-2.3528,-0.9698
+4988,Nick Chubb,RB,RB,,,,82,-2.3541,-0.9703
+4179,Joshua Dobbs,QB,QB,,,,27,-2.3551,-0.9707
+8143,Jerome Ford,RB,RB,,,,183,-2.3571,-0.9716
+11199,Emari Demercado,RB,RB,,,,371,-2.3607,-0.973
+11562,Spencer Rattler,QB,QB,,,,341,-2.3615,-0.9734
+ARI,,,OTH,,,,36,-2.3615,-0.9734
+8225,Daniel Bellinger,TE,TE,,,,58,-2.3678,-0.9759
+8147,John Metchie,WR,WR,,,,242,-2.3797,-0.9809
+2026.5.2.pi,2026 pick 5.2,,PICK,2026,early,5,1296,-2.3812,-0.9815
+11569,Jarquez Hunter,RB,RB,,,,330,-2.3816,-0.9816
+2027mid5pi,,,OTH,,,,14194,-2.3858,-0.9834
+6901,Josh Metellus,S,OTH,,,,28,-2.3876,-0.9841
+4033,David Njoku,TE,TE,,,,2643,-2.392,-0.9859
+10980,SirVocea Dennis,LB,OTH,,,,60,-2.3986,-0.9886
+10216,Kenny McIntosh,RB,RB,,,,36,-2.4026,-0.9903
+8119,Jahan Dotson,WR,WR,,,,697,-2.4043,-0.991
+12471,DJ Giddens,RB,RB,,,,1319,-2.406,-0.9917
+1339,Zach Ertz,TE,TE,,,,245,-2.4082,-0.9926
+11627,Troy Franklin,WR,WR,,,,2568,-2.4182,-0.9967
+7607,Michael Carter,RB,RB,,,,58,-2.4215,-0.9981
+11571,Isaiah Davis,RB,RB,,,,919,-2.4228,-0.9986
+11619,Ja'Lynn Polk,WR,WR,,,,121,-2.4238,-0.9991
+10947,Ventrell Miller,LB,OTH,,,,41,-2.4249,-0.9995
+2026.4.8.pi,2026 pick 4.8,,PICK,2026,mid,4,5158,-2.4252,-0.9996
+7694,Tommy Tremble,TE,TE,,,,116,-2.4299,-1.0015
+11597,Theo Johnson,TE,TE,,,,1327,-2.4306,-1.0019
+13342,John Michael Gyllenborg,TE,TE,,,,34,-2.4324,-1.0026
+7891,Brock Wright,TE,TE,,,,25,-2.4408,-1.0061
+11623,Jordan Whittington,WR,WR,,,,77,-2.441,-1.0061
+13434,Will Kacmarek,TE,TE,,,,175,-2.4439,-1.0073
+2026.5.3.pi,2026 pick 5.3,,PICK,2026,early,5,1158,-2.4462,-1.0083
+1837,Jimmy Garoppolo,QB,QB,,,,33,-2.4477,-1.0089
+10231,Elijah Higgins,TE,TE,,,,47,-2.4488,-1.0094
+8127,Charlie Kolar,TE,TE,,,,138,-2.4509,-1.0102
+4981,Calvin Ridley,WR,WR,,,,1766,-2.4509,-1.0102
+12700,Gavin Bartholomew,TE,TE,,,,32,-2.4533,-1.0112
+12496,Tai Felton,WR,WR,,,,186,-2.4538,-1.0114
+6931,DeeJay Dallas,RB,RB,,,,30,-2.4727,-1.0192
+12455,Brashard Smith,RB,RB,,,,547,-2.4729,-1.0193
+13416,Roman Hemby,RB,RB,,,,26,-2.4735,-1.0195
+11616,Jacob Cowing,WR,WR,,,,50,-2.4765,-1.0208
+12486,Dillon Gabriel,QB,QB,,,,201,-2.4773,-1.0211
+2026.4.13.pi,2026 pick 4.13,,PICK,2026,late,4,163,-2.4805,-1.0224
+13324,,,OTH,,,,665,-2.485,-1.0243
+12473,Mitchell Evans,TE,TE,,,,59,-2.4887,-1.0258
+12641,Jaylin Lane,WR,WR,,,,401,-2.4934,-1.0277
+11588,Jawhar Jordan,RB,RB,,,,43,-2.4997,-1.0303
+13420,Bryce Lance,WR,WR,,,,1011,-2.5024,-1.0314
+13079,Jahdae Walker,WR,WR,,,,98,-2.51,-1.0346
+2026.4.9.pi,2026 pick 4.9,,PICK,2026,late,4,4928,-2.518,-1.0378
+11596,Ben Sinnott,TE,TE,,,,462,-2.5203,-1.0388
+12462,Damien Martinez,RB,RB,,,,77,-2.5247,-1.0406
+5857,Noah Fant,TE,TE,,,,239,-2.5322,-1.0437
+4144,Jonnu Smith,TE,TE,,,,95,-2.5427,-1.0481
+12543,Tahj Brooks,RB,RB,,,,642,-2.5441,-1.0486
+2026.5.5.pi,2026 pick 5.5,,PICK,2026,mid,5,1088,-2.5444,-1.0487
+2026.5.4.pi,2026 pick 5.4,,PICK,2026,early,5,1150,-2.5503,-1.0512
+2026.4.10.pi,2026 pick 4.10,,PICK,2026,late,4,4983,-2.5514,-1.0516
+12670,KeAndre Lambert-Smith,WR,WR,,,,206,-2.5548,-1.053
+5970,Greg Dortch,WR,WR,,,,42,-2.5564,-1.0537
+2026.4.14.pi,2026 pick 4.14,,PICK,2026,late,4,176,-2.559,-1.0548
+2028mid5pi,,,OTH,,,,4878,-2.5667,-1.0579
+6149,Darius Slayton,WR,WR,,,,266,-2.5682,-1.0585
+12640,Teddye Buchanan,LB,OTH,,,,36,-2.5767,-1.0621
+8116,Pierre Strong Jr.,RB,RB,,,,67,-2.5873,-1.0664
+11593,Brevyn Spann-Ford,TE,TE,,,,130,-2.5906,-1.0678
+13273,Josh Cuevas,TE,TE,,,,103,-2.5929,-1.0687
+7039,Cody White,WR,WR,,,,40,-2.6079,-1.0749
+8208,Tyler Badie,RB,RB,,,,25,-2.6115,-1.0764
+2026.4.11.pi,2026 pick 4.11,,PICK,2026,late,4,3060,-2.6248,-1.0819
+2026.4.12.pi,2026 pick 4.12,,PICK,2026,late,4,3246,-2.6337,-1.0855
+13282,Jack Endries,TE,TE,,,,145,-2.6368,-1.0868
+13408,Tanner Koziol,TE,TE,,,,181,-2.6431,-1.0894
+11599,Cade Stover,TE,TE,,,,57,-2.6432,-1.0895
+2026.5.6.pi,2026 pick 5.6,,PICK,2026,mid,5,1165,-2.644,-1.0898
+2026.5.13.pi,2026 pick 5.13,,PICK,2026,late,5,53,-2.6958,-1.1111
+12516,Kalel Mullings,RB,RB,,,,31,-2.7186,-1.1205
+2026.5.14.pi,2026 pick 5.14,,PICK,2026,late,5,35,-2.7441,-1.131
+2026.5.7.pi,2026 pick 5.7,,PICK,2026,mid,5,1132,-2.7694,-1.1415
+2026.5.8.pi,2026 pick 5.8,,PICK,2026,mid,5,1213,-2.77,-1.1417
+2026.5.9.pi,2026 pick 5.9,,PICK,2026,late,5,1166,-2.8766,-1.1857
+2026.5.10.pi,2026 pick 5.10,,PICK,2026,late,5,1225,-2.8887,-1.1907
+2026.5.12.pi,2026 pick 5.12,,PICK,2026,late,5,745,-2.9535,-1.2173
+2026.5.11.pi,2026 pick 5.11,,PICK,2026,late,5,699,-2.9754,-1.2264

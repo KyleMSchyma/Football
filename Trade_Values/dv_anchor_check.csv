@@ -1,31 +1,31 @@
 "get_rank","give_rank_1","give_rank_2","setting","sheet","get_value","give_value","ratio"
-1,8,20,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","redraft",89.658075961736,84.8184831818015,0.95
-8,20,40,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","redraft",50.466981353979,59.5435051095151,1.18
-20,45,80,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","redraft",34.3515018278225,27.4651428679081,0.8
-1,8,20,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","dynasty",535.614668691943,512.755956097698,0.96
-8,20,40,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","dynasty",306.77506265075,343.641587703642,1.12
-20,45,80,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","dynasty",205.980893446948,185.769845262185,0.9
-1,8,20,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","redraft",100.889417032062,90.0387183442063,0.89
-8,20,40,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","redraft",54.3969609487685,59.1566896765563,1.09
-20,45,80,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","redraft",35.6417573954378,24.6224988161499,0.69
-1,8,20,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","dynasty",547.461606184604,491.416315764549,0.9
-8,20,40,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","dynasty",300.579011862858,315.536891143948,1.05
-20,45,80,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","dynasty",190.837303901691,178.231896285655,0.93
-1,8,20,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","redraft",96.8229435068052,82.8967407424229,0.86
-8,20,40,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","redraft",51.2639193300443,51.4181339842534,1
-20,45,80,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","redraft",31.6328214123786,17.7382413569281,0.56
-1,8,20,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","dynasty",515.227910439377,441.246545137703,0.86
-8,20,40,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","dynasty",273.924566999306,271.962320894523,0.99
-20,45,80,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","dynasty",167.321978138397,144.951919586268,0.87
-1,8,20,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","redraft",107.110366062803,105.794323779806,0.99
-8,20,40,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","redraft",65.2183173440225,72.4583790529013,1.11
-20,45,80,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","redraft",40.5760064357838,41.3375141387184,1.02
-1,8,20,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","dynasty",597.363772579048,615.765744125192,1.03
-8,20,40,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","dynasty",358.539526432732,437.691489895676,1.22
-20,45,80,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","dynasty",257.22621769246,261.967324454236,1.02
-1,8,20,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","redraft",77.3875139570107,53.2584287367407,0.69
-8,20,40,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","redraft",36.2897631529314,24.1163049390659,0.66
-20,45,80,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","redraft",16.9686655838093,-1.63125012086352,-0.1
-1,8,20,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","dynasty",369.405051773995,258.563031292492,0.7
-8,20,40,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","dynasty",164.269365913282,155.594226028761,0.95
-20,45,80,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","dynasty",94.29366537921,80.5924385657546,0.85
+1,8,20,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","redraft",83.4684192982378,74.0234039917138,0.89
+8,20,40,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","redraft",45.7436833151944,49.7799309280078,1.09
+20,45,80,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","redraft",28.2797206765194,24.904701867314,0.88
+1,8,20,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","dynasty",518.585627308284,481.561988719624,0.93
+8,20,40,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","dynasty",278.371347553966,346.5381018693,1.24
+20,45,80,"12 teams, superflex, 2 RB 3 WR 1 TE, no flex (default)","dynasty",203.190641165658,184.650298683953,0.91
+1,8,20,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","redraft",90.7874864324374,79.4016810011366,0.87
+8,20,40,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","redraft",48.6342160213942,48.0605329218401,0.99
+20,45,80,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","redraft",30.7674649797424,18.669047621653,0.61
+1,8,20,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","dynasty",560.977402479025,471.076830106293,0.84
+8,20,40,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","dynasty",287.57954342748,303.459040611508,1.06
+20,45,80,"12 teams, 1 QB, 2 RB 3 WR 1 TE, 1 flex","dynasty",183.497286678813,168.061731450449,0.92
+1,8,20,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","redraft",85.8789872230683,70.0382471455188,0.82
+8,20,40,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","redraft",43.7890119002502,38.7549862922559,0.89
+20,45,80,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","redraft",26.2492352452686,11.4292822932753,0.44
+1,8,20,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","dynasty",515.861226224656,399.641121572238,0.77
+8,20,40,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","dynasty",248.312420848796,247.416495980175,1
+20,45,80,"10 teams, 1 QB, 2 RB 2 WR 1 TE, 2 flex","dynasty",151.328700723442,137.831713689138,0.91
+1,8,20,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","redraft",96.6881133017655,89.4379517245692,0.93
+8,20,40,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","redraft",54.4587543181573,61.8893215852703,1.14
+20,45,80,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","redraft",34.9791974064119,36.0046453021074,1.03
+1,8,20,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","dynasty",615.984505878686,584.569718403092,0.95
+8,20,40,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","dynasty",336.014917816702,434.691854280449,1.29
+20,45,80,"14 teams, superflex, 2 RB 3 WR 1 TE, 1 flex","dynasty",248.55480058639,256.368282722285,1.03
+1,8,20,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","redraft",73.3821979086809,48.1181409507658,0.66
+8,20,40,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","redraft",31.8728612299662,21.25776423164,0.67
+20,45,80,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","redraft",16.2452797207997,-1.04595402222294,-0.06
+1,8,20,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","dynasty",404.810824121228,266.260284165336,0.66
+8,20,40,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","dynasty",164.762390669947,161.879710599984,0.98
+20,45,80,"8 teams, 1 QB, 2 RB 2 WR 1 TE, 1 flex","dynasty",101.497893495389,78.0240024904746,0.77
