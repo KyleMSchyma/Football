@@ -134,8 +134,18 @@ rr "$DYN" dv_15_board_value_check.R 03c_dv15.txt     # board values + browser re
 rr "$HERE" rf_02_predraft_page.R 06_predraft_page.txt "$SITE/pre-draft/index.html"
 # projected 3-year PPG for the post-draft board and 2027 mock (display column, Kyle 2026-11-23): guarded
 "$HERE/run_r.sh" "$ROOT/Football2_PostDraft" pd_13_proj_ppg.R "$LOGDIR/06a_pd13.txt" || say "WARNING: pd_13 projected PPG failed, keeping last week's files (see 06a_pd13.txt)"
+# Custom Mock tab (Kyle 2026-12-01, A128): the post-draft model as logits + log-pick slope for the browser; after pd_09/11/12/13.
+# Published only when every pd_16 gate passes (it reproduces this week's official mock odds and Proj. PPG); else last week's file stays.
+if [ -d "$SITE/custom-mock" ] && [ -f "$ROOT/Football2_PostDraft/pd_16_custom_mock_export.R" ]; then
+  if "$HERE/run_r.sh" "$ROOT/Football2_PostDraft" pd_16_custom_mock_export.R "$LOGDIR/06c_pd16.txt" && grep -q "^\[PASS\] all gates passed" "$LOGDIR/06c_pd16.txt"; then
+    mkdir -p "$SITE/custom-mock/data" && cp "$ROOT/Football2_PostDraft/custom_mock_model.json" "$SITE/custom-mock/data/custom_mock_model.json" && say "custom mock model published"
+  else say "WARNING: pd_16 custom mock export failed a gate, keeping last week's custom_mock_model.json (see 06c_pd16.txt)"; fi
+fi
 "$HERE/run_r.sh" "$ROOT/Football2_PostDraft" pd_10_site_page.R "$LOGDIR/06b_postdraft_page.txt" "$SITE/post-draft/index.html" || fail "post-draft page (see 06b_postdraft_page.txt)"
 cp "$DYN"/dv_rookie_board_values.csv "$SITE/pre-draft/data/rookie_board_values.csv"
+# the 2027 mock grades CSV the profiles, search and Custom Mock read (data.js keys.mock): step 4a re-grades the mock weekly
+# since 12-01, so publish it with the page (issue 59; before this the site copy stayed at the last manual run, 11-25)
+cp "$ROOT/Football2_PostDraft/pd_post_2027_mock_grades.csv" "$SITE/post-draft/data/pd_post_2027_mock_grades.csv"
 
 # ---------- G. output gates: nothing is committed or pushed unless every gate passes ----------
 "$HERE/run_r.sh" "$HERE" rf_03_gates.R "$LOGDIR/08_gates.txt" "$LOGDIR/gates_report.csv"; GST=$?

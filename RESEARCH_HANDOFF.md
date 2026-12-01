@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-11-30 (new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-12-01 (Custom Mock tab: visitor's own 2027 picks, College / UDFA, scored in the browser from the pd_16 export, BUILT for the Saturday batch, A128-A130, R71-R73, issues 57-58; pd_09 landing-spot NA fix LIVE; new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,34 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-12-01: Custom Mock tab + pd_09 landing-spot fix (BUILT, ships in the Saturday 12-05 batch; pd_09 fix LIVE 12-01)
+- What: Kyle asked for a separate "Custom Mock" tab where a visitor enters his own draft capital for the 2027 prospects
+  (one player or a full mock) and sees grades, tier odds, Proj. PPG, Value and the 2027 rookie pick values change, plus
+  two special picks: **College** (returns to school: value removed) and **UDFA** (undrafted, can be picked up).
+- How: `PostDraft_Model/pd_16_custom_mock_export.R` (runs on the PC after pd_09/11/12/13; needs ordinalNet) re-fits the
+  post-draft ladder exactly as pd_09 and exports, for every 2027 pool prospect (134: 93 mocked + 41 pre-draft list only),
+  his three cumulative logits at pick 1 and the position's log-pick slope (parallel-terms cumulative logit, so
+  logit P(tier <= k | pick) = L_k + B log(pick) is exact with other inputs held), plus the pd_13 Proj. PPG line
+  c + m log(pick), the pd_09 calibration map (a, b), the 2010-23 reference scores for the grade percentile, pd_11's faller
+  bumps and pd_12's UDFA rates (`custom_mock_model.json`). Inputs: average-tester combine, estimated age, landing team from
+  Kyle's mocks (average landing spot for unmocked). Site page `custom-mock/` re-runs the model in the browser, prices Value
+  with shared/engine.js prospectValue in the visitor's league and re-ranks the pool into picks 1.01-4.TT.
+  Gates (12-01 run): slope identical across players and steps (max dev 1e-13), exact at pick 100, calibration recovered
+  (resid <= .001), official mock odds reproduced to .0005 for RB/WR/TE and 17 of 19 QBs, Proj. PPG to .1. The 2 IND QBs
+  failed: see the fix below. Rerun after the 12-01 refresh (fix in place): every gate passes, QB odds to .0005, Proj. PPG
+  exact; 134 prospects (26 QB, 31 RB, 52 WR, 25 TE). In the browser the rebuilt official pool reproduces Player Values' 2027 pick values to 0.5%
+  (age table on a 0.1-year grid).
+- UDFA choice (A129): priced at the pd_12 undrafted base rates (2010-23 UDFAs with NFL stats: RB 2.5%, WR 1.7%, TE 1.6%,
+  QB 0% any tier), the rate the live mock range already uses; he stays in the pick pool and almost always falls past the
+  last rookie pick. College (A130): out of the 2027 pool, value 0, everyone behind moves up a pick.
+- Bug fix (Kyle chose "fix before the refresh", 12-01): nflverse 2026 week 11 has 11 blank rows (no player id/position)
+  for ATL, BUF, CAR, CLE, DAL, IND, JAX, NE, NYG, SEA. In pd_09 `land_est`, `max(c(0, pts[pos == "QB"]))` then returned NA,
+  so those teams' incumbent points fell to the training median. One-line fix: drop rows with no player id or position
+  (pd_09 line 78). Copied to the PC before the 12-01 10 AM refresh, which re-ran pd_09 x3, pd_11, pd_12 with it.
+- Refresh: refresh.sh runs pd_16 after pd_13 and publishes the JSON only when every pd_16 gate passes (install on the PC
+  E:\Claude\Weekly_Refresh at the Saturday batch). Status: BUILT (site S#55, F#70, Saturday batch); pd_09 fix LIVE.
+  A128-A130 new. R71-R73 new. Issues 57-59.
 
 ### 2026-11-30: New college inputs for the pre-draft models (RESEARCH ONLY)
 - What: Kyle said yes to testing new inputs, WR first (weakest position). `New_Inputs/` (ni_01_test.R, ni_02_results.py,
@@ -1252,6 +1280,11 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - **Class shape by pick pocket (research 11-25, `Pick_Pocket_Research/`):** vs 2010-2026 on the same engine, 2027 is a
   strong 1.01 (6th of 18), below average 1.02-1.08, average 1.09-2.06 and strong 2.07-4.12 (late 2nd 3rd, Rounds 3-4
   1st of 18), with QB-heavy depth. Single-pocket ranks are mostly luck; the 1.09-3.12 total predicts (Spearman .72). (A97)
+- **Custom Mock tab (12-01, A128-A130):** visitors set their own pick (1-257), UDFA or College for any of the 134 pool
+  prospects; the browser re-runs the post-draft model from `custom_mock_model.json` (pd_16: logits at pick 1 + log-pick
+  slope, PPG line, calibration, faller bump, UDFA rates). Only draft capital changes; combine, age and landing spot stay
+  at the published placeholders. Saved in the visitor's browser (localStorage "pa-custom-mock", share link #s=...),
+  labeled "Your scenario, not our rankings"; official numbers untouched.
 
 ### 4.5 Trade values (redraft and dynasty)
 
@@ -1317,6 +1350,7 @@ hindsight model design.
 
 ### 4.8 Site features (beyond the boards)
 
+Custom Mock (12-01, `/custom-mock/`, Saturday 12-05 batch, A128-A130): a visitor's own 2027 picks, UDFA or College, scored in the browser; see 4.4.
 Profiles (11-30, S#48, A115-A116): summary card, Win-Now / Balanced / Rebuild view, actuarial breakdown drawer; calculator
 now/future table and package readout. Workbench (11-30, S#47, A114): bottom trade/compare tray on every page (shared/workbench.js), quick league bar with
 data freshness under the menu, Ctrl/Cmd+K search, + Trade / + Compare in search and on profiles. UX spec milestones
@@ -1481,6 +1515,9 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A27 | Grade at the MEDIAN pick across mocks that draft him; value = share drafted x value at median + share undrafted x UDFA value | pd_12_mock_range | Mean pick (Kyle's first choice); probability-weighted over every pick; best/worst | Kyle changed mean to median 11-18; best/worst shown as range | ACTIVE |
 | A28 | Landing team = team in the mock nearest the median | pd_12 | Average of teams; no landing features | Needs one team for vacated/incumbent features; causes worst-case-above-median quirks | ACTIVE |
 | A29 | Undrafted base rates from 2010-23 UDFAs (RB 2.5%, WR 1.7%, TE 1.6%, QB 0%) | pd_12 | Zero value; pre-draft model | Empirical | ACTIVE |
+| A128 | Custom Mock scores the post-draft model in the browser from exported logits at pick 1 + one log-pick slope per position; only the pick changes (combine = average tester, age estimated, landing team from our mocks or average if unmocked) | pd_16, custom-mock/ | Export all coefficients + inputs and rebuild the design matrix in JS; precompute odds for every pick 1-257; let visitors change team too | Exact for a parallel-terms cumulative logit (gated), 20 KB, no preprocessing to port; team effect is small (A28 research) and would need the landing table per team | ACTIVE (site from 12-05) |
+| A129 | Custom Mock "UDFA" = pd_12 undrafted base rates; player stays in the rookie pool | custom-mock/ | Zero (waiver value); post-draft model at pick 258+; pre-draft odds | Real outcomes of undrafted players; same rate the live mock range uses; the model has no undrafted pick to score | ACTIVE (site from 12-05) |
+| A130 | Custom Mock "College" = removed from the 2027 pool (value 0, picks behind move up); a custom pick means drafted for certain (no share-undrafted blend) | custom-mock/ | Keep in pool at 0; carry to 2028 | Kyle: "College removes their value" | ACTIVE (site from 12-05) |
 
 ### 6.4 Trade values
 
@@ -1749,6 +1786,14 @@ fine (already in Rookie_Pick_Strategy/README.md).
 55. 11-30: the prospect boards show odds and grades, never a yes/no "hit" call, so precision / sensitivity depend on a
     chosen cut-off (A125). The most-likely-tier call never picks the middle tiers (Starter/Flex), so a 4-tier "predicted
     tier" label would mislead; use odds. Classification metrics are on 615 drafted players, 8 classes (F1 CI about +/-0.05).
+57. 12-01: nflverse 2026 weekly data has blank rows (week 11, no player id) that made pd_09's incumbent points NA for 9
+    teams; fixed in pd_09 land_est (drop rows with no player id/position). Other scripts that take max over position
+    subsets of the 2026 weekly file may have the same exposure; not audited.
+58. 12-01: Custom Mock official vs custom Value differ even at a mocked player's median pick when some mocks leave him
+    undrafted (official blends the undrafted share, A27; a custom pick is certain). Explained on the page.
+59. 12-01: the site's `post-draft/data/pd_post_2027_mock_grades.csv` (read by profiles, search and Custom Mock through
+    data.js) was not copied by the refresh, so after step 4a (weekly mock re-grade) it stayed at the 11-25 manual run while
+    the post-draft page's embedded data moved. Fixed in refresh.sh (copy after pd_10; F#70) and refreshed in S#55.
 56. 11-30: cfbd usage/PPA start with the 2013 season, so new-input rolling folds for 2016-17 train with no target-share data
     (imputed + flag), and classes 2010-13 never have it; target counts are estimated (usage share x team pass attempts).
     Yards per route run is not available from a permitted source.
@@ -1758,6 +1803,16 @@ fine (already in Rookie_Pick_Strategy/README.md).
 
 Ranked. Each says why, and which log entry or assumption it comes from. Mark done items with the date. Nothing here is
 approved to build unless Kyle says so (see section 10).
+
+### Added 2026-12-01 (Custom Mock)
+
+- **R71. Let visitors change the landing team in Custom Mock:** export pd_09's per-team landing table (incumbent points,
+  team targets) and the post model's landing coefficients so a custom pick can carry a team. Small effect (WR zero), so
+  only if visitors ask. Site + pd_16. (A128)
+- **R72. Reprice rookie picks from a visitor's Custom Mock on Player Values / the calculator:** an opt-in "use my mock"
+  switch reading the same localStorage scenario. Site change; Kyle's call. (A128)
+- **R73. Audit other 2026 weekly-data consumers for blank rows** (issue 57): dv_*/rl_* scripts that subset by position.
+  Research, quick.
 
 ### Added 2026-11-30 (new inputs)
 

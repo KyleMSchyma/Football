@@ -1,0 +1,53 @@
+2026 weeks in the data: 1-12 
+teams with 2026 data: 32  games played range: 11-12 
+
+===== QB =====
+[PASS] QB log-pick slope is the same for every player and step (slope -0.8496 per log pick, max dev 2.0e-15 over 78 of 78)
+[PASS] QB odds exactly linear in log(pick) (pick 100 check) 
+[PASS] QB official mock odds reproduced at the median pick (n=19, max abs diff 0.0005)
+[PASS] QB calibration map recovered (a=-0.0129 b=1.0145, max resid 0.0006)
+QB: 26 prospects (19 mocked, 7 pre-draft list only)
+
+===== RB =====
+[PASS] RB log-pick slope is the same for every player and step (slope -1.9554 per log pick, max dev 1.6e-13 over 93 of 93)
+[PASS] RB odds exactly linear in log(pick) (pick 100 check) 
+[PASS] RB official mock odds reproduced at the median pick (n=21, max abs diff 0.0005)
+[PASS] RB calibration map recovered (a=+0.0685 b=0.9948, max resid 0.0010)
+RB: 31 prospects (21 mocked, 10 pre-draft list only)
+
+===== WR =====
+[PASS] WR log-pick slope is the same for every player and step (slope -1.2673 per log pick, max dev 4.2e-15 over 156 of 156)
+[PASS] WR odds exactly linear in log(pick) (pick 100 check) 
+[PASS] WR official mock odds reproduced at the median pick (n=35, max abs diff 0.0005)
+[PASS] WR calibration map recovered (a=-0.0110 b=0.9877, max resid 0.0009)
+WR: 52 prospects (35 mocked, 17 pre-draft list only)
+
+===== TE =====
+[PASS] TE log-pick slope is the same for every player and step (slope -1.7859 per log pick, max dev 3.4e-14 over 75 of 75)
+[PASS] TE odds exactly linear in log(pick) (pick 100 check) 
+[PASS] TE official mock odds reproduced at the median pick (n=18, max abs diff 0.0005)
+[PASS] TE calibration map recovered (a=+0.0192 b=1.0107, max resid 0.0008)
+TE: 25 prospects (18 mocked, 7 pre-draft list only)
+QB: 133 training players; out-of-class 3-yr PPG Spearman 0.613, games-weighted RMSE 4.70
+RB mock inputs missing (set to 0): recruit_apb 
+RB: 277 training players; out-of-class 3-yr PPG Spearman 0.585, games-weighted RMSE 4.09
+WR: 413 training players; out-of-class 3-yr PPG Spearman 0.585, games-weighted RMSE 3.87
+TE: 188 training players; out-of-class 3-yr PPG Spearman 0.590, games-weighted RMSE 2.90
+
+faller bump (PPG added for pre-draft A-range fallers, mixed view):
+  position fallers  bump
+1       QB      11 3.930
+2       RB      21 1.538
+3       TE      11 1.665
+4       WR      27 0.908
+[PASS] QB official mock Proj. PPG reproduced at the median pick (n=19, max abs diff 0.00)
+RB PPG inputs missing (set to 0, as pd_13): recruit_apb 
+[PASS] RB official mock Proj. PPG reproduced at the median pick (n=21, max abs diff 0.00)
+[PASS] WR official mock Proj. PPG reproduced at the median pick (n=35, max abs diff 0.00)
+[PASS] TE official mock Proj. PPG reproduced at the median pick (n=18, max abs diff 0.00)
+
+wrote custom_mock_model.json: 134 prospects (26 QB, 31 RB, 52 WR, 25 TE); faller odds bump 3.19 / 2.07 / 2.32
+[PASS] all gates passed 
+[1] TRUE
+time 2 min
+done
