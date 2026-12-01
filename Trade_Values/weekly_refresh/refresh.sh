@@ -143,6 +143,9 @@ if [ -d "$SITE/custom-mock" ] && [ -f "$ROOT/Football2_PostDraft/pd_16_custom_mo
 fi
 "$HERE/run_r.sh" "$ROOT/Football2_PostDraft" pd_10_site_page.R "$LOGDIR/06b_postdraft_page.txt" "$SITE/post-draft/index.html" || fail "post-draft page (see 06b_postdraft_page.txt)"
 cp "$DYN"/dv_rookie_board_values.csv "$SITE/pre-draft/data/rookie_board_values.csv"
+# the 2027 mock grades CSV the profiles, search and Custom Mock read (data.js keys.mock): step 4a re-grades the mock weekly
+# since 12-01, so publish it with the page (issue 59; before this the site copy stayed at the last manual run, 11-25)
+cp "$ROOT/Football2_PostDraft/pd_post_2027_mock_grades.csv" "$SITE/post-draft/data/pd_post_2027_mock_grades.csv"
 
 # ---------- G. output gates: nothing is committed or pushed unless every gate passes ----------
 "$HERE/run_r.sh" "$HERE" rf_03_gates.R "$LOGDIR/08_gates.txt" "$LOGDIR/gates_report.csv"; GST=$?

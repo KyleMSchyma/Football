@@ -195,7 +195,8 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   with shared/engine.js prospectValue in the visitor's league and re-ranks the pool into picks 1.01-4.TT.
   Gates (12-01 run): slope identical across players and steps (max dev 1e-13), exact at pick 100, calibration recovered
   (resid <= .001), official mock odds reproduced to .0005 for RB/WR/TE and 17 of 19 QBs, Proj. PPG to .1. The 2 IND QBs
-  failed: see the fix below. In the browser the rebuilt official pool reproduces Player Values' 2027 pick values to 0.5%
+  failed: see the fix below. Rerun after the 12-01 refresh (fix in place): every gate passes, QB odds to .0005, Proj. PPG
+  exact; 134 prospects (26 QB, 31 RB, 52 WR, 25 TE). In the browser the rebuilt official pool reproduces Player Values' 2027 pick values to 0.5%
   (age table on a 0.1-year grid).
 - UDFA choice (A129): priced at the pd_12 undrafted base rates (2010-23 UDFAs with NFL stats: RB 2.5%, WR 1.7%, TE 1.6%,
   QB 0% any tier), the rate the live mock range already uses; he stays in the pick pool and almost always falls past the
@@ -205,8 +206,8 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   so those teams' incumbent points fell to the training median. One-line fix: drop rows with no player id or position
   (pd_09 line 78). Copied to the PC before the 12-01 10 AM refresh, which re-ran pd_09 x3, pd_11, pd_12 with it.
 - Refresh: refresh.sh runs pd_16 after pd_13 and publishes the JSON only when every pd_16 gate passes (install on the PC
-  E:\Claude\Weekly_Refresh at the Saturday batch). Status: BUILT (site S# and this PR, Saturday batch); pd_09 fix LIVE.
-  A128-A130 new. R71-R73 new. Issues 57-58.
+  E:\Claude\Weekly_Refresh at the Saturday batch). Status: BUILT (site S#55, F#70, Saturday batch); pd_09 fix LIVE.
+  A128-A130 new. R71-R73 new. Issues 57-59.
 
 ### 2026-11-30: New college inputs for the pre-draft models (RESEARCH ONLY)
 - What: Kyle said yes to testing new inputs, WR first (weakest position). `New_Inputs/` (ni_01_test.R, ni_02_results.py,
@@ -1790,6 +1791,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
     subsets of the 2026 weekly file may have the same exposure; not audited.
 58. 12-01: Custom Mock official vs custom Value differ even at a mocked player's median pick when some mocks leave him
     undrafted (official blends the undrafted share, A27; a custom pick is certain). Explained on the page.
+59. 12-01: the site's `post-draft/data/pd_post_2027_mock_grades.csv` (read by profiles, search and Custom Mock through
+    data.js) was not copied by the refresh, so after step 4a (weekly mock re-grade) it stayed at the 11-25 manual run while
+    the post-draft page's embedded data moved. Fixed in refresh.sh (copy after pd_10; F#70) and refreshed in S#55.
 56. 11-30: cfbd usage/PPA start with the 2013 season, so new-input rolling folds for 2016-17 train with no target-share data
     (imputed + flag), and classes 2010-13 never have it; target counts are estimated (usage share x team pass attempts).
     Yards per route run is not available from a permitted source.
