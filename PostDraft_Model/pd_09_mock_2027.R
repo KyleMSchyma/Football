@@ -75,7 +75,7 @@ reg <- bind_rows(weekly %>% select(any_of(keep)) %>% filter(season %in% 2023:202
 cat("2026 weeks in the data:", paste(range(reg$week[reg$season == 2026]), collapse = "-"), "\n")
 # landing spot from season S-1 assuming nobody leaves; pro-rated to 17 team games
 land_est <- function(S1) {
-  r <- reg %>% filter(season == S1)
+  r <- reg %>% filter(season == S1, !is.na(player_id), !is.na(position))   # 2026-12-01: nflverse 2026 week 11 has blank rows (no player id) that made max(pts[pos == "QB"]) NA for 9 teams
   tg <- r %>% group_by(team) %>% summarize(team_games = n_distinct(week), .groups = "drop")
   pl <- r %>% group_by(team, player_id) %>% summarize(pos = first(position), pts = sum(fantasy_points_ppr), tgt = sum(targets), .groups = "drop")
   pl %>% group_by(team) %>% summarize(

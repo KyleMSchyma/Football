@@ -115,6 +115,19 @@ validation, by-round, vs-pick and scale tables, and writes the fit to
 `pd_mixed_model_fit.csv`. It is safe to rerun. **Run it after every `pd_07` or `pd_09` run**,
 before the page and trade values (`dv_13`) are rebuilt.
 
+## Custom Mock export (`pd_16_custom_mock_export.R`, Kyle 2026-12-01)
+
+The site's Custom Mock tab (`custom-mock/`) lets a visitor give any 2027 prospect his own pick (1-257), or mark him
+UDFA or College, and re-runs the post-draft model in the browser. pd_16 re-fits the ladder exactly as pd_09 and writes
+`custom_mock_model.json`: per prospect (93 mocked + 41 on the pre-draft list) his three cumulative logits at pick 1
+(inputs as pd_09: average-tester combine, estimated age, landing team from our mocks or an average landing spot) and
+his pd_13 Proj. PPG line `c + m log(pick)`; per position the log-pick slope, the pd_09 calibration map, the 2010-2023
+reference scores (grade percentile), pd_13's faller PPG bump and pd_12's UDFA rates; pd_11's faller odds bumps.
+For a parallel-terms cumulative logit, `logit P(tier <= k | pick) = L_k + B log(pick)` is exact when the other inputs
+are held. Gates: one slope for every player and step, exact at pick 100, calibration recovered, official mock odds and
+Proj. PPG reproduced at each median pick. `pd_custom_mock_check.csv` holds the odds check. Runs after pd_09/11/12/13
+(`./run.sh pd_16_custom_mock_export.R phase16_log.txt`); the weekly refresh publishes the JSON only if every gate passes.
+
 ## Running it
 
 Needs the four position models' outputs (`../QB_Model`, `../RB_Model`, `../WR_Model`,
