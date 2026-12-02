@@ -173,6 +173,11 @@ for (POS in intersect(c("QB", "RB", "WR", "TE"), want$position)) {
     rows <- bind_rows(rows, data.frame(k = 6, variable = "other", axis = "OTHER", value = o, pctile = pct_of(other_train, o),
                                        shap = o, shown = sprintf("%d other inputs", length(other_v))))
     rows$share <- abs(rows$shap) / tot
+    # clockwise from the top: named inputs by this player's grade push, largest first; OTHER always last (Kyle 12-02)
+    rows <- bind_rows(rows %>% filter(variable != "other") %>% arrange(desc(share)), rows %>% filter(variable == "other")) %>%
+      mutate(k = row_number(),
+             cat_grade = case_when(is.na(pctile) ~ "\u2013", pctile >= .95 ~ "A+", pctile >= .85 ~ "A", pctile >= .65 ~ "B",
+                                   pctile >= .25 ~ "C", TRUE ~ "D"))
     all_rows[[length(all_rows) + 1]] <- rows %>% mutate(position = POS, name = P$name, class = P$class, grade = P$grade,
                                                         grade_pctile = P$pctile, .before = 1)
 
@@ -187,7 +192,8 @@ for (POS in intersect(c("QB", "RB", "WR", "TE"), want$position)) {
     bl <- bind_rows(lapply(names(band_mid), function(g) { p <- hexpt(band_mid[[g]], 1.5) * cos(pi / 6); p$g <- g; p }))
     pl <- ifelse(is.na(rows$pctile), "n/a", ord(round(100 * pmin(rows$pctile, .99))))
     lab_pos <- bind_rows(lapply(1:6, function(k) hexpt(1.1, k))) %>%
-      mutate(txt = sprintf("%s\n%s \u00B7 %s\n%s %d%% of grade push", rows$axis, rows$shown, pl,
+      mutate(gtxt = paste0(rows$cat_grade, "\n \n \n "),
+             txt = sprintf(" \n%s\n%s \u00B7 %s\n%s %d%% of grade push", rows$axis, rows$shown, pl,
                            ifelse(rows$shap >= 0, "\u25B2", "\u25BC"), round(100 * rows$share)),
              hj = ifelse(abs(x) < .1, .5, ifelse(x > 0, 0, 1)), vj = ifelse(abs(x) < .1, ifelse(y > 0, 0, 1), .5))
     g <- ggplot() +
@@ -198,14 +204,17 @@ for (POS in intersect(c("QB", "RB", "WR", "TE"), want$position)) {
       geom_point(data = pts, aes(x, y, shape = miss), colour = col, fill = "white", size = 3.2, stroke = 1.4, show.legend = FALSE) +
       scale_shape_manual(values = c(`FALSE` = 19, `TRUE` = 21)) +
       geom_text(data = bl, aes(x, y, label = g), colour = "#64748B", size = 3.2, fontface = "bold", family = "Inter") +
-      geom_text(data = lab_pos, aes(x, y, label = txt, hjust = hj, vjust = vj), size = 3.5, lineheight = .95, family = "Inter", colour = "#0F172A") +
+      geom_text(data = lab_pos, aes(x, y, label = txt, hjust = hj, vjust = vj), size = 3.5, lineheight = 1.05, family = "Inter", colour = "#0F172A") +
+      geom_text(data = lab_pos, aes(x, y, label = gtxt, hjust = hj, vjust = vj), size = 3.5, lineheight = 1.05, family = "Inter",
+                fontface = "bold", colour = col) +   # category grade on the first line, above the axis name
       coord_equal(xlim = c(-1.95, 1.95), ylim = c(-1.45, 1.45), clip = "off") + theme_void(base_family = "Inter") +
       labs(title = sprintf("%s  \u00B7  %s", P$name, POS),
            subtitle = sprintf("%s \u00B7 %s\nPost-draft grade %s \u00B7 %s percentile vs drafted %ss, 2010-2023",
                               P$school, P$where, P$grade, ord(round(100 * min(P$pctile, .99))), POS),
            caption = paste0(sprintf("Each point: percentile vs every %s drafted 2010-2023 (outer edge = better). Rings = grade cut points D / C / B / A / A+.\n", POS),
                             "OTHER = the combined effect of every remaining model input, ranked the same way.\n",
-                            "\u25B2/\u25BC: how much that input pushes his grade up or down, as a share of the total push from all inputs.\n",
+                            "\u25B2/\u25BC: how much that input pushes his grade up or down, as a share of the total push from all inputs.\nAxes run clockwise from the top by push, largest first; OTHER always last.\n",
+                            "Letter above each axis: that input's percentile on the grade scale (A+ 95+, A 85-95, B 65-85, C 25-65, D under 25).\n",
                             "Post-draft model (ordinal elastic net), Prospect Actuary.",
                             if (P$src == "mock") "\nDraft pick from Kyle's 2027 mock; hollow point = combine not run yet (model uses the position average)." else "")) +
       theme(plot.title = element_text(face = "bold", size = 20, colour = col, margin = margin(b = 4)),
@@ -214,7 +223,7 @@ for (POS in intersect(c("QB", "RB", "WR", "TE"), want$position)) {
             plot.background = element_rect(fill = "white", colour = NA), plot.margin = margin(18, 24, 14, 24))
     fn <- file.path(OUT, "hexagons", sprintf("hex_%s_%d_%s.png", POS, P$class, gsub("[^A-Za-z]+", "_", P$name)))
     ggsave(fn, g, width = 8, height = 8, dpi = 150, bg = "white", device = ragg::agg_png)
-    cat("wrote", fn, "\n"); print(rows %>% select(axis, shown, pctile, shap, share) %>% mutate(across(where(is.double), ~ round(.x, 3))), row.names = FALSE)
+    cat("wrote", fn, "\n"); print(rows %>% select(axis, cat_grade, shown, pctile, shap, share) %>% mutate(across(where(is.double), ~ round(.x, 3))), row.names = FALSE)
   }
 }
 write.csv(bind_rows(all_rows) %>% mutate(across(where(is.double), ~ signif(.x, 4))), file.path(OUT, "hexagons", "hex_values.csv"), row.names = FALSE)

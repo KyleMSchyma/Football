@@ -195,6 +195,9 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   direction. OTHER = percentile of the player's summed SHAP over all other inputs vs the same sum on the training rows.
   Under each axis: up/down arrow + |SHAP| share of the player's total |SHAP| ("share of grade push"). Rings = five-grade
   cut points (25/65/85/95). Header: post grade and its percentile (pd_07 / pd_09 files).
+  Kyle's 12-02 follow-up: axes now run clockwise from the top by that player's grade push (largest first, OTHER always
+  last), so axis order can differ between players; a letter grade above each axis = that input's percentile on the
+  five-grade scale (A+ 95+, A 85-95, B 65-85, C 25-65, D under 25).
 - Result: default run = #1 post grade per position in the 2027 mock (Mestemaker, Baugh, J. Smith, J. Johnson) and the
   2026 class (Mendoza, Love, Tate, Sadiq); `PostDraft_Model/hexagons/` (8 PNGs + `hex_values.csv`). Draft pick is 67-90%
   of each player's grade push. 2027 combine axes are hollow "combine pending" (pd_09 uses position-median drills).
