@@ -1,0 +1,49 @@
+"position","name","class","grade","grade_pctile","k","variable","axis","value","pctile","shap","shown","share"
+"QB","Drew Mestemaker",2027,"A",0.908,1,"log_pick","DRAFT CAPITAL",1.099,0.9018,1.714,"pick 3",0.7651
+"QB","Drew Mestemaker",2027,"A",0.908,2,"p_comp_pct","COMPLETION %",0.6667,0.6447,0.1861,"66.7%",0.08307
+"QB","Drew Mestemaker",2027,"A",0.908,3,"starter_age_filled","YOUNG STARTER",20.45,0.4533,0.006552,"age 20.4",0.002924
+"QB","Drew Mestemaker",2027,"A",0.908,4,"p_rush_yds","RUSHING (BEST YEAR)",236,0.6053,0.03637,"236 yds",0.01623
+"QB","Drew Mestemaker",2027,"A",0.908,5,"career_rush_yds","CAREER RUSHING",339,0.4671,-0.06913,"339 yds",0.03085
+"QB","Drew Mestemaker",2027,"A",0.908,6,"other","OTHER",0.139,0.681,0.139,"24 other inputs",0.06202
+"QB","Fernando Mendoza",2026,"A+",0.969,1,"log_pick","DRAFT CAPITAL",0,0.9693,2.359,"pick 1",0.673
+"QB","Fernando Mendoza",2026,"A+",0.969,2,"p_comp_pct","COMPLETION %",0.7152,0.9276,0.6814,"71.5%",0.1944
+"QB","Fernando Mendoza",2026,"A+",0.969,3,"starter_age_filled","YOUNG STARTER",19.92,0.62,0.07783,"age 19.9",0.0222
+"QB","Fernando Mendoza",2026,"A+",0.969,4,"p_rush_yds","RUSHING (BEST YEAR)",240,0.6151,0.04,"240 yds",0.01141
+"QB","Fernando Mendoza",2026,"A+",0.969,5,"career_rush_yds","CAREER RUSHING",425,0.5329,-0.04765,"425 yds",0.01359
+"QB","Fernando Mendoza",2026,"A+",0.969,6,"other","OTHER",0.2985,0.9325,0.2985,"24 other inputs",0.08516
+"RB","Jadan Baugh",2027,"A",0.856,1,"log_pick","DRAFT CAPITAL",3.871,0.8859,1.127,"pick 48",0.796
+"RB","Jadan Baugh",2027,"A",0.856,2,"p_rec","RECEIVING",13.33,0.2912,-0.1556,"13 catches",0.1099
+"RB","Jadan Baugh",2027,"A",0.856,3,"vacated_touch_share","OPEN TOUCHES",0.2938,0.5,-0.0146,"29% open",0.01032
+"RB","Jadan Baugh",2027,"A",0.856,4,"speed_score","SPEED SCORE",102.3,NA,0.03129,"combine pending",0.0221
+"RB","Jadan Baugh",2027,"A",0.856,5,"career_ypc","YARDS PER CARRY",5.225,0.2269,-0.04629,"5.2 ypc",0.03271
+"RB","Jadan Baugh",2027,"A",0.856,6,"other","OTHER",0.03968,0.6661,0.03968,"28 other inputs",0.02803
+"RB","Jeremiyah Love",2026,"A+",0.993,1,"log_pick","DRAFT CAPITAL",1.099,0.995,4.837,"pick 3",0.886
+"RB","Jeremiyah Love",2026,"A+",0.993,2,"p_rec","RECEIVING",27,0.7241,0.1286,"27 catches",0.02356
+"RB","Jeremiyah Love",2026,"A+",0.993,3,"vacated_touch_share","OPEN TOUCHES",1,0.9883,0.1923,"100% open",0.03522
+"RB","Jeremiyah Love",2026,"A+",0.993,4,"speed_score","SPEED SCORE",117.3,0.9625,0.1552,"117",0.02843
+"RB","Jeremiyah Love",2026,"A+",0.993,5,"career_ypc","YARDS PER CARRY",6.856,0.9308,0.1056,"6.9 ypc",0.01934
+"RB","Jeremiyah Love",2026,"A+",0.993,6,"other","OTHER",0.03968,0.6661,0.03968,"28 other inputs",0.007268
+"WR","Jeremiah Smith",2027,"A+",1,1,"log_pick","DRAFT CAPITAL",0.6931,1,3.626,"pick 2",0.9051
+"WR","Jeremiah Smith",2027,"A+",1,2,"breakout_age_filled","EARLY BREAKOUT",19.26,0.8063,0.09582,"age 19.3",0.02392
+"WR","Jeremiah Smith",2027,"A+",1,3,"athletic_pc1","ATHLETICISM",0.0235,NA,-0.0009127,"combine pending",0.0002278
+"WR","Jeremiah Smith",2027,"A+",1,4,"college_seasons","EARLY EXIT",3,0.7129,0.06231,"3 seasons",0.01555
+"WR","Jeremiah Smith",2027,"A+",1,5,"age_at_draft","YOUTH",21.97,0.6727,0.01929,"age 22.0",0.004814
+"WR","Jeremiah Smith",2027,"A+",1,6,"other","OTHER",0.202,0.9933,0.202,"19 other inputs",0.05041
+"WR","Carnell Tate",2026,"A+",0.998,1,"log_pick","DRAFT CAPITAL",1.386,0.9966,2.974,"pick 4",0.8948
+"WR","Carnell Tate",2026,"A+",0.998,2,"breakout_age_filled","EARLY BREAKOUT",20.62,0.4358,-0.006257,"age 20.6",0.001883
+"WR","Carnell Tate",2026,"A+",0.998,3,"athletic_pc1","ATHLETICISM",-0.8861,0.2449,0.03442,"combine PC",0.01035
+"WR","Carnell Tate",2026,"A+",0.998,4,"college_seasons","EARLY EXIT",3,0.7129,0.06231,"3 seasons",0.01874
+"WR","Carnell Tate",2026,"A+",0.998,5,"age_at_draft","YOUTH",21.26,0.8909,0.05135,"age 21.3",0.01545
+"WR","Carnell Tate",2026,"A+",0.998,6,"other","OTHER",0.1858,0.8112,0.1858,"19 other inputs",0.05589
+"TE","Jamari Johnson",2027,"A+",0.955,1,"log_pick","DRAFT CAPITAL",3.258,0.9505,1.7,"pick 26",0.6911
+"TE","Jamari Johnson",2027,"A+",0.955,2,"recruit_rating","RECRUIT PEDIGREE",0.8994,0.5309,0.02068,"0.899",0.008407
+"TE","Jamari Johnson",2027,"A+",0.955,3,"vacated_tgt_share","OPEN TARGETS",0.3052,0.5,-0.04177,"31% open",0.01698
+"TE","Jamari Johnson",2027,"A+",0.955,4,"cone","AGILITY (3-CONE)",7.1,NA,0.0101,"combine pending",0.004105
+"TE","Jamari Johnson",2027,"A+",0.955,5,"p_rec_share","CATCH SHARE",0.1343,0.4317,-0.04728,"13% of catches",0.01922
+"TE","Jamari Johnson",2027,"A+",0.955,6,"other","OTHER",-0.5082,0.1337,-0.5082,"26 other inputs",0.2066
+"TE","Kenyon Sadiq",2026,"A+",0.985,1,"log_pick","DRAFT CAPITAL",2.773,0.9851,2.269,"pick 16",0.744
+"TE","Kenyon Sadiq",2026,"A+",0.985,2,"recruit_rating","RECRUIT PEDIGREE",0.8969,NA,0.0102,"no data",0.003344
+"TE","Kenyon Sadiq",2026,"A+",0.985,3,"vacated_tgt_share","OPEN TARGETS",1,0.9653,0.2752,"100% open",0.09023
+"TE","Kenyon Sadiq",2026,"A+",0.985,4,"cone","AGILITY (3-CONE)",7.1,NA,0.0101,"no data",0.00331
+"TE","Kenyon Sadiq",2026,"A+",0.985,5,"p_rec_share","CATCH SHARE",0.1646,0.6393,0.0297,"16% of catches",0.009737
+"TE","Kenyon Sadiq",2026,"A+",0.985,6,"other","OTHER",0.3911,0.9851,0.3911,"26 other inputs",0.1282

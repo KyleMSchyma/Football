@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-12-01 (Custom Mock tab: visitor's own 2027 picks, College / UDFA, scored in the browser from the pd_16 export, BUILT for the Saturday batch, A128-A130, R71-R73, issues 57-58; pd_09 landing-spot NA fix LIVE; new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-12-02 (post-draft "stat hexagon" player cards: five top inputs + OTHER, percentile vs 2010-23 drafted, share of grade push, GRAPHICS ONLY, A131, R74-R75, issue 60; Custom Mock tab: visitor's own 2027 picks, College / UDFA, scored in the browser from the pd_16 export, BUILT for the Saturday batch, A128-A130, R71-R73, issues 57-58; pd_09 landing-spot NA fix LIVE; new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,25 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-12-02: Post-draft "stat hexagon" player cards (GRAPHICS / RESEARCH ONLY, nothing live)
+- What: Kyle asked for the top post-draft predictors per position (answered from `PostDraft_Model/PREDICTORS.md`), then
+  for one graphic per position in a hexagon "stat chart" style: each axis a top predictor, the point nearer the edge the
+  closer the player is to the 100th percentile, the inside shaded, and the sixth axis "Other" = a combined percentile of
+  every remaining input.
+- How: `PostDraft_Model/pd_22_stat_hexagons.R`. No refit: betas from `pd_post_<pos>_coefs.csv` (the pd_08 refit of the
+  live post ladder), training rows and preprocessing from pd_08's `load_pos()` (now also returns every class, so 2024-26
+  drafted players work). Gate: rebuilt training SDs equal the saved ones (max rel. gap 0). Axes: QB pick, completion %,
+  starter age, best-year rushing, career rushing; RB pick, receptions, vacated touches, speed score, career YPC; WR pick,
+  breakout age, athletic PC1, college seasons, age; TE pick, recruiting, vacated targets, 3-cone, catch share. Each named
+  axis = percentile of the input among 2010-23 drafted players at the position, flipped so outward = the good football
+  direction. OTHER = percentile of the player's summed SHAP over all other inputs vs the same sum on the training rows.
+  Under each axis: up/down arrow + |SHAP| share of the player's total |SHAP| ("share of grade push"). Rings = five-grade
+  cut points (25/65/85/95). Header: post grade and its percentile (pd_07 / pd_09 files).
+- Result: default run = #1 post grade per position in the 2027 mock (Mestemaker, Baugh, J. Smith, J. Johnson) and the
+  2026 class (Mendoza, Love, Tate, Sadiq); `PostDraft_Model/hexagons/` (8 PNGs + `hex_values.csv`). Draft pick is 67-90%
+  of each player's grade push. 2027 combine axes are hollow "combine pending" (pd_09 uses position-median drills).
+- Status: GRAPHICS ONLY. Nothing on the site or in the refresh. Assumption A131; issue 60; recommendations R74-R75.
 
 ### 2026-12-01: Custom Mock tab + pd_09 landing-spot fix (BUILT, ships in the Saturday 12-05 batch; pd_09 fix LIVE 12-01)
 - What: Kyle asked for a separate "Custom Mock" tab where a visitor enters his own draft capital for the 2027 prospects
@@ -1398,6 +1417,8 @@ data; render.js makes a 2400x3000 navy/orange top-24 image with an OVR column; g
 Top 12 2027 prospect posts (11-29): `Prospect_Posts/` makes three explain-the-rank images per player (SHAP drivers,
 top-12 percentile heatmap, scorecard with comps); comps = importance-weighted percentile match + draft slot (A100).
 The same folder builds the 2027 prospect master file (every field, SHAP, percentiles, comps, site-default values; A102).
+Post-draft "stat hexagon" cards (12-02, graphics only): `PostDraft_Model/pd_22_stat_hexagons.R`, five top inputs + OTHER
+as percentiles vs 2010-23 drafted players, with each input's share of the grade push (A131).
 
 ---
 
@@ -1518,6 +1539,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A128 | Custom Mock scores the post-draft model in the browser from exported logits at pick 1 + one log-pick slope per position; only the pick changes (combine = average tester, age estimated, landing team from our mocks or average if unmocked) | pd_16, custom-mock/ | Export all coefficients + inputs and rebuild the design matrix in JS; precompute odds for every pick 1-257; let visitors change team too | Exact for a parallel-terms cumulative logit (gated), 20 KB, no preprocessing to port; team effect is small (A28 research) and would need the landing table per team | ACTIVE (site from 12-05) |
 | A129 | Custom Mock "UDFA" = pd_12 undrafted base rates; player stays in the rookie pool | custom-mock/ | Zero (waiver value); post-draft model at pick 258+; pre-draft odds | Real outcomes of undrafted players; same rate the live mock range uses; the model has no undrafted pick to score | ACTIVE (site from 12-05) |
 | A130 | Custom Mock "College" = removed from the 2027 pool (value 0, picks behind move up); a custom pick means drafted for certain (no share-undrafted blend) | custom-mock/ | Keep in pool at 0; carry to 2028 | Kyle: "College removes their value" | ACTIVE (site from 12-05) |
+| A131 | Stat hexagon: named axes = raw input percentile vs 2010-23 drafted players at the position (outward = good football direction); OTHER = percentile of the summed SHAP of all remaining inputs; "grade push" = |SHAP| share of the player's total |SHAP| (log-odds, exact linear) | PostDraft_Model/pd_22 | Percentile of each input's SHAP (identical ranks for linear inputs, but flips "athletic" WRs inward); share of predicted P(any tier) change; percentile vs whole draft class; OTHER as an average of input percentiles | Raw percentiles read naturally ("93rd percentile completion %"), and SHAP share says how much it matters; summed SHAP is the only "other" measure that respects the model's weights | ACTIVE (graphics only) |
 
 ### 6.4 Trade values
 
@@ -1794,6 +1816,10 @@ fine (already in Rookie_Pick_Strategy/README.md).
 59. 12-01: the site's `post-draft/data/pd_post_2027_mock_grades.csv` (read by profiles, search and Custom Mock through
     data.js) was not copied by the refresh, so after step 4a (weekly mock re-grade) it stayed at the 11-25 manual run while
     the post-draft page's embedded data moved. Fixed in refresh.sh (copy after pd_10; F#70) and refreshed in S#55.
+60. 12-02: stat hexagon percentiles use mid-ranks for ties, so pick 1 shows as the 97th (QB) not the 100th, because several
+    training QBs also went first; and the 2027 mock cards have placeholder combine drills (hollow points) until the
+    combine. The WR athleticism axis points outward for faster forty, but the model gives athletic PC1 a small negative
+    weight given the pick, so a high point there can carry a down arrow.
 56. 11-30: cfbd usage/PPA start with the 2013 season, so new-input rolling folds for 2016-17 train with no target-share data
     (imputed + flag), and classes 2010-13 never have it; target counts are estimated (usage share x team pass attempts).
     Yards per route run is not available from a permitted source.
@@ -1803,6 +1829,13 @@ fine (already in Rookie_Pick_Strategy/README.md).
 
 Ranked. Each says why, and which log entry or assumption it comes from. Mark done items with the date. Nothing here is
 approved to build unless Kyle says so (see section 10).
+
+### Added 2026-12-02 (stat hexagons)
+
+- **R74. Re-run pd_22 after the 2027 combine** so the drill axes fill in, and for any player Kyle wants to post
+  (`Rscript pd_22_stat_hexagons.R "Name"` for 2027 mock players, `"Name|2026"` for drafted ones). Needs no ordinalNet. (A131)
+- **R75. If Kyle wants hexagons on the site**, export `hex_values.csv` for every board player and draw them in the profile
+  card with SVG; same definitions, so the PNG and the site agree. Kyle's call. (A131)
 
 ### Added 2026-12-01 (Custom Mock)
 
