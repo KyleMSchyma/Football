@@ -67,6 +67,44 @@ WR about 28 and 96, TE about 43 and 115-146. See `dc_fig4_tree_cuts.png`.
 - `dc_metrics.csv`: all metrics; `dc_bootstrap.csv`: paired bootstrap; `dc_insample_aic.csv`: AIC/BIC
 - `dc_preds_<POS>.csv`: every held-out prediction; `dc_cuts_<POS>.csv`: tree cuts per fold; `dc_02_log.txt`: full printout
 
+## Follow-up: 1 to 10 buckets per position (Kyle, 2026-12-03)
+
+Kyle asked: what if we try every bucket count from 1 to 10? `dc_03_k_buckets.R` and `dc_04_k_charts.R` test two ways
+of placing k buckets, both learned on the training fold only:
+- **equal-count**: cut points at the k-quantiles of pick, so each bucket holds the same number of players;
+- **best-split (tree)**: a regression tree pruned to exactly k buckets, which puts the cuts where the hit rate jumps.
+
+k = 1 means no draft capital at all. The same two model families, two validation schemes and paired bootstrap as above.
+
+**Result: no bucket count beats log(pick), at any position, in either family or scheme.** Of 640 bootstrap checks
+(20 encodings x 4 positions x 2 families x 2 schemes x log loss and Spearman), 0 were better, 238 tied and 402 were
+worse. The closest case is WR pick-only with 4-7 equal-count buckets (log loss .338-.341 vs .350, rolling), and its
+intervals cross zero. RB with 3 tree buckets (cuts about 26 and 105) comes next. On ranking (Spearman vs 3-year
+points), every bucket count is worse or tied.
+
+The shape is the classic bias-variance curve from the course. Going from 1 bucket to 3 helps a lot, because that
+captures the big first-round vs Day 2 vs Day 3 gaps. After that, held-out error flattens or rises, while the fit
+to past classes keeps improving with every extra bucket (`dck_fig3`). A tree with 10 buckets "explains" 2010-2023
+better than log(pick) at QB/RB/WR, but predicts new classes worse. log(pick) is effectively infinitely many
+buckets that share one smooth slope, so it gets the detail without the noise.
+
+Best held-out k per position (mean log loss, lower is better, vs log(pick)):
+
+| | rolling, full model | rolling, pick only | leave-one-out, full model | leave-one-out, pick only |
+|---|---|---|---|---|
+| QB | 7 eq. .396 vs **.378** | 3 eq. .392 vs **.375** | 7 eq. .365 vs **.343** | 5 tree .365 vs **.344** |
+| RB | 5 tree .385 vs **.374** | 10 eq. .381 vs **.371** | 4 tree **.348** vs .351 (tie) | 9 tree **.336** vs .351 (tie) |
+| WR | 10 eq. .351 vs **.348** | 7 eq. **.338** vs .350 (tie) | 10 eq. **.327** vs .328 (tie) | 10 eq. **.320** vs .328 (tie) |
+| TE | 3 eq. .331 vs **.307** | 10 eq. .318 vs **.294** | 5 eq. .341 vs **.325** | 10 eq. .331 vs **.327** |
+
+Picking the "best k" after the fact flatters buckets, because it chooses the winner on the test results. Even so,
+nothing wins.
+
+Charts: `dck_fig1_logloss_by_k_rolling.png` / `_loco.png` (log loss vs k), `dck_fig2_spearman_by_k_*.png` (ranking
+vs k), `dck_fig3_insample_vs_heldout.png` (fit to the past vs new classes). Data: `dck_metrics.csv`,
+`dck_bootstrap.csv`, `dck_insample_aic.csv`, `dck_preds_<POS>.csv`, `dck_cuts_<POS>.csv`, `dck_04_log.txt`.
+Run: `Rscript dc_03_k_buckets.R QB` (one process per position, about 25 min each), then `Rscript dc_04_k_charts.R`.
+
 ## Caveats
 
 - The full-model family uses one logistic elastic net per tier rung (pd_20 variant "i"), not the live ordinalNet
