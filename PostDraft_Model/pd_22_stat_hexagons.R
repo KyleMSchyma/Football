@@ -13,7 +13,11 @@
 # rows and preprocessing come from the same load_pos() as pd_08. No refit, no ordinalNet needed.
 # Players: 2027 mock prospects (pd_post_2027_mock_inputs.csv / _grades.csv).
 # Usage: Rscript pd_22_stat_hexagons.R            -> #1 post-draft prospect per position
-#        Rscript pd_22_stat_hexagons.R "Arch Manning" "Jeremiah Smith"
+#        Rscript pd_22_stat_hexagons.R "Arch Manning" "Carnell Tate|2026"
+#        HEX_OUT=/some/dir Rscript pd_22_stat_hexagons.R --top48   -> top 48 per class 2010-2027 (all positions,
+#          by post-draft percentile), <dir>/top48/<class>/NN_POS_Name.png + hex_values.csv
+#        HEX_RANK=rank.csv adds an outside order (class,position,name,pick,value,rank; e.g. site-default Value from
+#          Pick_Pocket_Research pp_01 + pp_02, mixed lens, v_sf) -> <dir>/top48_value/
 # Outputs: hexagons/hex_<pos>_<name>.png, hexagons/hex_values.csv
 # =============================================================================
 suppressMessages({ library(dplyr); library(tidyr); library(ggplot2); library(pROC) })
@@ -113,7 +117,32 @@ if (!length(args)) {   # default: #1 post-draft grade per position, 2027 mock an
   args <- c(mock_gr$name[mock_gr$post_rank_class == 1],
             with(drafted[drafted$class == 2026 & drafted$post_rank_class == 1, ], paste0(name, "|", class)))
 }
-want <- bind_rows(lapply(args, function(a) {
+TOP48 <- length(args) && args[1] == "--top48"   # batch: top 48 per class 2010-2027, all positions, by post-draft percentile
+RANK_FILE <- Sys.getenv("HEX_RANK")   # optional: class,position,name,pick,value,rank (e.g. site-default-league Value order)
+HEX_DIR <- if (TOP48) file.path(Sys.getenv("HEX_OUT", file.path(OUT, "hexagons")), if (nzchar(RANK_FILE)) "top48_value" else "top48") else file.path(OUT, "hexagons")
+if (TOP48) {
+  top <- bind_rows(
+    drafted %>% mutate(src = "drafted", school = college, where = sprintf("%d draft, pick %d", class, pick),
+                       grade = post_grade, pctile = post_pctile) %>% select(src, position, name, class, pick, school, where, grade, pctile),
+    mock_gr %>% mutate(src = "mock", class = 2027L, where = sprintf("2027 mock pick %d (%s)", pick, team_abbr),
+                       grade = post_grade, pctile = post_pctile) %>% select(src, position, name, class, pick, school, where, grade, pctile)) %>%
+    group_by(class) %>% arrange(desc(pctile), pick, .by_group = TRUE) %>% mutate(rank = row_number()) %>% filter(rank <= 48) %>% ungroup()
+  if (nzchar(RANK_FILE)) {   # re-rank by an outside Value order instead of the post-draft percentile
+    rk <- read.csv(RANK_FILE, stringsAsFactors = FALSE)
+    mk_alias <- setNames(mock_gr$name, mock_gr$board_name)
+    rk$name <- ifelse(rk$class == 2027 & rk$name %in% names(mk_alias), mk_alias[rk$name], rk$name)
+    all_p <- bind_rows(
+      drafted %>% mutate(src = "drafted", school = college, where = sprintf("%d draft, pick %d", class, pick),
+                         grade = post_grade, pctile = post_pctile) %>% select(src, position, name, class, pick, school, where, grade, pctile),
+      mock_gr %>% mutate(src = "mock", class = 2027L, where = sprintf("2027 mock pick %d (%s)", pick, team_abbr),
+                         grade = post_grade, pctile = post_pctile) %>% select(src, position, name, class, pick, school, where, grade, pctile))
+    top <- rk %>% select(class, position, name, pick, value, rank) %>% inner_join(all_p, by = c("class", "position", "name", "pick"))
+    if (nrow(top) != nrow(rk)) { miss <- anti_join(rk, top, by = c("class", "position", "name"))
+      stop("rank file rows not matched: ", paste(miss$class, miss$name, collapse = "; ")) }
+  }
+  args <- character(0)
+}
+want <- if (TOP48) top else bind_rows(lapply(args, function(a) {
   if (grepl("\\|", a)) { p <- strsplit(a, "\\|")[[1]]
     d <- drafted %>% filter(name == p[1], class == as.integer(p[2]))
     if (!nrow(d)) stop("not found: ", a)
@@ -124,8 +153,10 @@ want <- bind_rows(lapply(args, function(a) {
     data.frame(src = "mock", position = d$position, name = d$name, class = 2027L, pick = d$pick, school = d$school,
                where = sprintf("2027 mock pick %d (%s)", d$pick, d$team_abbr), grade = d$post_grade, pctile = d$post_pctile)
   }
-}))
-dir.create(file.path(OUT, "hexagons"), showWarnings = FALSE)
+})) %>% mutate(rank = NA_integer_)
+if (!"value" %in% names(want)) want$value <- NA_real_
+dir.create(HEX_DIR, showWarnings = FALSE, recursive = TRUE)
+skipped <- character(0)
 
 hexpt <- function(r, k) data.frame(x = r * sin(2 * pi * (k - 1) / 6), y = r * cos(2 * pi * (k - 1) / 6))
 all_rows <- list()
@@ -153,9 +184,10 @@ for (POS in intersect(c("QB", "RB", "WR", "TE"), want$position)) {
       x <- setNames(xi$value, xi$input)[colnames(L$X)]
     } else {
       j <- which(L$tbl$pfr_player_name == P$name & L$tbl$draft_season == P$class & L$tbl$pick == P$pick)
-      stopifnot(length(j) == 1); x <- L$X_all[j, ]
+      if (length(j) != 1) { skipped <- c(skipped, sprintf("%s %s %d (%d matches in the model table)", POS, P$name, P$class, length(j))); next }
+      x <- L$X_all[j, ]
     }
-    stopifnot(!anyNA(x))
+    if (anyNA(x) || length(x) != ncol(L$X)) { skipped <- c(skipped, sprintf("%s %s %d (missing inputs)", POS, P$name, P$class)); next }
     sh <- shap_of(matrix(x, 1, dimnames = list(NULL, colnames(L$X))))
     if (is.matrix(sh)) sh <- setNames(as.numeric(sh), colnames(sh))   # one row: sapply already returns a named vector
     tot <- sum(abs(sh))
@@ -178,7 +210,7 @@ for (POS in intersect(c("QB", "RB", "WR", "TE"), want$position)) {
       mutate(k = row_number(),
              cat_grade = case_when(is.na(pctile) ~ "\u2013", pctile >= .95 ~ "A+", pctile >= .85 ~ "A", pctile >= .65 ~ "B",
                                    pctile >= .25 ~ "C", TRUE ~ "D"))
-    all_rows[[length(all_rows) + 1]] <- rows %>% mutate(position = POS, name = P$name, class = P$class, grade = P$grade,
+    all_rows[[length(all_rows) + 1]] <- rows %>% mutate(class_rank = P$rank, rookie_value = P$value, position = POS, name = P$name, class = P$class, grade = P$grade,
                                                         grade_pctile = P$pctile, .before = 1)
 
     # --- draw ---------------------------------------------------------------------------
@@ -209,21 +241,29 @@ for (POS in intersect(c("QB", "RB", "WR", "TE"), want$position)) {
                 fontface = "bold", colour = col) +   # category grade on the first line, above the axis name
       coord_equal(xlim = c(-1.95, 1.95), ylim = c(-1.45, 1.45), clip = "off") + theme_void(base_family = "Inter") +
       labs(title = sprintf("%s  \u00B7  %s", P$name, POS),
-           subtitle = sprintf("%s \u00B7 %s\nPost-draft grade %s \u00B7 %s percentile vs drafted %ss, 2010-2023",
-                              P$school, P$where, P$grade, ord(round(100 * min(P$pctile, .99))), POS),
+           subtitle = paste0(sprintf("%s \u00B7 %s\nPost-draft grade %s \u00B7 %s percentile vs drafted %ss, 2010-2023",
+                                     P$school, P$where, P$grade, ord(round(100 * min(P$pctile, .99))), POS),
+                             if (!is.na(P$value)) sprintf("\nRookie Value %s (site default league) \u00B7 #%d in the %d class",
+                                                          format(round(P$value), big.mark = ","), P$rank, P$class) else ""),
            caption = paste0(sprintf("Each point: percentile vs every %s drafted 2010-2023 (outer edge = better). Rings = grade cut points D / C / B / A / A+.\n", POS),
                             "OTHER = the combined effect of every remaining model input, ranked the same way.\n",
                             "\u25B2/\u25BC: how much that input pushes his grade up or down, as a share of the total push from all inputs.\nAxes run clockwise from the top by push, largest first; OTHER always last.\n",
                             "Letter above each axis: that input's percentile on the grade scale (A+ 95+, A 85-95, B 65-85, C 25-65, D under 25).\n",
                             "Post-draft model (ordinal elastic net), Prospect Actuary.",
-                            if (P$src == "mock") "\nDraft pick from Kyle's 2027 mock; hollow point = combine not run yet (model uses the position average)." else "")) +
+                            if (P$src == "mock") "\nDraft pick from Kyle's 2027 mock; hollow point = combine not run yet (model uses the position average)." else "",
+                            if (P$class <= 2023) "\nHeader grade: out-of-class model (never saw his class). Axes: final model, so they can differ slightly." else "")) +
       theme(plot.title = element_text(face = "bold", size = 20, colour = col, margin = margin(b = 4)),
             plot.subtitle = element_text(size = 11.5, colour = "#334155", lineheight = 1.1, margin = margin(b = 10)),
             plot.caption = element_text(size = 8.5, colour = "#64748B", hjust = 0, lineheight = 1.1, margin = margin(t = 12)),
             plot.background = element_rect(fill = "white", colour = NA), plot.margin = margin(18, 24, 14, 24))
-    fn <- file.path(OUT, "hexagons", sprintf("hex_%s_%d_%s.png", POS, P$class, gsub("[^A-Za-z]+", "_", P$name)))
+    fn <- if (TOP48) { dir.create(file.path(HEX_DIR, P$class), showWarnings = FALSE)
+      file.path(HEX_DIR, P$class, sprintf("%02d_%s_%s.png", P$rank, POS, gsub("[^A-Za-z]+", "_", P$name))) } else
+      file.path(HEX_DIR, sprintf("hex_%s_%d_%s.png", POS, P$class, gsub("[^A-Za-z]+", "_", P$name)))
     ggsave(fn, g, width = 8, height = 8, dpi = 150, bg = "white", device = ragg::agg_png)
-    cat("wrote", fn, "\n"); print(rows %>% select(axis, cat_grade, shown, pctile, shap, share) %>% mutate(across(where(is.double), ~ round(.x, 3))), row.names = FALSE)
+    cat("wrote", fn, "\n"); if (!TOP48) print(rows %>% select(axis, cat_grade, shown, pctile, shap, share) %>% mutate(across(where(is.double), ~ round(.x, 3))), row.names = FALSE)
   }
 }
-write.csv(bind_rows(all_rows) %>% mutate(across(where(is.double), ~ signif(.x, 4))), file.path(OUT, "hexagons", "hex_values.csv"), row.names = FALSE)
+out <- bind_rows(all_rows) %>% mutate(across(where(is.double), ~ signif(.x, 4)))
+if (TOP48) out <- out %>% arrange(class, class_rank, k)
+write.csv(out, file.path(HEX_DIR, "hex_values.csv"), row.names = FALSE)
+cat(sprintf("cards drawn: %d players; skipped: %d\n", length(all_rows), length(skipped))); if (length(skipped)) cat(skipped, sep = "\n")
