@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-12-02 (post-draft "stat hexagon" player cards: five top inputs + OTHER, percentile vs 2010-23 drafted, share of grade push, GRAPHICS ONLY, A131, R74-R75, issue 60; Custom Mock tab: visitor's own 2027 picks, College / UDFA, scored in the browser from the pd_16 export, BUILT for the Saturday batch, A128-A130, R71-R73, issues 57-58; pd_09 landing-spot NA fix LIVE; new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-12-03 (PA/ATPA course technique audit: 9 course techniques untried, top 4 to test = partial pooling across positions, newer classes weighted more, per-player aging model, Bayesian priors + ranges; AUDIT ONLY, nothing changed, A135 proposed, R79-R82; post-draft "stat hexagon" player cards: five top inputs + OTHER, percentile vs 2010-23 drafted, share of grade push, GRAPHICS ONLY, A131, R74-R75, issue 60; Custom Mock tab: visitor's own 2027 picks, College / UDFA, scored in the browser from the pd_16 export, BUILT for the Saturday batch, A128-A130, R71-R73, issues 57-58; pd_09 landing-spot NA fix LIVE; new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -180,6 +180,18 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-12-03: PA / ATPA course technique audit (AUDIT ONLY, nothing changed)
+
+- **What:** Kyle asked what is left from his PA / ATPA courses that could make the predictions more accurate. Every
+  technique in PA modules 1-5 and ATPA modules 1-4 was checked against the live models and past research
+  (`Course_Technique_Audit/README.md`, coverage and gain-vs-effort charts, `cta_01_charts.py`).
+- **Result:** 9 techniques are untried. Ranked: (1) partial pooling across positions (ATPA 3.3), (2) prior weights so
+  newer draft classes count more (PA 4.2), (3) per-player longitudinal aging model for dynasty values (ATPA 3.3),
+  (4) Bayesian horseshoe / informed priors, mainly for honest ranges (ATPA 3.5), then tune alpha, model-based
+  imputation, outlier scan, PCA of college stat groups, rebalanced classes (skip). Expected gains are small: past
+  technique swaps all landed in the noise and F#73 showed the gap to draft slot is missing information.
+- **Status:** AUDIT ONLY, F# this PR. Assumption A135 proposed; recommendations R79-R82. Kyle decides which to test.
 
 ### 2026-12-02: Post-draft "stat hexagon" player cards (GRAPHICS / RESEARCH ONLY, nothing live)
 - What: Kyle asked for the top post-draft predictors per position (answered from `PostDraft_Model/PREDICTORS.md`), then
@@ -1388,6 +1400,7 @@ favicon, sitemap (11-24). 2027 rookie rankings pages `/rookie-rankings/` (top 24
 
 | Date | Study | Answer | Status |
 |---|---|---|---|
+| 12-03 | PA/ATPA course technique audit | 9 untried; top 4 = pool positions, newer classes count more, per-player aging, Bayesian priors + ranges; small gains expected | Audit only (`Course_Technique_Audit/`) |
 | 11-12 | QB grade drop pre -> post | 11 of 27 pre-A QBs fell out of A, mostly later picks; several still hit (Wilson, Lamar, Watson, Nix) | Led to the mixed model |
 | 11-12 | Tier system review | Keep best season yrs 1-3, season totals; 3/2/1 weights don't change ranks; TE to 6/12/18 | TE change LIVE |
 | 11-17 | Landing-spot offense | No effect beyond post-draft grade | Rejected |
@@ -1446,6 +1459,7 @@ as percentiles vs 2010-23 drafted players, with each input's share of the grade 
 | Early declare x production; per-season share slope | 11-30 | Youth is already a live input; interaction and slope no gain (worse at WR/RB/TE) | - |
 | WR PPA per target / final-season jump in the 5-input GLM | 11-30 | PARKED: leads (PPA better in all 3 tests, sig. in rolling) but within chance for 33 tests; not at TE | 2024 class confirms (R70) |
 | Yards per route run | 11-30 | Not testable: routes only in proprietary PFF data | A permitted route source |
+| Rebalanced classes (over/undersampling, PA 5.2) for prospect models | 12-03 | Not run: distorts the odds that values are priced from; audit ranks it last (Course_Technique_Audit) | Grades only, never prices |
 | Trees (RF, xgb) as main learner | 11-10 | Lost on rolling BSS (more variance) | Much larger samples |
 | Engine simulation alone for veteran tier odds | 11-30 | Under-confident (said 25%, ~39% happened) and loses to a last-finish table; replaced by the recalibrated blend (A117) | Games projection fixed (issue 50) |
 | Stacking meta-learner, neural nets | 11-10 | 8 rolling classes can't support it | - |
@@ -1585,6 +1599,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A125 | Yes/no metrics for the prospect models use a cut-off that flags, per class and position, as many players as the model itself expects to hit (sum of its odds); 50% and grade cut-offs reported alongside | Classification_Metrics | 50% (too strict for 12-26% events); F1-optimal cut-off (picked with hindsight); grade A/A+ (LOCO only) | Uses no outcomes, so stays out-of-sample; lands near the F1 peak (odds 25-35%) | PROPOSED |
 | A126 | Pre-draft inputs are chosen by shrinkage (elastic net / live chosen model), not by hard selection | PreDraft_Model/pd_02 | Forward stepwise AIC/BIC; lasso 1-SE; relaxed lasso; transform candidates | Predictor_Selection test 11-30: none beats live in strict rolling; stepwise AIC far worse | ACTIVE |
 | A127 | New pre-draft inputs are adopted only if fixed in advance and better in strict rolling AND both LOCO checks, then confirmed on a class not used in the test (next: 2024) | New_Inputs | Adopt on rolling alone; adopt on average gain; drop leads entirely | 11 inputs x 3 tests x 4 positions make chance wins likely; the 2024 class is fresh data | PROPOSED |
+| A135 | Remaining course techniques are tested in the audit's order (pooling + class weights first, then per-player aging, Bayesian last) under the A127 adoption rule; rebalanced classes and refits of already-tested methods are not re-run | Course_Technique_Audit | Test all 9 at once; Bayesian first for ranges; stop technique work and only seek new data (R77) | Past swaps were within noise, so a few pre-registered tests limit chance wins; thin TE/QB samples are where pooling and weights can help | PROPOSED 12-03 |
 
 ### 6.5 History, research and site
 
@@ -1832,6 +1847,18 @@ fine (already in Rookie_Pick_Strategy/README.md).
 
 Ranked. Each says why, and which log entry or assumption it comes from. Mark done items with the date. Nothing here is
 approved to build unless Kyle says so (see section 10).
+
+### Added 2026-12-03 (course technique audit)
+
+- **R79. Partial pooling across positions + newer classes weighted more (+ alpha tuning):** one test on pre-draft and
+  post-draft (shared inputs plus position x input columns in the elastic net; class weights 0.5^(years back / H), H
+  chosen on rolling), strict rolling + paired bootstrap, A127 rule; model parity if it wins. Research. (A135)
+- **R80. Per-player longitudinal aging model for dynasty values:** random intercept + age slope per player vs the
+  dv_11 cross-sectional spline, on the week-9 snapshot backtest; watch older players. Research, PC. (A135)
+- **R81. Bayesian prospect model with horseshoe / informed log(pick) prior:** mainly to publish ranges for odds and
+  values (Fable finding 9); only if Kyle wants ranges. Research, PC (Stan). (A135)
+- **R82. Data-quality pass:** outlier / DBSCAN scan of college and combine rows plus KNN imputation check; low effort,
+  fixes single grades rather than averages. Research. (A135)
 
 ### Added 2026-12-02 (stat hexagons)
 
