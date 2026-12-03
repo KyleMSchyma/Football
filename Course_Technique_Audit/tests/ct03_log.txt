@@ -1,0 +1,36 @@
+===== ct_03 aging test =====
+running int 
+running slope 
+      group spearman_live spearman_mm_int spearman_mm_slope pred_over_actual_live pred_over_actual_mm_int pred_over_actual_mm_slope
+1        QB         0.657           0.638             0.675                 1.091                   0.933                     1.039
+2        RB         0.665           0.664             0.663                 0.901                   0.657                     0.789
+3        TE         0.545           0.545             0.541                 0.968                   0.915                     0.940
+4        WR         0.714           0.713             0.716                 0.985                   0.949                     0.954
+5 age 24-27         0.678           0.678             0.678                 0.961                   0.824                     0.935
+6 age 27-30         0.688           0.683             0.690                 1.140                   1.038                     1.075
+7   age 30+         0.683           0.679             0.684                 1.146                   0.988                     1.169
+8   age <24         0.711           0.704             0.706                 0.904                   0.786                     0.796
+9       all         0.699           0.697             0.699                 0.986                   0.859                     0.927
+    variant ageband    n  rmse   bias
+1      live     <25  715 4.302 -0.243
+2      live   25-28 2171 4.172 -0.072
+3      live   28-31 1607 3.859  0.074
+4      live     31+  947 4.051 -0.665
+5    mm_int     <25  715 4.351 -0.461
+6    mm_int   25-28 2171 4.308 -0.468
+7    mm_int   28-31 1607 3.951 -0.324
+8    mm_int     31+  947 4.169 -1.124
+9  mm_slope     <25  715 4.343 -0.538
+10 mm_slope   25-28 2171 4.223 -0.353
+11 mm_slope   28-31 1607 3.869 -0.056
+12 mm_slope     31+  947 4.054 -0.745
+13     live     all 5440 4.081 -0.152
+14   mm_int     all 5440 4.189 -0.535
+15 mm_slope     all 5440 4.111 -0.357
+                variant     metric    diff      lo     hi
+d_spearman...1   mm_int d_spearman -0.0028 -0.0059 0.0003
+d_rmse...2       mm_int     d_rmse  1.0252 -0.6989 2.6662
+d_spearman...3 mm_slope d_spearman -0.0009 -0.0042 0.0021
+d_rmse...4     mm_slope     d_rmse  0.1519 -0.9980 1.2758
+done
+exit 0

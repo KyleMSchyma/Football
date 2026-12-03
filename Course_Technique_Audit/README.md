@@ -1,4 +1,4 @@
-# Course technique audit: what's left from PA / ATPA (2026-12-03, AUDIT ONLY)
+# Course technique audit and tests: what's left from PA / ATPA (2026-12-03, RESEARCH ONLY)
 
 Kyle asked: "what all is left from my PA/ATPA learning that could make these predictions more accurate?"
 Nothing was rerun or changed. This compares every modelling technique in the PA modules (1-5) and ATPA modules
@@ -19,7 +19,42 @@ between the pre-draft model and draft slot is mostly missing *information* (what
 
 Gain and effort scores are my estimates from past results, not measurements.
 
-## Ranked list of untried techniques
+## Test results (Kyle: "all of them", 2026-12-03; research only, nothing live changed)
+
+Short answer: **pooling positions is the one technique that helps**. The other four (newer classes weighted,
+tuning alpha, per-player aging, Bayesian priors) tie or lose. The Bayesian model does give honest ranges.
+
+![Brier skill by technique](tests/ct_plot_brier_skill.png)
+
+| Test | What changed | Result (strict rolling, classes 2016-2023; LOCO as a check) | Verdict |
+|---|---|---|---|
+| 1. Pool positions (ATPA 3.3) | One fit for all four positions: every input gets a shared effect plus a position deviation the penalty shrinks | Pre-draft Brier skill .177 -> .192 (significantly better; QB .261 -> .295 and RB .235 -> .253 significant, WR lean, TE tie). Beats the live chosen models too (.180; QB, RB significant; LOCO .208 vs .194, significant overall). Post-draft .245 -> .263 (just short of significant in rolling, significant in LOCO) and above pick-only (.251, n.s.) | **LEAD**: passes rolling and LOCO; confirm on the 2024 class and in the live ladder before any switch |
+| 2. Newer classes count more (PA 4.2) | Class weights 0.5^(years back / 8) | Pre .177 -> .178, post .245 -> .247, LOCO worse for WR; pool + weights no better than pool alone | No gain: older classes still help |
+| 5. Tune alpha (PA 4.4) | Alpha picked from 0.1-1 with lambda | Pre .177 -> .175, post .245 -> .241 | No gain: keep alpha 0.5 (A7) |
+| 3. Per-player aging (ATPA 3.3) | Next-season PPG model with a random intercept (and age slope) per player, in the live dv_11 backtest (reproduced exactly from the PC's data first) | Ranking unchanged (Spearman .697-.699 vs .699); values too low (pred/actual .86-.93 vs .99); next-season PPG error up (4.19 / 4.11 vs 4.08) | Rejected: within-player curves fall faster (RB 35: 6.8 vs 9.0 PPG) but the live curve plus credible PPG is better calibrated |
+| 4. Bayesian horseshoe (ATPA 3.5) | rstanarm logistic, horseshoe prior, same inputs | Accuracy tie or worse (pre .168 vs .177; QB and post TE significantly worse: it runs high for QB/TE). Ranges: actual hits per class land inside the 80% range 93% (pre) / 88% (post) of the time | No accuracy gain; ranges are honest but a little wide. Only worth building if Kyle wants ranges on the site |
+
+![Aging test](tests/ct_plot_aging.png)
+
+![Bayesian ranges](tests/ct_plot_bayes_ranges.png)
+
+**Why pooling works, in plain words:** each position used to learn alone, so a QB model learned from about 70
+QB hits. Pooling lets things that work the same way everywhere (being young, a big share of the offense, a high
+recruiting rating, an early draft pick) be learned from all ~1,500 hits, and lets each position differ only where
+its own data clearly says so. Actuaries call this credibility: borrow from the group, trust your own data in
+proportion to how much you have.
+
+**Caveats:** the test models are binary elastic nets per tier (the live post-draft model is an ordinal ladder, and
+live WR/TE pre-draft use the 5-input GLM / ensemble; the live pre-draft odds were scored on the same players). TE
+gains nothing pre-draft. Many comparisons were run, so the 2024 class is the honest confirmation (A127).
+
+**Test files** (`tests/`): `ct_common.R` (loaders), `ct_01_pool_weights.R` (tests 1, 2, 5), `ct_02_score.R`,
+`ct_03_aging.R` (run in a copy of the PC's Football2_Dynasty with its caches), `ct_04_bayes.R`, `ct_05_extra_score.R`,
+`ct_06_charts.py`; outputs `ct_*_metrics.csv`, `ct_*_boot.csv`, `ct_pre_pool_vs_live.csv`, `ct_extra_*.csv`,
+`ct_aging_*.csv`, `ct_bayes_*_classpi.csv`, out-of-fold odds `ct_*_oof.csv`, logs. Cloud R 4.3 (Ubuntu packages;
+ordinalNet from conda-forge), glmnet 4.1-8, lme4, rstanarm.
+
+## Ranked list of untried techniques (audit, before testing)
 
 | Rank | Technique (course module) | Where it applies | Expected gain and why | Effort |
 |---|---|---|---|---|
@@ -50,9 +85,9 @@ combine in pre-draft (F#73).
 
 ## Suggested next step
 
-Test 1 and 2 together (with 5 as a free add-on) on the pre-draft and post-draft models, using the same strict
-rolling-origin test, paired bootstrap and A127 adoption rule as earlier research; then 3 on dynasty values.
-Model parity (A25) applies if anything wins. 4 is worth it mainly if Kyle wants ranges on the site.
+Tests are done (above). Next, only if Kyle wants it: build pooling into a dev copy of the live pipeline (pre-draft
+pd_02 chosen models; post-draft ordinal ladder; mixed bump refit) and pre-register it for the 2024 class check with
+R70 / R76, switching only if it wins there too (A127, model parity A25). Bayesian ranges only if Kyle wants ranges shown.
 
 ## Files
 
