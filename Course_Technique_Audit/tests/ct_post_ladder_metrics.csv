@@ -1,0 +1,11 @@
+"scheme","pos","model","n","BSS","AUC_any"
+"Rolling","QB","live",95,0.3157,0.872
+"Rolling","QB","pool",95,0.3184,0.8666
+"Rolling","RB","live",171,0.3056,0.8323
+"Rolling","RB","pool",171,0.2934,0.8388
+"Rolling","WR","live",256,0.1805,0.8154
+"Rolling","WR","pool",256,0.1998,0.8476
+"Rolling","TE","live",113,0.2881,0.8455
+"Rolling","TE","pool",113,0.3072,0.8505
+"Rolling","All","live",635,0.262,0.8301
+"Rolling","All","pool",635,0.2688,0.8435
