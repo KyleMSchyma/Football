@@ -1,0 +1,80 @@
+position: TE 
+
+== combine match coverage (pool, classes 2010-2026) ==
+  drafted    n invited forty age_known forty_agree_with_model_table
+1       0 1196      96    76         0                            0
+2       1  239     211   176       238                          176
+  forty_in_model_table position
+1                    0       TE
+2                  177       TE
+training pool: 997  drafted: 189  hits: 13 / 34 / 47 
+
+== Part A: drafted players 189  any-tier hits 45 ==
+ position               block   n    oof_r2 spearman_pick
+       TE             college 189 0.1915910     0.4131845
+       TE     college_combine 189 0.2669687     0.5023744
+       TE college_combine_age 189 0.2566399     0.4953104
+variance of log(pick): 0.514  college part: 0.086  combine+age part: 0.042  private part: 0.382 
+
+== Part A hit models (drafted only; BSS vs drafted base rate) ==
+  scheme                          model mean_BSS mean_AUC
+    LOCO                all_three_parts   0.2083    0.827
+    LOCO                   college_part   0.0629    0.704
+    LOCO college_part_plus_private_only   0.2172    0.814
+    LOCO           college_plus_combine   0.0677    0.740
+    LOCO                  draft_capital   0.2211    0.811
+ Rolling                all_three_parts   0.2246    0.858
+ Rolling                   college_part   0.0369    0.721
+ Rolling college_part_plus_private_only   0.2701    0.849
+ Rolling           college_plus_combine   0.0519    0.750
+ Rolling                  draft_capital   0.2877    0.865
+
+all-classes logistic, any tier ~ three parts (log-pick units; negative = earlier pick better):
+             Estimate Std. Error z value Pr(>|z|)
+(Intercept)    10.032      3.462   2.897    0.004
+part_college   -2.469      0.748  -3.300    0.001
+part_combine   -2.599      1.086  -2.393    0.017
+part_private   -2.186      0.409  -5.345    0.000
+Rolling 2016 
+Rolling 2017 
+Rolling 2018 
+Rolling 2019 
+Rolling 2020 
+Rolling 2021 
+Rolling 2022 
+Rolling 2023 
+LOCO 2010 
+LOCO 2011 
+LOCO 2012 
+LOCO 2013 
+LOCO 2014 
+LOCO 2015 
+LOCO 2016 
+LOCO 2017 
+LOCO 2018 
+LOCO 2019 
+LOCO 2020 
+LOCO 2021 
+LOCO 2022 
+LOCO 2023 
+
+== Part B pool-level (BSS vs base rate; live model here = enet ) ==
+  scheme        model mean_BSS mean_AUC
+    LOCO     cap_only   0.2908    0.959
+    LOCO cap_plus_glm   0.2313    0.951
+    LOCO         enet   0.0828    0.875
+    LOCO    enet_comb   0.1188    0.949
+    LOCO     enet_inv   0.1022    0.934
+    LOCO          glm   0.0573    0.882
+    LOCO     glm_comb   0.1510    0.942
+    LOCO      glm_inv   0.0930    0.934
+ Rolling     cap_only   0.3993    0.970
+ Rolling cap_plus_glm   0.2199    0.910
+ Rolling         enet   0.0777    0.843
+ Rolling    enet_comb   0.0852    0.924
+ Rolling     enet_inv   0.1195    0.874
+ Rolling          glm  -0.0654    0.828
+ Rolling     glm_comb  -0.2412    0.845
+ Rolling      glm_inv   0.0465    0.889
+
+published pd_02 rolling mean BSS ( enet ): 0.0777   this run: 0.0777 

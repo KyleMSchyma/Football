@@ -1,0 +1,39 @@
+position,scheme,model,vs,brier_diff,lo,hi,verdict
+QB,Rolling,enet_inv,enet,-0.00016,-0.00118,0.00064,no clear difference
+QB,Rolling,enet_comb,enet,0.00232,0.00091,0.00385,worse
+QB,Rolling,cap_only,enet,-0.00496,-0.01372,0.00281,no clear difference
+QB,Rolling,drafted: college_plus_combine,college_part,-0.00363,-0.02251,0.01297,no clear difference
+QB,LOCO,enet_inv,enet,0.00016,-0.00097,0.00141,no clear difference
+QB,LOCO,enet_comb,enet,0.00092,-0.00037,0.00223,no clear difference
+QB,LOCO,cap_only,enet,-0.00403,-0.00878,0.00073,no clear difference
+QB,LOCO,drafted: college_plus_combine,college_part,-0.00507,-0.01756,0.00791,no clear difference
+RB,Rolling,enet_inv,enet,-0.00015,-0.00127,0.00145,no clear difference
+RB,Rolling,enet_comb,enet,-0.00111,-0.00301,0.00079,no clear difference
+RB,Rolling,cap_only,enet,-0.00638,-0.01113,-0.00204,better
+RB,Rolling,drafted: college_plus_combine,college_part,-0.00774,-0.01276,-0.00312,better
+RB,LOCO,enet_inv,enet,-1e-05,-0.00101,0.00123,no clear difference
+RB,LOCO,enet_comb,enet,-0.00068,-0.00183,0.00057,no clear difference
+RB,LOCO,cap_only,enet,-0.00465,-0.00851,-0.00067,better
+RB,LOCO,drafted: college_plus_combine,college_part,-0.00554,-0.01009,-0.00098,better
+WR,Rolling,glm_inv,glm,0.00064,-0.00029,0.00215,no clear difference
+WR,Rolling,glm_comb,glm,0.00021,-0.00094,0.00173,no clear difference
+WR,Rolling,cap_only,glm,-0.00348,-0.0055,-0.00119,better
+WR,Rolling,enet,enet,0.0,0.0,0.0,no clear difference
+WR,Rolling,enet_inv,enet,-0.00024,-0.0006,0.00026,no clear difference
+WR,Rolling,enet_comb,enet,-0.00026,-0.00102,0.00045,no clear difference
+WR,Rolling,drafted: college_plus_combine,college_part,-0.00036,-0.0019,0.00101,no clear difference
+WR,LOCO,glm_inv,glm,-0.00017,-0.0007,0.00065,no clear difference
+WR,LOCO,glm_comb,glm,-0.00018,-0.00088,0.00077,no clear difference
+WR,LOCO,cap_only,glm,-0.00257,-0.00456,-0.00055,better
+WR,LOCO,enet,enet,0.0,0.0,0.0,no clear difference
+WR,LOCO,enet_inv,enet,1e-05,-0.00042,0.00064,no clear difference
+WR,LOCO,enet_comb,enet,8e-05,-0.00047,0.00084,no clear difference
+WR,LOCO,drafted: college_plus_combine,college_part,-0.00072,-0.00148,7e-05,no clear difference
+TE,Rolling,enet_inv,enet,-0.00128,-0.00254,-9e-05,better
+TE,Rolling,enet_comb,enet,-0.00066,-0.00297,0.00111,no clear difference
+TE,Rolling,cap_only,enet,-0.00991,-0.01431,-0.0063,better
+TE,Rolling,drafted: college_plus_combine,college_part,-0.00195,-0.0132,0.00907,no clear difference
+TE,LOCO,enet_inv,enet,-0.00063,-0.00154,0.0004,no clear difference
+TE,LOCO,enet_comb,enet,-0.0012,-0.00328,0.00087,no clear difference
+TE,LOCO,cap_only,enet,-0.0069,-0.01003,-0.00372,better
+TE,LOCO,drafted: college_plus_combine,college_part,-0.0009,-0.00841,0.00661,no clear difference

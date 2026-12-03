@@ -1,0 +1,101 @@
+position                                   QB             RB             TE             WR        
+scheme                                   LOCO Rolling   LOCO Rolling   LOCO Rolling   LOCO Rolling
+set     model                                                                                     
+drafted all_three_parts                 0.294   0.292  0.275   0.324  0.208   0.225  0.204   0.167
+        college_part                    0.090   0.156  0.120   0.130  0.063   0.037  0.114   0.064
+        college_part_plus_private_only  0.302   0.298  0.279   0.322  0.217   0.270  0.199   0.164
+        college_plus_combine            0.120   0.178  0.155   0.176  0.068   0.052  0.118   0.065
+        draft_capital                   0.316   0.304  0.287   0.319  0.221   0.288  0.192   0.166
+pool    cap_only                        0.392   0.391  0.363   0.405  0.291   0.399  0.254   0.254
+        cap_plus_glm                    0.319   0.274  0.344   0.406  0.231   0.220  0.258   0.236
+        enet                            0.287   0.261  0.225   0.235  0.083   0.078  0.195   0.124
+        enet_comb                       0.251   0.196  0.242   0.263  0.119   0.085  0.188   0.132
+        enet_inv                        0.282   0.263  0.223   0.240  0.102   0.120  0.192   0.132
+        glm                             0.198   0.167  0.150   0.185  0.057  -0.065  0.161   0.128
+        glm_comb                        0.203   0.119  0.197   0.227  0.151  -0.241  0.165   0.116
+        glm_inv                         0.191   0.091  0.163   0.187  0.093   0.046  0.164   0.096
+   position   scheme                          model            vs  brier_diff       lo       hi              verdict
+0        QB  Rolling                       enet_inv          enet    -0.00016 -0.00118  0.00064  no clear difference
+1        QB  Rolling                      enet_comb          enet     0.00232  0.00091  0.00385                worse
+2        QB  Rolling                       cap_only          enet    -0.00496 -0.01372  0.00281  no clear difference
+3        QB  Rolling  drafted: college_plus_combine  college_part    -0.00363 -0.02251  0.01297  no clear difference
+4        QB     LOCO                       enet_inv          enet     0.00016 -0.00097  0.00141  no clear difference
+5        QB     LOCO                      enet_comb          enet     0.00092 -0.00037  0.00223  no clear difference
+6        QB     LOCO                       cap_only          enet    -0.00403 -0.00878  0.00073  no clear difference
+7        QB     LOCO  drafted: college_plus_combine  college_part    -0.00507 -0.01756  0.00791  no clear difference
+8        RB  Rolling                       enet_inv          enet    -0.00015 -0.00127  0.00145  no clear difference
+9        RB  Rolling                      enet_comb          enet    -0.00111 -0.00301  0.00079  no clear difference
+10       RB  Rolling                       cap_only          enet    -0.00638 -0.01113 -0.00204               better
+11       RB  Rolling  drafted: college_plus_combine  college_part    -0.00774 -0.01276 -0.00312               better
+12       RB     LOCO                       enet_inv          enet    -0.00001 -0.00101  0.00123  no clear difference
+13       RB     LOCO                      enet_comb          enet    -0.00068 -0.00183  0.00057  no clear difference
+14       RB     LOCO                       cap_only          enet    -0.00465 -0.00851 -0.00067               better
+15       RB     LOCO  drafted: college_plus_combine  college_part    -0.00554 -0.01009 -0.00098               better
+16       WR  Rolling                        glm_inv           glm     0.00064 -0.00029  0.00215  no clear difference
+17       WR  Rolling                       glm_comb           glm     0.00021 -0.00094  0.00173  no clear difference
+18       WR  Rolling                       cap_only           glm    -0.00348 -0.00550 -0.00119               better
+19       WR  Rolling                           enet          enet     0.00000  0.00000  0.00000  no clear difference
+20       WR  Rolling                       enet_inv          enet    -0.00024 -0.00060  0.00026  no clear difference
+21       WR  Rolling                      enet_comb          enet    -0.00026 -0.00102  0.00045  no clear difference
+22       WR  Rolling  drafted: college_plus_combine  college_part    -0.00036 -0.00190  0.00101  no clear difference
+23       WR     LOCO                        glm_inv           glm    -0.00017 -0.00070  0.00065  no clear difference
+24       WR     LOCO                       glm_comb           glm    -0.00018 -0.00088  0.00077  no clear difference
+25       WR     LOCO                       cap_only           glm    -0.00257 -0.00456 -0.00055               better
+26       WR     LOCO                           enet          enet     0.00000  0.00000  0.00000  no clear difference
+27       WR     LOCO                       enet_inv          enet     0.00001 -0.00042  0.00064  no clear difference
+28       WR     LOCO                      enet_comb          enet     0.00008 -0.00047  0.00084  no clear difference
+29       WR     LOCO  drafted: college_plus_combine  college_part    -0.00072 -0.00148  0.00007  no clear difference
+30       TE  Rolling                       enet_inv          enet    -0.00128 -0.00254 -0.00009               better
+31       TE  Rolling                      enet_comb          enet    -0.00066 -0.00297  0.00111  no clear difference
+32       TE  Rolling                       cap_only          enet    -0.00991 -0.01431 -0.00630               better
+33       TE  Rolling  drafted: college_plus_combine  college_part    -0.00195 -0.01320  0.00907  no clear difference
+34       TE     LOCO                       enet_inv          enet    -0.00063 -0.00154  0.00040  no clear difference
+35       TE     LOCO                      enet_comb          enet    -0.00120 -0.00328  0.00087  no clear difference
+36       TE     LOCO                       cap_only          enet    -0.00690 -0.01003 -0.00372               better
+37       TE     LOCO  drafted: college_plus_combine  college_part    -0.00090 -0.00841  0.00661  no clear difference
+  position      model  live_BSS  variant_BSS  capital_BSS  share_of_gap_closed
+0       QB   enet_inv     0.261        0.263        0.391                0.011
+1       QB  enet_comb     0.261        0.196        0.391               -0.504
+2       RB   enet_inv     0.235        0.240        0.405                0.027
+3       RB  enet_comb     0.235        0.263        0.405                0.165
+4       WR    glm_inv     0.128        0.096        0.254               -0.253
+5       WR   glm_comb     0.128        0.116        0.254               -0.096
+6       TE   enet_inv     0.078        0.120        0.399                0.130
+7       TE  enet_comb     0.078        0.085        0.399                0.023
+    position               name  class  pick  pick_from_numbers  part_private outcome
+192       QB     Baker Mayfield   2018     1               37.0         -3.61     hit
+248       QB        Bryce Young   2023     1               33.0         -3.49     hit
+116       QB     Brandon Weeden   2012    22              659.0         -3.40    miss
+169       QB         Jared Goff   2016     1               25.0         -3.23     hit
+208       QB         Joe Burrow   2020     1               24.0         -3.18     hit
+155       QB     Jameis Winston   2015     1               23.0         -3.15     hit
+123       QB        Andrew Luck   2012     1               20.0         -3.02     hit
+109       QB        Jake Locker   2011     8              158.0         -2.98    miss
+178       QB  Mitchell Trubisky   2017     2               39.0         -2.97     hit
+115       QB     Ryan Tannehill   2012     8              149.0         -2.93     hit
+223       QB    Trevor Lawrence   2021     1               18.0         -2.89     hit
+197       QB       Kyler Murray   2019     1               18.0         -2.88     hit
+198       QB       Daniel Jones   2019     6              106.0         -2.87     hit
+103       QB       Sam Bradford   2010     1               15.0         -2.73     hit
+600       WR      Jaylen Waddle   2021     6               91.0         -2.72     hit
+233       TE       Caleb Wilson   2019   254               45.0          1.74    miss
+113       QB       Tyrod Taylor   2011   180               28.0          1.87    miss
+141       QB        David Fales   2014   183               27.0          1.90    miss
+244       QB         Max Duggan   2023   239               33.0          1.97    miss
+536       WR      Tyler Johnson   2020   161               21.0          2.03    miss
+206       QB        Ben DiNucci   2020   231               30.0          2.03    miss
+215       QB         Jake Fromm   2020   167               21.0          2.05    miss
+97        QB         Levi Brown   2010   209               25.0          2.14    miss
+234       QB         Sam Howell   2022   144               15.0          2.29     hit
+172       QB         Brad Kaaya   2017   215               18.0          2.46    miss
+   col_half  priv_q    n       hit
+0         0       0  126  0.690476
+1         0       1   79  0.417722
+2         0       2   79  0.329114
+3         0       3   96  0.187500
+4         0       4  146  0.136986
+5         1       0   86  0.395349
+6         1       1  130  0.146154
+7         1       2  129  0.054264
+8         1       3  113  0.070796
+9         1       4   65  0.076923

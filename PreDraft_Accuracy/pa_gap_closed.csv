@@ -1,0 +1,9 @@
+position,model,live_BSS,variant_BSS,capital_BSS,share_of_gap_closed
+QB,enet_inv,0.261,0.263,0.391,0.011
+QB,enet_comb,0.261,0.196,0.391,-0.504
+RB,enet_inv,0.235,0.24,0.405,0.027
+RB,enet_comb,0.235,0.263,0.405,0.165
+WR,glm_inv,0.128,0.096,0.254,-0.253
+WR,glm_comb,0.128,0.116,0.254,-0.096
+TE,enet_inv,0.078,0.12,0.399,0.13
+TE,enet_comb,0.078,0.085,0.399,0.023
