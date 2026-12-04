@@ -1,0 +1,64 @@
+            outcome                            test  bandwidth    est     se      p     n  mean_right
+0           snap_y1                  pooled cutoffs          8  0.027  0.027  0.315  1224       0.268
+1           snap_y1                  pooled cutoffs         12  0.016  0.023  0.484  1832       0.265
+2           snap_y1                  pooled cutoffs         16  0.006  0.018  0.737  2444       0.254
+3           snap_y1                  pooled cutoffs         24 -0.005  0.013  0.711  3682       0.238
+4           snap_y1                      cutoff 1|2         16 -0.095  0.059  0.111   416       0.494
+5           snap_y1                      cutoff 2|3         16  0.066  0.064  0.305   415       0.355
+6           snap_y1                      cutoff 3|4         16 -0.048  0.052  0.354   413       0.264
+7           snap_y1                      cutoff 4|5         16  0.029  0.032  0.368   408       0.191
+8           snap_y1                      cutoff 5|6         16  0.047  0.040  0.245   396       0.129
+9           snap_y1                      cutoff 6|7         16  0.041  0.035  0.237   396       0.072
+10          snap_y1  placebo: mid-round fake cutoff          8 -0.019  0.023  0.431  1231       0.287
+11          snap_y2                  pooled cutoffs          8  0.016  0.039  0.684  1222       0.314
+12          snap_y2                  pooled cutoffs         12  0.019  0.030  0.534  1830       0.316
+13          snap_y2                  pooled cutoffs         16  0.007  0.023  0.768  2443       0.299
+14          snap_y2                  pooled cutoffs         24 -0.005  0.021  0.804  3682       0.283
+15          snap_y2                      cutoff 1|2         16 -0.127  0.068  0.060   416       0.537
+16          snap_y2                      cutoff 2|3         16  0.138  0.067  0.040   414       0.434
+17          snap_y2                      cutoff 3|4         16 -0.114  0.054  0.036   413       0.298
+18          snap_y2                      cutoff 4|5         16  0.025  0.067  0.708   408       0.238
+19          snap_y2                      cutoff 5|6         16  0.094  0.033  0.004   395       0.157
+20          snap_y2                      cutoff 6|7         16  0.032  0.050  0.519   397       0.113
+21          snap_y2  placebo: mid-round fake cutoff          8  0.031  0.045  0.482  1231       0.335
+22  seasons_started                  pooled cutoffs          8  0.176  0.332  0.595   942       2.253
+23  seasons_started                  pooled cutoffs         12  0.056  0.223  0.803  1411       2.120
+24  seasons_started                  pooled cutoffs         16 -0.028  0.171  0.868  1884       2.009
+25  seasons_started                  pooled cutoffs         24 -0.124  0.145  0.393  2839       1.859
+26  seasons_started                      cutoff 1|2         16 -1.228  0.558  0.028   320       4.281
+27  seasons_started                      cutoff 2|3         16  0.288  0.577  0.618   318       3.138
+28  seasons_started                      cutoff 3|4         16 -1.141  0.596  0.056   319       1.780
+29  seasons_started                      cutoff 4|5         16  0.268  0.749  0.720   316       1.497
+30  seasons_started                      cutoff 5|6         16  1.084  0.280  0.000   303       0.727
+31  seasons_started                      cutoff 6|7         16  0.673  0.550  0.221   308       0.490
+32  seasons_started  placebo: mid-round fake cutoff          8  0.144  0.396  0.716   951       2.316
+33              age                  pooled cutoffs          8 -0.099  0.100  0.319  1499      22.453
+34              age                  pooled cutoffs         12 -0.045  0.086  0.600  2245      22.433
+35              age                  pooled cutoffs         16 -0.005  0.072  0.944  2999      22.462
+36              age                  pooled cutoffs         24  0.026  0.048  0.596  4520      22.479
+37              age                      cutoff 1|2         16 -0.173  0.189  0.359   512      22.051
+38              age                      cutoff 2|3         16 -0.149  0.146  0.311   509      22.398
+39              age                      cutoff 3|4         16  0.393  0.155  0.011   509      22.469
+40              age                      cutoff 4|5         16  0.086  0.197  0.663   503      22.410
+41              age                      cutoff 5|6         16 -0.039  0.214  0.855   487      22.624
+42              age                      cutoff 6|7         16 -0.164  0.221  0.457   479      22.860
+43              age  placebo: mid-round fake cutoff          8 -0.070  0.094  0.453  1513      22.372
+44       pre_pctile                  pooled cutoffs          8 -0.055  0.065  0.396   435       0.519
+45       pre_pctile                  pooled cutoffs         12 -0.049  0.047  0.294   671       0.520
+46       pre_pctile                  pooled cutoffs         16 -0.059  0.039  0.129   888       0.508
+47       pre_pctile                  pooled cutoffs         24 -0.059  0.031  0.055  1353       0.491
+48       pre_pctile                      cutoff 1|2         16  0.022  0.069  0.745   139       0.704
+49       pre_pctile                      cutoff 2|3         16  0.059  0.091  0.519   151       0.563
+50       pre_pctile                      cutoff 3|4         16 -0.148  0.100  0.140   162       0.478
+51       pre_pctile                      cutoff 4|5         16 -0.117  0.085  0.166   146       0.503
+52       pre_pctile                      cutoff 5|6         16 -0.065  0.112  0.560   160       0.400
+53       pre_pctile                      cutoff 6|7         16 -0.063  0.073  0.392   130       0.382
+54       pre_pctile  placebo: mid-round fake cutoff          8  0.043  0.092  0.638   452       0.532
+      outcome  bandwidth    est     se      p     n  mean_right
+0     snap_y1         16 -0.016  0.033  0.628   755       0.246
+1     snap_y1         24 -0.017  0.021  0.422  1144       0.223
+2  rookie_ppg         16 -0.241  0.459  0.600   931       3.361
+3  rookie_ppg         24 -0.333  0.330  0.312  1411       3.023
+4     hit_any         16 -0.041  0.028  0.139   813       0.223
+5     hit_any         24 -0.023  0.027  0.380  1241       0.195
+done
