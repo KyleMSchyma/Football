@@ -137,6 +137,19 @@ Same-noise-for-all ranges are too narrow for the top 50 (71%): stars are noisier
 veteran "rest-of-season PPG range" on profiles, this is a ready, checked formula (R93); conformal ranges (A142) are
 the alternative.
 
+**Veterans in detail** (`kf_04_range_detail.py`, `kf_range_detail.csv`, 2018-2025 out of sample):
+
+| Group | Inside 80% range | Above it | Below it | Median width (PPG) |
+|---|---|---|---|---|
+| All veterans | 82.6% | 9.5% | 7.9% | 8.7 |
+| Veteran QB / RB / WR / TE | 82.0 / 83.9 / 81.3 / 83.7% | | | 11.9 / 9.4 / 8.7 / 6.5 |
+| Veterans, weeks 1-4 / 5-8 / 9-12 / 13-18 | 83.0 / 82.6 / 82.5 / 81.9% | | | 8.5-9.8 |
+| Veterans ranked top 24 | 79.0% | 6.5% | 14.5% | 11.4 |
+| Veterans ranked 101-200 | 76.7% | 10.3% | 12.9% | 9.4 |
+| Rookies | 80.4% | 15.2% | 4.4% | 8.2 |
+
+Stars miss low more than high (injury-shortened games, regression); rookies miss high (they improve in-season).
+
 ## Files
 
 | File | What |

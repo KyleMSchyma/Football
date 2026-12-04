@@ -207,7 +207,9 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   Spearman 0.645-0.648 vs 0.654: the one-week-ahead fit is the wrong target (same lesson as textbook B-S k, F#43).
   (4) Career filter: best redraft Spearman (0.650) but worse PPG errors and dynasty ranks. (5) Ranges: level-scaled
   noise Kalman 80% ROS ranges cover 82% (top 50 80.5%, median half-width 4.3 PPG); same-noise ranges miss the top 50
-  (71%).
+  (71%). Detail (`kf_04_range_detail.py`, `kf_range_detail.csv`): veterans 82.6% (QB 82, RB 84, WR 81, TE 84;
+  every week band 82-83%; top 24 79% with misses mostly below, 14.5% vs 6.5%; ranks 101-200 77%), rookies 80% with misses
+  mostly above (15% vs 4%); every season 2018-2025 80-85%. Kyle 12-04 approved R93 for the Saturday 12-05 batch.
 - **Status:** RESEARCH ONLY, nothing live, nothing to copy to the PC. A149 (credible PPG stays the no-drift blend with
   k fit to the forecast horizon), A150 (research weekly points from snapshot differences, pre-R32 history). R93-R94.
   Issue 71.
