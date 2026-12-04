@@ -1,0 +1,9 @@
+"set","scheme","variant","class","group","max_rhat","min_ess","divergent"
+"pre","Rolling","partial1",2016,"QB+RB+WR+TE",1.01347018644719,121.015150634954,7
+"pre","Rolling","partial1",2017,"QB+RB+WR+TE",1.01481116189875,167.709310717725,11
+"pre","Rolling","partial1",2018,"QB+RB+WR+TE",1.01741679409335,197.598877341174,0
+"pre","Rolling","partial1",2019,"QB+RB+WR+TE",1.00374365035723,226.177964123834,0
+"pre","Rolling","partial1",2020,"QB+RB+WR+TE",1.00396577940069,377.798318013444,1
+"pre","Rolling","partial1",2021,"QB+RB+WR+TE",1.01696268910857,292.620822182074,1
+"pre","Rolling","partial1",2022,"QB+RB+WR+TE",1.00528635906697,291.88557211175,0
+"pre","Rolling","partial1",2023,"QB+RB+WR+TE",1.02148204170641,248.194507648569,0
