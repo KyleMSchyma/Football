@@ -1,0 +1,16 @@
+model,scheme,event,shift_a,platt_a,platt_b
+pre_drafted,LOCO,Elite,0.5931,-0.5469,0.5224
+pre_drafted,LOCO,Starter+,0.6421,-0.2916,0.5046
+pre_drafted,LOCO,Flex+,0.7094,-0.0311,0.5358
+mixed,LOCO,Elite,-0.0964,-0.4172,0.8027
+mixed,LOCO,Starter+,-0.0156,-0.078,0.9508
+mixed,LOCO,Flex+,-0.0453,0.0076,1.0551
+post,LOCO,Elite,0.0323,-0.3655,0.78
+post,LOCO,Starter+,0.059,-0.0184,0.9437
+post,LOCO,Flex+,0.0389,0.1034,1.0599
+vet_blend_live,Rolling,Elite,-0.1512,0.0064,1.1056
+vet_blend_live,Rolling,Starter+,-0.0437,0.143,1.1648
+vet_blend_live,Rolling,Flex+,-0.0557,0.1299,1.2013
+pre_pool,LOCO,Elite,0.0055,-0.1582,0.9406
+pre_pool,LOCO,Starter+,-0.0183,-0.0848,0.9703
+pre_pool,LOCO,Flex+,-0.0156,-0.0156,1.0

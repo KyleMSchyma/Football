@@ -9,7 +9,7 @@ the [Update log](#3-update-log), update the [Assumptions register](#6-assumption
 or changed, and update [Future recommendations](#9-future-recommendations). See [How to update this file](#1-how-to-update-this-file).
 
 - Created: 2026-11-22 (covers the project from 2026-11-04 to 2026-11-22)
-- Last updated: 2026-12-04 (tier odds legend + tap for meaning on search cards, profiles and calculator, LIVE S#56, A138, R84, issue 63 (12-04); pre-draft accuracy gap (12-03, F#73): public numbers explain 25-40% of draft position, the unexplained 60-73% predicts NFL hits nearly as well as the pick; combine closes little (RB lead only); live models kept, RESEARCH ONLY, A132-A133, R76-R77, issue 61; draft-capital buckets vs log(pick): round, football, tree-chosen position buckets, hybrids and a spline; none beats log(pick) out of sample at any position; follow-up 1 to 10 buckets (equal-count and tree-placed): 0 of 640 checks better, RESEARCH ONLY, A134, R78, issue 62 (12-03); pooled-position DEV BUILD: pooling helps the pre-draft model only (rolling .180 -> .192 vs live chosen, LOCO .194 -> .208); post-draft ordinal ladder and mixed model tie live; 2027 board would move 36 of 92 grades; RESEARCH ONLY, A136 updated, R83 narrowed to pre-draft; course technique TESTS: pooling positions is a lead (pre-draft Brier skill .177 -> .192, sig.; post .245 -> .263), newer-class weights, alpha tuning, per-player aging and Bayesian horseshoe no gain, Bayesian ranges honest, RESEARCH ONLY, A136-A137 proposed, R83; PA/ATPA course technique audit: 9 course techniques untried, top 4 to test = partial pooling across positions, newer classes weighted more, per-player aging model, Bayesian priors + ranges; AUDIT ONLY, nothing changed, A135 proposed, R79-R82; post-draft "stat hexagon" player cards: five top inputs + OTHER, percentile vs 2010-23 drafted, share of grade push, GRAPHICS ONLY, A131, R74-R75, issue 60; Custom Mock tab: visitor's own 2027 picks, College / UDFA, scored in the browser from the pd_16 export, BUILT for the Saturday batch, A128-A130, R71-R73, issues 57-58; pd_09 landing-spot NA fix LIVE; new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
+- Last updated: 2026-12-04 (tier odds calibration check: site odds well calibrated (pre-draft pool, post/mixed, veteran blend); top-rookie Elite odds a bit high (slope 0.72-0.80), veteran blend a bit timid (slope 1.11-1.20); no out-of-sample Platt / isotonic map reliably helps; RESEARCH ONLY, nothing live, A139, R85, issue 64 (12-04); tier odds legend + tap for meaning on search cards, profiles and calculator, LIVE S#56, A138, R84, issue 63 (12-04); pre-draft accuracy gap (12-03, F#73): public numbers explain 25-40% of draft position, the unexplained 60-73% predicts NFL hits nearly as well as the pick; combine closes little (RB lead only); live models kept, RESEARCH ONLY, A132-A133, R76-R77, issue 61; draft-capital buckets vs log(pick): round, football, tree-chosen position buckets, hybrids and a spline; none beats log(pick) out of sample at any position; follow-up 1 to 10 buckets (equal-count and tree-placed): 0 of 640 checks better, RESEARCH ONLY, A134, R78, issue 62 (12-03); pooled-position DEV BUILD: pooling helps the pre-draft model only (rolling .180 -> .192 vs live chosen, LOCO .194 -> .208); post-draft ordinal ladder and mixed model tie live; 2027 board would move 36 of 92 grades; RESEARCH ONLY, A136 updated, R83 narrowed to pre-draft; course technique TESTS: pooling positions is a lead (pre-draft Brier skill .177 -> .192, sig.; post .245 -> .263), newer-class weights, alpha tuning, per-player aging and Bayesian horseshoe no gain, Bayesian ranges honest, RESEARCH ONLY, A136-A137 proposed, R83; PA/ATPA course technique audit: 9 course techniques untried, top 4 to test = partial pooling across positions, newer classes weighted more, per-player aging model, Bayesian priors + ranges; AUDIT ONLY, nothing changed, A135 proposed, R79-R82; post-draft "stat hexagon" player cards: five top inputs + OTHER, percentile vs 2010-23 drafted, share of grade push, GRAPHICS ONLY, A131, R74-R75, issue 60; Custom Mock tab: visitor's own 2027 picks, College / UDFA, scored in the browser from the pd_16 export, BUILT for the Saturday batch, A128-A130, R71-R73, issues 57-58; pd_09 landing-spot NA fix LIVE; new college inputs for the pre-draft models: target share, yards per target, PPA per target, per-season trajectory, early x production; nothing beats the live models, WR PPA per target and final-season jump are leads to confirm on 2024, RESEARCH ONLY, A127 proposed, R70, issue 56; pre-draft predictor selection: stepwise AIC/BIC, lasso, relaxed lasso, transforms; none beats the live models, RESEARCH ONLY, A126, R69; top prospects by position, model vs slot: WR top 10 model better at WR24 (AUC .75 vs .70, sig.), tie on WR36, RB/TE lean slot, RESEARCH ONLY; classification metrics for the prospect models: mixed any-tier precision 66% / sensitivity 60% / specificity 89% / F1 0.63, ties draft slot, RESEARCH ONLY, A125 proposed, R66-R67, issue 55; strict rolling rerun: live mixed model ties draft slot, ahead only on top-12 ranking, R64 done, issue 54 updated; draft slot vs post/mixed on each class's top 12/24/48, RESEARCH ONLY, A124 proposed, issue 54, R64-R65; M2 search filters S#51, M5 live league re-render S#52 + template, M6 calibration chart / baselines / past-Tuesday board S#53, A122-A123; M4 credibility export + market value on our scale, M8 homepage snapshot LIVE S#50/F#64, A119-A121, R61/R62 partly done, issue 52; veteran next-season tier odds LIVE: dv_16a fit + dv_16 weekly step, vt.js, profiles/search/calculator, A117 ACTIVE, A118, R63 done, issue 51; M7 veteran tier odds research: blend of recalibrated engine + last-finish table wins, RESEARCH ONLY, A117 proposed, R63; M3 profile summary card, actuarial drawer, Win-Now/Balanced/Rebuild now-vs-future view, calculator package readout LIVE S#48/F#61, A115-A116; UX spec audit + M1 workbench tray, quick league bar, freshness, Ctrl+K LIVE S#47/F#60, A114; PC folders moved to E:\Claude, C: copy safe to delete F#48 A113; mock/mixed weekly re-run A111 F#57; R30/R32/R34 installed on the PC; R30 weekly trade-type refit, R32 history on the new method, R34 league-specific anchor LIVE; value stability research F#43; archetype research F#53; 2027 prospect posts F#55, S#44; pick pockets F#49)
 - Companion documents: [MODELS_TECHNICAL_REFERENCE.md](MODELS_TECHNICAL_REFERENCE.md) (formulas, features, coefficients and
   metrics for the rookie, pre-draft and post-draft models), [MODELS_GUIDE.md](MODELS_GUIDE.md) (plain English),
   [FABLE_REVIEW.md](FABLE_REVIEW.md) (end-to-end review, 2026-11-13), the README in each model folder.
@@ -120,6 +120,7 @@ Kyle usually clicks Merge himself. When he says "merge and publish immediately",
 | `Archetype_Research/` | Research: formal QB/RB/WR/TE archetypes (approved 11-28), double-counting test, aging/survival and top-producer regression (Python) |
 | `Rookie_Pick_Strategy/` | Research: rookie pick slot value, trade-downs, picks vs veterans, 2027, league guidelines (Python) |
 | `Draft_Capital_Buckets/` | Research 12-03: draft-capital buckets / hybrids / spline vs log(pick) for the post-draft models (R); none wins (A134) |
+| `Calibration_Research/` | Research 12-04: are the Elite/Starter/Flex odds calibrated (reliability diagrams, slope, Brier decomposition, ECE) and do Platt / isotonic maps help (Python); no map adopted (A139) |
 | `Prospect_Posts/` | X post images for the top 12 2027 prospects: why-he's-rated, top-12 heatmap, scorecard with comps (Python) |
 | Root docs | README, MODELS_TECHNICAL_REFERENCE, MODELS_GUIDE, ROOKIE_MODELS_README, FABLE_REVIEW, this file, CLAUDE.md |
 
@@ -181,6 +182,28 @@ change (the refresh hardcodes them).
 ## 3. Update log
 
 Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
+
+### 2026-12-04: Calibration of the tier odds (RESEARCH ONLY, nothing live)
+- What: Kyle picked "probability calibration" (from a list of techniques beyond the PA/ATPA courses) to learn before
+  anything goes live: when the site says 30% Elite, do ~30% hit? Checked the Elite / Starter+ / Flex+ odds of pre-draft
+  (pool and drafted-only), draft slot, post-draft, mixed and veteran next-season models on saved out-of-sample
+  predictions (strict rolling 2016-23 and LOCO 2010-23 rookies; veteran seasons 2021-25): reliability diagrams,
+  calibration intercept and slope with class bootstrap CIs, Brier (Murphy) decomposition, ECE, per position. Then tested
+  shift, Platt, per-position Platt and isotonic recalibration maps fit out of sample. `Calibration_Research/` (README with
+  plain-English explainer, cal_01-cal_03 Python, 11 charts, 6 CSVs).
+- Result: the odds the site shows are well calibrated: pre-draft pool slope 0.94-1.00 and intercept ~0 (LOCO); mixed LOCO
+  Starter+/Flex+ slope 0.95/1.06, average within 1 point; veteran live blend average within 0.6 points. Miscalibration is
+  0-2% of the know-nothing Brier; nearly all remaining error is sorting. Three patterns: (1) post/mixed Elite odds too
+  extreme (slope 0.72-0.80, CI below 1; top tenth of mixed Elite said 53%, 41% happened LOCO; 50% vs 44% rolling; slot
+  similar); (2) veteran blend slightly timid (slope 1.11-1.20; averaging two forecasts squeezes them), veteran TE Elite high
+  (5.4% vs 3.9%); (3) raw pre-draft odds ~35% low for drafted players (known; pd_11's Platt map already fixes it for
+  pricing). Strict rolling rookie odds run ~10-20% low overall (newer classes hit more); LOCO is centered.
+  Recalibration: no map beats the odds as they are by a clear margin. Best: Platt on pre-draft-drafted LOCO -1.6%
+  RPS [-3.9, +0.6]; mixed LOCO Platt -0.0%; veteran blend Platt +0.5%. Isotonic and per-position Platt hurt (rolling
+  +8-12%, sig.); Platt fit on one class (rolling pre-draft drafted, 2019) blew up (+42%).
+- Status: RESEARCH ONLY. No model, value, grade, site or refresh change; nothing to copy to the PC. Assumption A139 (no
+  recalibration layer on top of the live odds beyond the existing pd_11 and dv_16a maps). Issue 64. Recommendation R85
+  (recheck the top-rookie Elite slope and the veteran blend with the 2024 class / 2026 season).
 
 ### 2026-12-04: Tier odds legend and tap-for-meaning (LIVE, site only)
 - What: Kyle saw "2027 ODDS ... E 11% · S 13% · F 19% · B 57%" on a search card and did not know what the letters meant;
@@ -1519,6 +1542,7 @@ favicon, sitemap (11-24). 2027 rookie rankings pages `/rookie-rankings/` (top 24
 | 11-30 | Classification metrics (accuracy, precision, sensitivity, specificity, F1) | Mixed any-tier: precision 66%, sensitivity 60%, specificity 89%, F1 0.63 vs always-miss accuracy 74%; ties draft slot (F1 0.64); QB the only clear model win; pre-draft F1 0.44 | Research only (Classification_Metrics/) |
 | 11-30 | Top QB5/RB8/WR10/TE5 per class: model vs slot | WR: model better at WR24 (sig.), tie at WR36; QB tie/model; RB/TE lean slot (strict) | Research only (Classification_Metrics/ part 2) |
 | 11-30 | Pre-draft predictor selection (stepwise AIC/BIC, lasso, relaxed lasso, transforms) | No method beats the live models; stepwise chases noise; WR 5-input GLM ties the elastic net | Rejected (Predictor_Selection/) |
+| 12-04 | Calibration of the tier odds (pre, slot, post, mixed, veteran) + Platt / isotonic recalibration | Site odds well calibrated; top-rookie Elite odds a bit high (slope ~0.75), veteran blend a bit timid (slope ~1.15); no out-of-sample map reliably helps | Research only (Calibration_Research/), R85 |
 
 Earlier one-offs inside model work: conference as predictor (rejected), college usage/PPA (not adopted; only 2014+), WR
 value score (Day-3 tiebreaker only), WR finish/hurdle/tier ladder (no gain vs pick), UDFAs (no conclusion changes).
@@ -1539,6 +1563,7 @@ as percentiles vs 2010-23 drafted players, with each input's share of the grade 
 ## 5. Closed, rejected and parked ideas
 
 | Idea | Date | Outcome and reason | Revisit if |
+| Recalibration layer (shift, Platt, per-position Platt, isotonic) on post-draft, mixed, slot, pre-draft pool or veteran blend odds | 12-04 | PARKED: out of sample no map beats the odds as they are (best -1.6% RPS n.s.; isotonic / per-position up to +12% worse); Platt straightens Elite (slope 0.80 -> 0.98) but the score does not move (`Calibration_Research/`) | 2024 class / 2026 season shows a clear win in both rolling and LOCO (R85) |
 |---|---|---|---|
 | Combine (invite + measurements) in the pre-draft models | 12-03 | Pool-level skill not reliably better at any position; QB worse; closes at most 17% of the gap to draft capital (`PreDraft_Accuracy/`, A133) | RB lead (R76) confirms on 2024 |
 | KeepTradeCut values | 11-12 | Never use: terms ban scraping and reuse on another site | KTC grants written permission |
@@ -1711,6 +1736,7 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A136 | Pooling positions is the leading accuracy improvement but is NOT adopted until confirmed: one penalized model over QB/RB/WR/TE, each input = shared column + position deviation (same in-fold prep, standardized within position, position intercepts and post-draft shared log_pick unpenalized) | Course_Technique_Audit/tests ct_01 | Adopt now on the rolling result; separate models per position (live); full GLMM / hierarchical Bayes | Rolling and LOCO agree, but many comparisons were run and the test used binary enets, not the live ordinal ladder / WR GLM / TE ensemble | PROPOSED 12-03. UPDATED 12-04 (dev build): pre-draft only; the pooled ordinal ladder and mixed model tie live, so post-draft and mixed stay per position (A25 parity does not force pooling there: parity covers inputs, not model form) |
 | A137 | Class weights (newer classes count more), tuned alpha and per-player random-effect aging stay out | tests ct_01, ct_03 | Adopt any of them | No gain in rolling or LOCO; per-player aging under-predicts values | PROPOSED 12-03 |
 | A138 | Tier odds explanations: letters E/S/F/B = Elite/Starter/Flex/Bench; cut-offs read from PAHorizon.TIERS (QB/RB 8/16/24, WR 12/24/36, TE 6/12/18); worded as exclusive bands (best finish QB9-16), matching how the bars split the cumulative odds; tap opens an inline explainer (no floating tooltip) | shared/horizon.js, search.js, player/, trade-calculator/ | Hover-only title text (does not work on phones); floating popover (clipped inside the scrolling search tray); "Below" instead of Bench (Bench already used site-wide) | Inline expansion works on phones and inside the search tray; one handler serves every page | ACTIVE |
+| A139 | (ACTIVE 12-04) Tier odds are shown as the models produce them, with no extra recalibration map beyond the existing ones (pd_11 Platt for drafted-player pricing, dv_16a Platt on the veteran engine) | Calibration_Research/ | Platt map per event on post/mixed/veteran blend; Elite-only Platt or a cap on Elite odds above ~40%; isotonic; per-position Platt | Site odds calibrated (pre pool slope ~1, mixed LOCO average within 1 pt, vet blend within 0.6 pt); no out-of-sample map wins (best -1.6% RPS n.s.), flexible maps overfit (+8-12% rolling); known deviations (top-rookie Elite slope ~0.75, vet blend ~1.15) small in score terms | ACTIVE |
 
 ### 6.5 History, research and site
 
@@ -1952,6 +1978,11 @@ fine (already in Rookie_Pick_Strategy/README.md).
 56. 11-30: cfbd usage/PPA start with the 2013 season, so new-input rolling folds for 2016-17 train with no target-share data
     (imputed + flag), and classes 2010-13 never have it; target counts are estimated (usage share x team pass attempts).
     Yards per route run is not available from a permitted source.
+64. 12-04: the top tenth of post-draft / mixed Elite odds runs ~5-12 points high (mixed LOCO said 53%, 41% happened;
+    rolling 50% vs 44%), the veteran blend is slightly timid (slope 1.11-1.20) and veteran TE Elite odds run high (5.4% vs
+    3.9%, 25 events). Small in score terms and no recalibration map fixed it out of sample (`Calibration_Research/`, A139);
+    recheck with R85. Strict rolling rookie odds also run ~10-20% low overall (era drift; the live refit on all classes is
+    centered).
 63. 12-04: tier odds explainers are built in the browser from PAHorizon.TIERS; if the model tier cut-offs ever change
    (e.g. TE moved to 6/12/18 on 11-12), update TIERS in shared/horizon.js too, or the legend will show the old bands.
 62. 12-03: the bucket test's full-model family uses per-rung logistic elastic nets, not the live ordinalNet ladder
@@ -2223,6 +2254,14 @@ approved to build unless Kyle says so (see section 10).
 
 ---
 
+### Added 2026-12-04 (tier odds calibration)
+
+- **R85. Recheck calibration when new outcomes land:** after the 2024 class is scored (Jan 2027, with R69/R70/R83) re-run
+  `Calibration_Research/cal_01_assess.py` and `cal_02_recalibrate.py`; adopt an Elite-only Platt map for post-draft and
+  mixed only if it wins in both strict rolling and LOCO. At the annual dv_16a refit (after the 2026 season) check the
+  veteran blend slope and TE Elite level; if the timid slope persists, test a Platt map on the blend or a tuned blend
+  weight. Low effort (scripts exist). (A139, issue 64)
+
 ## 10. Working rules and Kyle's preferences
 
 - **Approval:** build only what Kyle asked for. Research requests are research only unless he says publish
@@ -2267,7 +2306,7 @@ approved to build unless Kyle says so (see section 10).
 
 **Reports in this repo:** FABLE_REVIEW.md; `Trade_Values/dev_role_layer/FABLE_BUILD_REPORT.md` and
 `ROLE_AND_CALIBRATION_REPORT.md`; `Trade_Values/history/README.md`; `Landing_Spot_Offense/README.md`;
-`Rookie_Pick_Strategy/README.md`; `Archetype_Research/ARCHETYPES.md`, `DOUBLE_COUNT.md`, `AGING_AND_REGRESSION.md`; `PostDraft_Model/exp_mixed_model/README.md`; `Trade_Values/research/value_stability/README.md`;
+`Rookie_Pick_Strategy/README.md`; `Calibration_Research/README.md`; `Archetype_Research/ARCHETYPES.md`, `DOUBLE_COUNT.md`, `AGING_AND_REGRESSION.md`; `PostDraft_Model/exp_mixed_model/README.md`; `Trade_Values/research/value_stability/README.md`;
 `Trade_Values/research/trade_adjustment/README.md`; each model folder README and PREDICTORS.md.
 
 **Branches with work not on main**
