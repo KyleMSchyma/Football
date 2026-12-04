@@ -1,0 +1,321 @@
+target,scheme,alpha,method,band,n,coverage,avg_width,avg_pred
+ppg,LOCO,0.1,abs,1 lowest,203,0.9557,10.601,3.9601
+ppg,LOCO,0.1,abs,2,202,0.9752,12.0475,5.4134
+ppg,LOCO,0.1,abs,3,202,0.9406,13.1629,6.8396
+ppg,LOCO,0.1,abs,4,202,0.8119,13.2564,8.7545
+ppg,LOCO,0.1,abs,5 highest,202,0.8267,13.2762,12.7698
+ppg,LOCO,0.1,abs_pos,1 lowest,203,0.9557,9.3502,3.9601
+ppg,LOCO,0.1,abs_pos,2,202,0.9604,10.9233,5.4134
+ppg,LOCO,0.1,abs_pos,3,202,0.8861,11.7396,6.8396
+ppg,LOCO,0.1,abs_pos,4,202,0.8663,13.7703,8.7545
+ppg,LOCO,0.1,abs_pos,5 highest,202,0.8416,14.5842,12.7698
+ppg,LOCO,0.1,band_asym,1 lowest,203,0.9113,9.4212,3.9601
+ppg,LOCO,0.1,band_asym,2,202,0.896,10.5361,5.4134
+ppg,LOCO,0.1,band_asym,3,202,0.9208,13.0084,6.8396
+ppg,LOCO,0.1,band_asym,4,202,0.8911,15.1673,8.7545
+ppg,LOCO,0.1,band_asym,5 highest,202,0.896,15.1228,12.7698
+ppg,LOCO,0.1,cqr,1 lowest,203,0.8768,8.1906,3.9601
+ppg,LOCO,0.1,cqr,2,202,0.8663,10.288,5.4134
+ppg,LOCO,0.1,cqr,3,202,0.8762,11.6316,6.8396
+ppg,LOCO,0.1,cqr,4,202,0.8762,13.5979,8.7545
+ppg,LOCO,0.1,cqr,5 highest,202,0.8713,14.1251,12.7698
+ppg,LOCO,0.1,normal,1 lowest,203,0.9557,10.3202,3.9601
+ppg,LOCO,0.1,normal,2,202,0.9703,11.7653,5.4134
+ppg,LOCO,0.1,normal,3,202,0.9158,12.6759,6.8396
+ppg,LOCO,0.1,normal,4,202,0.7772,12.7026,8.7545
+ppg,LOCO,0.1,normal,5 highest,202,0.8069,12.7132,12.7698
+ppg,LOCO,0.1,pos_band_asym,1 lowest,203,0.931,8.4665,3.9601
+ppg,LOCO,0.1,pos_band_asym,2,202,0.9059,11.1886,5.4134
+ppg,LOCO,0.1,pos_band_asym,3,202,0.901,12.7738,6.8396
+ppg,LOCO,0.1,pos_band_asym,4,202,0.8812,14.3683,8.7545
+ppg,LOCO,0.1,pos_band_asym,5 highest,202,0.8911,14.7312,12.7698
+ppg,LOCO,0.1,scaled,1 lowest,203,0.9507,9.0817,3.9601
+ppg,LOCO,0.1,scaled,2,202,0.9554,10.7071,5.4134
+ppg,LOCO,0.1,scaled,3,202,0.8812,11.5198,6.8396
+ppg,LOCO,0.1,scaled,4,202,0.8564,13.6015,8.7545
+ppg,LOCO,0.1,scaled,5 highest,202,0.8465,14.5369,12.7698
+ppg,LOCO,0.1,scaled_asym,1 lowest,203,0.9458,8.6541,3.9601
+ppg,LOCO,0.1,scaled_asym,2,202,0.9455,10.2567,5.4134
+ppg,LOCO,0.1,scaled_asym,3,202,0.8911,11.176,6.8396
+ppg,LOCO,0.1,scaled_asym,4,202,0.8564,13.1668,8.7545
+ppg,LOCO,0.1,scaled_asym,5 highest,202,0.8614,14.1285,12.7698
+ppg,LOCO,0.2,abs,1 lowest,203,0.9458,9.1389,3.9601
+ppg,LOCO,0.2,abs,2,202,0.896,10.296,5.4134
+ppg,LOCO,0.2,abs,3,202,0.8119,10.3267,6.8396
+ppg,LOCO,0.2,abs,4,202,0.6683,10.3485,8.7545
+ppg,LOCO,0.2,abs,5 highest,202,0.703,10.3455,12.7698
+ppg,LOCO,0.2,abs_pos,1 lowest,203,0.9212,7.9665,3.9601
+ppg,LOCO,0.2,abs_pos,2,202,0.8366,9.1807,5.4134
+ppg,LOCO,0.2,abs_pos,3,202,0.7624,9.4569,6.8396
+ppg,LOCO,0.2,abs_pos,4,202,0.7475,11.497,8.7545
+ppg,LOCO,0.2,abs_pos,5 highest,202,0.7624,12.1822,12.7698
+ppg,LOCO,0.2,band_asym,1 lowest,203,0.8177,6.4251,3.9601
+ppg,LOCO,0.2,band_asym,2,202,0.8218,7.8842,5.4134
+ppg,LOCO,0.2,band_asym,3,202,0.797,9.795,6.8396
+ppg,LOCO,0.2,band_asym,4,202,0.8069,12.5624,8.7545
+ppg,LOCO,0.2,band_asym,5 highest,202,0.797,11.5163,12.7698
+ppg,LOCO,0.2,cqr,1 lowest,203,0.7833,5.8772,3.9601
+ppg,LOCO,0.2,cqr,2,202,0.802,7.8519,5.4134
+ppg,LOCO,0.2,cqr,3,202,0.7723,8.9987,6.8396
+ppg,LOCO,0.2,cqr,4,202,0.7772,10.7452,8.7545
+ppg,LOCO,0.2,cqr,5 highest,202,0.7624,11.2211,12.7698
+ppg,LOCO,0.2,normal,1 lowest,203,0.9458,8.9155,3.9601
+ppg,LOCO,0.2,normal,2,202,0.8564,9.8894,5.4134
+ppg,LOCO,0.2,normal,3,202,0.7772,9.9011,6.8396
+ppg,LOCO,0.2,normal,4,202,0.6287,9.897,8.7545
+ppg,LOCO,0.2,normal,5 highest,202,0.6832,9.9052,12.7698
+ppg,LOCO,0.2,pos_band_asym,1 lowest,203,0.8374,6.6507,3.9601
+ppg,LOCO,0.2,pos_band_asym,2,202,0.8069,8.2797,5.4134
+ppg,LOCO,0.2,pos_band_asym,3,202,0.802,9.4381,6.8396
+ppg,LOCO,0.2,pos_band_asym,4,202,0.8069,11.6658,8.7545
+ppg,LOCO,0.2,pos_band_asym,5 highest,202,0.8267,11.4965,12.7698
+ppg,LOCO,0.2,scaled,1 lowest,203,0.9261,8.0723,3.9601
+ppg,LOCO,0.2,scaled,2,202,0.8317,9.3035,5.4134
+ppg,LOCO,0.2,scaled,3,202,0.7673,9.6522,6.8396
+ppg,LOCO,0.2,scaled,4,202,0.7228,11.4347,8.7545
+ppg,LOCO,0.2,scaled,5 highest,202,0.7475,12.15,12.7698
+ppg,LOCO,0.2,scaled_asym,1 lowest,203,0.9064,7.0909,3.9601
+ppg,LOCO,0.2,scaled_asym,2,202,0.8614,8.4484,5.4134
+ppg,LOCO,0.2,scaled_asym,3,202,0.7822,8.8572,6.8396
+ppg,LOCO,0.2,scaled_asym,4,202,0.7327,10.5008,8.7545
+ppg,LOCO,0.2,scaled_asym,5 highest,202,0.7327,11.1629,12.7698
+ppg,Past,0.1,abs,1 lowest,173,0.9595,10.5613,3.9694
+ppg,Past,0.1,abs,2,172,0.9767,12.0308,5.4384
+ppg,Past,0.1,abs,3,173,0.9133,13.0908,6.9156
+ppg,Past,0.1,abs,4,172,0.814,13.1919,8.8122
+ppg,Past,0.1,abs,5 highest,173,0.815,13.1815,12.7665
+ppg,Past,0.1,abs_pos,1 lowest,173,0.9538,9.8705,3.9694
+ppg,Past,0.1,abs_pos,2,172,0.9593,11.2326,5.4384
+ppg,Past,0.1,abs_pos,3,173,0.9075,12.1815,6.9156
+ppg,Past,0.1,abs_pos,4,172,0.8605,13.9512,8.8122
+ppg,Past,0.1,abs_pos,5 highest,173,0.8613,14.5584,12.7665
+ppg,Past,0.1,band_asym,1 lowest,173,0.9075,10.2092,3.9694
+ppg,Past,0.1,band_asym,2,172,0.9302,11.5378,5.4384
+ppg,Past,0.1,band_asym,3,173,0.9306,13.6902,6.9156
+ppg,Past,0.1,band_asym,4,172,0.8837,14.6483,8.8122
+ppg,Past,0.1,band_asym,5 highest,173,0.896,15.3717,12.7665
+ppg,Past,0.1,cqr,1 lowest,173,0.8786,8.893,3.9694
+ppg,Past,0.1,cqr,2,172,0.8953,10.2593,5.4384
+ppg,Past,0.1,cqr,3,173,0.8902,11.6695,6.9156
+ppg,Past,0.1,cqr,4,172,0.843,13.4504,8.8122
+ppg,Past,0.1,cqr,5 highest,173,0.8439,13.6938,12.7665
+ppg,Past,0.1,normal,1 lowest,173,0.9595,10.2565,3.9694
+ppg,Past,0.1,normal,2,172,0.9709,11.7265,5.4384
+ppg,Past,0.1,normal,3,173,0.8902,12.5425,6.9156
+ppg,Past,0.1,normal,4,172,0.7733,12.5735,8.8122
+ppg,Past,0.1,normal,5 highest,173,0.7977,12.5854,12.7665
+ppg,Past,0.1,pos_band_asym,1 lowest,173,0.9653,9.7065,3.9694
+ppg,Past,0.1,pos_band_asym,2,172,0.9302,11.6117,5.4384
+ppg,Past,0.1,pos_band_asym,3,173,0.9364,13.6686,6.9156
+ppg,Past,0.1,pos_band_asym,4,172,0.9012,14.4137,8.8122
+ppg,Past,0.1,pos_band_asym,5 highest,173,0.9422,15.6517,12.7665
+ppg,Past,0.1,scaled,1 lowest,173,0.948,9.2439,3.9694
+ppg,Past,0.1,scaled,2,172,0.9535,10.8167,5.4384
+ppg,Past,0.1,scaled,3,173,0.8902,11.8046,6.9156
+ppg,Past,0.1,scaled,4,172,0.8547,13.7857,8.8122
+ppg,Past,0.1,scaled,5 highest,173,0.8555,14.9137,12.7665
+ppg,Past,0.1,scaled_asym,1 lowest,173,0.948,8.917,3.9694
+ppg,Past,0.1,scaled_asym,2,172,0.9535,10.5032,5.4384
+ppg,Past,0.1,scaled_asym,3,173,0.8902,11.637,6.9156
+ppg,Past,0.1,scaled_asym,4,172,0.8605,13.575,8.8122
+ppg,Past,0.1,scaled_asym,5 highest,173,0.8728,14.7124,12.7665
+ppg,Past,0.2,abs,1 lowest,173,0.948,9.2538,3.9694
+ppg,Past,0.2,abs,2,172,0.9128,10.4878,5.4384
+ppg,Past,0.2,abs,3,173,0.8439,10.5769,6.9156
+ppg,Past,0.2,abs,4,172,0.6686,10.5512,8.8122
+ppg,Past,0.2,abs,5 highest,173,0.7225,10.5711,12.7665
+ppg,Past,0.2,abs_pos,1 lowest,173,0.9249,8.0936,3.9694
+ppg,Past,0.2,abs_pos,2,172,0.8488,9.1773,5.4384
+ppg,Past,0.2,abs_pos,3,173,0.7861,9.6104,6.9156
+ppg,Past,0.2,abs_pos,4,172,0.75,11.5837,8.8122
+ppg,Past,0.2,abs_pos,5 highest,173,0.763,12.1769,12.7665
+ppg,Past,0.2,band_asym,1 lowest,173,0.815,6.3728,3.9694
+ppg,Past,0.2,band_asym,2,172,0.8372,8.6523,5.4384
+ppg,Past,0.2,band_asym,3,173,0.8671,10.6595,6.9156
+ppg,Past,0.2,band_asym,4,172,0.7733,11.8913,8.8122
+ppg,Past,0.2,band_asym,5 highest,173,0.8035,12.0405,12.7665
+ppg,Past,0.2,cqr,1 lowest,173,0.7977,6.3135,3.9694
+ppg,Past,0.2,cqr,2,172,0.8314,8.1693,5.4384
+ppg,Past,0.2,cqr,3,173,0.7688,9.0163,6.9156
+ppg,Past,0.2,cqr,4,172,0.7849,10.6827,8.8122
+ppg,Past,0.2,cqr,5 highest,173,0.7514,11.2807,12.7665
+ppg,Past,0.2,normal,1 lowest,173,0.9364,8.8677,3.9694
+ppg,Past,0.2,normal,2,172,0.8488,9.7972,5.4384
+ppg,Past,0.2,normal,3,173,0.7919,9.7864,6.9156
+ppg,Past,0.2,normal,4,172,0.5988,9.7964,8.8122
+ppg,Past,0.2,normal,5 highest,173,0.6994,9.8056,12.7665
+ppg,Past,0.2,pos_band_asym,1 lowest,173,0.8092,7.2387,3.9694
+ppg,Past,0.2,pos_band_asym,2,172,0.8314,8.8494,5.4384
+ppg,Past,0.2,pos_band_asym,3,173,0.815,10.3645,6.9156
+ppg,Past,0.2,pos_band_asym,4,172,0.8198,12.0818,8.8122
+ppg,Past,0.2,pos_band_asym,5 highest,173,0.7977,11.8127,12.7665
+ppg,Past,0.2,scaled,1 lowest,173,0.9133,8.1218,3.9694
+ppg,Past,0.2,scaled,2,172,0.8198,9.1804,5.4384
+ppg,Past,0.2,scaled,3,173,0.7803,9.679,6.9156
+ppg,Past,0.2,scaled,4,172,0.7035,11.2923,8.8122
+ppg,Past,0.2,scaled,5 highest,173,0.763,12.2212,12.7665
+ppg,Past,0.2,scaled_asym,1 lowest,173,0.9191,7.1644,3.9694
+ppg,Past,0.2,scaled_asym,2,172,0.8837,8.4249,5.4384
+ppg,Past,0.2,scaled_asym,3,173,0.7861,8.9698,6.9156
+ppg,Past,0.2,scaled_asym,4,172,0.7093,10.4717,8.8122
+ppg,Past,0.2,scaled_asym,5 highest,173,0.7514,11.331,12.7665
+value,LOCO,0.1,abs,1 lowest,106,0.9906,155.7073,4.6029
+value,LOCO,0.1,abs,2,105,1.0,254.4024,8.1198
+value,LOCO,0.1,abs,3,105,1.0,394.9102,13.1209
+value,LOCO,0.1,abs,4,105,0.7905,771.5121,26.6117
+value,LOCO,0.1,abs,5 highest,105,0.7429,2924.8525,103.911
+value,LOCO,0.1,abs_pos,1 lowest,106,0.9906,165.7027,4.6029
+value,LOCO,0.1,abs_pos,2,105,1.0,277.7328,8.1198
+value,LOCO,0.1,abs_pos,3,105,0.9905,428.2789,13.1209
+value,LOCO,0.1,abs_pos,4,105,0.8095,837.5832,26.6117
+value,LOCO,0.1,abs_pos,5 highest,105,0.7333,3173.4963,103.911
+value,LOCO,0.1,band_asym,1 lowest,106,0.934,30.6235,4.6029
+value,LOCO,0.1,band_asym,2,105,0.9333,34.0543,8.1198
+value,LOCO,0.1,band_asym,3,105,0.9143,79.6355,13.1209
+value,LOCO,0.1,band_asym,4,105,0.8952,268.4126,26.6117
+value,LOCO,0.1,band_asym,5 highest,105,0.9048,353.8635,103.911
+value,LOCO,0.1,cqr,1 lowest,106,0.9151,10.5532,4.6029
+value,LOCO,0.1,cqr,2,105,0.9238,30.11,8.1198
+value,LOCO,0.1,cqr,3,105,0.9714,87.2537,13.1209
+value,LOCO,0.1,cqr,4,105,0.8762,194.0071,26.6117
+value,LOCO,0.1,cqr,5 highest,105,0.8667,552.99,103.911
+value,LOCO,0.1,normal,1 lowest,106,0.9906,76.5098,4.6029
+value,LOCO,0.1,normal,2,105,0.981,124.8132,8.1198
+value,LOCO,0.1,normal,3,105,0.5524,190.975,13.1209
+value,LOCO,0.1,normal,4,105,0.4,377.1082,26.6117
+value,LOCO,0.1,normal,5 highest,105,0.7048,1430.6567,103.911
+value,LOCO,0.1,pos_band_asym,1 lowest,106,0.9623,72.5141,4.6029
+value,LOCO,0.1,pos_band_asym,2,105,0.9048,75.3992,8.1198
+value,LOCO,0.1,pos_band_asym,3,105,0.9333,119.7441,13.1209
+value,LOCO,0.1,pos_band_asym,4,105,0.819,193.3625,26.6117
+value,LOCO,0.1,pos_band_asym,5 highest,105,0.9143,742.6843,103.911
+value,LOCO,0.1,scaled,1 lowest,106,0.9906,173.2111,4.6029
+value,LOCO,0.1,scaled,2,105,1.0,290.9646,8.1198
+value,LOCO,0.1,scaled,3,105,0.981,438.5074,13.1209
+value,LOCO,0.1,scaled,4,105,0.8,812.7549,26.6117
+value,LOCO,0.1,scaled,5 highest,105,0.7333,2681.0994,103.911
+value,LOCO,0.1,scaled_asym,1 lowest,106,0.9528,27.8366,4.6029
+value,LOCO,0.1,scaled_asym,2,105,0.9714,45.9449,8.1198
+value,LOCO,0.1,scaled_asym,3,105,0.9429,68.3904,13.1209
+value,LOCO,0.1,scaled_asym,4,105,0.8381,134.9959,26.6117
+value,LOCO,0.1,scaled_asym,5 highest,105,0.7619,482.7108,103.911
+value,LOCO,0.2,abs,1 lowest,106,0.9906,96.1199,4.6029
+value,LOCO,0.2,abs,2,105,0.981,157.3729,8.1198
+value,LOCO,0.2,abs,3,105,0.8667,243.1716,13.1209
+value,LOCO,0.2,abs,4,105,0.4381,474.7402,26.6117
+value,LOCO,0.2,abs,5 highest,105,0.7048,1793.4291,103.911
+value,LOCO,0.2,abs_pos,1 lowest,106,0.9906,90.788,4.6029
+value,LOCO,0.2,abs_pos,2,105,0.981,158.5297,8.1198
+value,LOCO,0.2,abs_pos,3,105,0.8571,250.6474,13.1209
+value,LOCO,0.2,abs_pos,4,105,0.4667,490.1675,26.6117
+value,LOCO,0.2,abs_pos,5 highest,105,0.7143,1832.1897,103.911
+value,LOCO,0.2,band_asym,1 lowest,106,0.8208,1.3154,4.6029
+value,LOCO,0.2,band_asym,2,105,0.8286,8.7737,8.1198
+value,LOCO,0.2,band_asym,3,105,0.8,15.2563,13.1209
+value,LOCO,0.2,band_asym,4,105,0.819,167.2608,26.6117
+value,LOCO,0.2,band_asym,5 highest,105,0.8286,291.0711,103.911
+value,LOCO,0.2,cqr,1 lowest,106,0.8585,3.2686,4.6029
+value,LOCO,0.2,cqr,2,105,0.9048,10.513,8.1198
+value,LOCO,0.2,cqr,3,105,0.9429,30.4588,13.1209
+value,LOCO,0.2,cqr,4,105,0.7238,79.8186,26.6117
+value,LOCO,0.2,cqr,5 highest,105,0.6667,348.5828,103.911
+value,LOCO,0.2,normal,1 lowest,106,0.9623,42.3813,4.6029
+value,LOCO,0.2,normal,2,105,0.1714,69.2761,8.1198
+value,LOCO,0.2,normal,3,105,0.0952,106.042,13.1209
+value,LOCO,0.2,normal,4,105,0.3429,208.9395,26.6117
+value,LOCO,0.2,normal,5 highest,105,0.6762,792.8842,103.911
+value,LOCO,0.2,pos_band_asym,1 lowest,106,0.9057,11.2236,4.6029
+value,LOCO,0.2,pos_band_asym,2,105,0.819,22.1893,8.1198
+value,LOCO,0.2,pos_band_asym,3,105,0.8952,45.4358,13.1209
+value,LOCO,0.2,pos_band_asym,4,105,0.6952,105.197,26.6117
+value,LOCO,0.2,pos_band_asym,5 highest,105,0.8095,438.7799,103.911
+value,LOCO,0.2,scaled,1 lowest,106,0.9906,99.8647,4.6029
+value,LOCO,0.2,scaled,2,105,0.9905,167.4766,8.1198
+value,LOCO,0.2,scaled,3,105,0.8095,252.754,13.1209
+value,LOCO,0.2,scaled,4,105,0.5048,475.5933,26.6117
+value,LOCO,0.2,scaled,5 highest,105,0.7048,1598.4346,103.911
+value,LOCO,0.2,scaled_asym,1 lowest,106,0.934,12.2922,4.6029
+value,LOCO,0.2,scaled_asym,2,105,0.9429,20.5932,8.1198
+value,LOCO,0.2,scaled_asym,3,105,0.9238,31.3411,13.1209
+value,LOCO,0.2,scaled_asym,4,105,0.6095,62.2288,26.6117
+value,LOCO,0.2,scaled_asym,5 highest,105,0.581,228.2721,103.911
+value,Past,0.1,abs,1 lowest,76,1.0,147.052,4.4678
+value,Past,0.1,abs,2,75,1.0,240.633,7.9373
+value,Past,0.1,abs,3,75,1.0,377.0476,12.8743
+value,Past,0.1,abs,4,75,0.7467,757.6499,26.9871
+value,Past,0.1,abs,5 highest,76,0.7105,2818.3989,104.076
+value,Past,0.1,abs_pos,1 lowest,76,1.0,164.2786,4.4678
+value,Past,0.1,abs_pos,2,75,1.0,274.1174,7.9373
+value,Past,0.1,abs_pos,3,75,1.0,396.2925,12.8743
+value,Past,0.1,abs_pos,4,75,0.7467,820.1742,26.9871
+value,Past,0.1,abs_pos,5 highest,76,0.7368,3143.4567,104.076
+value,Past,0.1,band_asym,1 lowest,76,0.9605,61.0047,4.4678
+value,Past,0.1,band_asym,2,75,0.96,111.525,7.9373
+value,Past,0.1,band_asym,3,75,0.92,94.526,12.8743
+value,Past,0.1,band_asym,4,75,0.8533,314.8788,26.9871
+value,Past,0.1,band_asym,5 highest,76,0.9079,546.0253,104.076
+value,Past,0.1,cqr,1 lowest,76,0.9605,11.1759,4.4678
+value,Past,0.1,cqr,2,75,0.92,47.8542,7.9373
+value,Past,0.1,cqr,3,75,0.96,112.2786,12.8743
+value,Past,0.1,cqr,4,75,0.96,557.3518,26.9871
+value,Past,0.1,cqr,5 highest,76,0.9342,1693.0157,104.076
+value,Past,0.1,normal,1 lowest,76,1.0,82.6136,4.4678
+value,Past,0.1,normal,2,75,1.0,137.6399,7.9373
+value,Past,0.1,normal,3,75,0.7333,209.3903,12.8743
+value,Past,0.1,normal,4,75,0.4267,428.8839,26.9871
+value,Past,0.1,normal,5 highest,76,0.6974,1607.1051,104.076
+value,Past,0.1,pos_band_asym,1 lowest,76,1.0,110.6244,4.4678
+value,Past,0.1,pos_band_asym,2,75,0.9733,138.4751,7.9373
+value,Past,0.1,pos_band_asym,3,75,0.8933,124.7209,12.8743
+value,Past,0.1,pos_band_asym,4,75,0.9733,258.8743,26.9871
+value,Past,0.1,pos_band_asym,5 highest,76,0.9737,918.592,104.076
+value,Past,0.1,scaled,1 lowest,76,1.0,160.1341,4.4678
+value,Past,0.1,scaled,2,75,1.0,273.1829,7.9373
+value,Past,0.1,scaled,3,75,0.9733,401.636,12.8743
+value,Past,0.1,scaled,4,75,0.76,756.5166,26.9871
+value,Past,0.1,scaled,5 highest,76,0.6974,2246.2226,104.076
+value,Past,0.1,scaled_asym,1 lowest,76,0.9737,36.521,4.4678
+value,Past,0.1,scaled_asym,2,75,0.9867,64.082,7.9373
+value,Past,0.1,scaled_asym,3,75,0.96,93.0289,12.8743
+value,Past,0.1,scaled_asym,4,75,0.88,186.6013,26.9871
+value,Past,0.1,scaled_asym,5 highest,76,0.75,574.4621,104.076
+value,Past,0.2,abs,1 lowest,76,1.0,94.5404,4.4678
+value,Past,0.2,abs,2,75,1.0,155.0928,7.9373
+value,Past,0.2,abs,3,75,0.8667,241.9066,12.8743
+value,Past,0.2,abs,4,75,0.4267,487.2066,26.9871
+value,Past,0.2,abs,5 highest,76,0.6974,1825.0705,104.076
+value,Past,0.2,abs_pos,1 lowest,76,1.0,86.3129,4.4678
+value,Past,0.2,abs_pos,2,75,0.9467,151.9934,7.9373
+value,Past,0.2,abs_pos,3,75,0.72,231.1877,12.8743
+value,Past,0.2,abs_pos,4,75,0.44,484.535,26.9871
+value,Past,0.2,abs_pos,5 highest,76,0.6974,1797.3409,104.076
+value,Past,0.2,band_asym,1 lowest,76,0.9342,5.7163,4.4678
+value,Past,0.2,band_asym,2,75,0.8133,38.6996,7.9373
+value,Past,0.2,band_asym,3,75,0.8,30.5813,12.8743
+value,Past,0.2,band_asym,4,75,0.7867,223.7871,26.9871
+value,Past,0.2,band_asym,5 highest,76,0.8421,317.6678,104.076
+value,Past,0.2,cqr,1 lowest,76,0.9342,2.4653,4.4678
+value,Past,0.2,cqr,2,75,0.88,7.2459,7.9373
+value,Past,0.2,cqr,3,75,0.9467,20.4423,12.8743
+value,Past,0.2,cqr,4,75,0.8267,75.6031,26.9871
+value,Past,0.2,cqr,5 highest,76,0.7632,480.0305,104.076
+value,Past,0.2,normal,1 lowest,76,0.9737,44.7429,4.4678
+value,Past,0.2,normal,2,75,0.4,74.5221,7.9373
+value,Past,0.2,normal,3,75,0.08,113.6644,12.8743
+value,Past,0.2,normal,4,75,0.3867,231.9779,26.9871
+value,Past,0.2,normal,5 highest,76,0.6842,869.5765,104.076
+value,Past,0.2,pos_band_asym,1 lowest,76,0.9079,25.2529,4.4678
+value,Past,0.2,pos_band_asym,2,75,0.88,42.6287,7.9373
+value,Past,0.2,pos_band_asym,3,75,0.7867,43.6094,12.8743
+value,Past,0.2,pos_band_asym,4,75,0.7867,155.6692,26.9871
+value,Past,0.2,pos_band_asym,5 highest,76,0.8026,640.9135,104.076
+value,Past,0.2,scaled,1 lowest,76,1.0,97.6123,4.4678
+value,Past,0.2,scaled,2,75,0.9467,166.8336,7.9373
+value,Past,0.2,scaled,3,75,0.7467,245.4626,12.8743
+value,Past,0.2,scaled,4,75,0.4267,472.5774,26.9871
+value,Past,0.2,scaled,5 highest,76,0.6974,1439.1278,104.076
+value,Past,0.2,scaled_asym,1 lowest,76,0.9474,16.1992,4.4678
+value,Past,0.2,scaled_asym,2,75,0.9333,28.3457,7.9373
+value,Past,0.2,scaled_asym,3,75,0.92,42.2237,12.8743
+value,Past,0.2,scaled_asym,4,75,0.64,84.9882,26.9871
+value,Past,0.2,scaled_asym,5 highest,76,0.6447,288.1983,104.076
