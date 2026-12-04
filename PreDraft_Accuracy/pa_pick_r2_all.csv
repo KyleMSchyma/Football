@@ -1,0 +1,13 @@
+position,block,n,oof_r2,spearman_pick
+QB,college,156,0.245,0.428
+QB,college_combine,156,0.305,0.51
+QB,college_combine_age,156,0.297,0.507
+RB,college,287,0.289,0.512
+RB,college_combine,287,0.371,0.58
+RB,college_combine_age,287,0.391,0.596
+WR,college,417,0.316,0.522
+WR,college_combine,417,0.394,0.597
+WR,college_combine_age,417,0.403,0.609
+TE,college,189,0.192,0.413
+TE,college_combine,189,0.267,0.502
+TE,college_combine_age,189,0.257,0.495
