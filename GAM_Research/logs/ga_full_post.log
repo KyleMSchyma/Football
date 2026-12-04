@@ -1,0 +1,4 @@
+QB edf>1.5: age_at_draft, p_rush_yds, log_pick 
+RB edf>1.5: career_rush_yds 
+WR edf>1.5: breakout_age_filled, log_pick 
+TE edf>1.5: log_pick 
