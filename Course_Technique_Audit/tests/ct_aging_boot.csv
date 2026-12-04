@@ -1,0 +1,5 @@
+"variant","metric","diff","lo","hi"
+"mm_int","d_spearman",-0.0028,-0.0059,3e-04
+"mm_int","d_rmse",1.0252,-0.6989,2.6662
+"mm_slope","d_spearman",-9e-04,-0.0042,0.0021
+"mm_slope","d_rmse",0.1519,-0.998,1.2758
