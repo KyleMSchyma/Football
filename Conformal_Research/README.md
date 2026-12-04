@@ -1,4 +1,11 @@
-# Conformal prediction: honest ranges for rookie tiers, PPG and value (2026-12-04, RESEARCH ONLY)
+# Conformal prediction: honest ranges for rookie tiers, PPG and value (2026-12-04)
+
+> **UPDATE 2026-12-04: the Proj. PPG likely range is LIVE** (Kyle: "add it to the site for each prospect"). Every
+> Proj. PPG on the pre-draft board, post-draft / Adjusted / 2027 mock rows and the Custom Mock shows an 80% range under
+> it. `cf_05_site_ranges.py` builds the table (per position x projection third, smoothed between thirds) from the
+> out-of-class Proj. PPG history, checks it (`out/cf_site_range_check.csv`: LOCO pre 80.6%, post 81.4%; past-only 83% /
+> 81%) and writes the site's `shared/ppg-range.js`. Rerun it if pd_13 / pd_14 change. Tier sets and value ranges stay
+> research only.
 
 Kyle asked to learn conformal prediction (item 3 on the learning list, after probability calibration in PR #77 and
 hierarchical Bayes in PR #78) before anything goes live. **Nothing on the site or in the weekly refresh changed.**
@@ -184,6 +191,7 @@ Bench, 21 Starter to Bench, 8 Elite to Flex, 1 Elite.
 - `cf_02_ranges.py`: PPG and value ranges, every method x design x level. `out/cf_range_*.csv`, per player
   `out/cf_range_players.csv.gz`.
 - `cf_03_2027.py`: 2027 board illustration and value multipliers. `cf_04_charts.py`: all charts.
+- `cf_05_site_ranges.py [site folder]`: LIVE likely-range table + coverage check; writes `<site>/shared/ppg-range.js`.
 - `data/rookie_value_backtest.csv`: predicted (dv_13 tier method) and realized rookie value, from PR #33's backtest.
 - Python 3.13, pandas, numpy, scipy, statsmodels (quantile regression), matplotlib. Run from this folder:
   `python3 cf_01_tier_sets.py && python3 cf_02_ranges.py && python3 cf_03_2027.py && python3 cf_04_charts.py`.
