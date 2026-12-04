@@ -1,0 +1,16 @@
+set,scheme,variant,cover,n
+post,LOCO,complete,0.8452380952380952,168
+post,LOCO,nopool,0.8273809523809523,168
+post,LOCO,partial1,0.8392857142857143,168
+post,LOCO,partial,0.8690476190476191,168
+post,Rolling,complete,0.8958333333333334,96
+post,Rolling,nopool,0.84375,96
+post,Rolling,partial1,0.90625,96
+post,Rolling,partial,0.8333333333333334,96
+pre,LOCO,complete,0.8928571428571429,168
+pre,LOCO,nopool,0.8869047619047619,168
+pre,LOCO,partial1,0.8988095238095238,168
+pre,Rolling,complete,0.8854166666666666,96
+pre,Rolling,nopool,0.8854166666666666,96
+pre,Rolling,partial1,0.8958333333333334,96
+pre,Rolling,partial,0.8854166666666666,96
