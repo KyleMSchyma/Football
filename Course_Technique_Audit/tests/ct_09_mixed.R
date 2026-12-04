@@ -9,7 +9,7 @@
 suppressMessages(library(dplyr)); ROOT <- normalizePath("../..")
 CUTS <- c(0, .25, .65, .85, .95, 1.0001); GR <- c("D", "C", "B", "A", "A+"); gfun <- function(p) as.character(cut(p, CUTS, labels = GR, right = FALSE))
 clip <- function(p) pmin(pmax(p, 1e-4), 1 - 1e-4)
-L <- read.csv("ct_post_ladder_oof.csv") %>% filter(scheme == "LOCO")
+L <- bind_rows(lapply(list.files(pattern = "^ct_post_ladder_oof_LOCO_.*csv$"), read.csv)) %>% filter(scheme == "LOCO")
 pre_live <- read.csv(file.path(ROOT, "PreDraft_Model/pd_player_grades.csv")) %>% filter(status == "drafted", class <= 2023) %>% select(pos = position, class, pick, live_pre = grade)
 pre_pool <- read.csv("ct_pre_pool_loco_grades.csv") %>% select(pos, class, pick, pool_pre = grade)
 d <- L %>% left_join(pre_live, by = c("pos", "class", "pick")) %>% left_join(pre_pool, by = c("pos", "class", "pick")) %>% filter(!is.na(live_pre), !is.na(pool_pre))

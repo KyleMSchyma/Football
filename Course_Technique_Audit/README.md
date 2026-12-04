@@ -54,6 +54,40 @@ gains nothing pre-draft. Many comparisons were run, so the 2024 class is the hon
 `ct_aging_*.csv`, `ct_bayes_*_classpi.csv`, out-of-fold odds `ct_*_oof.csv`, logs. Cloud R 4.3 (Ubuntu packages;
 ordinalNet from conda-forge), glmnet 4.1-8, lme4, rstanarm.
 
+## Dev build: pooling inside the live models (Kyle: "Build test copy now", 2026-12-03; research only)
+
+Short answer: **pooling helps only the college-only pre-draft model.** Once the draft pick is in (post-draft ladder and
+the mixed model), the pooled version ties the live one. Nothing on the site changed.
+
+![Dev build](tests/ct_plot_dev_build.png)
+
+| Model | How it was built | Live | Pooled | Verdict |
+|---|---|---|---|---|
+| Pre-draft (rolling, Brier skill) | Pooled elastic net vs live chosen models (QB/RB enet, WR GLM, TE ensemble) | .180 | .192 | Better (QB, RB sig.) |
+| Pre-draft (LOCO) | same | .194 | .208 | Better (sig.) |
+| Post-draft ordinal ladder (rolling) | ordinalNet cumulative logit, alpha .5, log(pick) unpenalized; pooled adds shared + position columns | .262 | .269 | Tie (RB lower, WR/TE higher, none sig.) |
+| Post-draft ladder (LOCO) | same | .263 | .262 | Tie |
+| Mixed (LOCO, faller bump refit nested) | bump refit on each version's own post odds | .267 | .267 | Tie |
+
+**Grades (pre-draft, LOCO 2010-23, five-grade scale):** pooled A+ hit rate 73% vs 69% live; D 11.5% vs 13.0%. The
+grades separate a bit better at both ends.
+
+**2027 board if pre-draft were pooled:** 36 of 92 listed prospects change grade, mostly WR B -> C (the pooled model
+spreads WR out more). Biggest moves: Eli Finley TE A+ -> B; Reed Harris and Collin Dixon WR A -> B; Nick Marsh WR, CJ Carr
+and Julian Sayin QB B -> A. Order within position stays close for QB (Spearman .93) and RB (.96) but moves a lot for TE
+(.75) and WR (.74). Full list: `tests/ct_pre_2027_compare.csv`.
+
+**Recommendation:** keep post-draft and mixed per position. Pre-register the pooled pre-draft model for the 2024 class
+check (with R70 / R76) and switch pre-draft only if it wins there. Because WR and TE grades would move a lot, a switch
+should be announced, not slipped in.
+
+**Caveats:** cloud ordinalNet is 2.12 (the PC runs a newer build); results on the PC could differ slightly. The ladder
+was scored by mean Brier skill over the three nested tiers, like the other tests.
+
+**Dev build files:** `ct_07_post_ladder.R`, `ct_08_pre_board.R`, `ct_09_mixed.R`, `ct_10_ladder_score.R`,
+`ct_11_dev_chart.py`; outputs `ct_post_ladder_*`, `ct_pre_grade_hits.csv`, `ct_pre_pool_loco_grades.csv`,
+`ct_pre_2027_compare.csv`, `ct_mixed_*`, `ct_plot_dev_build.png`.
+
 ## Ranked list of untried techniques (audit, before testing)
 
 | Rank | Technique (course module) | Where it applies | Expected gain and why | Effort |
@@ -85,9 +119,9 @@ combine in pre-draft (F#73).
 
 ## Suggested next step
 
-Tests are done (above). Next, only if Kyle wants it: build pooling into a dev copy of the live pipeline (pre-draft
-pd_02 chosen models; post-draft ordinal ladder; mixed bump refit) and pre-register it for the 2024 class check with
-R70 / R76, switching only if it wins there too (A127, model parity A25). Bayesian ranges only if Kyle wants ranges shown.
+Tests and the dev build are done (above). Pooling helps pre-draft only. Next: pre-register the pooled pre-draft model
+for the 2024 class check with R70 / R76 and switch only if it wins there (A127). Post-draft and mixed stay per position.
+Bayesian ranges only if Kyle wants ranges shown.
 
 ## Files
 
