@@ -1,0 +1,5 @@
+variant,coverage_80,coverage_80_top50,median_halfwidth
+"Kalman, no drift, MLE noise (fitted k)",0.7899281569494335,0.7816240103111766,3.8902056174171866
+"Kalman + drift, MLE, same noise for all",0.8127014829142488,0.7118394402504142,4.400055302254316
+"Kalman + drift, MLE, noise grows with level",0.8223035829418808,0.805376542073283,4.288737769607642
+Career Kalman (replaces 3-season history),0.8065533757023119,0.8037193886945314,4.115491236651166
