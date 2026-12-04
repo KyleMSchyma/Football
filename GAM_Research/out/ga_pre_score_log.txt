@@ -1,0 +1,184 @@
+joined rows 9965 of 9965 
+    scheme pos ga_lin  ga_gam ga_lin_ord ga_gam_ord ga_key_ord ga_pool_lin_ord ga_pool_gam_ord enet_perpos enet_pooled   live hb_partial1 hb_complete
+1  Rolling  QB 0.0864 -0.0384     0.2738     0.2313     0.2748          0.3657          0.3121      0.2614      0.2950 0.2612      0.3547      0.3935
+2  Rolling  RB 0.2487  0.2223     0.2416     0.1942     0.2529          0.2722          0.2631      0.2351      0.2531 0.2351      0.2638      0.2690
+3  Rolling  WR 0.0952  0.0723     0.0992     0.1039     0.0912          0.1398          0.1389      0.1240      0.1324 0.1278      0.1394      0.1387
+4  Rolling  TE 0.0563  0.0373     0.0916     0.0802     0.0397          0.0893          0.0814      0.0777      0.0809 0.0908      0.1096      0.1144
+5  Rolling All 0.1401  0.0977     0.1749     0.1523     0.1685          0.2141          0.2005      0.1770      0.1917 0.1796      0.2122      0.2210
+6     LOCO  QB 0.2635  0.2524     0.2938     0.2693     0.3150          0.3387          0.3053      0.2871      0.2978 0.2875      0.3229      0.3286
+7     LOCO  RB 0.2200  0.1984     0.2388     0.2144     0.2326          0.2459          0.2386      0.2247      0.2305 0.2247      0.2396      0.2411
+8     LOCO  WR 0.1859  0.1855     0.1913     0.1838     0.1842          0.1980          0.1931      0.1952      0.1957 0.1613      0.2065      0.2070
+9     LOCO  TE 0.0539  0.0377     0.0801     0.0729     0.0614          0.0809          0.0756      0.0828      0.0897 0.1079      0.1148      0.1121
+10    LOCO All 0.1897  0.1786     0.2062     0.1906     0.2026          0.2194          0.2087      0.2030      0.2076 0.1942      0.2223      0.2235
+    scheme           model BSS_top AUC_any calib_any
+1  Rolling          ga_lin  0.1204  0.8939    0.9542
+2  Rolling          ga_gam  0.0513  0.8894    1.0007
+3  Rolling      ga_lin_ord  0.1368  0.8944    0.8863
+4  Rolling      ga_gam_ord  0.1162  0.8892    0.9089
+5  Rolling      ga_key_ord  0.1310  0.8931    0.8879
+6  Rolling ga_pool_lin_ord  0.1694  0.9129    0.9240
+7  Rolling ga_pool_gam_ord  0.1547  0.9100    0.9287
+8  Rolling     enet_perpos  0.1219  0.9024    0.9328
+9  Rolling     enet_pooled  0.1334  0.9092    0.9260
+10 Rolling            live  0.1233  0.8967    0.9620
+11 Rolling     hb_partial1  0.1654  0.9144    0.9321
+12 Rolling     hb_complete  0.1822  0.9183    0.9391
+13    LOCO          ga_lin  0.1343  0.9144    1.0268
+14    LOCO          ga_gam  0.1201  0.9130    1.0315
+15    LOCO      ga_lin_ord  0.1646  0.9129    0.9893
+16    LOCO      ga_gam_ord  0.1411  0.9130    0.9930
+17    LOCO      ga_key_ord  0.1609  0.9094    0.9849
+18    LOCO ga_pool_lin_ord  0.1649  0.9187    0.9972
+19    LOCO ga_pool_gam_ord  0.1506  0.9183    0.9946
+20    LOCO     enet_perpos  0.1431  0.9173    1.0182
+21    LOCO     enet_pooled  0.1458  0.9188    1.0040
+22    LOCO            live  0.1378  0.9085    1.0113
+23    LOCO     hb_partial1  0.1708  0.9217    1.0058
+24    LOCO     hb_complete  0.1706  0.9228    1.0085
+ set  scheme pos           model              vs      diff       rel        lo        hi    verdict
+ pre Rolling  QB          ga_gam            live  1.11e-02  0.416000  4.82e-03  1.82e-02  GAM worse
+ pre Rolling  QB          ga_lin            live  7.19e-03  0.268000  2.38e-03  1.26e-02  GAM worse
+ pre Rolling  QB ga_pool_lin_ord            live -3.57e-03 -0.133000 -7.55e-03 -1.34e-04 GAM better
+ pre Rolling  QB          ga_gam     enet_pooled  1.25e-02  0.494000  6.18e-03  1.96e-02  GAM worse
+ pre Rolling  QB          ga_lin     enet_pooled  8.58e-03  0.338000  3.59e-03  1.42e-02  GAM worse
+ pre Rolling  QB          ga_gam     hb_complete  1.56e-02  0.701000  8.25e-03  2.36e-02  GAM worse
+ pre Rolling  QB      ga_gam_ord     hb_complete  6.16e-03  0.276000  8.32e-04  1.20e-02  GAM worse
+ pre Rolling  QB          ga_lin     hb_complete  1.17e-02  0.524000  5.24e-03  1.88e-02  GAM worse
+ pre Rolling  QB      ga_lin_ord     hb_complete  4.49e-03  0.202000  9.99e-05  9.48e-03  GAM worse
+ pre Rolling  QB          ga_gam     hb_partial1  1.44e-02  0.609000  7.47e-03  2.19e-02  GAM worse
+ pre Rolling  QB      ga_gam_ord     hb_partial1  4.88e-03  0.207000  5.42e-04  9.45e-03  GAM worse
+ pre Rolling  QB          ga_lin     hb_partial1  1.04e-02  0.442000  4.73e-03  1.65e-02  GAM worse
+ pre Rolling  QB      ga_lin_ord     hb_partial1  3.22e-03  0.136000  1.02e-05  6.73e-03  GAM worse
+ pre Rolling  RB          ga_gam          ga_lin  1.01e-03  0.035800  9.57e-06  2.09e-03  GAM worse
+ pre Rolling  RB      ga_gam_ord      ga_lin_ord  1.81e-03  0.063800  4.53e-04  3.49e-03  GAM worse
+ pre Rolling  RB      ga_gam_ord            live  1.66e-03  0.058200  4.16e-04  3.21e-03  GAM worse
+ pre Rolling  RB ga_pool_lin_ord            live -1.44e-03 -0.050600 -2.96e-03 -1.76e-05 GAM better
+ pre Rolling  RB          ga_gam     enet_pooled  1.44e-03  0.051600  2.55e-04  2.62e-03  GAM worse
+ pre Rolling  RB      ga_gam_ord     enet_pooled  2.38e-03  0.085700  7.75e-04  4.30e-03  GAM worse
+ pre Rolling  RB          ga_gam     hb_complete  1.97e-03  0.072300  4.14e-04  3.60e-03  GAM worse
+ pre Rolling  RB      ga_gam_ord     hb_complete  2.92e-03  0.107000  9.77e-04  5.16e-03  GAM worse
+ pre Rolling  RB          ga_gam     hb_partial1  1.76e-03  0.063900  4.66e-04  3.18e-03  GAM worse
+ pre Rolling  RB      ga_gam_ord     hb_partial1  2.70e-03  0.098300  1.02e-03  4.73e-03  GAM worse
+ pre Rolling  WR          ga_gam     enet_pooled  1.32e-03  0.062700  1.36e-04  2.91e-03  GAM worse
+ pre Rolling  WR      ga_gam_ord     enet_pooled  6.94e-04  0.033000  5.04e-05  1.37e-03  GAM worse
+ pre Rolling  WR          ga_lin     enet_pooled  8.73e-04  0.041500  2.80e-04  1.51e-03  GAM worse
+ pre Rolling  WR      ga_lin_ord     enet_pooled  8.34e-04  0.039600  1.66e-04  1.57e-03  GAM worse
+ pre Rolling  WR      ga_key_ord     enet_pooled  1.03e-03  0.048800  3.25e-04  1.82e-03  GAM worse
+ pre Rolling  WR          ga_gam     hb_complete  1.44e-03  0.069100  7.38e-05  3.18e-03  GAM worse
+ pre Rolling  WR          ga_lin     hb_complete  9.98e-04  0.047700  1.06e-04  1.90e-03  GAM worse
+ pre Rolling  WR      ga_lin_ord     hb_complete  9.59e-04  0.045900  8.80e-05  1.90e-03  GAM worse
+ pre Rolling  WR      ga_key_ord     hb_complete  1.15e-03  0.055100  2.81e-04  2.15e-03  GAM worse
+ pre Rolling  WR          ga_gam     hb_partial1  1.49e-03  0.071500  2.99e-04  3.06e-03  GAM worse
+ pre Rolling  WR      ga_gam_ord     hb_partial1  8.66e-04  0.041500  2.00e-04  1.60e-03  GAM worse
+ pre Rolling  WR          ga_lin     hb_partial1  1.05e-03  0.050100  4.08e-04  1.77e-03  GAM worse
+ pre Rolling  WR      ga_lin_ord     hb_partial1  1.01e-03  0.048200  3.24e-04  1.76e-03  GAM worse
+ pre Rolling  WR      ga_key_ord     hb_partial1  1.20e-03  0.057500  4.86e-04  2.03e-03  GAM worse
+ pre Rolling  TE      ga_key_ord      ga_lin_ord  1.51e-03  0.056500  1.73e-04  3.17e-03  GAM worse
+ pre Rolling  TE          ga_gam     enet_pooled  1.46e-03  0.054000  3.54e-04  2.78e-03  GAM worse
+ pre Rolling  TE          ga_gam     hb_complete  2.12e-03  0.080600  3.18e-04  4.24e-03  GAM worse
+ pre Rolling  TE          ga_gam     hb_partial1  2.08e-03  0.079000  6.07e-04  3.85e-03  GAM worse
+ pre Rolling  TE      ga_key_ord     hb_partial1  1.87e-03  0.070900  8.26e-05  3.92e-03  GAM worse
+ pre Rolling All          ga_gam          ga_lin  1.13e-03  0.043400  3.10e-04  2.02e-03  GAM worse
+ pre Rolling All      ga_gam_ord      ga_lin_ord  6.97e-04  0.027900  2.01e-04  1.25e-03  GAM worse
+ pre Rolling All      ga_key_ord      ga_lin_ord  2.13e-04  0.008510 -2.80e-04  7.33e-04        tie
+ pre Rolling All ga_pool_gam_ord ga_pool_lin_ord  3.90e-04  0.016400 -1.64e-05  8.16e-04        tie
+ pre Rolling All          ga_gam            live  2.50e-03  0.101000  1.18e-03  3.79e-03  GAM worse
+ pre Rolling All      ga_gam_ord            live  9.38e-04  0.037800  3.13e-05  1.85e-03  GAM worse
+ pre Rolling All          ga_lin            live  1.37e-03  0.055200  4.13e-04  2.38e-03  GAM worse
+ pre Rolling All      ga_lin_ord            live  2.41e-04  0.009720 -5.36e-04  1.00e-03        tie
+ pre Rolling All      ga_key_ord            live  4.54e-04  0.018300 -4.86e-04  1.42e-03        tie
+ pre Rolling All ga_pool_lin_ord            live -9.94e-04 -0.040100 -1.92e-03 -5.97e-05 GAM better
+ pre Rolling All ga_pool_gam_ord            live -6.04e-04 -0.024400 -1.62e-03  4.48e-04        tie
+ pre Rolling All          ga_gam     enet_pooled  2.93e-03  0.120000  1.80e-03  4.18e-03  GAM worse
+ pre Rolling All      ga_gam_ord     enet_pooled  1.37e-03  0.056100  6.04e-04  2.15e-03  GAM worse
+ pre Rolling All          ga_lin     enet_pooled  1.80e-03  0.073800  1.01e-03  2.69e-03  GAM worse
+ pre Rolling All      ga_lin_ord     enet_pooled  6.70e-04  0.027500  9.96e-05  1.24e-03  GAM worse
+ pre Rolling All      ga_key_ord     enet_pooled  8.83e-04  0.036300  1.26e-04  1.64e-03  GAM worse
+ pre Rolling All ga_pool_lin_ord     enet_pooled -5.65e-04 -0.023200 -1.23e-03  5.78e-05        tie
+ pre Rolling All ga_pool_gam_ord     enet_pooled -1.75e-04 -0.007170 -9.34e-04  5.78e-04        tie
+ pre Rolling All          ga_gam     hb_complete  3.66e-03  0.155000  2.35e-03  5.11e-03  GAM worse
+ pre Rolling All      ga_gam_ord     hb_complete  2.10e-03  0.088900  1.09e-03  3.14e-03  GAM worse
+ pre Rolling All          ga_lin     hb_complete  2.53e-03  0.107000  1.43e-03  3.63e-03  GAM worse
+ pre Rolling All      ga_lin_ord     hb_complete  1.40e-03  0.059300  5.35e-04  2.26e-03  GAM worse
+ pre Rolling All      ga_key_ord     hb_complete  1.62e-03  0.068400  6.29e-04  2.59e-03  GAM worse
+ pre Rolling All ga_pool_lin_ord     hb_complete  1.67e-04  0.007080 -2.96e-04  6.43e-04        tie
+ pre Rolling All ga_pool_gam_ord     hb_complete  5.57e-04  0.023600 -8.86e-05  1.27e-03        tie
+ pre Rolling All          ga_gam     hb_partial1  3.44e-03  0.144000  2.25e-03  4.75e-03  GAM worse
+ pre Rolling All      ga_gam_ord     hb_partial1  1.88e-03  0.078800  1.04e-03  2.74e-03  GAM worse
+ pre Rolling All          ga_lin     hb_partial1  2.31e-03  0.096900  1.40e-03  3.28e-03  GAM worse
+ pre Rolling All      ga_lin_ord     hb_partial1  1.18e-03  0.049600  5.50e-04  1.81e-03  GAM worse
+ pre Rolling All      ga_key_ord     hb_partial1  1.40e-03  0.058500  5.87e-04  2.21e-03  GAM worse
+ pre Rolling All ga_pool_lin_ord     hb_partial1 -5.26e-05 -0.002200 -5.55e-04  4.56e-04        tie
+ pre Rolling All ga_pool_gam_ord     hb_partial1  3.38e-04  0.014200 -3.22e-04  1.06e-03        tie
+ pre    LOCO  QB ga_pool_gam_ord ga_pool_lin_ord  1.09e-03  0.048900  2.28e-04  2.40e-03  GAM worse
+ pre    LOCO  QB          ga_gam            live  1.33e-03  0.055900  2.84e-04  2.53e-03  GAM worse
+ pre    LOCO  QB ga_pool_lin_ord            live -1.54e-03 -0.064500 -3.05e-03 -2.96e-05 GAM better
+ pre    LOCO  QB          ga_gam     enet_pooled  1.73e-03  0.073600  5.01e-04  3.19e-03  GAM worse
+ pre    LOCO  QB          ga_lin     enet_pooled  1.25e-03  0.053300  1.62e-04  2.44e-03  GAM worse
+ pre    LOCO  QB          ga_gam     hb_complete  2.56e-03  0.113000  7.11e-04  4.59e-03  GAM worse
+ pre    LOCO  QB      ga_gam_ord     hb_complete  2.00e-03  0.088200  2.51e-04  3.93e-03  GAM worse
+ pre    LOCO  QB          ga_lin     hb_complete  2.09e-03  0.092300  4.05e-04  3.86e-03  GAM worse
+ pre    LOCO  QB          ga_gam     hb_partial1  2.39e-03  0.105000  6.72e-04  4.23e-03  GAM worse
+ pre    LOCO  QB      ga_gam_ord     hb_partial1  1.82e-03  0.080000  1.60e-04  3.64e-03  GAM worse
+ pre    LOCO  QB          ga_lin     hb_partial1  1.92e-03  0.084100  3.43e-04  3.58e-03  GAM worse
+ pre    LOCO  RB          ga_gam          ga_lin  6.89e-04  0.025700  9.99e-05  1.51e-03  GAM worse
+ pre    LOCO  RB      ga_gam_ord      ga_lin_ord  8.02e-04  0.030600  9.03e-05  1.96e-03  GAM worse
+ pre    LOCO  RB          ga_gam            live  8.84e-04  0.033300  3.47e-04  1.55e-03  GAM worse
+ pre    LOCO  RB          ga_gam     enet_pooled  1.03e-03  0.039100  3.11e-04  1.82e-03  GAM worse
+ pre    LOCO  RB          ga_gam     hb_complete  1.41e-03  0.054300  2.71e-04  2.74e-03  GAM worse
+ pre    LOCO  RB          ga_gam     hb_partial1  1.34e-03  0.051400  2.74e-04  2.66e-03  GAM worse
+ pre    LOCO  WR ga_pool_lin_ord            live -9.28e-04 -0.047600 -1.70e-03 -1.33e-04 GAM better
+ pre    LOCO  WR ga_pool_gam_ord            live -8.52e-04 -0.043700 -1.58e-03 -9.75e-05 GAM better
+ pre    LOCO  WR      ga_key_ord     hb_complete  5.66e-04  0.030900  8.80e-05  1.08e-03  GAM worse
+ pre    LOCO  WR ga_pool_lin_ord     hb_complete  2.13e-04  0.011600  3.41e-05  4.09e-04  GAM worse
+ pre    LOCO  WR ga_pool_gam_ord     hb_complete  2.89e-04  0.015800  1.40e-05  6.08e-04  GAM worse
+ pre    LOCO  WR          ga_gam     hb_partial1  4.79e-04  0.026100  1.40e-05  9.58e-04  GAM worse
+ pre    LOCO  WR      ga_gam_ord     hb_partial1  5.42e-04  0.029500  5.54e-05  1.08e-03  GAM worse
+ pre    LOCO  WR          ga_lin     hb_partial1  4.73e-04  0.025800  5.40e-05  8.91e-04  GAM worse
+ pre    LOCO  WR      ga_lin_ord     hb_partial1  4.03e-04  0.021900  3.36e-05  7.75e-04  GAM worse
+ pre    LOCO  WR      ga_key_ord     hb_partial1  5.42e-04  0.029500  1.55e-04  1.01e-03  GAM worse
+ pre    LOCO  TE          ga_gam          ga_lin  3.87e-04  0.014000  5.50e-05  7.89e-04  GAM worse
+ pre    LOCO  TE          ga_gam            live  1.69e-03  0.064100  1.69e-04  3.48e-03  GAM worse
+ pre    LOCO  TE      ga_key_ord            live  1.42e-03  0.053700  5.45e-05  3.12e-03  GAM worse
+ pre    LOCO  TE          ga_gam     enet_pooled  1.35e-03  0.050300  5.40e-04  2.20e-03  GAM worse
+ pre    LOCO  TE          ga_lin     enet_pooled  9.58e-04  0.035800  1.34e-04  1.75e-03  GAM worse
+ pre    LOCO  TE      ga_key_ord     enet_pooled  1.07e-03  0.040000  1.85e-04  2.05e-03  GAM worse
+ pre    LOCO  TE          ga_gam     hb_complete  1.82e-03  0.069200  2.24e-04  3.63e-03  GAM worse
+ pre    LOCO  TE ga_pool_gam_ord     hb_complete  7.90e-04  0.030100  2.44e-04  1.38e-03  GAM worse
+ pre    LOCO  TE          ga_gam     hb_partial1  1.89e-03  0.072000  5.77e-04  3.46e-03  GAM worse
+ pre    LOCO  TE      ga_gam_ord     hb_partial1  1.27e-03  0.048600  1.11e-04  2.49e-03  GAM worse
+ pre    LOCO  TE          ga_lin     hb_partial1  1.50e-03  0.057200  2.59e-04  2.94e-03  GAM worse
+ pre    LOCO  TE      ga_key_ord     hb_partial1  1.61e-03  0.061500  3.29e-04  3.06e-03  GAM worse
+ pre    LOCO  TE ga_pool_gam_ord     hb_partial1  8.59e-04  0.032800  1.56e-04  1.67e-03  GAM worse
+ pre    LOCO All          ga_gam          ga_lin  3.09e-04  0.013400  9.03e-05  5.77e-04  GAM worse
+ pre    LOCO All      ga_gam_ord      ga_lin_ord  4.05e-04  0.017800  9.53e-05  7.93e-04  GAM worse
+ pre    LOCO All      ga_key_ord      ga_lin_ord  1.06e-04  0.004680 -1.74e-04  4.04e-04        tie
+ pre    LOCO All ga_pool_gam_ord ga_pool_lin_ord  2.85e-04  0.012800  7.62e-05  5.37e-04  GAM worse
+ pre    LOCO All          ga_gam            live  4.04e-04  0.017500 -1.48e-04  9.36e-04        tie
+ pre    LOCO All      ga_gam_ord            live  1.32e-04  0.005750 -3.59e-04  6.62e-04        tie
+ pre    LOCO All          ga_lin            live  9.50e-05  0.004130 -4.08e-04  5.76e-04        tie
+ pre    LOCO All      ga_lin_ord            live -2.73e-04 -0.011800 -8.16e-04  2.61e-04        tie
+ pre    LOCO All      ga_key_ord            live -1.66e-04 -0.007210 -7.45e-04  3.82e-04        tie
+ pre    LOCO All ga_pool_lin_ord            live -7.34e-04 -0.031900 -1.38e-03 -1.23e-04 GAM better
+ pre    LOCO All ga_pool_gam_ord            live -4.49e-04 -0.019500 -1.06e-03  1.39e-04        tie
+ pre    LOCO All          ga_gam     enet_pooled  8.34e-04  0.036900  4.93e-04  1.17e-03  GAM worse
+ pre    LOCO All      ga_gam_ord     enet_pooled  5.63e-04  0.024900  1.62e-04  9.75e-04  GAM worse
+ pre    LOCO All          ga_lin     enet_pooled  5.25e-04  0.023200  2.16e-04  8.17e-04  GAM worse
+ pre    LOCO All      ga_lin_ord     enet_pooled  1.58e-04  0.006980 -2.56e-04  5.28e-04        tie
+ pre    LOCO All      ga_key_ord     enet_pooled  2.64e-04  0.011700 -1.78e-04  6.79e-04        tie
+ pre    LOCO All ga_pool_lin_ord     enet_pooled -3.04e-04 -0.013400 -7.85e-04  1.22e-04        tie
+ pre    LOCO All ga_pool_gam_ord     enet_pooled -1.91e-05 -0.000844 -4.63e-04  4.09e-04        tie
+ pre    LOCO All          ga_gam     hb_complete  1.24e-03  0.055800  6.96e-04  1.80e-03  GAM worse
+ pre    LOCO All      ga_gam_ord     hb_complete  9.67e-04  0.043600  4.14e-04  1.52e-03  GAM worse
+ pre    LOCO All          ga_lin     hb_complete  9.30e-04  0.041900  4.44e-04  1.43e-03  GAM worse
+ pre    LOCO All      ga_lin_ord     hb_complete  5.62e-04  0.025300  7.56e-05  1.04e-03  GAM worse
+ pre    LOCO All      ga_key_ord     hb_complete  6.68e-04  0.030100  1.80e-04  1.19e-03  GAM worse
+ pre    LOCO All ga_pool_lin_ord     hb_complete  1.00e-04  0.004520 -1.56e-04  3.65e-04        tie
+ pre    LOCO All ga_pool_gam_ord     hb_complete  3.85e-04  0.017300  7.06e-05  7.14e-04  GAM worse
+ pre    LOCO All          ga_gam     hb_partial1  1.20e-03  0.053800  6.89e-04  1.70e-03  GAM worse
+ pre    LOCO All      ga_gam_ord     hb_partial1  9.24e-04  0.041500  4.16e-04  1.44e-03  GAM worse
+ pre    LOCO All          ga_lin     hb_partial1  8.87e-04  0.039900  4.66e-04  1.33e-03  GAM worse
+ pre    LOCO All      ga_lin_ord     hb_partial1  5.19e-04  0.023300  1.13e-04  9.25e-04  GAM worse
+ pre    LOCO All      ga_key_ord     hb_partial1  6.26e-04  0.028100  2.02e-04  1.08e-03  GAM worse
+ pre    LOCO All ga_pool_lin_ord     hb_partial1  5.77e-05  0.002590 -2.47e-04  3.41e-04        tie
+ pre    LOCO All ga_pool_gam_ord     hb_partial1  3.42e-04  0.015400  2.85e-06  6.93e-04  GAM worse
