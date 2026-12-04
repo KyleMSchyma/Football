@@ -1,0 +1,9 @@
+threshold,value,meaning
+ord_by_pos_QB,0.9567,"probability mass to cover, ordinal set"
+ord_by_pos_RB,0.942,"probability mass to cover, ordinal set"
+ord_by_pos_WR,0.9459,"probability mass to cover, ordinal set"
+ord_by_pos_TE,0.947,"probability mass to cover, ordinal set"
+lac_by_tier_Elite,0.9467,"include a tier when 1 - P(tier) is at most this, i.e. P(tier) >= 0.053"
+lac_by_tier_Starter,0.9514,"include a tier when 1 - P(tier) is at most this, i.e. P(tier) >= 0.049"
+lac_by_tier_Flex,0.9471,"include a tier when 1 - P(tier) is at most this, i.e. P(tier) >= 0.053"
+lac_by_tier_Bench,0.2129,"include a tier when 1 - P(tier) is at most this, i.e. P(tier) >= 0.787"
