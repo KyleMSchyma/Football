@@ -25,7 +25,8 @@
 #   * the role layer needs injury reports and depth charts, which start in 2012: role models are fit on 2012+ only
 #   * the weekly data cache starts in 2006, so early snapshots have fewer training seasons than today's model
 # =============================================================================
-HV_FILES <- c("dv_common.R", "dv_10_ros_value.R", "dv_11_dynasty_v4.R", "rl_common.R", "rl_dv10.R", "rl_dv11_ext.R")
+# ms_chain.R: multi-state career chain sourced by dv_11 (LIVE 2026-12-05, A152/A153); history rebuilt on it 2026-12-05
+HV_FILES <- c("dv_common.R", "dv_10_ros_value.R", "dv_11_dynasty_v4.R", "rl_common.R", "rl_dv10.R", "rl_dv11_ext.R", "ms_chain.R")
 
 HV_EDITS <- list(
   list("dv_common.R", "LAST_FULL <- 2025", "LAST_FULL <- HV_S - 1"),
@@ -53,8 +54,10 @@ HV_EDITS <- list(
   list("dv_11_dynasty_v4.R", 'source("rl_dv11_ext.R")', 'source(file.path(HV_GEN, "rl_dv11_ext.R"))'),
   list("dv_11_dynasty_v4.R", "BT <- bt_dyn()", "if (!HV_SKIP_BT) { BT <- bt_dyn()"),
   list("dv_11_dynasty_v4.R", 'if (WRITE) write.csv(res, "dv_v4_backtest.csv", row.names = FALSE)', 'if (WRITE) write.csv(res, "dv_v4_backtest.csv", row.names = FALSE) }'),
-  list("dv_11_dynasty_v4.R", "F <- fix_sig(fit_future(2024))", "F <- fix_sig(fit_future(CUR - 2))")
+  list("dv_11_dynasty_v4.R", "F <- fix_sig(fit_future(2024))", "F <- fix_sig(fit_future(CUR - 2))"),
+  list("dv_11_dynasty_v4.R", 'if (MS_CHAIN) source("ms_chain.R")', 'if (MS_CHAIN) source(file.path(HV_GEN, "ms_chain.R"))')
 )
+# (ms_chain.R needs no edit: its panel cap season <= 2024 sits above fit_ms(CUR - 2)'s own cut for every snapshot season)
 HV_FIRST_BT <- 2009                        # first week-9 snapshot season with 3 earlier seasons in the cache (data start 2006)
 hv_seq <- function(a, b) if (b >= a) a:b else integer(0)
 hv_len <- function(s) ifelse(s >= 2021, 17L, 16L)
