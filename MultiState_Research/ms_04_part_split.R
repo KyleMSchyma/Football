@@ -1,5 +1,5 @@
 # =============================================================================
-# Multi-state research, step 4 (R91, Kyle 2026-12-05 "How can we fix the weak spot for injured stars?")
+# Multi-state research, step 4 (R96, Kyle 2026-12-05 "How can we fix the weak spot for injured stars?")
 # The health chain's Part state mixes hurt starters with part-time players, so a hurt star inherits part-timers'
 # exit odds. Three fixes, each run through the same live backtest as ms_01 (health chain, kind "h"):
 #   none  ms_01's health chain (control; must equal ms_h)

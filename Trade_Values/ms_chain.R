@@ -1,5 +1,5 @@
 # =============================================================================
-# Multi-state career chain for dynasty values (LIVE from 2026-12-05, Kyle: "one survival model"; Football A147, A148)
+# Multi-state career chain for dynasty values (LIVE from 2026-12-05, Kyle: "one survival model"; Football A152, A153)
 # Sourced by dv_11_dynasty_v4.R when MS_CHAIN is TRUE (default). Replaces the still-playing S(t) and availability
 # G(t) pieces of project() with one Markov chain over career states; credible PPG, PPG aging and the stop-loss stay.
 #   States per season: Start (half the team's games + PPG at/above the season's QB24/RB24/WR36/TE12 line), Bench (half

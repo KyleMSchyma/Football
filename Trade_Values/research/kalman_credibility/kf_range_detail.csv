@@ -1,0 +1,37 @@
+cut,who,n,inside_%,above_%,below_%,median_width,pos,wk,rk,season
+who,Rookie,7119,80.4,15.2,4.4,8.2,,,,
+who,Veteran,36309,82.6,9.5,7.9,8.7,,,,
+veteran x position,Rookie,609,79.8,17.4,2.8,11.2,QB,,,
+veteran x position,Rookie,2124,82.8,13.7,3.6,8.9,RB,,,
+veteran x position,Rookie,1181,79.4,16.3,4.2,6.1,TE,,,
+veteran x position,Rookie,3205,79.3,15.4,5.4,8.0,WR,,,
+veteran x position,Veteran,3860,82.0,7.8,10.2,11.9,QB,,,
+veteran x position,Veteran,10019,83.9,9.7,6.4,9.4,RB,,,
+veteran x position,Veteran,7939,83.7,11.0,5.3,6.5,TE,,,
+veteran x position,Veteran,14491,81.3,9.0,9.7,8.7,WR,,,
+veteran x weeks,Rookie,1719,78.4,16.4,5.2,8.0,,1-4,,
+veteran x weeks,Rookie,2156,81.4,13.9,4.7,7.9,,5-8,,
+veteran x weeks,Rookie,2150,80.9,15.2,3.9,8.3,,9-12,,
+veteran x weeks,Rookie,1094,80.3,15.8,3.8,9.0,,13-18,,
+veteran x weeks,Veteran,10304,83.0,9.2,7.8,8.5,,1-4,,
+veteran x weeks,Veteran,10975,82.6,8.7,8.7,8.4,,5-8,,
+veteran x weeks,Veteran,10057,82.5,9.8,7.7,8.8,,9-12,,
+veteran x weeks,Veteran,4973,81.9,11.4,6.8,9.8,,13-18,,
+veteran x rank,Rookie,59,88.1,3.4,8.5,10.1,,,top 24,
+veteran x rank,Rookie,117,73.5,18.8,7.7,10.4,,,25-50,
+veteran x rank,Rookie,433,77.8,15.5,6.7,9.8,,,51-100,
+veteran x rank,Rookie,952,73.3,21.0,5.7,9.3,,,101-200,
+veteran x rank,Rookie,5558,81.8,14.2,3.9,7.9,,,200+,
+veteran x rank,Veteran,2567,79.0,6.5,14.5,11.4,,,top 24,
+veteran x rank,Veteran,2688,82.1,7.3,10.5,10.9,,,25-50,
+veteran x rank,Veteran,4521,80.0,9.8,10.3,10.4,,,51-100,
+veteran x rank,Veteran,6143,76.7,10.3,12.9,9.4,,,101-200,
+veteran x rank,Veteran,20390,85.5,9.8,4.7,7.7,,,200+,
+season,,4967,79.7,12.1,8.2,8.5,,,,2018.0
+season,,4991,80.2,11.7,8.1,8.6,,,,2019.0
+season,,5328,83.1,11.1,5.8,8.8,,,,2020.0
+season,,5628,82.4,10.3,7.3,8.8,,,,2021.0
+season,,5568,85.3,7.7,7.0,8.7,,,,2022.0
+season,,5627,83.4,9.2,7.4,8.6,,,,2023.0
+season,,5616,81.2,12.0,6.8,8.4,,,,2024.0
+season,,5703,82.0,9.6,8.3,8.2,,,,2025.0

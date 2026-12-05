@@ -250,7 +250,7 @@ for (I_ in seq_along(RUNS_)) {
   dy[is.na(mi), ] <- NA
   rp <- prospect_profiles()
   if (I_ == 1) { BOARD_ <- board_profiles(rp); PICKF_ <- pick_factor(rp) }     # default scoring run: board ages + pick calibration
-  # career odds by season (multi-state chain, default scoring run): Start / Bench / Part season / Out, 2027-2031 (Kyle 12-05, A147)
+  # career odds by season (multi-state chain, default scoring run): Start / Bench / Part season / Out, 2027-2031 (Kyle 12-05, A152)
   if (I_ == 1 && !is.null(pr$Pi)) { pz <- pr$Pi
     CAREER_ <- list(seasons = CUR + 1:NFUT, r = setNames(lapply(seq_len(nrow(d26)), function(j) list(d26$name[j], d26$pos[j],
       as.vector(t(sapply(1:NFUT, function(t) round(c(pz[j, t, "Start"], pz[j, t, "Bench"], pz[j, t, "PartI"] + pz[j, t, "PartR"],

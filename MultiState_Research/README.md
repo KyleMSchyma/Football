@@ -20,7 +20,7 @@ whether that beats the live dynasty model's survival and aging pieces. Nothing l
   information; the state adds little on top.
 
 **Kyle's decision (2026-12-04 evening):** for actuarial consistency, one survival model: the health chain drives both
-the profile career odds AND the still-playing / games part of dynasty values (A147, supersedes A146). PPG aging stays
+the profile career odds AND the still-playing / games part of dynasty values (A152, supersedes A146). PPG aging stays
 live. Scheduled for the Saturday 12-05 batch. Preview of value moves: `out/ms_2026_value_preview_top150.csv` and the
 section below.
 
@@ -138,9 +138,9 @@ By age the chain lifts the young and trims the old (median: under 24 +1.5%, 24-2
 Watch item (FIXED, see the next section): the "Part season" state mixed hurt starters with part-time players. A starter who has missed half his
 team's games so far (Achane) starts the chain in Part and inherits part-timers' high exit odds (24% out in 2027). The
 live model is also harsh on him (S 2031 = .49 vs chain .41 playing). Splitting Part into "injured" (injury report /
-IR, from cache_role) and "part-time role" is the first fix to try if the Saturday build shows this on other stars (R91).
+IR, from cache_role) and "part-time role" is the first fix to try if the Saturday build shows this on other stars (R96).
 
-## Fixing the injured-star weak spot (R91, Kyle 2026-12-05; `ms_04_part_split.R`)
+## Fixing the injured-star weak spot (R96, Kyle 2026-12-05; `ms_04_part_split.R`)
 
 Kyle: "look at their individual PPG and snap counts... to determine if they were really the starter or backup this
 season and previous seasons." Tested four fixes in the same backtest (health chain, everything else equal):
