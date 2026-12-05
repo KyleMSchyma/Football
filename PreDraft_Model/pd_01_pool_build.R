@@ -184,15 +184,23 @@ nfl <- bind_rows(drafted %>% mutate(drafted = 1L), udfa %>% mutate(drafted = 0L)
 # =============================================================================
 ath <- seasons %>% group_by(athlete_id) %>%
   summarize(first_season = min(college_year), last_season = max(college_year), player = last(player),
-            final_cfb_pos = last(cfb_pos), .groups = "drop") %>%
+            final_cfb_pos = last(cfb_pos), last_team = last(team), .groups = "drop") %>%
   left_join(recruits, by = "athlete_id") %>% left_join(nfl, by = "athlete_id")
+# Hand-checked high-school class years (pd_hs_year_overrides.csv, added 2026-12-05) for unrecruited players whose
+# early seasons were below cfbd's reach (D2 / NAIA / JUCO). Without one, hs_est below assumes a single year before
+# the first cfbd season, which wrongly made D2 transfer Luke Dehnicke (HS 2024) look 2 years out of HS and dropped him
+# from the 2027 pool. Used only for eligibility / years-since-HS; recruit_missing stays 1 (still unrecruited).
+HS_FIX <- read.csv("pd_hs_year_overrides.csv", stringsAsFactors = FALSE) %>%
+  transmute(nk = norm_name(name), sk = norm_school(team), hs_fix = as.integer(hs_year)) %>% distinct(nk, sk, .keep_all = TRUE)
+ath <- ath %>% mutate(nk = norm_name(player), sk = norm_school(last_team)) %>% left_join(HS_FIX, by = c("nk", "sk")) %>% select(-nk, -sk)
+cat("high-school year overrides matched:", sum(!is.na(ath$hs_fix)), "of", nrow(HS_FIX), "\n")
 # high-school year for players without a recruiting record: first stats season minus the usual gap
 gap <- median(ath$first_season - ath$hs_year, na.rm = TRUE)
 cat("median gap between HS class and first season with stats:", gap, "\n")
 pos_map <- c(QB = "QB", RB = "RB", FB = "RB", WR = "WR", TE = "TE")
 ath <- ath %>% mutate(
   recruit_missing = as.integer(is.na(hs_year)),
-  hs_est = coalesce(hs_year, first_season - pmax(gap, 1)),   # unrecruited: assume one year (redshirt, JUCO or lower level) before stats
+  hs_est = coalesce(hs_year, hs_fix, first_season - pmax(gap, 1)),   # unrecruited: assume one year (redshirt, JUCO or lower level) before stats
   class = case_when(!is.na(nfl_pos) ~ class, last_season == 2026 ~ 2027L, TRUE ~ as.integer(last_season + 1)),
   position = coalesce(nfl_pos, unname(pos_map[final_cfb_pos]), ifelse(recruit_pos %in% POSITIONS, recruit_pos, NA)))
 # players still in school in 2026: everyone eligible is a 2027 candidate (P(declares) is modeled in Phase 3)
