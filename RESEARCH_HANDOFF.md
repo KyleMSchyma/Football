@@ -208,7 +208,7 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   mostly B/C/D; A+ kept 61-64 of 64 post-draft. 2027 board: half PPR / 6-pt models keep 22-24 of each top 24, 0-4
   top-24 grade changes (TE 4, QB 2), biggest move QB 12 spots.
 - **Status:** RESEARCH ONLY, nothing live, nothing to copy to the PC. A156 (keep one full-PPR prospect model set; A3
-  confirmed). R99. Issue 73 (stand-in models).
+  confirmed). R99. Issue 74 (stand-in models).
 - **Possible problems / solutions / recommendations:** (1) per-rung elastic net stand-in, not the live WR GLM / TE
   ensemble / ordinalNet ladder (cloud container), same recipe for keep and refit so the comparison is fair; a PC
   rerun with the live recipes would only matter if Kyle wants scoring-specific boards. (2) QB / TE top tiers are thin
