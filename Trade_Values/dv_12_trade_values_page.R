@@ -42,6 +42,10 @@ writeLines(paste0("window.TV = ", js, ";"), file.path(out, "data", "tv.js"), use
 if (!is.null(P$agetab)) writeLines(paste0("window.TVAGE = ", toJSON(list(a0 = P$agetab$grid[1], step = 0.1, n = length(P$agetab$grid),
   t = lapply(P$agetab$t, function(m) unname(round(m, 3)))), auto_unbox = TRUE, digits = NA), ";"),
   file.path(out, "data", "agetab.js"), useBytes = TRUE)
+# career odds by season from the multi-state chain (Kyle 2026-12-05, A147): per gsis id [name, pos, then per season
+# 2027-2031 the chance of Starter, Bench, Part season, Out]. Read by the player profile (../trade-values/data/career.js).
+if (!is.null(P$career)) writeLines(paste0("window.TVCO = ", toJSON(list(seasons = P$career$seasons, r = P$career$r), auto_unbox = TRUE, digits = NA), ";"),
+  file.path(out, "data", "career.js"), useBytes = TRUE)
 # downloads: the default league (12 teams, superflex, full PPR, QB24 / RB24 / WR36 / TE12 lines)
 r <- read.csv("dv_ros_2026_board.csv") %>% filter(value_100k > 0)
 d <- read.csv("dv_v4_board.csv") %>% filter(value_100k >= 500)

@@ -250,6 +250,11 @@ for (I_ in seq_along(RUNS_)) {
   dy[is.na(mi), ] <- NA
   rp <- prospect_profiles()
   if (I_ == 1) { BOARD_ <- board_profiles(rp); PICKF_ <- pick_factor(rp) }     # default scoring run: board ages + pick calibration
+  # career odds by season (multi-state chain, default scoring run): Start / Bench / Part season / Out, 2027-2031 (Kyle 12-05, A147)
+  if (I_ == 1 && !is.null(pr$Pi)) { pz <- pr$Pi
+    CAREER_ <- list(seasons = CUR + 1:NFUT, r = setNames(lapply(seq_len(nrow(d26)), function(j) list(d26$name[j], d26$pos[j],
+      as.vector(t(sapply(1:NFUT, function(t) round(c(pz[j, t, "Start"], pz[j, t, "Bench"], pz[j, t, "PartI"] + pz[j, t, "PartR"],
+                                                      pz[j, t, "Out1"] + pz[j, t, "Out2"] + pz[j, t, "Ret"]), 3))))))), d26$player_id)) }
   for (ps in names(keys)) { a0 <- rp$a_ref$a[rp$a_ref$pos == ps]
     d <- sapply(2:NK_, function(k) rp$agef(ps, AGE_GRID_ + k - 2) - rp$agef(ps, a0 + k - 2))
     AGET_[[paste0(ps, "_", keys[[ps]])]] <- t(apply(matrix(d, ncol = NK_ - 1), 1, cumsum)) }
@@ -296,7 +301,7 @@ rd_frozen <- NULL
 if (max(sapply(unlist(rd, recursive = FALSE), `[`, 3)) <= 0 && file.exists("dv_league_presets.rds")) { old <- readRDS("dv_league_presets.rds")
   rd_frozen <- if (!is.null(old$rd_frozen)) old$rd_frozen else old$rd
   cat("\nregular season over: the redraft sheet keeps the projections from the last week with games left\n") }
-presets <- list(base = base, rd = rd, rd_frozen = rd_frozen, dy = dyl, sdk = sdk, picks = list(pp = OUT_[[1]]$rp$pp, cal = pk, D = sdR, nk = NK_, f = PICKF_$f, f_ci = PICKF_$ci, f_live_def = PICKF_$f_old), nf = NFUT,
+presets <- list(base = base, rd = rd, rd_frozen = rd_frozen, dy = dyl, sdk = sdk, career = if (exists("CAREER_")) CAREER_ else NULL, picks = list(pp = OUT_[[1]]$rp$pp, cal = pk, D = sdR, nk = NK_, f = PICKF_$f, f_ci = PICKF_$ci, f_live_def = PICKF_$f_old), nf = NFUT,
                 agetab = list(grid = AGE_GRID_, t = AGET_),
                 v = 1 / (1 + I_MAIN), week = CUT26, made = Sys.time())
 saveRDS(presets, "dv_league_presets.rds")
