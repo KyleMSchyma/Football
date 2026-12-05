@@ -153,7 +153,8 @@ season and previous seasons." Tested four fixes in the same backtest (health cha
 | PPG slope | no split; Part gets its own credible-PPG slope | .701 | 70.07 | -0.07 (-0.15 to +0.01) | 6,670 / 18,436 / 18,832 |
 | Injury + slope | both | .701 | 69.93 | -0.22 (-0.38 to -0.04) | 7,098 / 19,327 / 19,643 |
 | **Role (Kyle's rule)** | Part split: starter role when active (snap share >= 60%, depth #1 if no snaps; QB started half his games) OR PPG at/above the line OR Starter last season | .701 | 69.96 | -0.18 (-0.46 to +0.07) | 7,614 / 18,035 / 18,367 |
-| **Role + slope (chosen)** | Kyle's rule + Part PPG slope | .701 | **69.88** | -0.26 (-0.54 to +0.05) | 7,614 / 19,381 / 19,772 |
+| Role + slope | Kyle's rule + Part PPG slope | .701 | **69.88** | -0.26 (-0.54 to +0.05) | 7,614 / 19,381 / 19,772 |
+| **Role + slope, RB team-relative (chosen)** | as above, but an RB counts as a lead / co-lead back if his snap share is >= 40% or he led his team's RBs in snaps in most games played (split backfields, Kyle 12-05) | .701 | 69.89 | -0.25 (-0.54 to +0.02) | 7,147 / 19,360 / 19,746 |
 
 What the split shows (next season after a part season, all positions 2009-2024, `out/ms4_part_next_state.csv`):
 
@@ -164,8 +165,16 @@ What the split shows (next season after a part season, all positions 2009-2024, 
 | Injury-report rule: injured | 8.5% | 38% |
 | Injury-report rule: not injured | 1.4% | 49% |
 
+![Injured-star fix](ms_plot_injured_fix.png)
+
+Split backfields (`out/ms4_rb_split_backfield.csv`, RB part seasons 2012-2024): a fixed 60% snap cutoff tags only 58
+RBs as lead backs who missed time (26% starter next year); the team-relative rule tags 101 (17% starter, 30% out) and
+leaves part-timers the same (1.3% starter, 51% out). Both tie in the backtest; the team-relative rule is chosen because
+it doesn't call a 50/50 committee back a part-timer. Cost: the lead-back group is a bit weaker on average, so Achane
+lands at 7,147 (live 7,447) instead of 7,614.
+
 Kyle's role rule separates the two groups more sharply than the injury report does. Every fix ties live on ranking;
-role + slope has the lowest error (level with live, 69.88 vs 69.85) and brings hurt starters back: Achane 6,276 ->
+role + slope has the lowest error (level with live, 69.88 vs 69.85; RB team-relative 69.89) and brings hurt starters back: Achane 6,276 ->
 7,614 (above live), Hurts and Lamar above live, Dart and the hurt rookies (Omar Cooper Jr., Jordyn Tyson) up. Davante Adams
 stays about -30% (age 33.7 plus a part season: the chain's exit odds for old receivers are real). Top-150 median move vs
 live becomes +2.1% (unfixed chain -1.9%). Snap share is used only to classify the state, never in credible PPG (A64 /

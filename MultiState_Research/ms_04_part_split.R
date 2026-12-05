@@ -28,14 +28,20 @@ lab_part <- function(st, season, pid, ppg, rep) {
 # snaps are missing; QBs: started half his games), OR scored at/above the startable line per game, OR was a Starter
 # (state) the season before. Otherwise "PartR" (part-time / backup). Before 2012 (no snaps / depth): PPG or prior-season rule.
 RW <- readRDS("cache_role/role_week.rds")
-role_tab <- function(cut = 99) RW %>% filter(week <= cut, week <= 18, played == 1) %>% group_by(season, player_id) %>%
-  summarise(snap = mean(off_pct, na.rm = TRUE), d1 = mean(depth_rank == 1, na.rm = TRUE), qbs = mean(qb_start), .groups = "drop") %>%
+# split backfields (Kyle 12-05): an RB counts as a lead/co-lead if his snap share is >= 40% or he leads his team's RBs in snaps
+RB_REL <- FALSE
+role_tab <- function(cut = 99) RW %>% filter(week <= cut, week <= 18, played == 1) %>%
+  group_by(season, week, team, pos) %>% mutate(top_snap = !is.na(off_pct) & off_pct >= max(off_pct, na.rm = TRUE) - 1e-9) %>% ungroup() %>%
+  group_by(season, player_id) %>%
+  summarise(snap = mean(off_pct, na.rm = TRUE), lead = mean(top_snap), d1 = mean(depth_rank == 1, na.rm = TRUE), qbs = mean(qb_start), .groups = "drop") %>%
   mutate(snap = ifelse(is.nan(snap), NA, snap), d1 = ifelse(is.nan(d1), NA, d1))
 RT <- role_tab()
 prev_start <- function(season, pid) { k <- match(paste(season - 1, pid), paste(seas_st$season, seas_st$player_id)); !is.na(k) & seas_st$st[k] == "Start" }
 starter_role <- function(rt, season, pid, pos) { k <- match(paste(season, pid), paste(rt$season, rt$player_id))
-  sn <- rt$snap[k]; d1 <- rt$d1[k]; q <- rt$qbs[k]
-  ifelse(is.na(k), FALSE, ifelse(pos == "QB", coalesce(q, 0) >= 0.5, ifelse(!is.na(sn), sn >= 0.6, coalesce(d1, 0) >= 0.5))) }
+  sn <- rt$snap[k]; d1 <- rt$d1[k]; q <- rt$qbs[k]; ld <- rt$lead[k]
+  rb <- RB_REL & pos == "RB" & !is.na(sn)
+  ifelse(is.na(k), FALSE, ifelse(pos == "QB", coalesce(q, 0) >= 0.5,
+    ifelse(rb, sn >= 0.4 | coalesce(ld, 0) >= 0.5, ifelse(!is.na(sn), sn >= 0.6, coalesce(d1, 0) >= 0.5)))) }
 RULE <- "inj"
 lab_part0 <- lab_part
 lab_part <- function(st, season, pid, ppg, rep, pos = NULL) {
@@ -125,10 +131,10 @@ run_variant <- function(SPLIT, INT) {
   list(bt = bind_rows(B), v26 = p26$value, play26 = p26$play, inj26 = inj26)
 }
 V <- list()
-for (cfg in list(c("none", FALSE, FALSE), c("inj", TRUE, FALSE), c("int", FALSE, TRUE), c("both", TRUE, TRUE), c("role", TRUE, FALSE), c("role_int", TRUE, TRUE))) {
-  RULE <- if (grepl("role", cfg[1])) "role" else "inj"
+for (cfg in list(c("none", FALSE, FALSE), c("inj", TRUE, FALSE), c("int", FALSE, TRUE), c("both", TRUE, TRUE), c("role", TRUE, FALSE), c("role_int", TRUE, TRUE), c("role_rb_int", TRUE, TRUE))) {
+  RULE <- if (grepl("role", cfg[1])) "role" else "inj"; RB_REL <- cfg[1] == "role_rb_int"; RT <- role_tab()
   cat("running", cfg[1], "\n"); V[[cfg[1]]] <- run_variant(as.logical(cfg[2]), as.logical(cfg[3])) }
-RULE <- "role"; rr <- seas_st %>% filter(st == "Part") %>% left_join(seasP %>% select(player_id, season, pos), by = c("player_id", "season")) %>%
+RB_REL <- FALSE; RT <- role_tab(); RULE <- "role"; rr <- seas_st %>% filter(st == "Part") %>% left_join(seasP %>% select(player_id, season, pos), by = c("player_id", "season")) %>%
   left_join(rep_season, by = c("season", "pos")) %>% mutate(lab = lab_part(st, season, player_id, ppg, rep_line))
 cat("role rule: share of Part seasons labelled star (2012+ / before):", round(mean(rr$lab[rr$season >= 2012] == "PartI"), 3), round(mean(rr$lab[rr$season < 2012] == "PartI"), 3), "\n")
 # what happens next season to each Part type (all positions): the point of the split
@@ -137,6 +143,13 @@ nxt <- rr %>% left_join(seas_st %>% transmute(player_id, season = season - 1L, n
 RULE <- "inj"; ri <- rr %>% mutate(lab = lab_part(st, season, player_id, ppg, rep_line)) %>% left_join(seas_st %>% transmute(player_id, season = season - 1L, nx = st), by = c("player_id", "season")) %>%
   mutate(nx = coalesce(nx, "Out")) %>% filter(season <= 2024) %>% count(lab, nx) %>% group_by(lab) %>% mutate(share = round(n / sum(n), 3))
 nxt <- bind_rows(nxt %>% mutate(rule = "role"), ri %>% mutate(rule = "injury report")); print(as.data.frame(nxt)); write.csv(nxt, file.path(OUT, "ms4_part_next_state.csv"), row.names = FALSE)
+# RB split-backfield check: part-season RBs, next season by label, fixed 60% vs team-relative rule
+rbx <- bind_rows(lapply(c(FALSE, TRUE), function(rel) { RB_REL <<- rel; RT <<- role_tab(); RULE <<- "role"
+  rr %>% filter(pos == "RB") %>% mutate(lab = lab_part(st, season, player_id, ppg, rep_line)) %>%
+    left_join(seas_st %>% transmute(player_id, season = season - 1L, nx = st), by = c("player_id", "season")) %>% mutate(nx = coalesce(nx, "Out")) %>%
+    filter(season <= 2024, season >= 2012) %>% group_by(lab) %>% summarise(n = n(), start_next = round(mean(nx == "Start"), 3), out_next = round(mean(nx == "Out"), 3), .groups = "drop") %>%
+    mutate(rule = if (rel) "RB team-relative (40% or lead back)" else "fixed 60% snaps") }))
+RB_REL <- FALSE; RT <- role_tab(); RULE <- "inj"; print(rbx); write.csv(rbx, file.path(OUT, "ms4_rb_split_backfield.csv"), row.names = FALSE)
 stopifnot(isTRUE(all.equal(V$none$bt$pred, runs$ms_h$pred)))   # control reproduces ms_01's health chain
 
 sm3 <- function(b) b %>% summarise(n = n(), spearman = cor(pred, actual, method = "spearman"), pred_over_actual = sum(pred) / sum(actual), rmse = sqrt(mean((pred - actual)^2)), .groups = "drop")
@@ -152,12 +165,12 @@ hst <- bind_rows(lapply(c("live", names(V)), function(nm) { b <- if (nm == "live
 # still playing next 1-5 seasons for hurt stars: predicted vs actual
 hsp <- bind_rows(lapply(1:5, function(t) data.frame(t = t, actual = mean(BT_live$AG[hs, t] > 0), live = mean(BT_live$S[hs, t]),
   none = mean(V$none$bt$play[hs, t]), inj = mean(V$inj$bt$play[hs, t]), int = mean(V$int$bt$play[hs, t]), both = mean(V$both$bt$play[hs, t]),
-  role = mean(V$role$bt$play[hs, t]), role_int = mean(V$role_int$bt$play[hs, t]))))
+  role = mean(V$role$bt$play[hs, t]), role_int = mean(V$role_int$bt$play[hs, t]), role_rb_int = mean(V$role_rb_int$bt$play[hs, t]))))
 options(width = 200); print(as.data.frame(tab)); print(hst); print(round(hsp, 3))
 write.csv(tab, file.path(OUT, "ms4_backtest.csv"), row.names = FALSE); write.csv(hst, file.path(OUT, "ms4_hurt_stars_value.csv"), row.names = FALSE)
 write.csv(round(hsp, 3), file.path(OUT, "ms4_hurt_stars_play.csv"), row.names = FALSE)
 set.seed(2026); a <- BT_live; idx <- split(seq_len(nrow(a)), a$player_id); bo <- list()
-for (nm in c("inj", "int", "both", "role", "role_int")) { b <- V[[nm]]$bt; c0 <- V$none$bt
+for (nm in c("inj", "int", "both", "role", "role_int", "role_rb_int")) { b <- V[[nm]]$bt; c0 <- V$none$bt
   st <- function(r) c(vs_live_spearman = cor(b$pred[r], b$actual[r], method = "spearman") - cor(a$pred[r], a$actual[r], method = "spearman"),
                       vs_live_rmse = sqrt(mean((b$pred[r] - b$actual[r])^2)) - sqrt(mean((a$pred[r] - a$actual[r])^2)),
                       vs_chain_rmse = sqrt(mean((b$pred[r] - b$actual[r])^2)) - sqrt(mean((c0$pred[r] - c0$actual[r])^2)))
@@ -168,7 +181,7 @@ bo <- bind_rows(bo); print(bo); write.csv(bo, file.path(OUT, "ms4_boot.csv"), ro
 k <- function(x) round(100000 * pmax(x, 0) / anchor_top(x, ANCHOR_C["dynasty"]))
 prl <- project(d26 %>% mutate(rate_cur = pmin(n_cur / pmax(tg_cur, 1), 1)), F <- fix_sig(fit_future(2024)), SD0)
 b26 <- data.frame(name = d26$name, pos = d26$pos, team = d26$team, age = round(d26$age, 1), n_cur = d26$n_cur, inj_weeks = V$inj$inj26,
-                  k_live = k(prl$value), k_chain = k(V$none$v26), k_inj = k(V$inj$v26), k_int = k(V$int$v26), k_both = k(V$both$v26), k_role = k(V$role$v26), k_role_int = k(V$role_int$v26),
+                  k_live = k(prl$value), k_chain = k(V$none$v26), k_inj = k(V$inj$v26), k_int = k(V$int$v26), k_both = k(V$both$v26), k_role = k(V$role$v26), k_role_int = k(V$role_int$v26), k_role_rb_int = k(V$role_rb_int$v26),
                   play27_live = round(prl$S[, 2], 3), play27_chain = round(V$none$play26[, 1], 3), play27_inj = round(V$inj$play26[, 1], 3), play27_int = round(V$int$play26[, 1], 3), play27_role = round(V$role$play26[, 1], 3)) %>%
   arrange(desc(k_live)) %>% mutate(rank_live = row_number())
 write.csv(b26, file.path(OUT, "ms4_2026_board.csv"), row.names = FALSE)

@@ -14,3 +14,6 @@
 "role_int","vs_live_spearman",0.0012,-0.0012,0.0037
 "role_int","vs_live_rmse",0.0301,-0.2688,0.3404
 "role_int","vs_chain_rmse",-0.2557,-0.5423,0.0476
+"role_rb_int","vs_live_spearman",0.0012,-0.0012,0.0035
+"role_rb_int","vs_live_rmse",0.0366,-0.2528,0.3612
+"role_rb_int","vs_chain_rmse",-0.2492,-0.5445,0.0151

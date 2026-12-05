@@ -103,3 +103,33 @@ ax.set_xlabel("age in the season he missed", color=MUTED)
 title(fig, "After a full season with no games, who comes back?", "Share playing again the next season. The live model assumes 0%. Only 2 to 3% come back as starters, and comebacks were ~1% of backtest value.", 0.98, 0.88)
 plt.tight_layout(rect=(0, 0, 1, 0.84)); plt.savefig("ms_plot_comebacks.png", dpi=150); plt.close()
 print("charts done")
+
+# 7. injured-star fix (ms_04): who a part season really was, accuracy of each fix, 2026 examples
+nx = pd.read_csv("out/ms4_part_next_state.csv"); rb = pd.read_csv("out/ms4_rb_split_backfield.csv")
+bo = pd.read_csv("out/ms4_boot.csv"); bt = pd.read_csv("out/ms4_backtest.csv"); b26 = pd.read_csv("out/ms4_2026_board.csv")
+fig, axes = plt.subplots(1, 3, figsize=(18, 5.4))
+ax = axes[0]; rows = []
+for rule, lab_i, lab_r in [("role", "Role rule: starter who missed time", "Role rule: part-timer"), ("injury report", "Injury report: injured", "Injury report: not injured")]:
+    for lab, nm in [("PartI", lab_i), ("PartR", lab_r)]:
+        x = nx[(nx.rule == rule) & (nx.lab == lab)].set_index("nx").share; rows.append((nm, x.get("Start", 0), x.get("Out", 0)))
+for _, r in rb.iterrows(): rows.append((("RB " + ("team-relative" if "relative" in r.rule else "fixed 60%") + (": lead back" if r.lab == "PartI" else ": part-timer")), r.start_next, r.out_next))
+y = np.arange(len(rows))[::-1]
+ax.barh(y + 0.2, [r[1] for r in rows], 0.38, color=C[2], label="Starter next season", zorder=3); ax.barh(y - 0.2, [r[2] for r in rows], 0.38, color=C[1], label="Out of the league next season", zorder=3)
+ax.set_yticks(y, [r[0] for r in rows], fontsize=8.5); style(ax, gx=True); ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}")); ax.legend(frameon=False, fontsize=8.5, loc="upper center", bbox_to_anchor=(0.4, -0.06), ncol=2)
+ax.set_title("After a part season: what happens next", loc="left", fontsize=11.5, fontweight="bold", color=INK)
+ax = axes[1]; F = [("inj", "Injury report"), ("int", "PPG slope"), ("both", "Injury + slope"), ("role", "Role rule"), ("role_int", "Role + slope"), ("role_rb_int", "Role + slope,\nRB team-relative")]
+x = bo[bo.metric == "vs_chain_rmse"].set_index("variant")
+for j, (v, l) in enumerate(F):
+    r = x.loc[v]; ax.errorbar(j, r["diff"], yerr=[[r["diff"] - r.lo], [r.hi - r["diff"]]], fmt="o", color=C[0] if "role" in v else C[3], capsize=4)
+ax.axhline(0, color=INK, lw=0.8); ax.set_xticks(range(len(F)), [l for _, l in F], fontsize=8.5, rotation=20); style(ax)
+ax.set_title("Error vs the unfixed chain (below 0 = better)", loc="left", fontsize=11.5, fontweight="bold", color=INK); ax.set_ylabel("change in RMSE, 5-season value", color=MUTED)
+ax = axes[2]; EXN = ["De'Von Achane", "Jalen Hurts", "Lamar Jackson", "Jaxson Dart", "Davante Adams"]
+cols = [("k_live", "Live", "#999999"), ("k_chain", "Unfixed chain", C[1]), ("k_role_int", "Role + slope", C[0]), ("k_role_rb_int", "Role + slope, RB team-relative", C[2])]
+xx = np.arange(len(EXN)); w = 0.2
+for j, (c, l, col) in enumerate(cols):
+    ax.bar(xx + (j - 1.5) * w, [b26[b26.name == n][c].iloc[0] for n in EXN], w * 0.9, color=col, label=l, zorder=3)
+ax.set_xticks(xx, [n.split()[-1] for n in EXN]); style(ax); ax.legend(frameon=False, fontsize=8.5, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.08)); ax.set_ylim(0, 24000); ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v/1000:g}k"))
+ax.set_title("2026 dynasty value, hurt players (100k scale)", loc="left", fontsize=11.5, fontweight="bold", color=INK)
+title(fig, "Fixing the injured-star weak spot: role when active, not games played", "Part season = played under half the team's games. Backtest: 2,122 players, week-9 snapshots 2016-2020; bars = 95% player-cluster bootstrap. Every fix ties live on ranking (.701 vs .699).")
+plt.tight_layout(rect=(0, 0, 1, 0.86)); plt.subplots_adjust(bottom=0.2); plt.savefig("ms_plot_injured_fix.png", dpi=150); plt.close()
+print("fix chart done")
