@@ -6,8 +6,8 @@
 #     t = 1..5  2027-2031, 17 games x projected availability (was 2027-2030 until 2026-11-13)
 #   PPG_t      projected by an aging model: next-season PPG ~ this season's credible PPG + age curve
 #              + years in league + draft slot for young players (fit by position)
-#   S(t)       chance he is still playing in the NFL in season t (logistic, by position)
-#   G(t)       expected games (availability model with an age curve)
+#   S(t)       chance he is still playing in the NFL in season t; G(t) expected games. Since 2026-12-05 both come from the
+#              multi-state career chain (ms_chain.R, A152); MS_CHAIN <- FALSE = the old logistic S(t) x availability model
 #   E[(X - r)+] the expected amount above replacement when PPG is uncertain (normal, sd grows with t).
 #              This is the insurance "stop-loss" formula, so a player projected just below replacement
 #              still has some upside value.
@@ -136,6 +136,11 @@ project <- function(d, F, sd0) {
 fix_sig <- function(F) lapply(F, function(f) { r <- residuals(f$prod); w8 <- f$prod$weights
   f$sig <- sqrt(sum(w8 * r^2) / sum(w8)); f })   # weighted residual sd of next-season PPG
 
+# ---------- multi-state career chain (Kyle 2026-12-05, Football A152 / A153): one survival model for values and career odds ----------
+# MS_CHAIN <- FALSE before sourcing = the old S(t) logistic x availability model (A35 / A146).
+if (!exists("MS_CHAIN")) MS_CHAIN <- TRUE
+if (MS_CHAIN) source("ms_chain.R")
+
 # ---------- backtest: week-9 snapshots 2016-2020, 5 seasons of outcomes ----------
 seas_pp <- seas %>% transmute(player_id, season, g, ppg = pts / g)
 SD0 <- setNames(m1$rmse_credibility, m1$pos); if (QB_START && !QB_FUT_ONLY) SD0["QB"] <- QB_SD0   # rest-of-season PPG error (PPG in starts for QBs)
@@ -170,7 +175,7 @@ if (WRITE) write.csv(res, "dv_v4_backtest.csv", row.names = FALSE)
 
 # ---------- 2026 board ----------
 F <- fix_sig(fit_future(2024))
-cat("\nper-game sd of next-season PPG:", paste(POSITIONS, round(sapply(F, `[[`, "sig"), 2), collapse = "  "), "\n")
+cat("\nper-game sd of next-season PPG:", paste(POSITIONS, round(sapply(F[POSITIONS], `[[`, "sig"), 2), collapse = "  "), "\n")
 d26 <- b26 %>% filter(!is.na(age)) %>% mutate(exp = pmax(0, CUR - coalesce(rookie_season, CUR)))
 d26 <- d26 %>% left_join(p %>% select(player_id, draft_pick), by = "player_id", suffix = c("", ".p")) %>%
   mutate(lpick = log(coalesce(draft_pick, 262)))
