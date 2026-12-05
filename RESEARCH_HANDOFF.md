@@ -2428,7 +2428,7 @@ approved to build unless Kyle says so (see section 10).
 
 - **R97. Sweep the 2027 pool for other unrecruited lower-division transfers** (first cfbd season 2025 or 2026, no
   recruiting row, P5/G5 now, strong 2026 shares) and check their HS class on team rosters; add confirmed ones to
-  `pd_hs_year_overrides.csv`. Optional: decide whether Benjamin Brahmer goes on the watchlist. (A154, issue 73)
+  `pd_hs_year_overrides.csv`. (Kyle 12-05: Benjamin Brahmer stays off the watchlist.) (A154, issue 73)
 
 ### Added 2026-12-03 (pre-draft accuracy gap)
 
