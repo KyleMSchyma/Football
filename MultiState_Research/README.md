@@ -19,7 +19,12 @@ whether that beats the live dynasty model's survival and aging pieces. Nothing l
   knows state and age (not the player's own level) is much worse (.622). The player's credible PPG carries most of the
   information; the state adds little on top.
 
-**Recommendation:** keep the live S(t) x availability x aging engine for values (A146). The chain is worth keeping as a
+**Kyle's decision (2026-12-04 evening):** for actuarial consistency, one survival model: the health chain drives both
+the profile career odds AND the still-playing / games part of dynasty values (A147, supersedes A146). PPG aging stays
+live. Scheduled for the Saturday 12-05 batch. Preview of value moves: `out/ms_2026_value_preview_top150.csv` and the
+section below.
+
+**Original recommendation (before Kyle's decision):** keep the live S(t) x availability x aging engine for values (A146). The chain is worth keeping as a
 display/explanation tool (career odds by season, chance he is still playing in 2029) if Kyle wants that on profiles
 (R90). It is not a fix for old-QB survival (R8): the chain is no better there.
 
@@ -88,6 +93,7 @@ The rest of the current season is valued the live way in every variant.
 |---|---|---|---|---|
 | Live | S(t) logistic x availability model x PPG aging | .699 | 0.99 | - |
 | **Health chain** (ms_h) | Starter+Bench / Part / Out1 / Out2 / Retired replace S(t) x availability; PPG aging live | **.701** (+.001, -.001 to +.004) | 0.99 | +0.29 (+0.02 to +0.59) |
+| Chain survival x live availability (ms_s) | only S(t) swapped for the chain's chance of still playing; live availability and aging kept | .701 (+.002, n.s.) | 1.02 | +0.24 (-0.11 to +0.66) |
 | Production chain (ms_p) | Starter / Bench / Part chain; value = P(starter) x games x bell-curve excess of a starter; PPG aging live | .696 (-.003, n.s.) | 0.98 (QB 1.27, TE 0.72) | +1.74 (+0.75 to +2.84) |
 | Textbook chain (ms_0) | state + age only; value = average points over the line per state | .622 (-.077, sig.) | 0.81 | +7.8 (+3.8 to +12.2) |
 
@@ -113,6 +119,26 @@ WRs and TEs; both models are too high for WRs 27-30 and for old QBs at 3 seasons
 Top-100 order barely moves (Spearman .993 with live). Values rise a few percent for young players (more chance to come
 back from a lost season); Trevor Lawrence 205 -> 219 raw, Dak Prescott 205 -> 195. Full list
 `out/ms_2026_board_compare.csv` (raw value units, not 100k).
+
+## Preview: how 2026 dynasty values move with the health chain (reference league, 100k scale)
+
+Top 150 by live value. Median move -1.9%; the top 100 order stays close (Spearman .993, 18 players move 5+ spots).
+By age the chain lifts the young and trims the old (median: under 24 +1.5%, 24-27 -2.0%, 27-30 -4.2%, 30+ -7.2%).
+
+| Biggest risers (veterans) | Live -> chain | | Biggest fallers | Live -> chain | |
+|---|---|---|---|---|---|
+| Caleb Williams QB | 41,049 -> 43,770 | +6.6% | Daniel Jones QB | 4,773 -> 2,890 | -39% |
+| Sam Darnold QB | 14,781 -> 15,671 | +6.0% | Davante Adams WR (33.7) | 11,062 -> 7,232 | -35% |
+| Anthony Richardson QB | 9,625 -> 10,190 | +5.9% | Malik Willis QB | 6,397 -> 4,521 | -29% |
+| Baker Mayfield QB | 13,164 -> 13,890 | +5.5% | Kirk Cousins QB (38) | 16,482 -> 12,700 | -23% |
+| Trevor Lawrence QB | 43,761 -> 45,991 | +5.1% | Jacoby Brissett QB | 11,450 -> 8,974 | -22% |
+| Jayden Daniels QB | 36,943 -> 38,819 | +5.1% | Geno Smith QB (35.9) | 13,461 -> 10,711 | -20% |
+| Ashton Jeanty RB | 48,828 -> 51,147 | +4.7% | De'Von Achane RB | 7,447 -> 6,276 | -16% |
+
+Watch item: the "Part season" state mixes hurt starters with part-time players. A starter who has missed half his
+team's games so far (Achane) starts the chain in Part and inherits part-timers' high exit odds (24% out in 2027). The
+live model is also harsh on him (S 2031 = .49 vs chain .41 playing). Splitting Part into "injured" (injury report /
+IR, from cache_role) and "part-time role" is the first fix to try if the Saturday build shows this on other stars (R91).
 
 ## Caveats
 

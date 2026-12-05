@@ -103,7 +103,7 @@ project_ms <- function(d, F, M, sd0, kind) {
     # starting state at the snapshot: Part if under half the team's games so far, else Start/Bench by credible PPG vs the line
     pi <- matrix(0, length(i), 6, dimnames = list(NULL, ST_P))
     s0 <- ifelse(x$rate_cur < 0.5, "Part", ifelse(x$cppg >= x$rep_ppg, "Start", "Bench")); pi[cbind(seq_along(i), match(s0, ST_P))] <- 1
-    cp <- x$cppg
+    cp <- x$cppg; av <- x$cavail
     for (t in 1:NFUT) {
       nd <- data.frame(cppg = cp, age = x$age + t - 1, exp = x$exp + t - 1, lpick = x$lpick, avail = x$cavail)
       if (t > 1) { nd$avail_Start <- R["Start"]; nd$avail_Bench <- R["Bench"]; nd$avail_Part <- R["Part"] }   # later years: the state's typical availability
@@ -111,14 +111,15 @@ project_ms <- function(d, F, M, sd0, kind) {
       P <- trans(M, ps, nd)
       pi <- t(sapply(seq_along(i), function(j) pi[j, ] %*% P[j, , ])); colnames(pi) <- ST_P
       Pi[i, t, ] <- pi
-      ppg_t <- predict(f$prod, nd); sd_t <- if (SIG_H) f$sig_h[t] else f$sig * sqrt(t)
+      ppg_t <- predict(f$prod, nd); nd$avail <- av; av_t <- predict(f$av, nd, type = "response"); sd_t <- if (SIG_H) f$sig_h[t] else f$sig * sqrt(t)
       g_full <- GLEN_[t] * (pi[, "Start"] * R["Start"] + pi[, "Bench"] * R["Bench"]); g_part <- GLEN_[t] * pi[, "Part"] * R["Part"]
       out[i, t + 1] <- switch(kind,
         h = (g_full + g_part) * stoploss(ppg_t, x$rep_ppg, sd_t),
+        s = rowSums(pi[, c("Start", "Bench", "Part"), drop = FALSE]) * GLEN_[t] * av_t * stoploss(ppg_t, x$rep_ppg, sd_t),
         p = GLEN_[t] * pi[, "Start"] * R["Start"] * mills(ppg_t, x$rep_ppg, sd_t) + g_part * stoploss(ppg_t, x$rep_ppg, sd_t),
         `0` = GLEN_[t] * (pi[, "Start"] * R["Start"] * XS["Start"] + pi[, "Bench"] * R["Bench"] * XS["Bench"] + pi[, "Part"] * R["Part"] * XS["Part"]))
-      Gm[i, t] <- g_full + g_part
-      cp <- ppg_t
+      Gm[i, t] <- if (kind == "s") rowSums(pi[, c("Start", "Bench", "Part"), drop = FALSE]) * GLEN_[t] * av_t else g_full + g_part
+      cp <- ppg_t; av <- av_t
     }
   }
   list(value = as.vector(out %*% v^(0:NFUT)), seasons = out, Pi = Pi, G = Gm)
@@ -126,7 +127,7 @@ project_ms <- function(d, F, M, sd0, kind) {
 
 # ---------- 4. backtest (same snapshots, players and outcome as bt_dyn) ----------
 runs <- list(live = BT_live); PI <- list(); FITS <- list()
-for (kind in c("h", "p", "0")) { cat("running ms_", kind, "\n", sep = ""); B <- list()
+for (kind in c("h", "s", "p", "0")) { cat("running ms_", kind, "\n", sep = ""); B <- list()
   for (Y in 2016:2020) {
     F <- fix_sig(fit_future(Y - 2)); M <- fit_ms(Y - 2, textbook = kind == "0"); if (kind == "p") FITS[[as.character(Y)]] <- M
     d <- value_board(bt %>% filter(season == Y)) %>% filter(n_cur >= BT_MIN) %>%
@@ -196,14 +197,17 @@ fitc <- bind_rows(lapply(POSITIONS, function(ps) bind_rows(lapply(c("Start", "Be
 write.csv(fitc, file.path(OUT, "ms_fitted_transitions_by_age.csv"), row.names = FALSE)
 # example careers: state occupancy over 2027-2031 for 2026 board players (credible PPG and age from the live board)
 d26x <- d26 %>% mutate(rate_cur = pmin(n_cur / pmax(tg_cur, 1), 1))
-GLEN_ <<- rep(17, NFUT); pr26 <- project_ms(d26x, F <- fix_sig(fit_future(2024)), Mf, SD0, "p"); pr26h <- project_ms(d26x, F, Mf, SD0, "h"); prl <- project(d26x, F, SD0)
+GLEN_ <<- rep(17, NFUT); pr26 <- project_ms(d26x, F <- fix_sig(fit_future(2024)), Mf, SD0, "p"); pr26h <- project_ms(d26x, F, Mf, SD0, "h"); pr26s <- project_ms(d26x, F, Mf, SD0, "s"); prl <- project(d26x, F, SD0)
 occ <- bind_rows(lapply(1:NFUT, function(t) data.frame(name = d26x$name, pos = d26x$pos, age = round(d26x$age, 1), season = 2026 + t,
   pr26$Pi[, t, ], live_S = prl$S[, t + 1]))) 
-b26c <- data.frame(name = d26x$name, pos = d26x$pos, team = d26x$team, age = round(d26x$age, 1), live = prl$value, ms_h = pr26h$value, ms_p = pr26$value) %>%
-  arrange(desc(ms_h)) %>% mutate(rank_ms_h = row_number()) %>%
+b26c <- data.frame(name = d26x$name, pos = d26x$pos, team = d26x$team, age = round(d26x$age, 1), exp = d26x$exp, live = prl$value, ms_h = pr26h$value, ms_s = pr26s$value, ms_p = pr26$value) %>%
+  arrange(desc(ms_h)) %>% mutate(rank_ms_h = row_number()) %>% arrange(desc(ms_s)) %>% mutate(rank_ms_s = row_number()) %>%
   arrange(desc(live)) %>% mutate(rank_live = row_number()) %>% arrange(desc(ms_p)) %>% mutate(rank_ms_p = row_number()) %>% arrange(rank_live)
 write.csv(occ %>% filter(name %in% head(b26c$name, 150)), file.path(OUT, "ms_2026_occupancy.csv"), row.names = FALSE)
-write.csv(b26c %>% mutate(across(c(live, ms_h, ms_p), ~ round(.x, 1))), file.path(OUT, "ms_2026_board_compare.csv"), row.names = FALSE)
+b26c <- b26c %>% mutate(k100_live = round(100000 * pmax(live, 0) / anchor_top(live, ANCHOR_C["dynasty"])),
+                        k100_ms_h = round(100000 * pmax(ms_h, 0) / anchor_top(ms_h, ANCHOR_C["dynasty"])),
+                        k100_ms_s = round(100000 * pmax(ms_s, 0) / anchor_top(ms_s, ANCHOR_C["dynasty"])))
+write.csv(b26c %>% mutate(across(c(live, ms_h, ms_s, ms_p), ~ round(.x, 1))), file.path(OUT, "ms_2026_board_compare.csv"), row.names = FALSE)
 cat("2026 top-100 rank Spearman live vs ms_h:", round(cor(b26c$rank_live[1:100], b26c$rank_ms_h[1:100], method = "spearman"), 3), "\n")
 cat("2026 top-100 rank Spearman live vs ms_p:", round(cor(b26c$rank_live[1:100], b26c$rank_ms_p[1:100], method = "spearman"), 3), "\n")
 cat("done\n")
