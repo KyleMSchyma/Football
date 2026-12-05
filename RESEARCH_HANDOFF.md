@@ -196,6 +196,11 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   snapshot, as-of data, empty EWMA state); the rebuilt snapshots, state, values CSVs and track record replace the folder
   and `METHOD` changes to `ewma0.7_top10anchor_mschain rebuilt 2026-12-05`, so refresh step H swaps the PC's local
   history once on Tue 12-08 and the site's /value-history/ switches then (not before).
+- **Result (PC rebuild 12-05, 15 min, 187 snapshots, no errors):** 2026 week-12 dynasty top 15 matches the live board
+  player for player (values within 0.7%). Redraft track record exactly unchanged; EWMA state files byte-identical. Dynasty,
+  old -> new, complete seasons 2016-20 (75 snapshots): Spearman ALL .677 -> .679 (QB .654 -> .641, RB .631 -> .632, TE
+  .549 -> .559, WR .679 -> .678); top hit .433 -> .432; pred/actual .929 -> .932 (QB .986 -> .999, TE .916 -> .867).
+  Seasons in progress (80): Spearman .680 -> .679. So history accuracy is unchanged, as in the backtest.
 - **Status:** LIVE from the Tue 12-08 refresh. Issue 72 CLOSED on that run. A110 (history on the live method) holds.
 - **Problems / fixes:** if the swap or the week-13 snapshot fails, step H keeps last week's site history (no broken page);
   rerun step H by hand. Old-method snapshots stay in git history (this PR's parent) for rollback.
