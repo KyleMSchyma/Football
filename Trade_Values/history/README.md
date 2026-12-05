@@ -47,9 +47,12 @@ The drop share falls in every season; accuracy is unchanged (within 0.003 Spearm
 is identical to the old history. The rebuilt 2026 week 11 smooths 581 players against week 10. The live week-11 boards
 were published before the steadiness change, so they still differ from it by the EWMA (median 1 rank in the top 100).
 
+**2026-12-05:** history rebuilt again on the multi-state career chain (`ms_chain.R`, A152/A153), the live dynasty
+survival / games model since 2026-12-05; `METHOD` = `ewma0.7_top10anchor_mschain rebuilt 2026-12-05`. Redraft values are unchanged by it.
+
 ## How it works
 
-* `hv_common.R`: copies the live scripts (`dv_common`, `dv_10`, `dv_11`, `rl_common`, `rl_dv10`, `rl_dv11_ext`) into a
+* `hv_common.R`: copies the live scripts (`dv_common`, `dv_10`, `dv_11`, `rl_common`, `rl_dv10`, `rl_dv11_ext`, `ms_chain`) into a
   scratch folder with a fixed list of edits (`HV_EDITS`). Every edit must match the live text exactly once or the run
   stops, so a future change to the live scripts can't be skipped silently. It also wraps `readRDS()` so every data file
   is cut to the as-of date.
