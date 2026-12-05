@@ -5,8 +5,9 @@ No model, value or site change.
 
 - **Step 1 (data and definition): [STEP1.md](STEP1.md)**: expected-PPG baseline (credible PPG + age), breakout /
   decline tags with the required "make it stick" rule, candidate signal table, counts, examples and charts.
-- Step 2 (six models: baseline, GLM, elastic net, hierarchical Bayes, random forest, XGBoost; season-by-season backtest;
-  AUC, Brier, top-10% lift) and step 3 (SHAP / PDP / ICE, buy and sell list) wait for Kyle's OK.
+- **Step 2 (six models): [STEP2.md](STEP2.md)**: baseline, GLM, elastic net, hierarchical Bayes, random forest,
+  XGBoost; season-by-season backtest; AUC, Brier, top-10% lift; availability check. Step 3 (SHAP / PDP / ICE, buy and
+  sell list) waits for Kyle's OK.
 
 Files: `wb_01_build.py` (data + signals), `wb_02_labels.py` (baseline + tags), `wb_03_charts.py` (charts),
-`wb_04_examples.py` (example tables); outputs in `out/`, charts in `plots/`. Run instructions at the end of STEP1.md.
+`wb_04_examples.py` (example tables), `wb_05_models.py` + `wb_06_model_charts.py` + `wb_07_conditional.py` (step 2); outputs in `out/`, charts in `plots/`. Run instructions at the end of STEP1.md.
