@@ -1,7 +1,7 @@
 """WR breakout research, step 1a: build the WR season table and the candidate signal table.
 
 Research only (Kyle 2026-12-05). Nothing here feeds the site or the live values.
-Sources (all nflverse, CC BY 4.0): stats_player_week_YYYY (2008-2026 to date), play_by_play_YYYY (2011-2025),
+Sources (all nflverse, CC BY 4.0): stats_player_week_YYYY (2008-2026 to date), play_by_play_YYYY (2011-2026 to date),
 roster_weekly_YYYY (2012-2026, week-1 rosters = who is on the team when the next season starts), players, nfldata games.csv
 (starting QB and head coach per game).
 Run: python3 wb_01_build.py <nflverse_dir>   ->  out/wb_seasons.csv (all WR seasons), out/wb_signals.csv (season-t signals)
@@ -10,7 +10,7 @@ import sys, numpy as np, pandas as pd
 D = sys.argv[1] if len(sys.argv) > 1 else "../../nfl"
 FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA", "LAR": "LA", "JAC": "JAX"}
 fix = lambda s: s.replace(FIX)
-STAT_YEARS, PBP_YEARS = range(2008, 2027), range(2011, 2026)   # 2026 weekly stats (to date) only for outcome checks
+STAT_YEARS, PBP_YEARS = range(2008, 2027), range(2011, 2027)   # 2026 (weeks 1-13 so far): outcomes for 2025 rows, signals for the 2027 list
 
 # ---------------- weekly fantasy points (full PPR, nflverse definition = live models) ----------------
 w = pd.concat([pd.read_parquet(f"{D}/stats_player_week_{y}.parquet",
@@ -129,8 +129,8 @@ last = gl.sort_values("week").groupby(["team", "season"]).last()
 # vacated targets: share of team's season-t targets from players NOT on its week-1 roster in t+1
 pt2 = pt.copy(); pt2["season_n"] = pt2.season + 1
 pt2 = pt2.merge(R1.rename(columns={"season": "season_n"}), on=["player_id", "season_n"], how="left")
-pt2["left"] = (pt2.team_wk1 != pt2.team).astype(int)
-vac = pt2.groupby(["team", "season"]).apply(lambda d: pd.Series({"vac_tgt": (d.t * d.left).sum(), "tm_t": d.t.sum()}),
+pt2["left"] = np.where(pt2.season_n > R1.season.max(), np.nan, (pt2.team_wk1 != pt2.team).astype(float))   # next season not started: unknown
+vac = pt2.groupby(["team", "season"]).apply(lambda d: pd.Series({"vac_tgt": (d.t * d.left).sum(min_count=1), "tm_t": d.t.sum()}),
                                            include_groups=False).reset_index()
 vac["vacated_share"] = vac.vac_tgt / vac.tm_t
 # team target leader (any position) and whether he left
@@ -140,7 +140,7 @@ lead = lead.merge(pt2[["player_id", "team", "season", "left"]].rename(columns={"
                   on=["leader_id", "team", "season"], how="left")
 
 # ---------------- assemble WR signal table, season t = 2012..2025 ----------------
-wr = seas[(seas.pos == "WR") & seas.season.between(2012, 2025)].copy()
+wr = seas[(seas.pos == "WR") & seas.season.between(2012, 2026)].copy()   # 2026 rows: partial season, no t+1 yet
 wr = wr.merge(S, on=["player_id", "season"], how="left")
 wr = wr.merge(team[["team", "season", "team_tgt_pg"]], on=["team", "season"], how="left")
 # next-season team (week-1 roster; fallback = no roster row -> NaN)

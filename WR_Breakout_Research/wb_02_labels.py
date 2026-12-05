@@ -26,14 +26,14 @@ def basis(lp, exp):
 wrs = seas[seas.pos == "WR"].copy()
 wrs["lp"] = np.log(wrs.draft_pick.fillna(262)); wrs["exp"] = (wrs.season - wrs.rookie_season).clip(0, 4)
 PRIOR = {}
-for Y in range(2013, 2027):
+for Y in range(2013, 2028):
     tr = wrs[(wrs.season < Y) & (wrs.season >= Y - 10) & (wrs.g >= 1)]
     X = basis(tr.lp.values, tr.exp.values); W = np.sqrt(tr.g.values)
     PRIOR[Y] = np.linalg.lstsq(X * W[:, None], tr.ppg.values * W, rcond=None)[0]
 
 # --------- history over t-2..t (all of his seasons, any position label) ---------
 rows = []
-for t in range(2012, 2026):
+for t in range(2012, 2027):
     h = seas[seas.season.between(t - 2, t)].groupby("player_id").agg(g_h=("g", "sum"), pts_h=("pts", "sum")).reset_index()
     h["season"] = t; rows.append(h)
 H = pd.concat(rows); H["ppg_h"] = H.pts_h / H.g_h
@@ -42,7 +42,7 @@ d["rookie_season"] = d.rookie_season.fillna(d.groupby("player_id").season.transf
 d["exp_next"] = (d.season + 1 - d.rookie_season).clip(0, None)
 d["lp"] = np.log(d.draft_pick.fillna(262))
 d["prior_ppg"] = np.nan
-for Y in range(2013, 2027):
+for Y in range(2013, 2028):
     i = d.season + 1 == Y
     d.loc[i, "prior_ppg"] = np.clip(basis(d.loc[i, "lp"].values, d.loc[i, "exp_next"].clip(0, 4).values) @ PRIOR[Y], 0, None)
 d["cppg"] = d.g_h / (d.g_h + K2) * d.ppg_h + K2 / (d.g_h + K2) * d.prior_ppg
