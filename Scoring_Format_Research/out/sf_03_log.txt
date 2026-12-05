@@ -1,0 +1,137 @@
+  set  scheme pos setup tiers_changed rho_keep_refit grade_change BSS_mean_keep BSS_mean_refit rho_pts_keep rho_pts_refit A_hit_keep A_hit_refit
+ post Rolling  QB HALF4             0         1.0000       0.0000        0.2923         0.2923       0.6968        0.6968     0.8000      0.8000
+ post Rolling  QB  STD4             0         1.0000       0.0000        0.2923         0.2923       0.6968        0.6968     0.8000      0.8000
+ post Rolling  QB  PPR6             1         0.9798       0.1474        0.2920         0.2900       0.6913        0.6608     0.8000      0.8000
+ post Rolling  QB HALF6             1         0.9798       0.1474        0.2920         0.2900       0.6909        0.6603     0.8000      0.8000
+ post Rolling  QB DCONF             1         0.9798       0.1474        0.2920         0.2900       0.6909        0.6603     0.8000      0.8000
+ post Rolling  RB HALF4             7         0.9929       0.0468        0.3357         0.3350       0.6643        0.6447     0.8846      0.8846
+ post Rolling  RB  STD4            15         0.9945       0.0702        0.3415         0.3188       0.6614        0.6508     0.9231      0.9231
+ post Rolling  RB  PPR6             0         1.0000       0.0000        0.3191         0.3191       0.6639        0.6639     0.8846      0.8846
+ post Rolling  RB HALF6             7         0.9929       0.0468        0.3357         0.3350       0.6642        0.6446     0.8846      0.8846
+ post Rolling  RB DCONF             8         0.9929       0.0351        0.3367         0.3347       0.6640        0.6438     0.8846      0.8846
+ post Rolling  WR HALF4             8         0.9827       0.1562        0.1551         0.1761       0.5947        0.6038     0.5789      0.6579
+ post Rolling  WR  STD4            17         0.9858       0.1172        0.1393         0.1533       0.5953        0.5877     0.5789      0.6053
+ post Rolling  WR  PPR6             1         0.9998       0.0156        0.1451         0.1452       0.5954        0.5961     0.5789      0.5789
+ post Rolling  WR HALF6             8         0.9827       0.1562        0.1551         0.1761       0.5945        0.6037     0.5789      0.6579
+ post Rolling  WR DCONF             5         0.9901       0.0859        0.1435         0.1435       0.5954        0.6108     0.5789      0.6316
+ post Rolling  TE HALF4             2         0.9951       0.0708        0.2206         0.2299       0.6638        0.6642     0.7647      0.7647
+ post Rolling  TE  STD4             8         0.9763       0.1770        0.2173         0.2464       0.6624        0.6523     0.7647      0.7647
+ post Rolling  TE  PPR6             0         1.0000       0.0000        0.2558         0.2558       0.6650        0.6650     0.7647      0.7647
+ post Rolling  TE HALF6             3         0.9950       0.0708        0.1964         0.2056       0.6638        0.6639     0.7647      0.7647
+ post Rolling  TE DCONF             0         1.0000       0.0000        0.2558         0.2558       0.6648        0.6648     0.7647      0.7647
+ post Rolling All HALF4            17         0.9903       0.0882        0.2483         0.2575       0.6092        0.6169     0.7292      0.7604
+ post Rolling All  STD4            40         0.9881       0.0976        0.2457         0.2465       0.6081        0.6101     0.7396      0.7500
+ post Rolling All  PPR6             2         0.9953       0.0283        0.2430         0.2429       0.6099        0.6012     0.7292      0.7292
+ post Rolling All HALF6            19         0.9858       0.1102        0.2442         0.2532       0.6094        0.6077     0.7292      0.7604
+ post Rolling All DCONF            14         0.9900       0.0661        0.2474         0.2466       0.6223        0.6165     0.7292      0.7500
+ post    LOCO  QB HALF4             0         1.0000       0.0000        0.3406         0.3406       0.6878        0.6878     0.8077      0.8077
+ post    LOCO  QB  STD4             0         1.0000       0.0000        0.3406         0.3406       0.6878        0.6878     0.8077      0.8077
+ post    LOCO  QB  PPR6             4         0.9937       0.0736        0.3175         0.3203       0.6852        0.6784     0.8077      0.8077
+ post    LOCO  QB HALF6             4         0.9937       0.0736        0.3175         0.3203       0.6850        0.6782     0.8077      0.8077
+ post    LOCO  QB DCONF             4         0.9937       0.0736        0.3175         0.3203       0.6850        0.6782     0.8077      0.8077
+ post    LOCO  RB HALF4            11         0.9941       0.0940        0.3039         0.2992       0.6517        0.6536     0.7556      0.7778
+ post    LOCO  RB  STD4            24         0.9935       0.0940        0.2804         0.2824       0.6490        0.6515     0.7778      0.8000
+ post    LOCO  RB  PPR6             0         1.0000       0.0000        0.2898         0.2898       0.6506        0.6506     0.7556      0.7556
+ post    LOCO  RB HALF6            11         0.9941       0.0940        0.3039         0.2992       0.6516        0.6536     0.7556      0.7778
+ post    LOCO  RB DCONF            10         0.9971       0.0470        0.3052         0.3084       0.6520        0.6525     0.7556      0.7778
+ post    LOCO  WR HALF4            16         0.9982       0.0494        0.2162         0.2164       0.6323        0.6315     0.6364      0.6212
+ post    LOCO  WR  STD4            29         0.9954       0.0944        0.1871         0.1865       0.6290        0.6310     0.6364      0.6364
+ post    LOCO  WR  PPR6             1         0.9997       0.0225        0.1917         0.1922       0.6337        0.6322     0.6212      0.6212
+ post    LOCO  WR HALF6            16         0.9982       0.0494        0.2162         0.2164       0.6322        0.6313     0.6364      0.6212
+ post    LOCO  WR DCONF             9         0.9990       0.0315        0.1989         0.1996       0.6312        0.6263     0.6212      0.6212
+ post    LOCO  TE HALF4             3         0.9937       0.0297        0.1677         0.1664       0.6845        0.6738     0.7097      0.7097
+ post    LOCO  TE  STD4            14         0.9916       0.0396        0.1787         0.1730       0.6836        0.6779     0.7419      0.7742
+ post    LOCO  TE  PPR6             0         1.0000       0.0000        0.1983         0.1983       0.6847        0.6847     0.7097      0.7097
+ post    LOCO  TE HALF6             4         0.9935       0.0396        0.1549         0.1556       0.6845        0.6759     0.7097      0.7097
+ post    LOCO  TE DCONF             0         1.0000       0.0000        0.1983         0.1983       0.6847        0.6847     0.7097      0.7097
+ post    LOCO All HALF4            30         0.9965       0.0505        0.2582         0.2565       0.6606        0.6582     0.7083      0.7083
+ post    LOCO All  STD4            67         0.9929       0.0704        0.2418         0.2413       0.6576        0.6596     0.7202      0.7321
+ post    LOCO All  PPR6             5         0.9987       0.0199        0.2452         0.2459       0.6607        0.6578     0.7024      0.7024
+ post    LOCO All HALF6            35         0.9951       0.0632        0.2523         0.2514       0.6594        0.6550     0.7083      0.7083
+ post    LOCO All DCONF            23         0.9965       0.0361        0.2521         0.2538       0.6631        0.6589     0.7024      0.7083
+  pre Rolling  QB HALF4             0         1.0000       0.0000        0.2614         0.2614       0.4619        0.4619     0.2821      0.2821
+  pre Rolling  QB  STD4             0         1.0000       0.0000        0.2614         0.2614       0.4619        0.4619     0.2821      0.2821
+  pre Rolling  QB  PPR6             1         0.9931       0.1223        0.2504         0.2498       0.4619        0.4707     0.2821      0.2821
+  pre Rolling  QB HALF6             1         0.9931       0.1223        0.2504         0.2498       0.4619        0.4707     0.2821      0.2821
+  pre Rolling  QB DCONF             1         0.9931       0.1223        0.2504         0.2498       0.4619        0.4707     0.2821      0.2821
+  pre Rolling  RB HALF4             8         0.9946       0.0658        0.2526         0.2534       0.5597        0.5519     0.2449      0.2449
+  pre Rolling  RB  STD4            17         0.9910       0.0863        0.2516         0.2400       0.5599        0.5568     0.2517      0.2585
+  pre Rolling  RB  PPR6             0         1.0000       0.0000        0.2351         0.2351       0.5630        0.5630     0.2449      0.2449
+  pre Rolling  RB HALF6             8         0.9946       0.0658        0.2526         0.2534       0.5597        0.5519     0.2449      0.2449
+  pre Rolling  RB DCONF            10         0.9957       0.0637        0.2449         0.2445       0.5598        0.5543     0.2449      0.2381
+  pre Rolling  WR HALF4             7         0.9949       0.0587        0.1205         0.1289       0.4607        0.4687     0.1707      0.1748
+  pre Rolling  WR  STD4            17         0.9905       0.0733        0.1138         0.1197       0.4585        0.4697     0.1667      0.1667
+  pre Rolling  WR  PPR6             1         1.0000       0.0024        0.1227         0.1227       0.4609        0.4607     0.1789      0.1789
+  pre Rolling  WR HALF6             7         0.9949       0.0587        0.1205         0.1289       0.4607        0.4687     0.1707      0.1748
+  pre Rolling  WR DCONF             5         0.9992       0.0330        0.1197         0.1179       0.4608        0.4592     0.1707      0.1707
+  pre Rolling  TE HALF4             4         0.9816       0.0846        0.0514         0.0529       0.4136        0.4115     0.2159      0.2273
+  pre Rolling  TE  STD4            10         0.9383       0.1554        0.0434         0.0390       0.4138        0.4074     0.2273      0.2273
+  pre Rolling  TE  PPR6             0         1.0000       0.0000        0.0777         0.0777       0.4139        0.4139     0.2159      0.2159
+  pre Rolling  TE HALF6             5         0.9814       0.0846        0.0490         0.0504       0.4136        0.4113     0.2159      0.2273
+  pre Rolling  TE DCONF             0         1.0000       0.0000        0.0777         0.0777       0.4138        0.4138     0.2159      0.2159
+  pre Rolling All HALF4            19         0.9951       0.0564        0.1783         0.1817       0.4646        0.4670     0.2129      0.2165
+  pre Rolling All  STD4            44         0.9885       0.0794        0.1755         0.1725       0.4642        0.4699     0.2147      0.2165
+  pre Rolling All  PPR6             2         0.9986       0.0181        0.1743         0.1740       0.4655        0.4679     0.2165      0.2165
+  pre Rolling All HALF6            21         0.9937       0.0735        0.1760         0.1790       0.4647        0.4694     0.2129      0.2165
+  pre Rolling All DCONF            16         0.9975       0.0483        0.1758         0.1747       0.4647        0.4655     0.2129      0.2111
+  pre    LOCO  QB HALF4             0         1.0000       0.0000        0.2871         0.2871       0.4509        0.4509     0.2556      0.2556
+  pre    LOCO  QB  STD4             0         1.0000       0.0000        0.2871         0.2871       0.4509        0.4509     0.2556      0.2556
+  pre    LOCO  QB  PPR6             4         0.9928       0.0680        0.2741         0.2637       0.4509        0.4534     0.2556      0.2632
+  pre    LOCO  QB HALF6             4         0.9928       0.0680        0.2741         0.2637       0.4510        0.4535     0.2556      0.2632
+  pre    LOCO  QB DCONF             4         0.9928       0.0680        0.2741         0.2637       0.4510        0.4535     0.2556      0.2632
+  pre    LOCO  RB HALF4            12         0.9960       0.0581        0.2380         0.2313       0.5717        0.5701     0.2377      0.2418
+  pre    LOCO  RB  STD4            26         0.9918       0.0952        0.2297         0.2339       0.5718        0.5653     0.2459      0.2500
+  pre    LOCO  RB  PPR6             0         1.0000       0.0000        0.2247         0.2247       0.5723        0.5723     0.2418      0.2418
+  pre    LOCO  RB HALF6            12         0.9960       0.0581        0.2380         0.2313       0.5717        0.5701     0.2377      0.2418
+  pre    LOCO  RB DCONF            12         0.9959       0.0680        0.2357         0.2267       0.5717        0.5703     0.2336      0.2377
+  pre    LOCO  WR HALF4            14         0.9974       0.0412        0.2083         0.2111       0.4957        0.4971     0.1875      0.1875
+  pre    LOCO  WR  STD4            26         0.9951       0.0517        0.1885         0.1859       0.4947        0.4929     0.1899      0.1899
+  pre    LOCO  WR  PPR6             1         0.9994       0.0166        0.1942         0.1943       0.4958        0.4952     0.1899      0.1899
+  pre    LOCO  WR HALF6            14         0.9974       0.0412        0.2083         0.2111       0.4957        0.4971     0.1875      0.1875
+  pre    LOCO  WR DCONF             8         0.9984       0.0347        0.1961         0.1983       0.4958        0.4961     0.1875      0.1899
+  pre    LOCO  TE HALF4             5         0.9863       0.0883        0.0760         0.0764       0.4600        0.4813     0.2267      0.2267
+  pre    LOCO  TE  STD4            17         0.9556       0.1625        0.0777         0.0972       0.4582        0.4889     0.2400      0.2467
+  pre    LOCO  TE  PPR6             0         1.0000       0.0000        0.0828         0.0828       0.4602        0.4602     0.2333      0.2333
+  pre    LOCO  TE HALF6             6         0.9854       0.0883        0.0752         0.0735       0.4600        0.4807     0.2267      0.2267
+  pre    LOCO  TE DCONF             0         1.0000       0.0000        0.0828         0.0828       0.4601        0.4601     0.2333      0.2333
+  pre    LOCO All HALF4            31         0.9958       0.0473        0.2111         0.2099       0.5064        0.5083     0.2163      0.2174
+  pre    LOCO All  STD4            69         0.9898       0.0733        0.2012         0.2037       0.5059        0.5054     0.2216      0.2238
+  pre    LOCO All  PPR6             5         0.9984       0.0169        0.2002         0.1984       0.5065        0.5061     0.2195      0.2206
+  pre    LOCO All HALF6            36         0.9943       0.0569        0.2088         0.2053       0.5065        0.5080     0.2163      0.2185
+  pre    LOCO All DCONF            24         0.9963       0.0425        0.2041         0.2003       0.5065        0.5057     0.2163      0.2195
+
+verdicts:
+                         
+                          refit better refit worse tie
+  Brier (refit - keep)               5           1  94
+  Spearman (refit - keep)           13          10  77
+  set  scheme pos setup                  metric     diff        lo        hi     rel      verdict
+ post Rolling  RB HALF4 Spearman (refit - keep) -0.01960 -4.06e-02 -0.002600      NA  refit worse
+ post Rolling  RB  STD4    Brier (refit - keep)  0.00275  3.64e-05  0.005730  0.0251  refit worse
+ post Rolling  RB HALF6 Spearman (refit - keep) -0.01960 -3.99e-02 -0.003620      NA  refit worse
+ post Rolling  RB DCONF Spearman (refit - keep) -0.02020 -3.85e-02 -0.005640      NA  refit worse
+ post Rolling  WR HALF4    Brier (refit - keep) -0.00306 -5.76e-03 -0.000372 -0.0280 refit better
+ post Rolling  WR  STD4    Brier (refit - keep) -0.00256 -4.42e-03 -0.000820 -0.0227 refit better
+ post Rolling  WR HALF6    Brier (refit - keep) -0.00306 -5.77e-03 -0.000454 -0.0280 refit better
+ post Rolling  WR DCONF Spearman (refit - keep)  0.01530  2.65e-03  0.030100      NA refit better
+ post Rolling All HALF4    Brier (refit - keep) -0.00142 -2.70e-03 -0.000200 -0.0133 refit better
+ post Rolling All  PPR6 Spearman (refit - keep) -0.00870 -1.65e-02 -0.001900      NA  refit worse
+ post    LOCO  WR DCONF Spearman (refit - keep) -0.00489 -9.08e-03 -0.000808      NA  refit worse
+ post    LOCO All  PPR6 Spearman (refit - keep) -0.00284 -5.56e-03 -0.000267      NA  refit worse
+  pre Rolling  QB  PPR6 Spearman (refit - keep)  0.00880  6.12e-04  0.018800      NA refit better
+  pre Rolling  QB HALF6 Spearman (refit - keep)  0.00880  2.21e-04  0.018700      NA refit better
+  pre Rolling  QB DCONF Spearman (refit - keep)  0.00880  4.60e-04  0.018400      NA refit better
+  pre Rolling  RB HALF4 Spearman (refit - keep) -0.00785 -1.26e-02 -0.003100      NA  refit worse
+  pre Rolling  RB HALF6 Spearman (refit - keep) -0.00785 -1.26e-02 -0.002870      NA  refit worse
+  pre Rolling  RB DCONF Spearman (refit - keep) -0.00547 -9.90e-03 -0.001110      NA  refit worse
+  pre Rolling  WR HALF4 Spearman (refit - keep)  0.00797  4.50e-03  0.011600      NA refit better
+  pre Rolling  WR  STD4    Brier (refit - keep) -0.00022 -4.28e-04 -0.000016 -0.0101 refit better
+  pre Rolling  WR  STD4 Spearman (refit - keep)  0.01120  6.19e-03  0.016500      NA refit better
+  pre Rolling  WR HALF6 Spearman (refit - keep)  0.00797  4.17e-03  0.011700      NA refit better
+  pre Rolling All  STD4 Spearman (refit - keep)  0.00566  1.15e-03  0.010400      NA refit better
+  pre Rolling All  PPR6 Spearman (refit - keep)  0.00235  1.26e-03  0.003570      NA refit better
+  pre Rolling All HALF6 Spearman (refit - keep)  0.00467  1.49e-03  0.007990      NA refit better
+  pre    LOCO  RB  STD4 Spearman (refit - keep) -0.00650 -1.22e-02 -0.001220      NA  refit worse
+  pre    LOCO  TE HALF4 Spearman (refit - keep)  0.02130  7.38e-03  0.035900      NA refit better
+  pre    LOCO  TE  STD4 Spearman (refit - keep)  0.03070  1.01e-02  0.052400      NA refit better
+  pre    LOCO  TE HALF6 Spearman (refit - keep)  0.02070  7.84e-03  0.034300      NA refit better
