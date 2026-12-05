@@ -10,7 +10,7 @@ own tiers predicts that setup's tiers **no better** than the live full-PPR model
 5 "wins" are all in the rolling test only and none holds up in leave-one-class-out (the A127 adoption rule needs both).
 Spearman (ranking) moves by ±0.00 to 0.03 either way. On the 2027 board a half-PPR or 6-pt model keeps 22-24 of each
 position's top 24 and changes 0-4 of their grades, all by one letter. Nothing live changes. League scoring keeps
-being handled where it already is: the Value column, rookie pick prices and trade values (A3, A154).
+being handled where it already is: the Value column, rookie pick prices and trade values (A3, A156).
 
 ![Season ranks](sf_fig0_season_ranks.png)
 
@@ -137,9 +137,9 @@ for the chosen league.
    results; that is why the 5 rolling "wins" don't survive LOCO.
 3. **Data source.** Outcomes were rebuilt from the nflverse `stats_player` release (the old `player_stats` release stops
    at 2024). The full-PPR rebuild matched the live tiers for every player, so this did not matter.
-4. **Recommendation:** keep one set of prospect models trained on full PPR (A3 stays, A154 added). No separate scoring
+4. **Recommendation:** keep one set of prospect models trained on full PPR (A3 stays, A156 added). No separate scoring
    models. If ever wanted for display, a league-specific note could flag the few prospects whose profile is
-   scoring-sensitive (catch-first RBs, rushing QBs), but the data says grades would barely move (R97, low priority).
+   scoring-sensitive (catch-first RBs, rushing QBs), but the data says grades would barely move (R99, low priority).
 
 ## Files
 
