@@ -200,6 +200,15 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - **Check:** cloud run of the new dv_11 reproduces the ms_04 role_rb_int backtest exactly (Spearman .701, pred/actual .991).
   Site tested at 390px. PC run: dv_13 (all presets) -> dv_12 -> dv_12b -> dv_15 -> grade pages -> gates -> site push (manual,
   no archive / history step).
+- **PC run result (12-05 ~2:30 Z):** all 7 gates PASS (top-50 turnover: 1 dynasty, 0 redraft; R page math 1.1e-13;
+  browser max diff 5.1 players / 44 picks). dv_13 20 scoring runs in 10.8 min, chain ON in every run. Default backtest
+  Spearman .701 (QB .644, RB .668, TE .555, WR .713), pred/actual .991; lineup settings .614-.736 dynasty (naive
+  .551-.674), pred/actual .95-1.02. The new dv_13 had one extra ")" in the career block (the PC session fixed it; repo
+  fix 59d2abf). Movers (top 150 before, 100k scale): median +1.6% (QB +1.6, RB +1.5, TE -3.1, WR +3.9), top-100 rank
+  Spearman .992. Risers: Mendoza +29.6% (S 2030 .57 -> .88), Richardson +23.1%, Darnold +13.8%, Dart +10.6%, Caleb
+  Williams +8.8%, Jeremiyah Love +8.7%, young WRs +9-14%. Fallers: Daniel Jones -37.5%, Davante Adams -32.0%, Willis
+  -23.7%, Cousins -16.1%, Brissett -15.7%, Stafford -12.0%, Geno -11.6%, Kelce -9.4%. Backups of the old boards on the PC:
+  `*_pre_chain.*` in Football2_Dynasty.
 - **Status:** LIVE 2026-12-05. A147, A148 ACTIVE; A35 SUPERSEDED; A146 SUPERSEDED.
 - **Possible problems / solutions / recommendations:** (1) Value History (R32) snapshots before 12-05 use the old S(t);
   Tuesday snapshots from 12-08 use the chain, so the history has a method break (issue 70); rebuild history on the chain
