@@ -193,7 +193,7 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - **Ask (Kyle 12-05):** are RB J'Koby Williams, RB Dylan Riley, WR Emmett Mosley, WR Joseph Williams, TE Luke Dehnicke in
   the 2027 pre-draft model? Check why not.
 - **Result:** J'Koby Williams (RB #5), Dylan Riley (RB #2) and Joseph Williams (WR #4) were already on the board.
-  - **Emmett Mosley V (WR, Texas; Stanford 2024):** in the pool all along but ranked WR #47 of 808, below the board's top-32
+  - **Emmett Mosley V (WR, Texas; Stanford 2024):** in the pool all along but ranked WR #35 on the current run (WR #47 in the older pd_WR_board.csv), below the top-32
     cut (pd_06 NTOP_2027) and not on the watchlist. Added to `pd_2027_watchlist.csv`. Grade **C** (score .183, pctile .55,
     WR #35 of the board), Proj. PPG 10.3, P(declare) refit .27.
   - **Luke Dehnicke (TE, Northwestern; D2 Minnesota Duluth 2024 redshirt / 2025 61-1,119-14):** BUG. cfbd has no D2 box
