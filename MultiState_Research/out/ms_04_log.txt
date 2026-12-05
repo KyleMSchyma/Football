@@ -1,0 +1,125 @@
+===== ms_04 Part split =====
+Part seasons 2012+: 3441  injured share: 0.277  proxy agreement: 0.734 
+   real proxy Freq
+1 PartI PartI  170
+2 PartR PartI  132
+3 PartI PartR  782
+4 PartR PartR 2357
+running none 
+running inj 
+running int 
+running both 
+running role 
+running role_int 
+role rule: share of Part seasons labelled star (2012+ / before): 0.15 0.075 
+     lab    nx    n share          rule
+1  PartI Bench  113 0.210          role
+2  PartI   Out  174 0.323          role
+3  PartI  Part  173 0.321          role
+4  PartI Start   79 0.147          role
+5  PartR Bench  723 0.200          role
+6  PartR   Out 1746 0.484          role
+7  PartR  Part 1096 0.304          role
+8  PartR Start   45 0.012          role
+9  PartI Bench  251 0.273 injury report
+10 PartI   Out  348 0.378 injury report
+11 PartI  Part  244 0.265 injury report
+12 PartI Start   78 0.085 injury report
+13 PartR Bench  585 0.181 injury report
+14 PartR   Out 1572 0.487 injury report
+15 PartR  Part 1025 0.318 injury report
+16 PartR Start   46 0.014 injury report
+hurt-star backtest players: 15 
+             group    n spearman pred_over_actual    rmse  variant
+1              all 2122    0.699            0.986  69.854     live
+2               QB  204    0.657            1.091 109.735     live
+3               RB  620    0.665            0.901  71.706     live
+4               TE  448    0.545            0.968  51.456     live
+5               WR  850    0.714            0.985  64.387     live
+6  cppg above line  525    0.629            1.011 118.767     live
+7              all 2122    0.701            0.987  70.140     none
+8               QB  204    0.646            1.098 112.183     none
+9               RB  620    0.668            0.910  71.643     none
+10              TE  448    0.554            0.909  51.227     none
+11              WR  850    0.713            0.992  64.298     none
+12 cppg above line  525    0.626            1.011 119.509     none
+13             all 2122    0.701            0.986  69.966      inj
+14              QB  204    0.646            1.087 111.752      inj
+15              RB  620    0.668            0.913  71.435      inj
+16              TE  448    0.554            0.908  51.123      inj
+17              WR  850    0.713            0.995  64.218      inj
+18 cppg above line  525    0.626            1.008 119.192      inj
+19             all 2122    0.701            0.985  70.069      int
+20              QB  204    0.645            1.089 111.976      int
+21              RB  620    0.668            0.909  71.617      int
+22              TE  448    0.554            0.907  51.222      int
+23              WR  850    0.713            0.992  64.216      int
+24 cppg above line  525    0.627            1.007 119.388      int
+25             all 2122    0.701            0.986  69.925     both
+26              QB  204    0.646            1.084 111.626     both
+27              RB  620    0.668            0.913  71.447     both
+28              TE  448    0.554            0.907  51.129     both
+29              WR  850    0.713            0.996  64.145     both
+30 cppg above line  525    0.627            1.007 119.116     both
+31             all 2122    0.701            0.990  69.956     role
+32              QB  204    0.645            1.107 112.230     role
+33              RB  620    0.668            0.908  71.396     role
+34              TE  448    0.554            0.917  51.087     role
+35              WR  850    0.713            0.993  64.036     role
+36 cppg above line  525    0.626            1.008 119.142     role
+37             all 2122    0.701            0.990  69.884 role_int
+38              QB  204    0.644            1.103 112.027 role_int
+39              RB  620    0.668            0.907  71.365 role_int
+40              TE  448    0.555            0.918  51.069 role_int
+41              WR  850    0.713            0.996  63.959 role_int
+42 cppg above line  525    0.626            1.006 118.987 role_int
+# A tibble: 7 x 5
+      n pred_over_actual mean_pred mean_actual variant 
+  <int>            <dbl>     <dbl>       <dbl> <chr>   
+1    15            0.897      102.        113. live    
+2    15            0.883      100.        113. none    
+3    15            0.895      101.        113. inj     
+4    15            0.891      101.        113. int     
+5    15            0.898      102.        113. both    
+6    15            0.893      101.        113. role    
+7    15            0.899      102.        113. role_int
+  t actual  live  none   inj   int  both  role role_int
+1 1  1.000 0.923 0.875 0.885 0.892 0.894 0.877    0.887
+2 2  0.800 0.843 0.809 0.825 0.832 0.838 0.832    0.842
+3 3  0.667 0.754 0.726 0.738 0.743 0.749 0.746    0.754
+4 4  0.667 0.655 0.626 0.637 0.640 0.646 0.645    0.653
+5 5  0.533 0.543 0.517 0.526 0.526 0.533 0.535    0.541
+                       variant           metric    diff      lo      hi
+vs_live_spearman...1       inj vs_live_spearman  0.0014 -0.0007  0.0037
+vs_live_rmse...2           inj     vs_live_rmse  0.1120 -0.1405  0.3965
+vs_chain_rmse...3          inj    vs_chain_rmse -0.1738 -0.2994 -0.0459
+vs_live_spearman...4       int vs_live_spearman  0.0011 -0.0011  0.0035
+vs_live_rmse...5           int     vs_live_rmse  0.2155 -0.0730  0.5094
+vs_chain_rmse...6          int    vs_chain_rmse -0.0703 -0.1510  0.0071
+vs_live_spearman...7      both vs_live_spearman  0.0013 -0.0012  0.0038
+vs_live_rmse...8          both     vs_live_rmse  0.0708 -0.2272  0.3885
+vs_chain_rmse...9         both    vs_chain_rmse -0.2150 -0.3792 -0.0419
+vs_live_spearman...10     role vs_live_spearman  0.0014 -0.0009  0.0038
+vs_live_rmse...11         role     vs_live_rmse  0.1019 -0.2038  0.4305
+vs_chain_rmse...12        role    vs_chain_rmse -0.1840 -0.4640  0.0732
+vs_live_spearman...13 role_int vs_live_spearman  0.0012 -0.0012  0.0037
+vs_live_rmse...14     role_int     vs_live_rmse  0.0301 -0.2688  0.3404
+vs_chain_rmse...15    role_int    vs_chain_rmse -0.2557 -0.5423  0.0476
+                 name pos team  age n_cur inj_weeks k_live k_chain k_inj k_int k_both k_role k_role_int play27_live play27_chain play27_inj play27_int play27_role rank_live
+1 Christian McCaffrey  RB   SF 30.2    11         0  40806   40852 40553 40827  40575  39872      40058       0.974        0.993      0.993      0.992       0.995        26
+2        Kirk Cousins  QB  MIN 38.0    12         0  16482   12700 13111 13153  13222  13450      13829       0.884        0.899      0.894      0.900       0.890        74
+3       Davante Adams  WR   LA 33.7     6         5  11062    7232  7456  7074   7331   7707       7546       0.897        0.596      0.571      0.585       0.576        95
+4       De'Von Achane  RB  MIA 24.9     3         8   7447    6276  7045  6670   7098   7614       7609       0.916        0.765      0.823      0.790       0.854       115
+5        Daniel Jones  QB  IND 29.3    11         0   4773    2890  2842  2924   2783   3037       2985       0.757        0.482      0.477      0.457       0.462       140
+             name pos team  age n_cur inj_weeks k_live k_chain k_inj k_int k_both k_role k_role_int play27_live play27_chain play27_inj play27_int play27_role rank_live
+1 Omar Cooper Jr.  WR  NYJ 22.7     4         6  30461   31336 31806 32083  32240  32562      32916       0.962        0.952      0.964      0.965       0.961        39
+2    Jordyn Tyson  WR   NO 22.1     4         7  22036   22605 22937 23040  23155  23419      23937       0.942        0.964      0.974      0.970       0.968        52
+3     Jalen Hurts  QB  PHI 28.1     5         6  18616   16786 19170 18436  19327  18035      19381       0.916        0.875      0.909      0.902       0.895        63
+4   Lamar Jackson  QB  BAL 29.6     5         7  18167   17079 19477 18832  19643  18367      19772       0.907        0.881      0.916      0.910       0.901        64
+5     Jaxson Dart  QB  NYG 23.3     2         9  14447   13612 15866 14893  16085  14862      15985       0.834        0.789      0.827      0.821       0.811        79
+6   De'Von Achane  RB  MIA 24.9     3         8   7447    6276  7045  6670   7098   7614       7609       0.916        0.765      0.823      0.790       0.854       115
+7       Tank Dell  WR  HOU 26.8     5         6   6253    5923  6179  6204   6308   6164       6527       0.902        0.889      0.914      0.909       0.894       127
+8 Jonathon Brooks  RB  CAR 23.1     2         9   4843    3897  4410  4063   4465   4035       3900       0.890        0.697      0.769      0.712       0.665       139
+  k_live k_chain k_inj k_int k_both k_role k_role_int
+1      0   -1.93 -0.62 -1.24  -0.07    1.7       2.06
+done

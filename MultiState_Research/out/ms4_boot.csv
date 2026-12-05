@@ -1,0 +1,16 @@
+"variant","metric","diff","lo","hi"
+"inj","vs_live_spearman",0.0014,-7e-04,0.0037
+"inj","vs_live_rmse",0.112,-0.1405,0.3965
+"inj","vs_chain_rmse",-0.1738,-0.2994,-0.0459
+"int","vs_live_spearman",0.0011,-0.0011,0.0035
+"int","vs_live_rmse",0.2155,-0.073,0.5094
+"int","vs_chain_rmse",-0.0703,-0.151,0.0071
+"both","vs_live_spearman",0.0013,-0.0012,0.0038
+"both","vs_live_rmse",0.0708,-0.2272,0.3885
+"both","vs_chain_rmse",-0.215,-0.3792,-0.0419
+"role","vs_live_spearman",0.0014,-9e-04,0.0038
+"role","vs_live_rmse",0.1019,-0.2038,0.4305
+"role","vs_chain_rmse",-0.184,-0.464,0.0732
+"role_int","vs_live_spearman",0.0012,-0.0012,0.0037
+"role_int","vs_live_rmse",0.0301,-0.2688,0.3404
+"role_int","vs_chain_rmse",-0.2557,-0.5423,0.0476

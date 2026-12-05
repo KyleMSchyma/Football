@@ -135,10 +135,42 @@ By age the chain lifts the young and trims the old (median: under 24 +1.5%, 24-2
 | Jayden Daniels QB | 36,943 -> 38,819 | +5.1% | Geno Smith QB (35.9) | 13,461 -> 10,711 | -20% |
 | Ashton Jeanty RB | 48,828 -> 51,147 | +4.7% | De'Von Achane RB | 7,447 -> 6,276 | -16% |
 
-Watch item: the "Part season" state mixes hurt starters with part-time players. A starter who has missed half his
+Watch item (FIXED, see the next section): the "Part season" state mixed hurt starters with part-time players. A starter who has missed half his
 team's games so far (Achane) starts the chain in Part and inherits part-timers' high exit odds (24% out in 2027). The
 live model is also harsh on him (S 2031 = .49 vs chain .41 playing). Splitting Part into "injured" (injury report /
 IR, from cache_role) and "part-time role" is the first fix to try if the Saturday build shows this on other stars (R91).
+
+## Fixing the injured-star weak spot (R91, Kyle 2026-12-05; `ms_04_part_split.R`)
+
+Kyle: "look at their individual PPG and snap counts... to determine if they were really the starter or backup this
+season and previous seasons." Tested four fixes in the same backtest (health chain, everything else equal):
+
+| Fix | Rule | Value Spearman | RMSE vs live | RMSE vs unfixed chain (95% CI) | 2026 Achane / Hurts / Lamar (100k) |
+|---|---|---|---|---|---|
+| Live | - | .699 | 69.85 | | 7,447 / 18,616 / 18,167 |
+| Unfixed chain | one Part state | .701 | 70.14 | - | 6,276 / 16,786 / 17,079 |
+| Injury report | Part split: 3+ weeks Out/Doubtful or Reserve/PUP = injured (2012+; PPG proxy before) | .701 | 69.97 | -0.17 (-0.30 to -0.05) | 7,045 / 19,170 / 19,477 |
+| PPG slope | no split; Part gets its own credible-PPG slope | .701 | 70.07 | -0.07 (-0.15 to +0.01) | 6,670 / 18,436 / 18,832 |
+| Injury + slope | both | .701 | 69.93 | -0.22 (-0.38 to -0.04) | 7,098 / 19,327 / 19,643 |
+| **Role (Kyle's rule)** | Part split: starter role when active (snap share >= 60%, depth #1 if no snaps; QB started half his games) OR PPG at/above the line OR Starter last season | .701 | 69.96 | -0.18 (-0.46 to +0.07) | 7,614 / 18,035 / 18,367 |
+| **Role + slope (chosen)** | Kyle's rule + Part PPG slope | .701 | **69.88** | -0.26 (-0.54 to +0.05) | 7,614 / 19,381 / 19,772 |
+
+What the split shows (next season after a part season, all positions 2009-2024, `out/ms4_part_next_state.csv`):
+
+| Part season type | Starter next year | Out of the league | 
+|---|---|---|
+| Role rule: starter who missed time (15% of part seasons) | 14.7% | 32% |
+| Role rule: part-timer / backup | 1.2% | 48% |
+| Injury-report rule: injured | 8.5% | 38% |
+| Injury-report rule: not injured | 1.4% | 49% |
+
+Kyle's role rule separates the two groups more sharply than the injury report does. Every fix ties live on ranking;
+role + slope has the lowest error (level with live, 69.88 vs 69.85) and brings hurt starters back: Achane 6,276 ->
+7,614 (above live), Hurts and Lamar above live, Dart and the hurt rookies (Omar Cooper Jr., Jordyn Tyson) up. Davante Adams
+stays about -30% (age 33.7 plus a part season: the chain's exit odds for old receivers are real). Top-150 median move vs
+live becomes +2.1% (unfixed chain -1.9%). Snap share is used only to classify the state, never in credible PPG (A64 /
+starter-rate research kept). Caveat: only 15 backtest players were hurt starters at week 9, so the backtest can't
+confirm the fix on that group alone (their value level: live .90, unfixed .88, role + slope .90).
 
 ## Caveats
 
