@@ -1,0 +1,120 @@
+cached: cache/cfbd_stats_2026.rds 
+cached: cache/cfbd_team_stats_2026.rds 
+2026 rows: 17066  team-stat columns with 'games': games 
+2026 scale factor (12 / games played) quantiles:
+       0%       10%       50%       90%      100% 
+0.9230769 1.0000000 1.0000000 1.2000000 1.2000000 
+translation rec_m: FCS->FBS transfers n = 135, FBS->FBS n =  362, factor = 0.696
+translation rush_m: FCS->FBS transfers n =  63, FBS->FBS n =  205, factor = 0.702
+translation pass_m: FCS->FBS transfers n =  27, FBS->FBS n =  108, factor = 0.784
+FCS player-seasons translated (2022+): 13329 
+cached: cache/recruiting_qb_ath_2023_2026.rds 
+cached: cache/recruiting_rb_wr_te_2025_2026.rds 
+new recruiting rows: 4637 
+recruits linked by id: 12460  added by name + school: 2203 
+recruits with a cfbd athlete id: 14642 
+drafted players: 1351   with a college match: 1292 
+UDFAs with NFL fantasy points: 813  matched to college: 609 
+high-school year overrides matched: 1 of 1 
+median gap between HS class and first season with stats: 1 
+Warning message:
+In log(tr_pairs[[paste0(m, "_n")]]/tr_pairs[[m]]) : NaNs produced
+
+ath rows: 26956   with hs_est: 26956 
+Warning message:
+There was 1 warning in `mutate()`.
+ℹ In argument: `vol = case_when(...)`.
+Caused by warning:
+! Calling `case_when()` with size 1 LHS inputs and size >1 RHS inputs was
+  deprecated in dplyr 1.2.0.
+ℹ This `case_when()` statement can result in subtle silent bugs and is very inefficient.
+
+  Please use a series of if statements instead:
+
+  ```
+  # Previously
+  case_when(scalar_lhs1 ~ rhs1, scalar_lhs2 ~ rhs2, .default = default)
+
+  # Now
+  if (scalar_lhs1) {
+    rhs1
+  } else if (scalar_lhs2) {
+    rhs2
+  } else {
+    default
+  }
+  ``` 
+[PASS] one snapshot row per historical player 
+
+===== Coverage: 2010-2023 pool players with a qualifying season in their first two college years =====
+ position pool visible drafted drafted_visible top_hits top_hits_visible
+       QB  882     397     156              91       20               15
+       RB 1618     915     287             203       36               29
+       TE  997     382     189             109       13               11
+       WR 2765    1309     417             294       39               33
+ any_hits any_hits_visible
+       44               32
+       81               61
+       47               38
+       95               84
+
+top-tier hits invisible at the sophomore stage:
+ position class            name             p_team drafted round pick tier best
+       QB  2012  Ryan Tannehill          Texas A&M       1     1    8    1    8
+       QB  2016    Dak Prescott  Mississippi State       1     4  135    1    6
+       QB  2016    Carson Wentz North Dakota State       1     1    2    1    5
+       QB  2018      Josh Allen            Wyoming       1     1    7    1    1
+       QB  2020      Joe Burrow                LSU       1     1    1    1    4
+       RB  2012     Doug Martin        Boise State       1     1   31    1    2
+       RB  2012   Alfred Morris   Florida Atlantic       1     6  173    1    8
+       RB  2015   David Johnson      Northern Iowa       1     3   86    1    1
+       RB  2016 Ezekiel Elliott         Ohio State       1     1    4    1    2
+       RB  2020  James Robinson     Illinois State       0     8   NA    1    7
+       RB  2022      James Cook            Georgia       1     2   63    1    8
+       RB  2023   De'Von Achane          Texas A&M       1     3   84    1    5
+       TE  2013     Jordan Reed            Florida       1     3   85    1    3
+       TE  2017   George Kittle               Iowa       1     5  146    1    2
+       WR  2016  Michael Thomas         Ohio State       1     2   47    1    6
+       WR  2017  Kenny Golladay  Northern Illinois       1     3   96    1    9
+       WR  2017     Cooper Kupp Eastern Washington       1     3   69    1    4
+       WR  2019    Deebo Samuel     South Carolina       1     2   36    1    3
+       WR  2019 Diontae Johnson             Toledo       1     3   66    1    8
+       WR  2023      Puka Nacua                BYU       1     5  177    1    1
+ yrs_since_hs recruit_missing college_seasons
+            5               1               4
+            5               1               4
+            3               1               1
+            4               1               3
+            5               0               4
+            5               0               4
+            5               1               4
+            5               1               4
+            4               1               3
+            4               0               3
+            5               1               4
+            4               1               3
+            4               0               3
+            5               1               4
+            5               1               3
+            6               1               3
+            5               1               4
+            5               0               4
+            5               1               3
+            4               0               4
+
+HS-2025 college players with 2026 stats: 1789  by position:
+
+ QB  RB  TE  WR 
+255 482 313 739 
+2028 board (passes the productivity floor) by position:
+
+ QB  RB  TE  WR 
+ 63 132  92 201 
+
+redshirt sophomores in the live 2027 pool: 438 
+
+ QB  RB  TE  WR 
+ 58 111  77 192 
+check Bryce Underwood    in 2028 snapshot: QB Michigan
+check Dakorien Moore     in 2028 snapshot: WR Oregon
+check Tavien St. Clair   in 2028 snapshot: NOT FOUND

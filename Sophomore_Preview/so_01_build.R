@@ -29,11 +29,14 @@ check("one snapshot row per historical player", !any(duplicated(snap_h[, c("athl
 saveRDS(snap_h, "soph_out/so_snap_hist.rds")
 
 # coverage: who is visible at the sophomore stage, and which hits are invisible?
-cov <- hist_live %>% mutate(visible = paste(athlete_id, position) %in% paste(snap_h$athlete_id, snap_h$position)) %>%
+# (PC fix: helper columns vis / dr, so summarize() does not overwrite visible / drafted with their
+#  counts before the later columns use them)
+cov <- hist_live %>% mutate(vis = paste(athlete_id, position) %in% paste(snap_h$athlete_id, snap_h$position),
+                            dr = drafted == 1) %>%
   group_by(position) %>%
-  summarize(pool = n(), visible = sum(visible), drafted = sum(drafted == 1), drafted_visible = sum(drafted == 1 & visible),
-            top_hits = sum(tier == 1), top_hits_visible = sum(tier == 1 & visible),
-            any_hits = sum(tier <= 3), any_hits_visible = sum(tier <= 3 & visible), .groups = "drop")
+  summarize(pool = n(), visible = sum(vis), drafted = sum(dr), drafted_visible = sum(dr & vis),
+            top_hits = sum(tier == 1), top_hits_visible = sum(tier == 1 & vis),
+            any_hits = sum(tier <= 3), any_hits_visible = sum(tier <= 3 & vis), .groups = "drop")
 cat("\n===== Coverage: 2010-2023 pool players with a qualifying season in their first two college years =====\n")
 print(as.data.frame(cov), row.names = FALSE); write.csv(cov, "soph_out/so_coverage.csv", row.names = FALSE)
 inv <- hist_live %>% filter(tier <= 3, !(paste(athlete_id, position) %in% paste(snap_h$athlete_id, snap_h$position))) %>%

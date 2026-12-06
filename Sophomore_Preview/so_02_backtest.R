@@ -97,6 +97,6 @@ tk <- bind_rows(lapply(c("Rolling", "LOCO"), function(s) bind_rows(lapply(split(
              soph_top = sum(d$y1[so %in% TRUE]), soph_any = sum(d$y3[so %in% TRUE]),
              live2_top = sum(d$y1[l2 %in% TRUE]), live2_any = sum(d$y3[l2 %in% TRUE]),
              overlap_full_soph = sum(f & so %in% TRUE))
-})))))
+}))))   # PC fix: one ")" too many here
 write.csv(tk, sprintf("soph_out/so_%s_topk.csv", POS), row.names = FALSE)
 cat("\n===== Top", K, "per class: tier hits captured =====\n"); print(as.data.frame(tk), row.names = FALSE)

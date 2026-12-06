@@ -1,0 +1,53 @@
+"position","class","name","p_team","drafted","round","pick","tier","best","yrs_since_hs","recruit_missing","college_seasons"
+"QB",2012,"Ryan Tannehill","Texas A&M",1,1,8,1,8,5,1,4
+"QB",2016,"Dak Prescott","Mississippi State",1,4,135,1,6,5,1,4
+"QB",2016,"Carson Wentz","North Dakota State",1,1,2,1,5,3,1,1
+"QB",2018,"Josh Allen","Wyoming",1,1,7,1,1,4,1,3
+"QB",2020,"Joe Burrow","LSU",1,1,1,1,4,5,0,4
+"QB",2012,"Nick Foles","Arizona",1,3,88,2,11,6,1,4
+"QB",2014,"Derek Carr","Fresno State",1,2,36,2,11,5,0,4
+"QB",2017,"Mitchell Trubisky","North Carolina",1,1,2,2,15,4,0,3
+"QB",2011,"Christian Ponder","Florida State",1,1,12,3,22,5,0,4
+"QB",2016,"Jacoby Brissett","NC State",1,3,91,3,20,5,0,4
+"QB",2021,"Mac Jones","Alabama",1,1,15,3,18,4,0,3
+"QB",2021,"Davis Mills","Stanford",1,3,67,3,21,4,0,3
+"RB",2012,"Doug Martin","Boise State",1,1,31,1,2,5,0,4
+"RB",2012,"Alfred Morris","Florida Atlantic",1,6,173,1,8,5,1,4
+"RB",2015,"David Johnson","Northern Iowa",1,3,86,1,1,5,1,4
+"RB",2016,"Ezekiel Elliott","Ohio State",1,1,4,1,2,4,1,3
+"RB",2020,"James Robinson","Illinois State",0,8,NA,1,7,4,0,3
+"RB",2022,"James Cook","Georgia",1,2,63,1,8,5,1,4
+"RB",2023,"De'Von Achane","Texas A&M",1,3,84,1,5,4,1,3
+"RB",2011,"Stevan Ridley","LSU",1,3,73,2,15,4,1,3
+"RB",2013,"Latavius Murray","UCF",1,6,181,2,10,5,0,4
+"RB",2015,"Duke Johnson","Iowa",1,3,77,2,11,5,0,2
+"RB",2016,"Kenyan Drake","Alabama",1,3,73,2,14,5,1,4
+"RB",2016,"Derrick Henry","Alabama",1,2,45,2,16,4,1,3
+"RB",2017,"Tarik Cohen","North Carolina A&T",1,4,119,2,11,3,1,2
+"RB",2019,"Miles Sanders","Penn State",1,2,53,2,15,3,0,3
+"RB",2020,"Antonio Gibson","Memphis",1,3,66,2,10,3,1,2
+"RB",2022,"Jerome Ford","Cincinnati",1,5,156,2,16,5,1,4
+"RB",2013,"Theo Riddick","Notre Dame",1,6,199,3,18,5,1,4
+"RB",2014,"Terrance West","Towson",1,3,94,3,23,4,1,3
+"RB",2015,"Javorius Allen","USC",1,4,125,3,23,4,1,3
+"RB",2020,"Clyde Edwards-Helaire","LSU",1,1,32,3,22,4,1,3
+"TE",2013,"Jordan Reed","Florida",1,3,85,1,3,4,0,3
+"TE",2017,"George Kittle","Iowa",1,5,146,1,2,5,1,4
+"TE",2013,"Travis Kelce","Cincinnati",1,3,63,2,7,5,0,3
+"TE",2018,"Dallas Goedert","South Dakota State",1,2,49,2,10,5,1,3
+"TE",2023,"Dalton Kincaid","Utah",1,1,25,2,11,4,1,3
+"TE",2023,"Tucker Kraft","South Dakota State",1,3,78,2,10,4,0,2
+"TE",2010,"Ed Dickson","Oregon",1,3,70,3,17,5,1,4
+"TE",2015,"Tyler Kroft","Rutgers",1,3,85,3,15,4,0,3
+"TE",2020,"Juwan Johnson","Oregon",0,8,NA,3,15,5,0,4
+"WR",2016,"Michael Thomas","Ohio State",1,2,47,1,6,5,1,3
+"WR",2017,"Kenny Golladay","Northern Illinois",1,3,96,1,9,6,1,3
+"WR",2017,"Cooper Kupp","Eastern Washington",1,3,69,1,4,5,1,4
+"WR",2019,"Deebo Samuel","South Carolina",1,2,36,1,3,5,0,4
+"WR",2019,"Diontae Johnson","Toledo",1,3,66,1,8,5,1,3
+"WR",2023,"Puka Nacua","BYU",1,5,177,1,1,4,0,4
+"WR",2018,"Courtland Sutton","SMU",1,2,40,2,19,5,1,4
+"WR",2019,"Terry McLaurin","Ohio State",1,3,76,2,20,5,0,3
+"WR",2022,"Jameson Williams","Alabama",1,1,12,2,22,4,1,3
+"WR",2017,"Curtis Samuel","Ohio State",1,2,40,3,36,4,1,3
+"WR",2019,"Jakobi Meyers","NC State",0,8,NA,3,29,4,0,3
