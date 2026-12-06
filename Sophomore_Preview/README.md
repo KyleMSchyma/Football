@@ -145,6 +145,54 @@ check before trusting the grade.
 already on the live 2027 pool and are graded there with the live model: `out/so_2028_rs_soph.csv` (438 players, 9 B
 grades: QBs C.J. Carr (Notre Dame) and Trinidad Chambliss (Ole Miss); TEs Cade Keith, Jeter Purdy and Luke Dehnicke).
 
+## Site page: 2028 early look (Kyle 2026-12-06, held for the Saturday 12-12 batch)
+
+Kyle asked to publish this on the Prospect site with best-, average- and worst-case class scenarios and a comparison
+with past classes, counting only players drafted as juniors. He agreed to four choices
+(`so_04_scenarios.py`, `so_05_site_page.py`, `site/`):
+
+1. **Scenarios:** 20,000 simulations of the class. Each of the top N 2028 sophomores (QB 12, RB 20, WR 32) gets the
+   outcome of a randomly drawn past sophomore at the same position and sophomore grade. The outcome is his tier points
+   (top 3, middle 2, low 1) if he was drafted as a junior, else 0. Worst / average / best = the 10th / 50th / 90th
+   percentile. Each is graded against the 12 past classes' actual results.
+2. **Past classes treated like 2028:** grouped by high-school class (2007-2018, i.e. junior classes 2010-2021).
+   Every sophomore is scored out-of-class, and the same top N is taken. Later HS classes still have players in
+   college or within three NFL seasons, so they are left out.
+3. **Junior** = drafted 3 years after high school (true juniors and redshirt sophomores who declare). Redshirt
+   juniors count as seniors.
+4. **Positions:** QB, RB and WR only.
+
+Class grades use the site's five-grade cut points on the percentile among the 12 past classes.
+
+**2028 on paper:** C overall, 6th of 13 (QB C 7th, RB B 4th, WR B 5th).
+
+**Scenarios, all three positions** (`out/so_2028_scenarios.csv`):
+
+| Scenario | Grade | Rank vs the 12 past classes | Tier hits drafted as juniors | Drafted as juniors |
+|---|---|---|---|---|
+| Worst | D | 11th | 3 | 9 |
+| Average | C | 6th | 5 | 13 |
+| Best | A | 2nd | 8 | 16 |
+
+By position, worst / average / best: QB D / D / B (junior QB hits are rare), RB D / C / A, WR D / C / A.
+
+![Scenarios](out/so_plot_2028_scenarios.png)
+![Class compare](out/so_plot_class_compare.png)
+
+**Checks:**
+- **Scenario method:** each past class was simulated from the other classes. The actual result landed inside the
+  10-90% range for 75% of QB classes, 92% of RB classes and 92% of WR classes (`out/so_scenario_backtest.csv`). Misses
+  lean high (actual above the range), so the ranges are a little conservative.
+- **On-paper strength vs the drafted-junior outcome:** correlation across the 12 classes is 0.62 for all three
+  positions combined (RB 0.67, QB 0.42, WR 0.13).
+
+**Small mismatch:** the past classes use step 2's sophomore scores, which include the transfer flag, while the 2028
+board uses the model without it. Only 8 past players had transferred by year 2, so the effect is negligible.
+
+**Page:** `prospect-actuary/sophomores-2028/` (static, inline data, not part of the weekly refresh). It has a nav entry
+under Prospects ("2028 early look") and a sitemap entry, and was checked at 360, 390 and 1200 px with no horizontal
+overflow and no console errors. Rebuild it with `python3 -I so_05_site_page.py <prospect-actuary path>`.
+
 ## Possible problems, solutions, recommendations
 
 - **Players with no recruiting link get a one-season snapshot**, because the estimated HS year is the first season minus
@@ -168,5 +216,7 @@ grades: QBs C.J. Carr (Notre Dame) and Trinidad Chambliss (Ole Miss); TEs Cade K
 | `so_02_backtest.R POS` | FULL / LIVE2 / SOPH backtest, metrics, bootstrap, top-K |
 | `so_03_board.R` | Grade scale, hit rates by grade, grade moves, importance, 2028 board, charts |
 | `so_03b_no_transfer.R` | Same recipe without `transferred` (the board to use) |
+| `so_04_scenarios.py` | Past classes by HS cohort, on-paper comparison, scenario simulation, site JSON |
+| `so_05_site_page.py`, `site/` | Builds the site page from the JSON |
 | `run_all.sh` | Runs everything from a copy of the PreDraft folder |
 | `out/` | CSVs, logs and charts (`.rds` snapshots are not committed) |
