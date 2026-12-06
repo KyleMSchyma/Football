@@ -1,0 +1,137 @@
+bo_R2G 2015 train events 46 test events 14
+bo_R2G 2016 train events 60 test events 13
+bo_R2G 2017 train events 73 test events 12
+bo_R2G 2018 train events 85 test events 14
+bo_R2G 2019 train events 99 test events 9
+bo_R2G 2020 train events 108 test events 17
+bo_R2G 2021 train events 125 test events 10
+bo_R2G 2022 train events 135 test events 16
+bo_R2G 2023 train events 151 test events 14
+bo_R2G 2024 train events 165 test events 13
+           model    AUC  Brier  Brier_skill  top10_lift  top10_hits  events     n    target
+0       Baseline  0.559  0.060        0.002       0.833          11     132  2059  Breakout
+1            GLM  0.651  0.061       -0.000       1.817          24     132  2059  Breakout
+2    Elastic net  0.648  0.059        0.022       2.120          28     132  2059  Breakout
+3    Hier. Bayes  0.649  0.060        0.005       1.590          21     132  2059  Breakout
+4  Random forest  0.617  0.060        0.006       1.666          22     132  2059  Breakout
+5        XGBoost  0.614  0.061       -0.003       1.742          23     132  2059  Breakout
+           model   dAUC  dAUC_lo  dAUC_hi  dBrier  dBrier_lo  dBrier_hi  dLift  dLift_lo  dLift_hi  beats_baseline   ties    target
+0            GLM  0.093    0.032    0.151   0.000     -0.001      0.002  0.999     0.239     1.782           False  False  Breakout
+1    Elastic net  0.089    0.037    0.143  -0.001     -0.002     -0.000  1.164     0.352     1.926            True  False  Breakout
+2    Hier. Bayes  0.091    0.023    0.152  -0.000     -0.002      0.002  0.735    -0.074     1.507           False  False  Breakout
+3  Random forest  0.059   -0.000    0.115  -0.000     -0.001      0.001  0.774     0.000     1.503           False   True  Breakout
+4        XGBoost  0.055   -0.014    0.119   0.000     -0.001      0.002  0.877     0.153     1.613           False   True  Breakout
+de_R2G 2015 train events 51 test events 11
+de_R2G 2016 train events 62 test events 12
+de_R2G 2017 train events 74 test events 8
+de_R2G 2018 train events 82 test events 13
+de_R2G 2019 train events 95 test events 6
+de_R2G 2020 train events 101 test events 13
+de_R2G 2021 train events 114 test events 15
+de_R2G 2022 train events 129 test events 18
+de_R2G 2023 train events 147 test events 14
+de_R2G 2024 train events 161 test events 16
+           model    AUC  Brier  Brier_skill  top10_lift  top10_hits  events     n   target
+0       Baseline  0.629  0.058        0.013       1.031          13     126  2059  Decline
+1            GLM  0.659  0.058        0.003       1.666          21     126  2059  Decline
+2    Elastic net  0.617  0.057        0.018       1.825          23     126  2059  Decline
+3    Hier. Bayes  0.657  0.058        0.010       1.904          24     126  2059  Decline
+4  Random forest  0.695  0.057        0.029       1.507          19     126  2059  Decline
+5        XGBoost  0.674  0.058        0.000       1.666          21     126  2059  Decline
+           model   dAUC  dAUC_lo  dAUC_hi  dBrier  dBrier_lo  dBrier_hi  dLift  dLift_lo  dLift_hi  beats_baseline   ties   target
+0            GLM  0.031   -0.011    0.073   0.001     -0.001      0.002  0.605    -0.160     1.327           False   True  Decline
+1    Elastic net -0.012   -0.048    0.028  -0.000     -0.001      0.000  0.705    -0.002     1.453           False   True  Decline
+2    Hier. Bayes  0.028   -0.015    0.073   0.000     -0.001      0.001  0.750     0.000     1.493           False   True  Decline
+3  Random forest  0.067    0.017    0.110  -0.001     -0.002      0.000  0.448    -0.276     1.187           False  False  Decline
+4        XGBoost  0.045   -0.005    0.089   0.001     -0.001      0.002  0.571    -0.265     1.439           False   True  Decline
+bo_R3G 2015 train events 16 test events 6
+bo_R3G 2016 train events 23 test events 10
+bo_R3G 2017 train events 29 test events 5
+bo_R3G 2018 train events 39 test events 9
+bo_R3G 2019 train events 44 test events 6
+bo_R3G 2020 train events 53 test events 9
+bo_R3G 2021 train events 59 test events 5
+bo_R3G 2022 train events 68 test events 9
+bo_R3G 2023 train events 73 test events 8
+bo_R3G 2024 train events 82 test events 9
+           model    AUC  Brier  Brier_skill  top10_lift  top10_hits  events     n                 target
+0       Baseline  0.519  0.036       -0.006       0.789           6      76  2059  Breakout (two-season)
+1            GLM  0.628  0.037       -0.027       1.973          15      76  2059  Breakout (two-season)
+2    Elastic net  0.657  0.035        0.008       1.973          15      76  2059  Breakout (two-season)
+3    Hier. Bayes  0.637  0.036       -0.017       1.447          11      76  2059  Breakout (two-season)
+4  Random forest  0.619  0.036       -0.001       1.578          12      76  2059  Breakout (two-season)
+5        XGBoost  0.614  0.036       -0.011       1.052           8      76  2059  Breakout (two-season)
+           model   dAUC  dAUC_lo  dAUC_hi  dBrier  dBrier_lo  dBrier_hi  dLift  dLift_lo  dLift_hi  beats_baseline   ties                 target
+0            GLM  0.108    0.012    0.207   0.001     -0.001      0.002  1.277     0.262     2.344           False  False  Breakout (two-season)
+1    Elastic net  0.137    0.058    0.224  -0.000     -0.001      0.000  1.173     0.156     2.234           False  False  Breakout (two-season)
+2    Hier. Bayes  0.117    0.016    0.216   0.000     -0.001      0.001  0.672    -0.270     1.729           False  False  Breakout (two-season)
+3  Random forest  0.098    0.013    0.179  -0.000     -0.001      0.000  0.807    -0.154     1.779           False  False  Breakout (two-season)
+4        XGBoost  0.093   -0.000    0.185   0.000     -0.000      0.001  0.307    -0.563     1.188           False   True  Breakout (two-season)
+de_R3G 2015 train events 27 test events 9
+de_R3G 2016 train events 37 test events 7
+de_R3G 2017 train events 46 test events 6
+de_R3G 2018 train events 53 test events 8
+de_R3G 2019 train events 59 test events 6
+de_R3G 2020 train events 67 test events 12
+de_R3G 2021 train events 73 test events 14
+de_R3G 2022 train events 85 test events 13
+de_R3G 2023 train events 99 test events 13
+de_R3G 2024 train events 112 test events 16
+           model    AUC  Brier  Brier_skill  top10_lift  top10_hits  events     n                target
+0       Baseline  0.610  0.048        0.008       1.346          14     104  2059  Decline (two-season)
+1            GLM  0.623  0.051       -0.049       1.442          15     104  2059  Decline (two-season)
+2    Elastic net  0.566  0.049       -0.001       1.538          16     104  2059  Decline (two-season)
+3    Hier. Bayes  0.620  0.050       -0.024       1.538          16     104  2059  Decline (two-season)
+4  Random forest  0.664  0.048        0.020       1.730          18     104  2059  Decline (two-season)
+5        XGBoost  0.656  0.049        0.002       1.634          17     104  2059  Decline (two-season)
+           model   dAUC  dAUC_lo  dAUC_hi  dBrier  dBrier_lo  dBrier_hi  dLift  dLift_lo  dLift_hi  beats_baseline   ties                target
+0            GLM  0.014   -0.035    0.063   0.003      0.001      0.004  0.202    -0.608     1.076           False  False  Decline (two-season)
+1    Elastic net -0.044   -0.088   -0.004   0.000     -0.000      0.001  0.213    -0.738     1.087           False  False  Decline (two-season)
+2    Hier. Bayes  0.011   -0.039    0.062   0.002      0.000      0.003  0.203    -0.608     1.027           False  False  Decline (two-season)
+3  Random forest  0.054    0.002    0.103  -0.001     -0.001      0.000  0.383    -0.506     1.238           False  False  Decline (two-season)
+4        XGBoost  0.047   -0.008    0.095   0.000     -0.001      0.001  0.384    -0.521     1.304           False   True  Decline (two-season)
+      target            signal   dAUC  dAUC_lo  dAUC_hi  dBrier  dBrier_lo  dBrier_hi  odds_ratio_per_sd_full
+0   Breakout         tgt_share  0.042    0.013    0.072  -0.000     -0.001      0.000                   1.772
+1   Breakout         air_share  0.013   -0.011    0.035  -0.000     -0.000      0.000                   1.346
+2   Breakout          rz_share  0.003   -0.016    0.021   0.000     -0.000      0.000                   1.225
+3   Breakout         ez_tgt_pg -0.010   -0.024    0.005   0.000     -0.000      0.000                   1.059
+4   Breakout              adot  0.000   -0.025    0.026   0.000     -0.000      0.000                   0.914
+5   Breakout               ypt  0.001   -0.009    0.009   0.000     -0.000      0.000                   1.062
+6   Breakout          catch_oe -0.006   -0.022    0.008   0.000      0.000      0.000                   1.104
+7   Breakout            yac_oe -0.010   -0.020   -0.001   0.000     -0.000      0.000                   1.064
+8   Breakout             td_oe -0.000   -0.029    0.025   0.000     -0.000      0.000                   0.889
+9   Breakout   tgt_share_trend  0.023   -0.009    0.058  -0.000     -0.001      0.000                   1.254
+10  Breakout             wk_cv -0.001   -0.015    0.013   0.000     -0.000      0.000                   1.017
+11  Breakout     vacated_share  0.018   -0.017    0.058  -0.000     -0.000      0.000                   1.214
+12  Breakout       leader_left  0.000   -0.023    0.026   0.000     -0.000      0.001                   1.157
+13  Breakout         qb_change -0.002   -0.009    0.005   0.000     -0.000      0.000                   0.948
+14  Breakout         hc_change -0.001   -0.028    0.024   0.000     -0.000      0.000                   0.896
+15  Breakout       team_change -0.014   -0.032    0.003   0.000     -0.000      0.001                   0.978
+16  Breakout  early_wr_drafted  0.032    0.009    0.054  -0.000     -0.001     -0.000                   0.772
+17  Breakout       team_tgt_pg -0.002   -0.011    0.006   0.000     -0.000      0.000                   0.983
+18  Breakout           log_tgt  0.098    0.056    0.140  -0.001     -0.002     -0.001                   2.518
+19  Breakout               g_t  0.104    0.052    0.158  -0.001     -0.002     -0.000                   1.945
+20  Breakout          exp_next -0.006   -0.020    0.006   0.000     -0.000      0.000                   0.860
+21  Breakout                lp -0.004   -0.023    0.014   0.000     -0.000      0.000                   1.105
+22   Decline         tgt_share -0.008   -0.028    0.008   0.000     -0.000      0.000                   0.838
+23   Decline         air_share -0.002   -0.017    0.011   0.000     -0.000      0.000                   0.874
+24   Decline          rz_share -0.000   -0.009    0.008   0.000     -0.000      0.000                   1.108
+25   Decline         ez_tgt_pg -0.002   -0.007    0.002   0.000     -0.000      0.000                   1.018
+26   Decline              adot -0.011   -0.025    0.003   0.000     -0.000      0.000                   1.026
+27   Decline               ypt -0.006   -0.016    0.004   0.000     -0.000      0.000                   1.008
+28   Decline          catch_oe -0.008   -0.021    0.005   0.000     -0.000      0.000                   1.062
+29   Decline            yac_oe -0.002   -0.009    0.005   0.000     -0.000      0.000                   0.922
+30   Decline             td_oe  0.002   -0.010    0.015   0.000     -0.000      0.000                   0.916
+31   Decline   tgt_share_trend -0.010   -0.031    0.009   0.000     -0.000      0.001                   0.919
+32   Decline             wk_cv  0.008   -0.018    0.034  -0.000     -0.001      0.000                   0.555
+33   Decline     vacated_share -0.003   -0.014    0.008  -0.000     -0.000      0.000                   1.109
+34   Decline       leader_left -0.004   -0.020    0.013  -0.000     -0.000      0.000                   1.169
+35   Decline         qb_change -0.004   -0.014    0.004   0.000     -0.000      0.000                   1.132
+36   Decline         hc_change -0.000   -0.014    0.013   0.000     -0.000      0.000                   1.202
+37   Decline       team_change  0.024   -0.004    0.053  -0.001     -0.001     -0.000                   1.388
+38   Decline  early_wr_drafted -0.003   -0.018    0.013   0.000     -0.000      0.000                   1.107
+39   Decline       team_tgt_pg -0.013   -0.023   -0.005   0.000      0.000      0.000                   0.994
+40   Decline           log_tgt  0.002   -0.020    0.019  -0.000     -0.000      0.000                   1.498
+41   Decline               g_t -0.003   -0.018    0.008   0.000     -0.000      0.000                   1.085
+42   Decline          exp_next  0.002   -0.009    0.014   0.000     -0.000      0.000                   1.493
+43   Decline                lp  0.004   -0.005    0.014  -0.000     -0.000      0.000                   0.861

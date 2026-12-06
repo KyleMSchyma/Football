@@ -1,0 +1,22 @@
+signal,column,coverage_pct,median_breakout,median_neither,median_decline,pct_breakout,pct_neither,pct_decline
+Target share,tgt_share,97.6,0.144,0.146,0.159,,,
+Air yards share,air_share,97.6,0.179,0.191,0.203,,,
+WOPR,wopr,97.6,0.35,0.357,0.369,,,
+Red-zone target share,rz_share,97.4,0.137,0.135,0.153,,,
+End-zone targets / game,ez_tgt_pg,97.6,0.343,0.357,0.4,,,
+aDOT,adot,97.6,10.826,11.015,11.183,,,
+Yards per target,ypt,97.6,7.549,7.857,7.816,,,
+Catch rate over expected,catch_oe,97.6,0.003,0.004,0.001,,,
+YAC per catch over expected,yac_oe,96.3,-0.566,-0.444,-0.795,,,
+TDs over expected,td_oe,97.6,-0.242,-0.058,-0.092,,,
+Target share: 2nd half minus 1st,tgt_share_trend,94.1,0.011,0.002,-0.0,,,
+Weekly volatility (CV),wk_cv,95.8,0.757,0.732,0.692,,,
+Vacated targets on next team,vacated_share,96.6,0.279,0.233,0.256,,,
+Team targets / game,team_tgt_pg,100.0,33.688,33.562,33.647,,,
+Age next season (control),age_next,100.0,25.925,26.346,26.026,,,
+Credible PPG (control),cppg,100.0,7.33,7.843,8.95,,,
+Team target leader left,leader_left,96.6,,,,17.647,11.869,17.059
+Week-1 QB changed,qb_change,96.6,,,,45.294,42.508,51.765
+Head coach changed,hc_change,96.6,,,,35.882,33.838,47.059
+Changed teams,team_change,98.2,,,,24.719,21.619,37.288
+Team drafted a Rd 1-2 WR,early_wr_drafted,100.0,,,,16.201,24.612,29.609

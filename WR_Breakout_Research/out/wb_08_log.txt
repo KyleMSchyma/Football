@@ -1,0 +1,104 @@
+A 2015
+A 2016
+A 2017
+A 2018
+A 2019
+A 2020
+A 2021
+A 2022
+A 2023
+A 2024
+                                    model                scored_on    AUC  ref_AUC   dAUC     lo     hi  top10_lift     n  events
+0                Availability model alone                  all WRs  0.648    0.559  0.088  0.040  0.139       1.136  2059     132
+1  Conditional elastic net x availability                  all WRs  0.634    0.559  0.078  0.028  0.134       1.742  2059     132
+2     Conditional baseline x availability                  all WRs  0.646    0.559  0.088  0.048  0.131       1.893  2059     132
+3                      Step-2 elastic net                  all WRs  0.648    0.559  0.088  0.037  0.139       2.120  2059     132
+4                         Conditional GLM  WRs who played 8+ games  0.576    0.537  0.039 -0.023  0.100       1.511  1227     132
+5                 Conditional elastic net  WRs who played 8+ games  0.514    0.537 -0.023 -0.077  0.034       1.436  1227     132
+6                      Step-2 elastic net  WRs who played 8+ games  0.573    0.537  0.034 -0.026  0.098       1.587  1227     132
+              signal  breakout_given_8plus_coef_per_sd  availability_coef_per_sd
+0               cppg                             0.000                     0.216
+1           age_next                             0.000                    -0.463
+2               age2                             0.000                    -0.061
+3          tgt_share                             0.000                     0.591
+4          air_share                             0.000                    -0.113
+5           rz_share                             0.000                    -0.063
+6          ez_tgt_pg                             0.000                     0.001
+7               adot                            -0.019                     0.068
+8                ypt                             0.000                    -0.066
+9           catch_oe                             0.000                     0.084
+10            yac_oe                             0.000                     0.122
+11             td_oe                            -0.090                     0.135
+12   tgt_share_trend                             0.138                     0.074
+13             wk_cv                             0.050                    -0.064
+14     vacated_share                             0.145                     0.145
+15       leader_left                             0.036                     0.008
+16         qb_change                             0.000                    -0.096
+17         hc_change                             0.000                    -0.200
+18       team_change                             0.000                    -0.099
+19  early_wr_drafted                            -0.200                    -0.071
+20       team_tgt_pg                            -0.007                     0.067
+21           log_tgt                             0.023                    -0.075
+22               g_t                             0.193                     0.815
+23          exp_next                            -0.189                     0.306
+24                lp                             0.109                    -0.140 enet params (0.8, 0.1)
+Background dataset has 1553 samples but max_samples=100. Subsampling to 100 samples for SHAP value computation. To use all samples, set max_samples=1553 when initializing the masker.
+{'cppg': 0.0203, 'log_tgt': 0.0153, 'tgt_share': 0.0096, 'lp': 0.0083, 'wk_cv': 0.0066, 'rz_share': 0.0065, 'tgt_share_trend': 0.0052, 'age_next': 0.0047, 'catch_oe': 0.0045, 'team_tgt_pg': 0.0044}
+{'early_wr_drafted': 0.1797, 'exp_next': 0.156, 'g_t': 0.1328, 'vacated_share': 0.1152, 'tgt_share_trend': 0.1097, 'lp': 0.0951, 'td_oe': 0.0744, 'wk_cv': 0.031, 'leader_left': 0.0212, 'log_tgt': 0.0151}
+base rates: breakout 0.072 decline 0.072
+2026 check | sell (cppg >= 8):
+                  name  season team  age_next   g     ppg    cppg  tgt_share  decline_chance  play8_chance  breakout_if_8plus  breakout_chance    g1    ppg1  expected      z  bo_R2G  de_R2G
+3161       Jayden Reed    2025   GB    26.344   5   9.700  11.736      0.169           0.217         0.709              0.095            0.067   2.0   3.200    11.598 -2.360   False   False
+2984       Romeo Doubs    2025   GB    26.385  16  10.338   9.837      0.189           0.217         0.816              0.142            0.116   6.0   9.683     9.578  0.031   False   False
+3165      Malik Nabers    2025  NYG    23.097   4  14.275  15.823      0.287           0.217         0.825              0.075            0.062  11.0  15.218    17.053 -0.459   False   False
+3135    Jordan Addison    2025  MIN    24.594  14   9.650  12.124      0.196           0.216         0.872              0.109            0.095   7.0   7.700    12.621 -1.351   False   False
+3011  Christian Watson    2025   GB    27.307  10  13.240  10.360      0.192           0.204         0.879              0.121            0.106  11.0  18.191     9.786  2.463    True   False
+1293        Mike Evans    2025   TB    33.029   8  10.600  15.030      0.231           0.187         0.611              0.036            0.022   8.0  14.725    12.318  0.665   False   False
+3240     Xavier Worthy    2025   KC    23.348  14   7.850  10.058      0.160           0.185         0.901              0.140            0.126  12.0   7.258    10.877 -1.034   False   False
+2213    Christian Kirk    2025  HOU    29.785  11   5.264   9.283      0.144           0.182         0.545              0.065            0.035   0.0     NaN     7.610    NaN   False   False
+2471    Marquise Brown    2025   KC    29.243  16   8.606   9.751      0.143           0.180         0.790              0.058            0.046   4.0   3.125     8.331 -1.580   False   False
+3250    Ricky Pearsall    2025   SF    25.977   9   9.844   9.522      0.184           0.176         0.701              0.086            0.061   0.0     NaN     9.388    NaN   False   False
+3139        Josh Downs    2025  IND    25.054  16   8.650  10.000      0.177           0.171         0.927              0.136            0.126  13.0   9.169    10.217 -0.304   False   False
+3237  Brian Thomas Jr.    2025  JAX    23.899  14   9.914  13.005      0.193           0.170         0.919              0.121            0.111  10.0   5.010    13.795 -2.352   False    True
+2026 check | buy:
+                   name  season team  age_next   g     ppg    cppg  tgt_share  decline_chance  play8_chance  breakout_if_8plus  breakout_chance    g1    ppg1  expected      z  bo_R2G  de_R2G
+3338  Luther Burden III    2025  CHI    22.721  15   8.527   8.852      0.128           0.122         0.934              0.200            0.186  11.0  13.373     9.822  1.039    True   False
+3230   Malik Washington    2025  MIA    25.864  17   6.865   5.712      0.141           0.137         0.833              0.223            0.186  11.0   9.051     5.404  1.192    True   False
+3046     Michael Wilson    2025  ARI    26.522  17  12.976   9.753      0.204           0.069         0.921              0.195            0.179   9.0  13.409     9.442  1.172   False   False
+3334         Tre Harris    2025  LAC    24.507  16   4.338   5.977      0.084           0.071         0.862              0.204            0.176  10.0   7.730     6.161  0.503   False   False
+2456   Gunner Olszewski    2025  NYG    29.763  16   2.239   2.409      0.104           0.015         0.765              0.224            0.171   0.0     NaN     0.500    NaN   False   False
+3276        Jaylin Lane    2025  WAS    24.337  15   3.413   4.638      0.091           0.078         0.773              0.209            0.161   4.0   1.125     4.805 -1.222   False   False
+3268      Kyle Williams    2025   NE    23.800  14   3.514   5.454      0.060           0.084         0.888              0.175            0.156  11.0   3.455     5.856 -0.776   False   False
+3062  Parker Washington    2025  JAX    24.449  16  11.544   8.005      0.195           0.070         0.935              0.161            0.150  10.0  15.610     8.322  2.212    True   False
+3079    DeMario Douglas    2025   NE    25.730  16   5.988   7.312      0.104           0.086         0.859              0.162            0.139  11.0   9.255     7.141  0.661   False   False
+3197    Kameron Johnson    2025   TB    24.460  17   1.041   2.134      0.049           0.011         0.781              0.178            0.139   9.0   0.144     2.118 -0.706   False   False
+3267     Jayden Higgins    2025  HOU    23.713  17   7.618   8.292      0.123           0.074         0.934              0.148            0.139   0.0     NaN     8.884    NaN   False   False
+3265       Emeka Egbuka    2025   TB    23.882  17  11.512  11.088      0.235           0.075         0.958              0.142            0.136   9.0  11.356    11.777 -0.118   False   False
+2027 list | sell (cppg >= 8):
+                   name  season team  age_next   g     ppg    cppg  tgt_share  decline_chance  play8_chance  breakout_if_8plus  breakout_chance
+3352       Jordyn Tyson    2026   NO    23.053   4   8.200  10.427      0.190           0.238         0.780              0.071            0.055
+2077   Courtland Sutton    2026  DEN    31.893  11   5.909  11.665      0.169           0.228         0.861              0.108            0.093
+3343        Makai Lemon    2026  PHI    23.247  11   8.282   9.159      0.188           0.209         0.955              0.174            0.166
+2464     Terry McLaurin    2026  WAS    31.962   5   9.200  12.468      0.179           0.195         0.602              0.057            0.034
+3376    Omar Cooper Jr.    2026  NYJ    23.715   4  15.650  11.538      0.216           0.189         0.852              0.127            0.109
+3007  Wan'Dale Robinson    2026  TEN    26.653   9   9.033  11.259      0.199           0.183         0.916              0.097            0.089
+3043   Quentin Johnston    2026  LAC    25.985  10   5.260  10.622      0.129           0.182         0.907              0.103            0.093
+3375     Germie Bernard    2026  PIT    23.748  10   8.460   8.764      0.180           0.178         0.916              0.163            0.149
+2493   Deebo Samuel Sr.    2026   SF    31.628   8  13.862  11.441      0.175           0.176         0.851              0.075            0.064
+2480         A.J. Brown    2026   NE    30.171   4   5.950  13.440      0.222           0.173         0.718              0.066            0.047
+3377      Caleb Douglas    2026  MIA    23.978   8  10.450   9.283      0.238           0.168         0.903              0.174            0.157
+3241      Xavier Worthy    2026   KC    24.348  12   7.258   9.433      0.158           0.163         0.926              0.116            0.107
+2027 list | buy:
+                  name  season team  age_next   g     ppg    cppg  tgt_share  decline_chance  play8_chance  breakout_if_8plus  breakout_chance
+3333      Chimere Dike    2026  TEN    25.714  11   5.064   6.908      0.117           0.074         0.889              0.219            0.194
+3279     Elic Ayomanor    2026  TEN    24.246  11   6.318   6.920      0.129           0.117         0.889              0.211            0.188
+3355    Malachi Fields    2026  NYG    24.016  11   8.318   8.299      0.147           0.120         0.926              0.188            0.174
+3354  Antonio Williams    2026  WAS    23.132  11   9.182   8.815      0.163           0.102         0.938              0.184            0.172
+3343       Makai Lemon    2026  PHI    23.247  11   8.282   9.159      0.188           0.209         0.955              0.174            0.166
+3260     Darius Cooper    2026  PHI    25.774  11   6.300   4.968      0.135           0.080         0.885              0.186            0.164
+3363      Josh Cameron    2026  JAX    24.457  11   6.109   5.674      0.115           0.054         0.886              0.179            0.158
+3377     Caleb Douglas    2026  MIA    23.978   8  10.450   9.283      0.238           0.168         0.903              0.174            0.157
+3256    Malachi Corley    2026  CLE    25.448  11   0.609   3.489      0.058           0.043         0.834              0.185            0.155
+3329    Matthew Golden    2026   GB    24.085  11  16.436  10.193      0.274           0.036         0.968              0.160            0.155
+3341       Isaiah Bond    2026  CLE    23.463   7   1.943   3.547      0.095           0.018         0.711              0.212            0.151
+3375    Germie Bernard    2026  PIT    23.748  10   8.460   8.764      0.180           0.178         0.916              0.163            0.149
