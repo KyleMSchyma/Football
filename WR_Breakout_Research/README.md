@@ -11,6 +11,7 @@ No model, value or site change.
   and 2027 buy / sell lists (research only, not on the site).
 - **Step 4 (making it better): [IMPROVE.md](IMPROVE.md)**: week-1 offseason inputs and an opportunity gate vs the
   current breakout model; revised 2024-2026 top 10s.
+- **Step 5 (ideas 3-5): [IDEAS_3_5.md](IDEAS_3_5.md)**: rank by stakes, pool WR / RB / TE, college pedigree.
 
 Files: `wb_01_build.py` (data + signals), `wb_02_labels.py` (baseline + tags), `wb_03_charts.py` (charts),
-`wb_04_examples.py` (example tables), `wb_05_models.py` + `wb_06_model_charts.py` + `wb_07_conditional.py` (step 2), `wb_08_step3.py` (step 3), `wb_09_improve.py` (step 4); outputs in `out/`, charts in `plots/`. Run instructions at the end of STEP1.md.
+`wb_04_examples.py` (example tables), `wb_05_models.py` + `wb_06_model_charts.py` + `wb_07_conditional.py` (step 2), `wb_08_step3.py` (step 3), `wb_09_improve.py` (step 4), `wb_10_ideas.py` (step 5; `POS=RB|TE` runs of wb_01 / wb_02 / wb_09 first); outputs in `out/`, charts in `plots/`. Run instructions at the end of STEP1.md.

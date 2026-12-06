@@ -11,11 +11,13 @@ Baseline (same credibility as the live values, dv_10_ros_value.R, at the start o
   z        = (actual PPG in t+1 - expected) / sd
 Run: python3 wb_02_labels.py   (after wb_01_build.py) -> out/wb_labels.csv, out/wb_label_counts.csv
 """
-import numpy as np, pandas as pd
-K2 = 8.99
+import os, numpy as np, pandas as pd
+POS = os.environ.get("POS", "WR"); SUF = "" if POS == "WR" else "_" + POS   # step 5 (12-06): RB / TE for pooling
+K2 = {"WR": 8.99, "RB": 25.0, "TE": 7.0}[POS]                 # live k2 by position
+KINK = {"WR": 27, "RB": 26, "TE": 28}[POS]                    # age kink (WR fitted; RB / TE set from the live aging curves' peak range)
 seas = pd.read_csv("out/wb_seasons.csv")
 seas["rookie_season"] = seas.rookie_season.fillna(seas.groupby("player_id").season.transform("min"))
-sig = pd.read_csv("out/wb_signals.csv")
+sig = pd.read_csv(f"out/wb_signals{SUF}.csv")
 
 # --------- draft-capital prior (natural-spline-like basis: log pick + truncated cubic at knots log 32, log 100) ---------
 def basis(lp, exp):
@@ -23,7 +25,7 @@ def basis(lp, exp):
     X = np.column_stack([np.ones(len(lp)), lp, np.clip(lp - k1, 0, None) ** 3, np.clip(lp - k2, 0, None) ** 3] +
                         [(exp == e).astype(float) for e in (1, 2, 3, 4)])
     return X
-wrs = seas[seas.pos == "WR"].copy()
+wrs = seas[seas.pos == POS].copy()
 wrs["lp"] = np.log(wrs.draft_pick.fillna(262)); wrs["exp"] = (wrs.season - wrs.rookie_season).clip(0, 4)
 PRIOR = {}
 for Y in range(2013, 2028):
@@ -60,12 +62,12 @@ d["g1"] = d.g1.fillna(0); d["g2"] = d.g2.fillna(0)
 
 # WR PPG lines per season (rank by PPG among WRs with 8+ games)
 lines = {}
-for y, x in seas[(seas.pos == "WR") & (seas.g >= 8)].groupby("season"):
+for y, x in seas[(seas.pos == POS) & (seas.g >= 8)].groupby("season"):
     s = x.ppg.sort_values(ascending=False).values
     lines[y] = {f"wr{n}": s[n - 1] for n in (12, 24, 36, 48)}
 L = pd.DataFrame(lines).T
 def rank_in(y, ppg):
-    x = seas[(seas.pos == "WR") & (seas.g >= 8) & (seas.season == y)].ppg.values
+    x = seas[(seas.pos == POS) & (seas.g >= 8) & (seas.season == y)].ppg.values
     return (x > ppg).sum() + 1 if pd.notna(ppg) else np.nan
 d["rank_t"] = [rank_in(y, p) if g >= 8 else np.nan for y, p, g in zip(d.season, d.ppg, d.g)]
 d["rank_t1"] = [rank_in(y + 1, p) if g >= 8 else np.nan for y, p, g in zip(d.season, d.ppg1, d.g1)]
@@ -74,7 +76,7 @@ d["wr48_line_t1"] = d.season.add(1).map(L.wr48); d["wr24_line_t1"] = d.season.ad
 # --------- expected PPG: credible PPG + age, leave-one-season-out ---------
 def Xe(x):
     a = x.age_next.values
-    return np.column_stack([np.ones(len(x)), x.cppg.values, a - 27, np.clip(a - 27, 0, None)])
+    return np.column_stack([np.ones(len(x)), x.cppg.values, a - KINK, np.clip(a - KINK, 0, None)])
 fit = d[(d.season <= 2024) & (d.g1 >= 1)].copy()
 d["expected"] = np.nan
 COEF = {}
@@ -143,7 +145,7 @@ d["outcome_status"] = np.select([d.g1 == 0, d.g1 < 8], ["no games t+1", "1-7 gam
 d = d.copy()
 d["alt_minjump"] = (d.g >= 8) & (d.g1 >= 8) & (d.ppg1 - d.ppg >= 3) & (d.ppg1 >= 1.25 * d.ppg)
 best = []
-for pid, x in seas[(seas.pos == "WR") & (seas.g >= 8)].sort_values("season").groupby("player_id"):
+for pid, x in seas[(seas.pos == POS) & (seas.g >= 8)].sort_values("season").groupby("player_id"):
     x = x.assign(por=x.ppg - x.season.map(L.wr48)); x["best_prior"] = x.por.cummax()
     best.append(x[["player_id", "season", "best_prior"]])
 B = pd.concat(best)
@@ -151,7 +153,7 @@ d = d.merge(B, on=["player_id", "season"], how="left")
 d["por1"] = d.ppg1 - d.wr48_line_t1
 d["alt_por_best"] = (d.g1 >= 8) & (d.por1 > 0) & (d.por1 - d.best_prior.fillna(-99).clip(lower=0) >= 3)
 
-d.to_csv("out/wb_labels.csv", index=False)
+d.to_csv(f"out/wb_labels{SUF}.csv", index=False)
 ev = d[d.season <= 2024]
 sens = []
 for zh in (0, 0.25, 0.5, 0.75):
@@ -166,11 +168,11 @@ for mg in (6, 8, 10):
     bo = up & (d.g1 >= mg) & (d.z_h1 >= ZH) & (d.z_h2 >= ZH) & (d.ppg1 >= d.ref_ppg + 2) & (d.season <= 2024)
     de = dn & (d.g1 >= mg) & (d.z_h1 <= -ZH) & (d.z_h2 <= -ZH) & (d.ppg1 <= d.ref_ppg - 2) & (d.season <= 2024)
     sens.append({"min_games": mg, "breakouts": int(bo.sum()), "declines": int(de.sum())})
-pd.DataFrame(sens).to_csv("out/wb_sensitivity.csv", index=False); print(pd.DataFrame(sens).to_string())
+pd.DataFrame(sens).to_csv(f"out/wb_sensitivity{SUF}.csv", index=False); print(pd.DataFrame(sens).to_string())
 ev = d[d.season <= 2024]
 cols = ["bo_R0", "bo_R1", "bo_R2", "bo_R2G", "bo_R3", "bo_R3G", "bo_R2F", "bo_R2GF", "de_R0", "de_R1", "de_R2", "de_R2G", "de_R3", "de_R3G", "de_R2F", "de_R2GF", "bo_repeat", "alt_minjump", "alt_por_best"]
 cnt = ev.groupby(ev.season + 1)[cols].sum().astype(int); cnt.index.name = "outcome_season"
 cnt.loc["total"] = cnt.sum(); cnt["wr_seasons"] = list(ev.groupby(ev.season + 1).size()) + [len(ev)]
-cnt.to_csv("out/wb_label_counts.csv")
+cnt.to_csv(f"out/wb_label_counts{SUF}.csv")
 print(cnt.to_string())
 print("population (t=2012-2024):", len(ev), ev.outcome_status.value_counts().to_dict())

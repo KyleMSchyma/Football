@@ -13,7 +13,9 @@ Scored on test seasons 2015-2024 (outcomes 2016-2025): AUC, Brier, top-10% lift,
 (WRs with 4+ games in t, as in the published lists). 2026 lists come from models trained on 2012-2024.
 Run: python3 wb_09_improve.py <nflverse_dir>  -> out/wb_imp_*.csv, plots/wb_20..wb_22
 """
-import sys, warnings, numpy as np, pandas as pd, matplotlib
+import os, sys, warnings, numpy as np, pandas as pd, matplotlib
+POS = os.environ.get("POS", "WR"); SUF = "" if POS == "WR" else "_" + POS   # step 5: RB / TE feature tables (no models)
+KINK = {"WR": 27, "RB": 26, "TE": 28}[POS]
 warnings.filterwarnings("ignore"); matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LogisticRegression
@@ -23,8 +25,8 @@ from wb_05_models import BASE, SIG, FULL, prep, enet_fit, lift
 D = sys.argv[1] if len(sys.argv) > 1 else "../../nfl"
 FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA", "LAR": "LA", "JAC": "JAX"}
 RNG = np.random.default_rng(5)
-d = pd.read_csv("out/wb_labels.csv", low_memory=False)
-d["age2"] = (d.age_next - 27) ** 2; d["log_tgt"] = np.log1p(d.tgt.fillna(0)); d["g_t"] = d.g
+d = pd.read_csv(f"out/wb_labels{SUF}.csv", low_memory=False)
+d["age2"] = (d.age_next - KINK) ** 2; d["log_tgt"] = np.log1p(d.tgt.fillna(0)); d["g_t"] = d.g
 for c in ["leader_left", "qb_change", "hc_change", "team_change", "early_wr_drafted"]: d[c] = d[c].astype(float)
 
 # ---------- week-1 depth chart rank in t+1 ----------
@@ -32,11 +34,11 @@ dep = []
 for y in range(2013, 2027):
     x = pd.read_parquet(f"{D}/depth_charts_{y}.parquet")
     if "week" in x.columns:
-        x = x[(x.game_type == "REG") & (x.position == "WR") & ~x.depth_position.str.strip().isin(["PR", "KR", "KOR", ""])]
+        x = x[(x.game_type == "REG") & (x.position == POS) & ~x.depth_position.str.strip().isin(["PR", "KR", "KOR", ""])]
         x = x[x.week == x.week.min()]
         r = x.assign(rank=pd.to_numeric(x.depth_team, errors="coerce")).groupby("gsis_id")["rank"].min()
     else:   # 2025+ ESPN-style snapshots: last snapshot before the season opener, best WR rank across the three WR slots
-        x = x[(x.pos_abb == "WR")]; cut = f"{y}-09-04"
+        x = x[(x.pos_abb == POS)]; cut = f"{y}-09-04"
         x = x[x.dt.str[:10] <= cut]; x = x[x.dt == x.dt.max()] if len(x) else x
         r = x.groupby("gsis_id").pos_rank.min()
     dep.append(pd.DataFrame({"player_id": r.index, "season": y - 1, "wk1_rank": r.values}))
@@ -70,7 +72,7 @@ inc = inc.merge(team_t.rename(columns={"team": "team_n"}), on=["team_n", "season
 inc["incoming_share"] = inc.inc_tgt / inc.team_t
 # ---------- WRs drafted rounds 1-3 by his t+1 team ----------
 pl = pd.read_parquet(f"{D}/players.parquet", columns=["position", "draft_year", "draft_round", "draft_pick", "draft_team"])
-dr = pl[(pl.position == "WR") & pl.draft_round.isin([1, 2, 3])].copy(); dr["draft_team"] = dr.draft_team.replace(FIX)
+dr = pl[(pl.position == POS) & pl.draft_round.isin([1, 2, 3])].copy(); dr["draft_team"] = dr.draft_team.replace(FIX)
 drc = dr.groupby(["draft_team", "draft_year"]).agg(wr_r13=("draft_pick", "size"), wr_best_pick=("draft_pick", "min")).reset_index()
 drc["season"] = drc.draft_year - 1
 # ---------- assemble ----------
@@ -87,6 +89,8 @@ nxt = d[["player_id", "season", "tgt_share"]].rename(columns={"tgt_share": "tgt_
 d = d.merge(nxt, on=["player_id", "season"], how="left")
 d["role_up"] = ((d.tgt_share_next >= 0.15) & (d.tgt_share_next >= d.tgt_share.fillna(0) + 0.03)).astype(int)
 d["play8"] = (d.g1 >= 8).astype(int)
+d.to_csv(f"out/wb_imp_features{SUF}.csv", index=False)   # step 5 reads these
+if POS != "WR" or os.environ.get("FEATURES_ONLY"): sys.exit(0)
 NEW = ["wk1_rank", "wk1_starter", "listed_wk1", "cap_pct", "cap_known", "incoming_share", "net_open", "wr_r13", "wr_best_pick_log"]
 FULL2 = FULL + NEW
 P = d[(d.season <= 2025) & d.team_wk1.notna()].copy()

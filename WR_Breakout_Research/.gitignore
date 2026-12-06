@@ -1,1 +1,4 @@
 out/wb_seasons.csv
+out/wb_imp_features*.csv
+out/wb_labels_*.csv
+out/wb_signals_*.csv

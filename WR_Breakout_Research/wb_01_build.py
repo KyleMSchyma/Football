@@ -6,7 +6,8 @@ roster_weekly_YYYY (2012-2026, week-1 rosters = who is on the team when the next
 (starting QB and head coach per game).
 Run: python3 wb_01_build.py <nflverse_dir>   ->  out/wb_seasons.csv (all WR seasons), out/wb_signals.csv (season-t signals)
 """
-import sys, numpy as np, pandas as pd
+import os, sys, numpy as np, pandas as pd
+POS = os.environ.get("POS", "WR"); SUF = "" if POS == "WR" else "_" + POS   # step 5 (12-06): RB / TE tables for pooling
 D = sys.argv[1] if len(sys.argv) > 1 else "../../nfl"
 FIX = {"OAK": "LV", "SD": "LAC", "STL": "LA", "LAR": "LA", "JAC": "JAX"}
 fix = lambda s: s.replace(FIX)
@@ -15,7 +16,7 @@ STAT_YEARS, PBP_YEARS = range(2008, 2027), range(2011, 2027)   # 2026 (weeks 1-1
 # ---------------- weekly fantasy points (full PPR, nflverse definition = live models) ----------------
 w = pd.concat([pd.read_parquet(f"{D}/stats_player_week_{y}.parquet",
                                columns=["player_id", "player_display_name", "position", "season", "week", "season_type",
-                                        "team", "game_id", "targets", "receptions", "receiving_yards", "receiving_tds",
+                                        "team", "game_id", "carries", "targets", "receptions", "receiving_yards", "receiving_tds",
                                         "fantasy_points_ppr"]) for y in STAT_YEARS])
 w = w[w.season_type == "REG"].copy(); w["team"] = fix(w.team)
 pl = pd.read_parquet(f"{D}/players.parquet", columns=["gsis_id", "display_name", "position", "birth_date", "draft_year",
@@ -23,7 +24,7 @@ pl = pd.read_parquet(f"{D}/players.parquet", columns=["gsis_id", "display_name",
 pl = pl.rename(columns={"gsis_id": "player_id", "position": "pos_now"})
 # season position = most common weekly position label
 posmode = w.groupby(["player_id", "season"]).position.agg(lambda s: s.mode().iat[0]).rename("pos")
-seas = w.groupby(["player_id", "season"]).agg(g=("week", "nunique"), pts=("fantasy_points_ppr", "sum"),
+seas = w.groupby(["player_id", "season"]).agg(g=("week", "nunique"), pts=("fantasy_points_ppr", "sum"), car=("carries", "sum"),
                                               name=("player_display_name", "last")).reset_index()
 seas = seas.join(posmode, on=["player_id", "season"])
 # half-season splits by games played (first half of his games vs second half), used for the "make it stick" rule
@@ -43,6 +44,9 @@ main_team = w.groupby(["player_id", "season"]).team.agg(lambda s: s.value_counts
 last_team = w.groupby(["player_id", "season"]).team.last().rename("team_last")
 seas = seas.join(main_team, on=["player_id", "season"]).join(last_team, on=["player_id", "season"])
 seas = seas.merge(pl, on="player_id", how="left")
+# rushing share of his main team's carries (step 5: RB / TE pooling; WRs ~0)
+tcar = w.groupby(["team", "season"]).carries.sum().rename("team_car").reset_index()
+seas = seas.merge(tcar, on=["team", "season"], how="left"); seas["rush_share"] = seas.car.fillna(0) / seas.team_car.replace(0, np.nan)
 seas["ppg"] = seas.pts / seas.g
 seas.to_csv("out/wb_seasons.csv", index=False)
 print("seasons", seas.shape)
@@ -140,7 +144,7 @@ lead = lead.merge(pt2[["player_id", "team", "season", "left"]].rename(columns={"
                   on=["leader_id", "team", "season"], how="left")
 
 # ---------------- assemble WR signal table, season t = 2012..2025 ----------------
-wr = seas[(seas.pos == "WR") & seas.season.between(2012, 2026)].copy()   # 2026 rows: partial season, no t+1 yet
+wr = seas[(seas.pos == POS) & seas.season.between(2012, 2026)].copy()   # 2026 rows: partial season, no t+1 yet
 wr = wr.merge(S, on=["player_id", "season"], how="left")
 wr = wr.merge(team[["team", "season", "team_tgt_pg"]], on=["team", "season"], how="left")
 # next-season team (week-1 roster; fallback = no roster row -> NaN)
@@ -162,11 +166,11 @@ wr = wr.merge(f1, on=["team_next", "season_n"], how="left").merge(l1, on=["team_
 wr["qb_change"] = np.where(wr.qb_next_wk1.isna(), np.nan, (wr.qb_next_wk1 != wr.qb_t).astype(float))
 wr["hc_change"] = np.where(wr.hc_next.isna(), np.nan, (wr.hc_next != wr.hc_t).astype(float))
 # team drafted a WR in rounds 1-2 of the t+1 draft (new competition)
-dr = pl[(pl.pos_now == "WR") & pl.draft_round.isin([1, 2])].copy(); dr["draft_team"] = fix(dr.draft_team)
+dr = pl[(pl.pos_now == POS) & pl.draft_round.isin([1, 2])].copy(); dr["draft_team"] = fix(dr.draft_team)
 drc = dr.groupby(["draft_team", "draft_year"]).size().rename("early_wr_drafted").reset_index().rename(
     columns={"draft_team": "team_next", "draft_year": "season_n"})
 wr = wr.merge(drc, on=["team_next", "season_n"], how="left"); wr["early_wr_drafted"] = wr.early_wr_drafted.fillna(0).clip(upper=1)
 for c in ["tgt", "rz", "ez"]: wr[c] = wr[c].fillna(0)
-wr.drop(columns=["season_n"]).to_csv("out/wb_signals.csv", index=False)
+wr.drop(columns=["season_n"]).to_csv(f"out/wb_signals{SUF}.csv", index=False)
 print("WR signal rows", wr.shape, wr.groupby("season").size().to_dict())
 print("coverage:", wr[["tgt_share", "catch_oe", "yac_oe", "vacated_share", "qb_change", "hc_change", "team_change"]].notna().mean().round(3).to_dict())
