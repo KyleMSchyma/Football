@@ -39,6 +39,11 @@ for P in POS:
     ref = np.sort(o.loc[o.drafted == 1, "score"].values)
     o["pct"] = np.searchsorted(ref, o.score, side="right") / len(ref)
     o["grade"] = [grade(x) for x in o.pct]; o["position"] = P
+    o["full_score"] = o[f"FULL_p1_{m}"] + o[f"FULL_p2_{m}"] + o[f"FULL_p3_{m}"]
+    allo = pd.read_csv(os.path.join(OUT, f"so_{P}_oof.csv"), usecols=["scheme", "drafted", f"FULL_p1_{m}", f"FULL_p2_{m}", f"FULL_p3_{m}"])
+    allo = allo[(allo.scheme == "LOCO") & (allo.drafted == 1)]
+    reff = np.sort((allo[f"FULL_p1_{m}"] + allo[f"FULL_p2_{m}"] + allo[f"FULL_p3_{m}"]).values)
+    o["final_grade"] = [grade(x) for x in np.searchsorted(reff, o.full_score, side="right") / len(reff)]
     hist.append(o)
 H = pd.concat(hist).merge(pool[["athlete_id", "position", "hs", "yrs_since_hs"]], on=["athlete_id", "position"], how="left")
 assert H.hs.notna().all()
@@ -46,6 +51,8 @@ H["pts"] = 4 - H.tier                                   # tier points: top 3, mi
 H["junior"] = ((H.drafted == 1) & (H.yrs_since_hs == 3)).astype(int)
 H["jr_pts"] = H.pts * H.junior                          # outcome counted only if drafted as a junior
 H["jr_hit"] = ((H.tier <= 3) & (H.junior == 1)).astype(int)
+H["jr_A"] = ((H.junior == 1) & H.final_grade.isin(["A+", "A"])).astype(int)    # drafted as a junior with a final A / A+
+H["jr_B"] = ((H.junior == 1) & H.final_grade.isin(["A+", "A", "B"])).astype(int)
 H = H[H.hs.isin(COH)]
 
 # ---- 1. class strength on paper: sum of top-N sophomore scores (expected tier points), per HS cohort -------------
@@ -58,12 +65,17 @@ for c in COH:
         rows.append(dict(cohort=c, junior_class=c + 3, position=P, n_soph=int((d.position == P).sum()),
                          paper=t.score.sum(), jr_pts_top=t.jr_pts.sum(), jr_hits_top=t.jr_hit.sum(),
                          jr_drafted_top=t.junior.sum(),
-                         jr_pts_all=d[d.position == P].jr_pts.sum(), jr_hits_all=d[d.position == P].jr_hit.sum()))
+                         jr_pts_all=d[d.position == P].jr_pts.sum(), jr_hits_all=d[d.position == P].jr_hit.sum(),
+                         n_Ap=int(((d.position == P) & (d.grade == "A+")).sum()), n_A=int(((d.position == P) & (d.grade == "A")).sum()),
+                         n_B=int(((d.position == P) & (d.grade == "B")).sum()),
+                         jr_A=int(d[d.position == P].jr_A.sum()), jr_B=int(d[d.position == P].jr_B.sum())))
 C = pd.DataFrame(rows)
 B = pd.read_csv(os.path.join(OUT, "so_2028_board_no_transfer.csv"))
 B = B[B.position.isin(POS)].copy()
 b_rows = [dict(cohort=2025, junior_class=2028, position=P, n_soph=int((B.position == P).sum()),
-               paper=B[B.position == P].nlargest(K[P], "score").score.sum()) for P in POS]
+               paper=B[B.position == P].nlargest(K[P], "score").score.sum(),
+               n_Ap=int(((B.position == P) & (B.grade == "A+")).sum()), n_A=int(((B.position == P) & (B.grade == "A")).sum()),
+               n_B=int(((B.position == P) & (B.grade == "B")).sum())) for P in POS]
 C = pd.concat([C, pd.DataFrame(b_rows)], ignore_index=True)
 
 def pctl(x, ref): return (np.sum(np.array(ref) < x) + 0.5 * np.sum(np.array(ref) == x)) / len(ref)
@@ -102,7 +114,15 @@ for P in POS:
         arr = pools[(P, g)]; draw = arr[rng.integers(0, len(arr), NSIM)]
         pts += draw[:, 0]; hits += draw[:, 1]; jr += draw[:, 2]
     sims[P] = dict(pts=pts, hits=hits, jr=jr)
-sims["ALL"] = {k: sum(sims[P][k] for P in POS) for k in ["pts", "hits", "jr"]}
+for P in POS:
+    cells = {g: H[(H.position == P) & (H.grade == g)][["jr_A", "jr_B"]].values for g in GR}
+    a = np.zeros(NSIM); bb = np.zeros(NSIM)
+    for g, n in B[B.position == P].grade.value_counts().items():
+        arr = cells[g]
+        for _ in range(int(n)):
+            draw = arr[rng.integers(0, len(arr), NSIM)]; a += draw[:, 0]; bb += draw[:, 1]
+    sims[P]["jrA"] = a; sims[P]["jrB"] = bb
+sims["ALL"] = {k: sum(sims[P][k] for P in POS) for k in ["pts", "hits", "jr", "jrA", "jrB"]}
 # the same resampling applied to each past class checks that the method is fair (actual should sit inside 10-90%)
 check = []
 for c in COH:
@@ -121,6 +141,10 @@ print(CK.groupby("position")[["inside", "below", "above"]].mean().round(2))
 
 ref_pts = {P: C[(C.position == P) & (C.cohort < 2025)].jr_pts_top.values for P in POS}
 ref_pts["ALL"] = hist_o.jr_pts_top.values
+ref_A = {P: C[(C.position == P) & (C.cohort < 2025)].jr_A.values for P in POS}
+ref_A["ALL"] = C[C.cohort < 2025].groupby("cohort").jr_A.sum().values
+ref_B = {P: C[(C.position == P) & (C.cohort < 2025)].jr_B.values for P in POS}
+ref_B["ALL"] = C[C.cohort < 2025].groupby("cohort").jr_B.sum().values
 ref_hits = {P: C[(C.position == P) & (C.cohort < 2025)].jr_hits_top.values for P in POS}
 ref_hits["ALL"] = hist_o.jr_hits_top.values
 S = []
@@ -128,8 +152,12 @@ for P in POS + ["ALL"]:
     for lab, q in [("Worst case", 10), ("Average case", 50), ("Best case", 90)]:
         v = np.percentile(sims[P]["pts"], q); h = np.percentile(sims[P]["hits"], q); j = np.percentile(sims[P]["jr"], q)
         p = pctl(v, ref_pts[P]); rk = int(np.sum(ref_pts[P] > v)) + 1
+        va = np.percentile(sims[P]["jrA"], q); vb = np.percentile(sims[P]["jrB"], q)
         S.append(dict(position=P, scenario=lab, sim_pctile=q, tier_points=round(v, 1), tier_hits=round(h, 1),
-                      drafted_juniors=round(j, 1), pct_vs_past=round(p, 3), rank_vs_12_past=rk, class_grade=class_grade(p)))
+                      drafted_juniors=round(j, 1), jr_A_or_better=round(va, 1), jr_B_or_better=round(vb, 1),
+                      past_avg_A=round(float(np.mean(ref_A[P])), 1), past_range_A=f"{int(np.min(ref_A[P]))}-{int(np.max(ref_A[P]))}",
+                      past_avg_B=round(float(np.mean(ref_B[P])), 1), past_range_B=f"{int(np.min(ref_B[P]))}-{int(np.max(ref_B[P]))}",
+                      rank_A_vs_12_past=int(np.sum(ref_A[P] > va)) + 1, pct_vs_past=round(p, 3), rank_vs_12_past=rk, class_grade=class_grade(p)))
 S = pd.DataFrame(S)
 print(S.to_string(index=False))
 
@@ -149,6 +177,8 @@ site = dict(
                 p_top=round(r.p_top, 3), p_any=round(r.p_any, 3), score=round(r.score, 3), pctile=round(r.pctile, 3), grade=r.grade)
            for _, r in B.sort_values(["position", "pos_rank"]).groupby("position").head(40).iterrows()],
     classes=[dict(junior_class=int(r.junior_class), position=r.position, paper=round(r.paper, 2), rank=int(r.paper_rank), grade=r.paper_grade,
+                  n_Ap=int(r.n_Ap), n_A=int(r.n_A), n_B=int(r.n_B),
+                  jr_A=None if pd.isna(r.get("jr_A")) else int(r.jr_A), jr_B=None if pd.isna(r.get("jr_B")) else int(r.jr_B),
                   jr_hits=None if pd.isna(r.get("jr_hits_top")) else int(r.jr_hits_top),
                   jr_pts=None if pd.isna(r.get("jr_pts_top")) else int(r.jr_pts_top)) for _, r in C.iterrows()],
     overall=[dict(junior_class=int(r.junior_class), z=round(r.z, 3), rank=int(r["rank"]), grade=r.grade,

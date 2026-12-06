@@ -216,6 +216,11 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   - Comparison classes stop at junior class 2021 because outcomes are incomplete after that.
   - Past-class scores still include the transfer flag (8 transfers, negligible).
   - Re-run with full 2026 stats when available (R106).
+- **Update 12-06 (Kyle: "grade of the players first, then the amount in each position, then total class last"):** the
+  page is reordered to players, then positions, then the whole class. The scenario headline is now the number of
+  players drafted as juniors with a final A/A+ pre-draft grade. Worst / average / best: QB 0 / 0 / 1 (past average
+  0.7), RB 0 / 2 / 4 (1.6), WR 2 / 4 / 6 (3.1), all three 3 / 6 / 9 (5.3). 2028 sophomores graded A+ / A / B:
+  QB 0 / 0 / 4, RB 2 / 1 / 3, WR 0 / 5 / 11.
 
 ### 2026-12-06: Early look at the 2028 class from college sophomores (RESEARCH ONLY, nothing live)
 

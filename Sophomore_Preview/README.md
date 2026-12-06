@@ -189,6 +189,21 @@ By position, worst / average / best: QB D / D / B (junior QB hits are rare), RB 
 **Small mismatch:** the past classes use step 2's sophomore scores, which include the transfer flag, while the 2028
 board uses the model without it. Only 8 past players had transferred by year 2, so the effect is negligible.
 
+**Kyle's priority (12-06, later):** player grades first, then each position, then the whole class. The page is
+ordered that way: (1) players: the watchlist plus 2028's count of A+ / A / B sophomores vs the past average; (2) each
+position: scenario cards that lead with **how many players drafted as juniors reach an A or A+ final pre-draft grade**
+(every graded 2028 sophomore resampled by position x grade), then the class table (A+ / A / B counts, on-paper grade,
+juniors drafted A/A+, junior hits); (3) the whole class.
+
+A or A+ juniors, worst / average / best (past average, range):
+
+| Position | Worst | Average | Best | Past average (range) |
+|---|---|---|---|---|
+| QB | 0 | 0 | 1 | 0.7 (0-2) |
+| RB | 0 | 2 | 4 | 1.6 (0-4) |
+| WR | 2 | 4 | 6 | 3.1 (1-7) |
+| All three | 3 | 6 | 9 | 5.3 (2-12) |
+
 **Page:** `prospect-actuary/sophomores-2028/` (static, inline data, not part of the weekly refresh). It has a nav entry
 under Prospects ("2028 early look") and a sitemap entry, and was checked at 360, 390 and 1200 px with no horizontal
 overflow and no console errors. Rebuild it with `python3 -I so_05_site_page.py <prospect-actuary path>`.
