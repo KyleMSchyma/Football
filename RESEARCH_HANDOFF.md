@@ -200,7 +200,8 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - **Result:** per pick (hits / avg buy / avg change / % gained / value gained per value spent): chance 18 / 14.4k / +908
   / 50% / +6%; PPG stakes 12 / 38.9k / -4,981 / 44% / -13%; value stakes 17 / 23.8k / +1,274 / 54% / +5%; value EV 12 /
   2.8k / +1,956 / 44% / +65% (positive 6 of 8 seasons); value ROI 4 / 0.9k / +278 / 34% / +22%; all WRs -3,008, -20%.
-- **Status:** RESEARCH ONLY, nothing live. A164. Issue 75.
+- **Status:** RESEARCH ONLY, nothing live. A164 APPROVED by Kyle 12-06 ("use breakout odds to pick cheap darts, not
+  to buy starters"); A163 SUPERSEDED for buy lists. R104 now = 2027 cheap-darts list (value EV) after the draft. Issue 75.
 - **Possible problems / solutions / recommendations:** our values, not market; value EV list = near-free darts; next =
   Dynasty Daddy market check (offered to Kyle 12-06, not approved yet).
 
@@ -2364,8 +2365,8 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A160 | WR breakout chance is split into P(plays 8+ games next season) x P(breakout given 8+ games); only the second part counts as "breakout signal" | WR_Breakout_Research/wb_08_step3.py | One model for everything (hides that most of the edge is availability); drop the 8-game rule (breaks A157) | Step 2 showed the 8-game stick rule lets health drive the breakout models; the split shows availability alone matches the best model | ACTIVE (research) |
 | A161 | WR breakout chances may use information known by week 1 of the target season (week-1 depth chart, cap %, arrivals, team's draft picks); best form = M1 (8+ games x breakout, both with week-1 inputs) for chances, the role gate (8+ x bigger role x breakout given role) for top-10 ordering; lists are only final after the draft and week-1 depth charts | WR_Breakout_Research/wb_09_improve.py | Season-end signals only (A160 models; lower AUC); role gate alone (best top 10s, Brier tie); one combined model (untested) | M1 clearly beats current under A159 and is the first signal to beat age + credible PPG among 8+ game WRs; role gate is steadier in top 10s | PROPOSED (research) |
 | A162 | WR breakout chances may be fitted on WR + RB + TE seasons together (same tag rule per position, own k2 / age kink), with position flags and position x input terms shrunk by the elastic net (partial pooling); scored on WRs; pre-draft pedigree NOT added (ties) | WR_Breakout_Research/wb_10_ideas.py | WR only (A161 M1); full Bayesian hierarchical fit (not run); pedigree as input (tie, +.004) | Best AUC of any breakout model (.752), helps RBs too; Brier gain range just touches zero so not yet "clearly beats" | APPROVED by Kyle 12-06 ("Let's do that"; research method for breakout odds, nothing on the site) |
-| A163 | For dynasty-facing breakout lists, rank by stakes = P(breakout) x E[PPG over the WR36 line gained | breakout] (next season), using the role-gate chance; plain chance stays the probability shown | WR_Breakout_Research/wb_10_ideas.py | Rank by chance (more total hits, many returners / depth WRs); career-gain stakes (untested, R105); value-over-replacement on the 100k scale | Role gate by stakes gains the most PPG over replacement (77 vs 45) and every hit is starter-level; rank-weighted (10..1) top-10 hit rate 14.2% vs 7.4% base, all starter-level | APPROVED by Kyle 12-06 (research method for breakout lists, nothing on the site) |
-| A164 | When breakout lists are judged in our dynasty value (point-in-time Value History), use expected dynasty value change (P x E[dv | breakout] + (1-P) x E[dv | no breakout]) to rank buy targets; PPG stakes (A163) is NOT a buy list in value terms | WR_Breakout_Research/wb_11_value.py | PPG stakes (-13% of value spent); value stakes (+5%, swings); value ROI (+22%, mostly near-zero players); market (Dynasty Daddy) prices (untested) | Only ranking that gains value in 6 of 8 seasons (+65% of value spent), though on cheap players | PROPOSED (research) |
+| A163 | For dynasty-facing breakout lists, rank by stakes = P(breakout) x E[PPG over the WR36 line gained | breakout] (next season), using the role-gate chance; plain chance stays the probability shown | WR_Breakout_Research/wb_10_ideas.py | Rank by chance (more total hits, many returners / depth WRs); career-gain stakes (untested, R105); value-over-replacement on the 100k scale | Role gate by stakes gains the most PPG over replacement (77 vs 45) and every hit is starter-level; rank-weighted (10..1) top-10 hit rate 14.2% vs 7.4% base, all starter-level | SUPERSEDED 12-06 by A164 for buy lists (Kyle: cheap darts, not starters); kept as a description of fantasy upside only |
+| A164 | When breakout lists are judged in our dynasty value (point-in-time Value History), use expected dynasty value change (P x E[dv | breakout] + (1-P) x E[dv | no breakout]) to rank buy targets; PPG stakes (A163) is NOT a buy list in value terms | WR_Breakout_Research/wb_11_value.py | PPG stakes (-13% of value spent); value stakes (+5%, swings); value ROI (+22%, mostly near-zero players); market (Dynasty Daddy) prices (untested) | Only ranking that gains value in 6 of 8 seasons (+65% of value spent), though on cheap players | APPROVED by Kyle 12-06 ("use breakout odds to pick cheap darts, not to buy starters"); research method, nothing on the site; supersedes A163 for buy lists |
 
 ---
 
@@ -2625,8 +2626,9 @@ approved to build unless Kyle says so (see section 10).
 - **R105. Medium, with R104 (A162-A163):** pooled WR / RB / TE role gate; stakes on career gain (dynasty value) rather
   than next season only; fit RB / TE age kinks. Research only unless Kyle asks to publish.
 
-- **R104. Medium, after the 2027 draft and week-1 depth charts (A161):** re-run `wb_09_improve.py` with 2026 full-season
-  signals to make the 2027 breakout list (M1 chances, M2 order); test one combined model and a dated-signing filter on
+- **R104. Medium, after the 2027 draft and week-1 depth charts (A161, A164):** re-run `wb_09_improve.py` / `wb_10` /
+  `wb_11` with 2026 full-season signals to make the 2027 cheap-darts list (role gate odds ranked by expected dynasty
+  value change); test one combined model and a dated-signing filter on
   cap %. Still research only unless Kyle asks to publish.
 
 - **R103. Low priority, only if Kyle wants it on the site:** a "decline risk" lean on veteran WR profiles from the step-3
