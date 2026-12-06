@@ -23,6 +23,22 @@ from step 4 (AUC .715 vs .718; the elastic net wobbles a little from run to run)
    use the pooled model. A pooled version of the role gate is the natural next test (R105). Both lists should be
    re-run after the 2027 draft and week-1 depth charts (R104).
 
+## Chosen method and its weighted accuracy (Kyle 12-06: "Let's do that")
+
+Kyle chose the role gate ranked by stakes for lists and the pooled model for odds. Accuracy weights each top-10 spot
+10, 9, ... 1 (the #1 pick counts 10 times the #10 pick), on top 10s from 2016 to 2025:
+
+| Ranking | Weighted hit rate | Weighted starter-level hit rate | Plain hit rate | #1 pick hit |
+|---|---:|---:|---:|---:|
+| Role gate by stakes (chosen) | 14.2% | 14.2% | 14% | 3 of 10 |
+| Role gate by chance | 19.3% | 15.6% | 21% | 2 of 10 |
+| M1 by chance | 20.9% | 7.6% | 17% | 5 of 10 |
+| Pooled + pedigree by chance | 23.3% | 9.6% | 21% | 4 of 10 |
+| Base rate (any WR with 4+ games) | 7.4% | 4.3% | | |
+
+Chosen list by season (weighted): 2016 0%, 2017 6%, 2018 22%, 2019 2%, 2020 29%, 2021 0%, 2022 0%, 2023 11%, 2024 42%,
+2025 31%, 2026 so far 33% (29% starter-level). File: `out/wb_s5_weighted_accuracy.csv`.
+
 ## Idea 4: pooling positions
 
 RB and TE seasons were tagged with the same rule as WRs (`POS=RB` / `POS=TE` runs of `wb_01`, `wb_02`, `wb_09`), each
