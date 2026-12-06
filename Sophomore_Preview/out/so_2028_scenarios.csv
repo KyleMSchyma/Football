@@ -1,0 +1,13 @@
+position,scenario,sim_pctile,tier_points,tier_hits,drafted_juniors,jr_A_or_better,jr_B_or_better,past_avg_A,past_range_A,past_avg_B,past_range_B,rank_A_vs_12_past,pct_vs_past,rank_vs_12_past,class_grade
+QB,Worst case,10,0.0,0.0,0.0,0.0,0.0,0.7,0-2,1.2,0-3,8,0.208,8,D
+QB,Average case,50,0.0,0.0,1.0,0.0,1.0,0.7,0-2,1.2,0-3,8,0.208,8,D
+QB,Best case,90,3.0,1.0,3.0,1.0,3.0,0.7,0-2,1.2,0-3,2,0.75,3,B
+RB,Worst case,10,0.0,0.0,2.0,0.0,2.0,1.6,0-4,2.9,0-5,10,0.042,12,D
+RB,Average case,50,3.0,1.0,4.0,2.0,4.0,1.6,0-4,2.9,0-5,5,0.333,8,C
+RB,Best case,90,8.0,3.0,6.0,4.0,6.0,1.6,0-4,2.9,0-5,1,0.917,2,A
+WR,Worst case,10,3.0,1.0,5.0,2.0,5.0,3.1,1-7,5.8,3-11,7,0.167,10,D
+WR,Average case,50,8.0,3.0,7.0,4.0,8.0,3.1,1-7,5.8,3-11,3,0.625,5,C
+WR,Best case,90,15.0,6.0,10.0,6.0,11.0,3.1,1-7,5.8,3-11,2,0.917,2,A
+ALL,Worst case,10,7.0,3.0,9.0,3.0,9.0,5.3,2-12,9.9,5-17,10,0.125,11,D
+ALL,Average case,50,13.0,5.0,13.0,6.0,13.0,5.3,2-12,9.9,5-17,3,0.583,6,C
+ALL,Best case,90,21.0,8.0,16.0,9.0,17.0,5.3,2-12,9.9,5-17,2,0.875,2,A

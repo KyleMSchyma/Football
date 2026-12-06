@@ -1,0 +1,146 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+.wrap{max-width:1000px}
+.so-sec{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.so-sec h2{margin:0;font-size:1.2rem}
+.so-note{max-width:78ch}
+.so-warn{border:1px solid var(--warn-c);background:var(--warn-soft);border-radius:var(--radius);padding:12px 14px;max-width:80ch;font-size:.92rem}
+.so-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.so-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.so-card .lab{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.so-card .big{font-size:2rem;font-weight:700;line-height:1.1}
+.so-card .big .gr{font-size:1.5rem;padding:2px 12px;border-radius:5px}
+.so-card .sub{font-size:.88rem;color:var(--muted)}
+.so-card.worst{border-top:4px solid var(--down)}.so-card.avg{border-top:4px solid var(--ink-2)}.so-card.best{border-top:4px solid var(--up)}
+.so-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.so-tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.so-tbl th,.so-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.so-tbl th{font-size:.78rem;color:var(--muted);font-weight:600}
+.so-tbl .r{text-align:right}
+.so-tbl tr.hl td{background:var(--proj-soft);font-weight:600}
+.gr{display:inline-block;min-width:2.1em;text-align:center;padding:0 5px;border-radius:3px;font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:#fff}
+.gr-Ap{background:#0b5394}.gr-A{background:#3d85c6}.gr-B{background:#38761d}.gr-C{background:#b45f06}.gr-D{background:#990000}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.so-m{display:none}
+@media (max-width:600px){.so-hm{display:none}.so-m{display:block}.so-tbl .rk{display:block;font-size:.7rem;line-height:1.1}.so-card .big{font-size:1.6rem}.so-tbl table{font-size:13px}.so-tbl th,.so-tbl td{padding:5px 6px}.so-tbl td.nm{white-space:normal;min-width:110px}}
+@media (max-width:400px){.so-tbl th,.so-tbl td{padding:4px 4px}.so-tbl th{font-size:.7rem;white-space:normal;vertical-align:bottom}}
+</style></head>
+<body><div class="wrap">
+<nav class="pa-brand" data-root="../"><a href="../">Prospect Actuary</a> · <a href="../trade-values/">Values</a> · <a href="../buy-sell/">Usage</a> · <a href="../pre-draft/">Prospects</a> · <a href="../trade-calculator/">Tools</a> · <a href="../research/">Research</a></nav><script src="../shared/nav.js"></script>
+
+<header class="page-head">
+  <div class="eyebrow">Prospects · 2028 class · Early look</div>
+  <h1>2028 class: the sophomore watchlist</h1>
+  <p class="lede">An early read on the 2028 NFL draft class. Today's true college sophomores are graded on their first two seasons and projected as 2028 juniors, then compared with past classes at the same stage.</p>
+</header>
+
+<div class="so-warn"><strong>Read this first.</strong> This page rates <strong>sophomores only</strong> (high-school class of 2025), projected as juniors in the 2028 draft. Seniors, redshirt players and future breakouts are not here. Grades after two seasons move a lot: about 1 in 5 past fantasy stars had not shown enough by this point. It is a <strong>watchlist, not rankings</strong>. QB, RB and WR only: at tight end, two seasons of college stats did not predict anything in testing.</div>
+
+<section class="so-sec" id="watchlist">
+  <h2>1. The players</h2>
+  <p class="small muted so-note">Grade = where his two-season profile ranks against drafted players at the same stage (A+ top 5%, A 85-95, B 65-85, C 25-65, D bottom 25%). Elite = a top-tier season (QB1-8, RB1-8, WR1-12) in his first three NFL years. Any tier = a QB24 / RB24 / WR36 season. The chances include the chance he never reaches the NFL.</p>
+  <div class="so-tbl"><table id="gcTbl"></table></div>
+  <div class="tabs" role="tablist" aria-label="Position" id="wlTabs"></div>
+  <div class="so-tbl"><table id="wlTbl"></table></div>
+</section>
+
+<section class="so-sec" id="positions">
+  <h2>2. Each position: best, average and worst case</h2>
+  <p class="small muted so-note">We simulated the class 20,000 times. Each sophomore's outcome is drawn from what actually happened to past sophomores at his position with the same grade. Only players <strong>drafted as juniors</strong> count. The headline is how many of them reach an <strong>A or A+ grade</strong> by draft day (final pre-draft grade). Worst case = bottom 10% of simulations, average = the middle, best = top 10%. Past classes = the 12 high-school classes that reached the draft as juniors in 2010-2021.</p>
+  <div class="tabs" role="tablist" aria-label="Position" id="psTabs"></div>
+  <div class="so-cards" id="psCards"></div>
+  <div class="so-tbl"><table id="psTbl"></table></div>
+  <p class="small muted so-note">Table: each class's sophomores by grade, its on-paper grade (expected fantasy-tier points of the top <span class="topnTxt"></span> sophomores, scored by a model that never saw that class), and what happened to the ones drafted as juniors. Classes are labeled by the draft year they would reach as juniors.</p>
+</section>
+
+<section class="so-sec" id="whole-class">
+  <h2>3. The whole class</h2>
+  <div class="so-cards" id="allCards"></div>
+  <div class="so-tbl"><table id="cmpTbl"></table></div>
+  <p class="small muted so-note">On-paper strength and what the drafted juniors went on to do move together across these classes (correlation 0.62 for the three positions combined; RB 0.67, QB 0.42, WR 0.13). Treat the on-paper grade as a loose guide, weakest at WR.</p>
+</section>
+
+<section class="so-sec" id="grade-moves">
+  <h2>4. How much sophomore grades move</h2>
+  <p class="small muted so-note">For drafted players from 2010 to 2023: the sophomore grade compared with the final pre-draft grade. Top grades tend to slip and D grades tend to climb, because many players earn a bigger role in years 3 and 4. QBs are the steadiest.</p>
+  <div class="tabs" role="tablist" aria-label="Position" id="gmTabs"></div>
+  <div class="so-tbl"><table id="gmTbl"></table></div>
+</section>
+
+<section class="so-sec" id="method">
+  <h2>How this was tested</h2>
+  <ul class="small so-note" style="padding-left:20px;display:flex;flex-direction:column;gap:6px;margin:0">
+    <li>Same college inputs as the <a href="../pre-draft/">pre-draft model</a> (no combine, no draft capital), re-trained on each player's first two college years. Fed only two seasons, the full-career model misjudged running backs, so the re-trained model is used.</li>
+    <li>Out of sample (each class scored by a model that never saw it), two-season grades keep about half to two-thirds of the full-career model's accuracy at QB, RB and WR, and none at TE.</li>
+    <li>Sophomore A and A+ grades turned into a fantasy-tier season two to four times as often as C and D grades.</li>
+    <li>Scenario check: simulating each past class from the other classes, the real result landed inside the worst-to-best range <span id="mcTxt"></span>.</li>
+    <li>Transfers: almost nobody transferred by year two before the transfer portal, so the transfer flag is left out here.</li>
+    <li>2026 college stats were pulled in November, about 10 games in, and scaled to 12 games. Players with no recruiting record get an estimated high-school year, so a player who started at a lower division may be older than assumed.</li>
+  </ul>
+  <p class="small muted so-note">Research preview generated <span id="genTxt"></span>; it does not update with the weekly refresh. Full method and code: <a href="https://github.com/KyleMSchyma/Football/tree/main/Sophomore_Preview">Football repo, Sophomore_Preview</a>.</p>
+</section>
+</div>
+<script>
+window.SO28 = /*DATA*/null;
+(function(){
+  const D = window.SO28, POS = ["QB","RB","WR"], esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const gr = g => `<span class="gr gr-${g==="A+"?"Ap":g}">${esc(g)}</span>`;
+  const pct = x => Math.round(100*x) + "%";
+  const ord = n => n + (["th","st","nd","rd"][(n%100-20)%10] || ["th","st","nd","rd"][n%100] || "th");
+  function tabs(id, keys, labels, on){
+    const el = document.getElementById(id);
+    el.innerHTML = keys.map((k,i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${labels[i]}</button>`).join("");
+    el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false")); on(b.dataset.k); }));
+    on(keys[0]);
+  }
+  document.querySelectorAll(".topnTxt").forEach(e=>e.textContent = POS.map(p=>`${D.top_n[p]} ${p}s`).join(", ").replace(/, ([^,]*)$/, " and $1"));
+  document.getElementById("genTxt").textContent = D.generated;
+  const mc = D.method_check; document.getElementById("mcTxt").textContent = POS.map(p=>`${pct(mc[p].inside)} of the time at ${p}`).join(", ");
+  const past = D.classes.filter(r=>r.junior_class!==2028), now = p => D.classes.find(r=>r.junior_class===2028 && r.position===p);
+  const avg = (p,k) => (past.filter(r=>r.position===p).reduce((a,r)=>a+r[k],0)/past.filter(r=>r.position===p).length).toFixed(1);
+  // 1. grade counts, 2028 vs past average
+  document.getElementById("gcTbl").innerHTML = `<thead><tr><th>2028</th>${["A+","A","B"].map(g=>`<th class="r">${gr(g)}</th>`).join("")}<th class="r">Past avg A/A+</th></tr></thead><tbody>` +
+    POS.map(p=>{ const c = now(p); return `<tr><td>${p}</td><td class="r num">${c.n_Ap}</td><td class="r num">${c.n_A}</td><td class="r num">${c.n_B}</td><td class="r num muted">${(+avg(p,"n_Ap")+ +avg(p,"n_A")).toFixed(1)}</td></tr>`; }).join("") + "</tbody>";
+  tabs("wlTabs", POS, POS, p=>{
+    const rows = D.board.filter(r=>r.position===p).slice(0, D.top_n[p]);
+    document.getElementById("wlTbl").innerHTML = `<thead><tr><th>#</th><th>Player</th><th class="so-hm">School</th><th class="so-hm">Recruit</th><th>Grade</th><th class="r">Elite</th><th class="r">Any tier</th></tr></thead><tbody>` +
+      rows.map(r=>`<tr><td class="num">${r.rank}</td><td class="nm">${esc(r.name)}<div class="so-m small muted">${esc(r.team)}${r.stars==null?"":" · "+"★".repeat(r.stars)}</div></td><td class="so-hm">${esc(r.team)}</td><td class="so-hm">${r.stars==null?"<span class=\"muted\">none</span>":"★".repeat(r.stars)}</td><td>${gr(r.grade)}</td><td class="r num">${pct(r.p_top)}</td><td class="r num">${pct(r.p_any)}</td></tr>`).join("") + "</tbody>";
+  });
+  // 2 and 3. scenario cards
+  const cls = {"Worst case":"worst","Average case":"avg","Best case":"best"}, n1 = x => (x===1 ? "player" : "players");
+  function cards(el, k){
+    const rows = D.scenarios.filter(r=>r.position===k);
+    document.getElementById(el).innerHTML = rows.map(r=>`<div class="so-card ${cls[r.scenario]}">
+      <div class="lab">${esc(r.scenario)}</div>
+      <div class="big">${r.jr_A_or_better} <span style="font-size:1rem;font-weight:500">A / A+ ${n1(r.jr_A_or_better)}</span></div>
+      <div class="sub">drafted as juniors (past classes averaged ${r.past_avg_A}, range ${r.past_range_A})</div>
+      <div class="sub">${r.jr_B_or_better} graded B or better (past average ${r.past_avg_B})</div>
+      <div class="sub">${r.tier_hits} fantasy-tier ${n1(r.tier_hits)} · class grade ${gr(r.class_grade)} ${ord(r.rank_vs_12_past)} of 12 past classes</div></div>`).join("");
+  }
+  const yrs = [...new Set(D.overall.map(r=>r.junior_class))].sort((a,b)=>b-a), nn = v => v==null ? "<span class=\"muted\">not yet</span>" : v;
+  tabs("psTabs", POS, POS, p=>{
+    cards("psCards", p);
+    let h = `<thead><tr><th>Class</th><th class="r">${gr("A+")}</th><th class="r">${gr("A")}</th><th class="r">${gr("B")}</th><th>On paper</th><th class="r">Junior A/A+</th><th class="r">Junior hits</th></tr></thead><tbody>`;
+    yrs.forEach(y=>{ const c = D.classes.find(r=>r.junior_class===y && r.position===p);
+      h += `<tr class="${y===2028?"hl":""}"><td>${y}</td><td class="r num">${c.n_Ap}</td><td class="r num">${c.n_A}</td><td class="r num">${c.n_B}</td><td>${gr(c.grade)} <span class="muted small rk">${ord(c.rank)}</span></td><td class="r num">${nn(c.jr_A)}</td><td class="r num">${nn(c.jr_hits)}</td></tr>`; });
+    document.getElementById("psTbl").innerHTML = h + "</tbody>";
+  });
+  cards("allCards", "ALL");
+  const cell = (y,p) => D.classes.find(r=>r.junior_class===y && r.position===p);
+  let h = `<thead><tr><th>Class<span class="so-hm"> (as juniors)</span></th><th>All three</th>${POS.map(p=>`<th>${p}</th>`).join("")}<th class="r">Junior hits</th></tr></thead><tbody>`;
+  yrs.forEach(y=>{ const o = D.overall.find(r=>r.junior_class===y);
+    h += `<tr class="${y===2028?"hl":""}"><td>${y}${y===2028?"<span class=\"so-hm\"> (projected)</span>":""}</td><td>${gr(o.grade)} <span class="muted small rk">${ord(o.rank)}</span></td>` +
+      POS.map(p=>{ const c = cell(y,p); return `<td>${gr(c.grade)} <span class="muted small rk">${ord(c.rank)}</span></td>`; }).join("") +
+      `<td class="r num">${nn(o.jr_hits)}</td></tr>`; });
+  document.getElementById("cmpTbl").innerHTML = h + "</tbody>";
+  // grade moves
+  tabs("gmTabs", POS, POS, p=>{
+    const rows = D.grade_moves.filter(r=>r.position===p);
+    document.getElementById("gmTbl").innerHTML = `<thead><tr><th>Soph<span class="so-hm">omore</span> grade</th><th class="r">Players</th><th class="r">Up</th><th class="r">Stayed</th><th class="r">Down</th><th class="r so-hm">Up 2+</th><th class="r so-hm">Down 2+</th></tr></thead><tbody>` +
+      rows.map(r=>`<tr><td>${gr(r.grade)}</td><td class="r num">${r.n}</td><td class="r num">${pct(r.up)}</td><td class="r num">${pct(r.same)}</td><td class="r num">${pct(r.down)}</td><td class="r num so-hm">${pct(r.up2)}</td><td class="r num so-hm">${pct(r.down2)}</td></tr>`).join("") + "</tbody>";
+  });
+})();
+</script>
+</body></html>

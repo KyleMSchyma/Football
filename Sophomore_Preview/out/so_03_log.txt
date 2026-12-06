@@ -1,0 +1,300 @@
+
+===== Hit rates by grade, drafted 2010-2023 visible at sophomore stage (LOCO) =====
+ position grade   n        top        any              stage
+       QB     A   9 0.44444444 0.88888889 Sophomore snapshot
+       QB    A+   5 0.40000000 0.80000000 Sophomore snapshot
+       QB     B  18 0.16666667 0.38888889 Sophomore snapshot
+       QB     C  37 0.08108108 0.24324324 Sophomore snapshot
+       QB     D  22 0.13636364 0.18181818 Sophomore snapshot
+       RB     A  20 0.25000000 0.60000000 Sophomore snapshot
+       RB    A+  11 0.45454545 0.45454545 Sophomore snapshot
+       RB     B  41 0.14634146 0.24390244 Sophomore snapshot
+       RB     C  81 0.11111111 0.24691358 Sophomore snapshot
+       RB     D  50 0.08000000 0.22000000 Sophomore snapshot
+       TE     A  11 0.18181818 0.45454545 Sophomore snapshot
+       TE    A+   6 0.16666667 0.33333333 Sophomore snapshot
+       TE     B  22 0.09090909 0.31818182 Sophomore snapshot
+       TE     C  43 0.09302326 0.30232558 Sophomore snapshot
+       TE     D  27 0.07407407 0.37037037 Sophomore snapshot
+       WR     A  30 0.20000000 0.36666667 Sophomore snapshot
+       WR    A+  15 0.33333333 0.53333333 Sophomore snapshot
+       WR     B  58 0.24137931 0.48275862 Sophomore snapshot
+       WR     C 118 0.05932203 0.22881356 Sophomore snapshot
+       WR     D  73 0.01369863 0.09589041 Sophomore snapshot
+       QB     A  13 0.23076923 0.61538462 Full career (live)
+       QB    A+   8 0.50000000 0.87500000 Full career (live)
+       QB     B  27 0.22222222 0.51851852 Full career (live)
+       QB     C  31 0.06451613 0.09677419 Full career (live)
+       QB     D  12 0.00000000 0.00000000 Full career (live)
+       RB     A  27 0.11111111 0.51851852 Full career (live)
+       RB    A+  15 0.73333333 0.80000000 Full career (live)
+       RB     B  43 0.16279070 0.25581395 Full career (live)
+       RB     C  91 0.08791209 0.21978022 Full career (live)
+       RB     D  27 0.00000000 0.03703704 Full career (live)
+       TE     A  18 0.33333333 0.55555556 Full career (live)
+       TE    A+   9 0.11111111 0.33333333 Full career (live)
+       TE     B  26 0.03846154 0.42307692 Full career (live)
+       TE     C  43 0.06976744 0.25581395 Full career (live)
+       TE     D  13 0.00000000 0.15384615 Full career (live)
+       WR     A  38 0.21052632 0.50000000 Full career (live)
+       WR    A+  21 0.42857143 0.66666667 Full career (live)
+       WR     B  70 0.08571429 0.31428571 Full career (live)
+       WR     C 119 0.05042017 0.15966387 Full career (live)
+       WR     D  46 0.08695652 0.15217391 Full career (live)
+
+===== How much grades move from sophomore snapshot to final pre-draft grade =====
+ position   n same_grade within_one rank_corr
+       QB  91  0.4395604  0.8791209 0.6494028
+       RB 203  0.3300493  0.7783251 0.3902327
+       TE 109  0.3211009  0.7522936 0.4363822
+       WR 294  0.4013605  0.8197279 0.5960470
+
+===== 2028 watchlist: top true sophomores (HS 2025) per position =====
+QB 
+ pos_rank             name              team recruit_stars p_top p_any score
+        1  Braden Atkinson      Oregon State            NA 0.524 0.524 1.573
+        2   Kamario Taylor Mississippi State             4 0.080 0.362 0.713
+        3     Deuce Bailey  Coastal Carolina             3 0.232 0.232 0.695
+        4    Marcus Stokes           Memphis            NA 0.077 0.337 0.642
+        5  Austin Carlisle         UL Monroe             3 0.199 0.199 0.598
+        6   Keelon Russell           Alabama             5 0.074 0.325 0.585
+        7    Logan Inagawa     Massachusetts            NA 0.183 0.183 0.548
+        8     Ksaan Farrar    Colorado State             3 0.122 0.122 0.366
+        9 Mason Heintschel        Pittsburgh             3 0.047 0.140 0.285
+       10 Malik Washington          Maryland             4 0.091 0.091 0.272
+       11  Bryce Underwood          Michigan             5 0.078 0.078 0.233
+       12     Brady Stober              Elon             3 0.060 0.060 0.180
+ grade
+    A+
+     B
+     B
+     B
+     B
+     B
+     B
+     C
+     C
+     C
+     C
+     C
+RB 
+ pos_rank                name                 team recruit_stars p_top p_any
+        1       Caleb Hawkins       Oklahoma State             3 0.999 0.999
+        2      Javion Kinnard      San Diego State             3 0.990 0.990
+        3       Jaylin Carter              Memphis             3 0.988 0.988
+        4        Javin Gordon            Tennessee             3 0.967 0.967
+        5           TJ Peyton East Tennessee State             3 0.964 0.964
+        6       Jaquail Smith             Colorado             3 0.961 0.961
+        7     Jamarice Wilder        Southern Miss             3 0.949 0.949
+        8      Marvis Parrish     Western Kentucky             3 0.943 0.943
+        9         Nick Herman        James Madison             2 0.943 0.943
+       10           TJ Lester             Marshall             3 0.935 0.935
+       11   Steve Chavez-Soto       San José State             3 0.882 0.882
+       12          Ty Doughty               Mercer             2 0.846 0.846
+       13     Brendon Haygood          North Texas             4 0.843 0.843
+       14        D'Shaun Ford            Grambling             3 0.801 0.801
+       15       Nate Sheppard                 Duke             4 0.470 0.640
+       16          Bo Jackson           Ohio State             4 0.161 0.287
+       17         Daniel Bray                 Utah             3 0.106 0.172
+       18      Jaylon Coleman              Liberty             3 0.089 0.127
+       19 Jeffrey Overton Jr.        Virginia Tech             4 0.067 0.141
+       20     Dierre Hill Jr.               Oregon             4 0.045 0.124
+ score grade
+ 2.996    A+
+ 2.969    A+
+ 2.963    A+
+ 2.902    A+
+ 2.893    A+
+ 2.883    A+
+ 2.848    A+
+ 2.830    A+
+ 2.830    A+
+ 2.806    A+
+ 2.646    A+
+ 2.537    A+
+ 2.530    A+
+ 2.403    A+
+ 1.581    A+
+ 0.657     A
+ 0.405     B
+ 0.317     B
+ 0.310     B
+ 0.257     C
+WR 
+ pos_rank                name            team recruit_stars p_top p_any score
+        1       Isaiah Mizell         Arizona             4 0.250 0.444 1.031
+        2        Chris Lawson      Washington             4 0.247 0.424 0.984
+        3       Malachi Toney           Miami             4 0.233 0.419 0.966
+        4      Dakorien Moore          Oregon             5 0.203 0.415 0.935
+        5    Donovan Olugbode        Missouri             4 0.155 0.343 0.761
+        6         JJ Buchanan        Michigan             3 0.073 0.246 0.538
+        7        Talyn Taylor         Georgia             5 0.088 0.220 0.470
+        8       Dallas Wilson         Florida             4 0.067 0.179 0.380
+        9            Ed Small             TCU             4 0.069 0.167 0.360
+       10      Lotzeir Brooks         Alabama             4 0.069 0.162 0.347
+       11      Dezmen Roebuck      Washington             3 0.068 0.153 0.330
+       12      Gio Richardson         Arizona             3 0.062 0.135 0.291
+       13          Jack Foley     Wake Forest             3 0.056 0.129 0.279
+       14        Dalen Penson    Georgia Tech             4 0.051 0.131 0.279
+       15        Jalen Cooper             SMU             4 0.056 0.129 0.274
+       16        Jordan Allen    Georgia Tech             3 0.056 0.127 0.272
+       17        Andrew Marsh        Michigan             4 0.044 0.121 0.255
+       18        Jayvan Boggs   Florida State             4 0.042 0.103 0.219
+       19 Naeshaun Montgomery        Missouri             4 0.038 0.100 0.212
+       20     Winston Watkins             LSU             4 0.038 0.091 0.192
+       21       Daylyn Upshaw           Miami             4 0.040 0.088 0.189
+       22      Jaylon Hawkins San Diego State             3 0.029 0.084 0.180
+       23    Caleb Cunningham        Ole Miss             5 0.029 0.082 0.170
+       24      Xavier Johnson   North Alabama             3 0.014 0.112 0.169
+       25  Derrick Salley Jr.    Kansas State            NA 0.027 0.073 0.156
+       26   Vernell Brown III         Florida             5 0.025 0.074 0.155
+       27       Tayvion McCoy        Cal Poly            NA 0.012 0.082 0.122
+       28        Akeem Wright     Boise State            NA 0.023 0.056 0.121
+       29      Brian Rowe Jr.            UCLA             4 0.021 0.057 0.120
+       30       Donovan Murph  South Carolina             4 0.018 0.053 0.111
+       31      Antonio Jordan        Arkansas             3 0.018 0.050 0.107
+       32     Jonanthony Hall        Stanford             4 0.020 0.050 0.105
+ grade
+     A
+     A
+     A
+     A
+     A
+     B
+     B
+     B
+     B
+     B
+     B
+     B
+     B
+     B
+     B
+     B
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+     C
+TE 
+ pos_rank             name               team recruit_stars p_top p_any score
+        1      Kari Ashley                TCU            NA 0.173 0.260 0.675
+        2   Jeremiah Scoby      Bowling Green             3 0.102 0.233 0.567
+        3  Kevin Roche Jr.       Georgia Tech             3 0.081 0.201 0.482
+        4    Kaleb Edwards            Alabama             4 0.038 0.208 0.433
+        5  Preston Douglas           NC State             3 0.104 0.163 0.429
+        6     Luke Gilbert Jacksonville State             3 0.088 0.170 0.402
+        7  Elyiss Williams            Georgia             5 0.011 0.261 0.388
+        8 Kiotti Armstrong          Texas A&M             4 0.011 0.211 0.355
+        9    Dasaahn Brame          Tennessee             4 0.043 0.198 0.345
+       10      Kyle Frendt            Wyoming             3 0.082 0.136 0.342
+       11      Baron Naone         Washington             3 0.023 0.174 0.329
+       12      Linkon Cure       Kansas State             4 0.014 0.218 0.318
+       13    Grant Hollier      Georgia State             3 0.071 0.119 0.305
+       14   Mikkel Skinner           Kentucky             4 0.008 0.133 0.265
+       15   Davin Driskell              Lamar            NA 0.055 0.100 0.251
+ grade
+    A+
+     A
+     B
+     B
+     B
+     B
+     B
+     B
+     B
+     C
+     C
+     C
+     C
+     C
+     C
+
+grade counts on the 2028 board:
+    
+       A  A+   B   C   D
+  QB   0   1   6  14  42
+  RB   1  15   3  26  87
+  TE   1   1   7  33  50
+  WR   5   0  11  39 146
+
+===== Redshirt sophomores (live 2027 model and grade), top 8 per position =====
+ position               name             p_team college_seasons recruit_rating
+       QB          C.J. Carr         Notre Dame               2          0.969
+       QB Trinidad Chambliss           Ole Miss               2             NA
+       QB        Caden Creel Jacksonville State               2             NA
+       QB  Ethan Grunkemeyer      Virginia Tech               2          0.951
+       QB     Bear Bachmeier                BYU               2             NA
+       QB    Jax Leatherwood     Tennessee Tech               2             NA
+       QB Bryce Schondelmyer             Dayton               2             NA
+       QB        Jack Snyder       Sacred Heart               2             NA
+       RB    DeJuan Williams           Maryland               2             NA
+       RB      Cyncir Bowers              UConn               2             NA
+       RB      Clay Thevenin            Rutgers               2             NA
+       RB     Waymond Jordan                USC               2             NA
+       RB      Brady Hensley   Eastern Kentucky               2             NA
+       RB    Xavier Williams               Iowa               2          0.867
+       RB Terrence Brown Jr.   Middle Tennessee               2             NA
+       RB     James Basinger South Dakota State               2             NA
+       TE         Cade Keith         New Mexico               2             NA
+       TE        Jeter Purdy   Northern Arizona               2             NA
+       TE      Luke Dehnicke       Northwestern               1             NA
+       TE        DJ Vonnahme               Iowa               2          0.790
+       TE        Joshua Long   Eastern Michigan               2             NA
+       TE        Cole Keller      James Madison               2             NA
+       TE        Reis Kessel North Dakota State               2             NA
+       TE        Dominic Toy     Colorado State               1          0.852
+       WR   Mario Sanders II      Southern Miss               2             NA
+       WR     Tre Richardson         Louisville               2             NA
+       WR      Micah Gilbert         Notre Dame               2          0.914
+       WR       Brooks Davis            Montana               2          0.820
+       WR      DeAree Rogers  Northern Illinois               2             NA
+       WR          Tony Diaz               Iowa               2             NA
+       WR   Zechariah Sample        Texas State               1          0.884
+       WR        Jalen Smith          Minnesota               2          0.874
+ p_top p_top2 p_any score pctile grade
+ 0.131  0.266 0.489 0.886  0.833     B
+ 0.115  0.231 0.379 0.724  0.788     B
+ 0.127  0.146 0.178 0.451  0.686     B
+ 0.070  0.070 0.180 0.320  0.609     C
+ 0.072  0.083 0.120 0.275  0.571     C
+ 0.049  0.049 0.167 0.264  0.571     C
+ 0.033  0.058 0.146 0.237  0.545     C
+ 0.054  0.054 0.119 0.226  0.538     C
+ 0.017  0.055 0.074 0.146  0.369     C
+ 0.010  0.032 0.074 0.115  0.314     C
+ 0.009  0.036 0.070 0.115  0.310     C
+ 0.012  0.050 0.050 0.112  0.300     C
+ 0.011  0.031 0.041 0.083  0.251     C
+ 0.007  0.035 0.035 0.077  0.240     D
+ 0.006  0.031 0.039 0.077  0.240     D
+ 0.004  0.029 0.040 0.074  0.237     D
+ 0.103  0.173 0.227 0.503  0.783     B
+ 0.057  0.138 0.161 0.356  0.735     B
+ 0.040  0.126 0.126 0.293  0.709     B
+ 0.034  0.090 0.090 0.215  0.614     C
+ 0.035  0.061 0.075 0.172  0.540     C
+ 0.027  0.063 0.074 0.164  0.519     C
+ 0.018  0.044 0.056 0.118  0.439     C
+ 0.023  0.042 0.042 0.108  0.423     C
+ 0.053  0.107 0.173 0.333  0.717     B
+ 0.050  0.100 0.142 0.291  0.688     B
+ 0.054  0.089 0.123 0.265  0.674     B
+ 0.030  0.071 0.146 0.247  0.640     C
+ 0.035  0.063 0.098 0.196  0.568     C
+ 0.029  0.052 0.071 0.152  0.508     C
+ 0.026  0.040 0.054 0.120  0.458     C
+ 0.026  0.040 0.051 0.117  0.451     C
+
+charts written

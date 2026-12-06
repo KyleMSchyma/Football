@@ -1,0 +1,43 @@
+on paper vs junior outcome, correlation across 12 classes: 0.62
+QB paper vs junior pts corr 0.42
+RB paper vs junior pts corr 0.67
+WR paper vs junior pts corr 0.13
+resampling cells (position, grade -> past sophomores): {'QB D': 186, 'QB C': 129, 'QB B': 27, 'QB A': 9, 'QB A+': 4, 'RB D': 499, 'RB C': 221, 'RB B': 51, 'RB A': 22, 'RB A+': 12, 'WR D': 627, 'WR C': 413, 'WR B': 85, 'WR A': 37, 'WR A+': 14}
+backtest of the scenario method (each past class simulated from the OTHER classes):
+          inside  below  above
+position                      
+QB          0.75   0.08   0.17
+RB          0.92   0.00   0.08
+WR          0.92   0.00   0.08
+position     scenario  sim_pctile  tier_points  tier_hits  drafted_juniors  jr_A_or_better  jr_B_or_better  past_avg_A past_range_A  past_avg_B past_range_B  rank_A_vs_12_past  pct_vs_past  rank_vs_12_past class_grade
+      QB   Worst case          10          0.0        0.0              0.0             0.0             0.0         0.7          0-2         1.2          0-3                  8        0.208                8           D
+      QB Average case          50          0.0        0.0              1.0             0.0             1.0         0.7          0-2         1.2          0-3                  8        0.208                8           D
+      QB    Best case          90          3.0        1.0              3.0             1.0             3.0         0.7          0-2         1.2          0-3                  2        0.750                3           B
+      RB   Worst case          10          0.0        0.0              2.0             0.0             2.0         1.6          0-4         2.9          0-5                 10        0.042               12           D
+      RB Average case          50          3.0        1.0              4.0             2.0             4.0         1.6          0-4         2.9          0-5                  5        0.333                8           C
+      RB    Best case          90          8.0        3.0              6.0             4.0             6.0         1.6          0-4         2.9          0-5                  1        0.917                2           A
+      WR   Worst case          10          3.0        1.0              5.0             2.0             5.0         3.1          1-7         5.8         3-11                  7        0.167               10           D
+      WR Average case          50          8.0        3.0              7.0             4.0             8.0         3.1          1-7         5.8         3-11                  3        0.625                5           C
+      WR    Best case          90         15.0        6.0             10.0             6.0            11.0         3.1          1-7         5.8         3-11                  2        0.917                2           A
+     ALL   Worst case          10          7.0        3.0              9.0             3.0             9.0         5.3         2-12         9.9         5-17                 10        0.125               11           D
+     ALL Average case          50         13.0        5.0             13.0             6.0            13.0         5.3         2-12         9.9         5-17                  3        0.583                6           C
+     ALL    Best case          90         21.0        8.0             16.0             9.0            17.0         5.3         2-12         9.9         5-17                  2        0.875                2           A
+ cohort  junior_class position  n_soph  paper  jr_pts_top  jr_hits_top  jr_drafted_top  jr_pts_all  jr_hits_all  n_Ap  n_A  n_B  jr_A  jr_B  paper_pct  paper_z paper_grade  paper_rank
+   2025          2028       QB      63  4.086         NaN          NaN             NaN         NaN          NaN     0    0    4   NaN   NaN      0.500    0.014           C           7
+   2025          2028       RB     132  7.106         NaN          NaN             NaN         NaN          NaN     2    1    3   NaN   NaN      0.750    0.039           B           4
+   2025          2028       WR     201 11.080         NaN          NaN             NaN         NaN          NaN     0    5   11   NaN   NaN      0.667    0.085           B           5
+ cohort  junior_class      z  paper  jr_pts_top  jr_hits_top  jr_hits_all   pct grade  rank
+   2007          2010 -0.218 20.966         4.0          2.0          3.0 0.458     C     8
+   2008          2011 -0.741 17.252         7.0          3.0          3.0 0.125     D    12
+   2009          2012 -0.967 15.481         9.0          4.0          4.0 0.042     D    13
+   2010          2013 -0.682 17.606         8.0          3.0          3.0 0.208     D    11
+   2011          2014  0.384 23.910        27.0         11.0         11.0 0.708     B     4
+   2012          2015 -0.239 20.251         8.0          4.0          4.0 0.375     C     9
+   2013          2016 -0.316 19.713         8.0          4.0          5.0 0.292     C    10
+   2014          2017  0.713 28.485        21.0          8.0          9.0 0.875     A     2
+   2015          2018  0.395 24.320        16.0          7.0          7.0 0.792     B     3
+   2016          2019  0.343 23.514        12.0          5.0          5.0 0.625     C     5
+   2017          2020  1.321 31.131        17.0          7.0          9.0 0.958    A+     1
+   2018          2021  0.008 20.728        19.0          7.0          7.0 0.542     C     7
+   2025          2028  0.046 22.272         NaN          NaN          NaN 0.583     C     6
+written

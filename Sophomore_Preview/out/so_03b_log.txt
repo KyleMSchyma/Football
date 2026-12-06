@@ -1,0 +1,187 @@
+
+===== LOCO check, sophomore model without `transferred` (any-tier rung) =====
+ position model    n AUC_any BSS_any spearman
+       QB  enet  397  0.8416  0.2867   0.3154
+       RB  enet  915  0.8103  0.1271   0.2657
+       WR   glm 1309  0.8507  0.1361   0.2942
+       TE   ens  382  0.6344  0.0293   0.1439
+
+grade counts, 2028 board without `transferred`:
+    
+       A  A+   B   C   D
+  QB   0   0   4  13  46
+  RB   1   2   3  34  92
+  TE   1   1  10  31  49
+  WR   5   0  11  39 146
+
+===== 2028 watchlist without `transferred`: top K per position =====
+QB 
+ pos_rank              name              team recruit_stars transferred p_top
+        1    Kamario Taylor Mississippi State             4           0 0.096
+        2     Marcus Stokes           Memphis            NA           0 0.084
+        3   Braden Atkinson      Oregon State            NA           1 0.102
+        4    Keelon Russell           Alabama             5           0 0.084
+        5  Mason Heintschel        Pittsburgh             3           0 0.049
+        6  Malik Washington          Maryland             4           0 0.086
+        7   Bryce Underwood          Michigan             5           0 0.077
+        8    Jared Lockhart     Jackson State            NA           0 0.037
+        9 Austyn Modrzewski      South Dakota             3           0 0.022
+       10     Landon Varnes    Kennesaw State            NA           0 0.018
+       11 Christian Johnson          Southern            NA           0 0.026
+       12      Deuce Bailey  Coastal Carolina             3           1 0.029
+ p_any score grade rank_with_transfer grade_with_transfer
+ 0.362 0.736     B                  2                   B
+ 0.337 0.650     B                  4                   B
+ 0.314 0.638     B                  1                  A+
+ 0.325 0.597     B                  6                   B
+ 0.140 0.288     C                  9                   C
+ 0.086 0.258     C                 10                   C
+ 0.077 0.232     C                 11                   C
+ 0.093 0.171     C                 13                   C
+ 0.080 0.141     C                 14                   C
+ 0.084 0.137     C                 15                   C
+ 0.067 0.120     C                 16                   C
+ 0.052 0.118     C                  3                   B
+RB 
+ pos_rank                   name            team recruit_stars transferred
+        1          Nate Sheppard            Duke             4           0
+        2          Caleb Hawkins  Oklahoma State             3           1
+        3             Bo Jackson      Ohio State             4           0
+        4            Daniel Bray            Utah             3           0
+        5         Jaylon Coleman         Liberty             3           0
+        6    Jeffrey Overton Jr.   Virginia Tech             4           0
+        7        Dierre Hill Jr.          Oregon             4           0
+        8         Javion Kinnard San Diego State             3           1
+        9         Ousmane Kromah   Florida State             4           0
+       10          Jaylin Carter         Memphis             3           1
+       11        Nolan James Jr.      Notre Dame             4           0
+       12 Kamerin McDowell-Moore            Elon            NA           0
+       13     Girard Pringle Jr.           Miami             4           0
+       14           Daune Morris       Tennessee             4           0
+       15              JJ Garner       Louisiana             3           0
+       16         Jayden Hibbler  Incarnate Word            NA           0
+       17             Duke Clark         Florida             4           0
+       18      Bo MacCormack III  Boston College             3           0
+       19    Zahmari Palode-Gary          Mercer            NA           0
+       20        Charles Langama    North Dakota             2           0
+ p_top p_any score grade rank_with_transfer grade_with_transfer
+ 0.429 0.607 1.465    A+                 15                  A+
+ 0.292 0.465 1.153    A+                  1                  A+
+ 0.158 0.280 0.642     A                 16                   A
+ 0.105 0.170 0.402     B                 17                   B
+ 0.100 0.133 0.341     B                 18                   B
+ 0.067 0.138 0.306     B                 19                   B
+ 0.046 0.125 0.260     C                 20                   C
+ 0.058 0.105 0.238     C                  2                  A+
+ 0.048 0.109 0.233     C                 22                   C
+ 0.054 0.119 0.233     C                  3                  A+
+ 0.034 0.127 0.229     C                 21                   C
+ 0.046 0.093 0.197     C                 25                   C
+ 0.042 0.090 0.196     C                 23                   C
+ 0.041 0.089 0.195     C                 24                   C
+ 0.039 0.086 0.175     C                 29                   C
+ 0.034 0.084 0.175     C                 28                   C
+ 0.035 0.081 0.174     C                 27                   C
+ 0.035 0.083 0.170     C                 26                   C
+ 0.039 0.069 0.163     C                 30                   C
+ 0.032 0.080 0.159     C                 31                   C
+WR 
+ pos_rank                name            team recruit_stars transferred p_top
+        1       Isaiah Mizell         Arizona             4           0 0.250
+        2        Chris Lawson      Washington             4           0 0.247
+        3       Malachi Toney           Miami             4           0 0.233
+        4      Dakorien Moore          Oregon             5           0 0.203
+        5    Donovan Olugbode        Missouri             4           0 0.155
+        6         JJ Buchanan        Michigan             3           1 0.073
+        7        Talyn Taylor         Georgia             5           0 0.088
+        8       Dallas Wilson         Florida             4           0 0.067
+        9            Ed Small             TCU             4           0 0.069
+       10      Lotzeir Brooks         Alabama             4           0 0.069
+       11      Dezmen Roebuck      Washington             3           0 0.068
+       12      Gio Richardson         Arizona             3           0 0.062
+       13        Dalen Penson    Georgia Tech             4           0 0.051
+       14          Jack Foley     Wake Forest             3           0 0.056
+       15        Jalen Cooper             SMU             4           0 0.056
+       16        Jordan Allen    Georgia Tech             3           0 0.056
+       17        Andrew Marsh        Michigan             4           0 0.044
+       18        Jayvan Boggs   Florida State             4           0 0.042
+       19 Naeshaun Montgomery        Missouri             4           1 0.038
+       20     Winston Watkins             LSU             4           1 0.038
+       21       Daylyn Upshaw           Miami             4           0 0.040
+       22      Jaylon Hawkins San Diego State             3           0 0.029
+       23    Caleb Cunningham        Ole Miss             5           0 0.029
+       24      Xavier Johnson   North Alabama             3           0 0.014
+       25  Derrick Salley Jr.    Kansas State            NA           0 0.027
+       26   Vernell Brown III         Florida             5           0 0.025
+       27       Tayvion McCoy        Cal Poly            NA           0 0.012
+       28        Akeem Wright     Boise State            NA           0 0.023
+       29      Brian Rowe Jr.            UCLA             4           1 0.021
+       30       Donovan Murph  South Carolina             4           0 0.018
+       31      Antonio Jordan        Arkansas             3           0 0.018
+       32     Jonanthony Hall        Stanford             4           0 0.020
+ p_any score grade rank_with_transfer grade_with_transfer
+ 0.444 1.031     A                  1                   A
+ 0.424 0.984     A                  2                   A
+ 0.419 0.966     A                  3                   A
+ 0.415 0.935     A                  4                   A
+ 0.343 0.761     A                  5                   A
+ 0.246 0.538     B                  6                   B
+ 0.220 0.470     B                  7                   B
+ 0.179 0.380     B                  8                   B
+ 0.167 0.360     B                  9                   B
+ 0.162 0.347     B                 10                   B
+ 0.153 0.330     B                 11                   B
+ 0.135 0.291     B                 12                   B
+ 0.131 0.279     B                 14                   B
+ 0.129 0.279     B                 13                   B
+ 0.129 0.274     B                 15                   B
+ 0.127 0.272     B                 16                   B
+ 0.121 0.255     C                 17                   C
+ 0.103 0.219     C                 18                   C
+ 0.100 0.212     C                 19                   C
+ 0.091 0.192     C                 20                   C
+ 0.088 0.189     C                 21                   C
+ 0.084 0.180     C                 22                   C
+ 0.082 0.170     C                 23                   C
+ 0.112 0.169     C                 24                   C
+ 0.073 0.156     C                 25                   C
+ 0.074 0.155     C                 26                   C
+ 0.082 0.122     C                 27                   C
+ 0.056 0.121     C                 28                   C
+ 0.057 0.120     C                 29                   C
+ 0.053 0.111     C                 30                   C
+ 0.050 0.107     C                 31                   C
+ 0.050 0.105     C                 32                   C
+TE 
+ pos_rank              name               team recruit_stars transferred p_top
+        1       Kari Ashley                TCU            NA           0 0.175
+        2    Jeremiah Scoby      Bowling Green             3           0 0.109
+        3   Kevin Roche Jr.       Georgia Tech             3           0 0.090
+        4     Kaleb Edwards            Alabama             4           0 0.042
+        5   Preston Douglas           NC State             3           0 0.101
+        6      Luke Gilbert Jacksonville State             3           0 0.094
+        7   Elyiss Williams            Georgia             5           0 0.010
+        8  Kiotti Armstrong          Texas A&M             4           0 0.010
+        9     Dasaahn Brame          Tennessee             4           0 0.047
+       10       Kyle Frendt            Wyoming             3           0 0.074
+       11     Grant Hollier      Georgia State             3           0 0.106
+       12       Baron Naone         Washington             3           0 0.025
+       13       Linkon Cure       Kansas State             4           0 0.013
+       14    Mikkel Skinner           Kentucky             4           0 0.008
+       15 Kaelan Chudzinski     Boston College             3           0 0.050
+ p_any score grade rank_with_transfer grade_with_transfer
+ 0.254 0.672    A+                  1                  A+
+ 0.219 0.547     A                  2                   A
+ 0.194 0.479     B                  3                   B
+ 0.202 0.430     B                  4                   B
+ 0.152 0.404     B                  5                   B
+ 0.157 0.402     B                  6                   B
+ 0.261 0.387     B                  7                   B
+ 0.217 0.357     B                  8                   B
+ 0.191 0.352     B                  9                   B
+ 0.134 0.335     B                 10                   C
+ 0.117 0.329     B                 13                   C
+ 0.172 0.325     B                 11                   C
+ 0.212 0.314     C                 12                   C
+ 0.147 0.277     C                 14                   C
+ 0.103 0.244     C                 17                   C

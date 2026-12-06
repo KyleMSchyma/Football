@@ -1,0 +1,135 @@
+position: WR 
+live chosen model: glm 
+full-career pool: 2765  visible at sophomore stage: 1309  hits (top/top2/any) full: 39/68/95  visible: 33/59/84 
+Rolling 2016 train full 711 snap 338 | test full 193 snap 100 
+Rolling 2017 train full 910 snap 424 | test full 231 snap 116 
+Rolling 2018 train full 1129 snap 527 | test full 213 snap 109 
+Rolling 2019 train full 1322 snap 627 | test full 220 snap 103 
+Rolling 2020 train full 1553 snap 743 | test full 212 snap 103 
+Rolling 2021 train full 1766 snap 852 | test full 109 snap 60 
+Rolling 2022 train full 1986 snap 955 | test full 187 snap 85 
+Rolling 2023 train full 2198 snap 1058 | test full 271 snap 106 
+LOCO 2010 train full 2601 snap 1241 | test full 164 snap 68 
+LOCO 2011 train full 2589 snap 1224 | test full 176 snap 85 
+LOCO 2012 train full 2586 snap 1222 | test full 179 snap 87 
+LOCO 2013 train full 2573 snap 1211 | test full 192 snap 98 
+LOCO 2014 train full 2566 snap 1223 | test full 199 snap 86 
+LOCO 2015 train full 2546 snap 1206 | test full 219 snap 103 
+LOCO 2016 train full 2572 snap 1209 | test full 193 snap 100 
+LOCO 2017 train full 2534 snap 1193 | test full 231 snap 116 
+LOCO 2018 train full 2552 snap 1200 | test full 213 snap 109 
+LOCO 2019 train full 2545 snap 1206 | test full 220 snap 103 
+LOCO 2020 train full 2553 snap 1206 | test full 212 snap 103 
+LOCO 2021 train full 2656 snap 1249 | test full 109 snap 60 
+LOCO 2022 train full 2578 snap 1224 | test full 187 snap 85 
+LOCO 2023 train full 2494 snap 1203 | test full 271 snap 106 
+CV time: 4.4 min
+
+===== Chosen model ( glm ), common set =====
+  scheme variant target    n hits mean_p    AUC  Brier    BSS spearman
+ Rolling    FULL   WR12  782   19 0.0192 0.8687 0.0220 0.0754   0.3248
+ Rolling    FULL   WR24  782   32 0.0349 0.8918 0.0321 0.1856   0.3248
+ Rolling    FULL   WR36  782   48 0.0491 0.8880 0.0451 0.2202   0.3248
+ Rolling   LIVE2   WR12  782   19 0.0211 0.8825 0.0227 0.0471   0.3103
+ Rolling   LIVE2   WR24  782   32 0.0321 0.8844 0.0345 0.1237   0.3103
+ Rolling   LIVE2   WR36  782   48 0.0413 0.8728 0.0499 0.1356   0.3103
+ Rolling    SOPH   WR12  782   19 0.0265 0.9058 0.0208 0.1242   0.3025
+ Rolling    SOPH   WR24  782   32 0.0463 0.8905 0.0334 0.1531   0.3025
+ Rolling    SOPH   WR36  782   48 0.0637 0.8697 0.0485 0.1611   0.3025
+    LOCO    FULL   WR12 1309   33 0.0232 0.8779 0.0219 0.1105   0.3349
+    LOCO    FULL   WR24 1309   59 0.0407 0.8959 0.0344 0.2016   0.3349
+    LOCO    FULL   WR36 1309   84 0.0565 0.8938 0.0457 0.2406   0.3349
+    LOCO   LIVE2   WR12 1309   33 0.0216 0.8693 0.0217 0.1181   0.3024
+    LOCO   LIVE2   WR24 1309   59 0.0341 0.8672 0.0378 0.1242   0.3024
+    LOCO   LIVE2   WR36 1309   84 0.0460 0.8578 0.0520 0.1353   0.3024
+    LOCO    SOPH   WR12 1309   33 0.0250 0.8789 0.0217 0.1185   0.2942
+    LOCO    SOPH   WR24 1309   59 0.0448 0.8647 0.0378 0.1244   0.2942
+    LOCO    SOPH   WR36 1309   84 0.0643 0.8507 0.0519 0.1379   0.2942
+
+===== Best SOPH model by rolling Brier skill (mean of three tiers) =====
+  scheme model  mean_BSS  mean_AUC
+    LOCO   ens 0.1354000 0.8713667
+    LOCO  enet 0.1345667 0.8672667
+    LOCO   glm 0.1269333 0.8647667
+    LOCO   xgb 0.1214667 0.8580000
+    LOCO    rf 0.1093667 0.8519000
+ Rolling   glm 0.1461333 0.8886667
+ Rolling   ens 0.1309667 0.8850000
+ Rolling    rf 0.1249000 0.8845667
+ Rolling   xgb 0.1178333 0.8720333
+ Rolling  enet 0.1175667 0.8705667
+
+===== Bootstrap Brier differences (negative = first better) =====
+  scheme target      compare       diff         lo         hi       verdict
+ Rolling   WR12  SOPH - FULL -1.161e-03 -0.0038860  1.357e-03           tie
+ Rolling   WR12 SOPH - LIVE2 -1.834e-03 -0.0040940  3.405e-04           tie
+ Rolling   WR12 LIVE2 - FULL  6.729e-04 -0.0013710  2.747e-03           tie
+ Rolling   WR12  SOPH - null -2.953e-03 -0.0071950  7.711e-04           tie
+ Rolling   WR24  SOPH - FULL  1.278e-03 -0.0022590  5.011e-03           tie
+ Rolling   WR24 SOPH - LIVE2 -1.161e-03 -0.0028400  4.660e-04           tie
+ Rolling   WR24 LIVE2 - FULL  2.439e-03 -0.0014470  6.455e-03           tie
+ Rolling   WR24  SOPH - null -6.034e-03 -0.0112900 -1.444e-03  first better
+ Rolling   WR36  SOPH - FULL  3.412e-03 -0.0016960  8.627e-03           tie
+ Rolling   WR36 SOPH - LIVE2 -1.472e-03 -0.0035620  5.482e-04           tie
+ Rolling   WR36 LIVE2 - FULL  4.884e-03 -0.0004925  1.070e-02           tie
+ Rolling   WR36  SOPH - null -9.307e-03 -0.0161100 -3.146e-03  first better
+    LOCO   WR12  SOPH - FULL -1.973e-04 -0.0028550  2.369e-03           tie
+    LOCO   WR12 SOPH - LIVE2 -7.733e-06 -0.0013080  1.181e-03           tie
+    LOCO   WR12 LIVE2 - FULL -1.896e-04 -0.0024960  1.950e-03           tie
+    LOCO   WR12  SOPH - null -2.918e-03 -0.0062380  1.388e-05           tie
+    LOCO   WR24  SOPH - FULL  3.327e-03 -0.0003821  6.913e-03           tie
+    LOCO   WR24 SOPH - LIVE2 -9.917e-06 -0.0009493  8.773e-04           tie
+    LOCO   WR24 LIVE2 - FULL  3.337e-03 -0.0003859  7.091e-03           tie
+    LOCO   WR24  SOPH - null -5.368e-03 -0.0095440 -1.403e-03  first better
+    LOCO   WR36  SOPH - FULL  6.179e-03  0.0013130  1.104e-02 second better
+    LOCO   WR36 SOPH - LIVE2 -1.569e-04 -0.0014940  1.092e-03           tie
+    LOCO   WR36 LIVE2 - FULL  6.336e-03  0.0013540  1.133e-02 second better
+    LOCO   WR36  SOPH - null -8.298e-03 -0.0138200 -3.196e-03  first better
+
+===== Top 32 per class: tier hits captured =====
+  scheme class  K top_hits any_hits full_top full_any soph_top soph_any
+ Rolling  2016 32        2        4        0        2        0        2
+ Rolling  2017 32        4        9        1        5        2        5
+ Rolling  2018 32        1        5        1        4        1        4
+ Rolling  2019 32        5        8        2        4        3        4
+ Rolling  2020 32        2       10        2        8        2        7
+ Rolling  2021 32        5        6        5        6        5        6
+ Rolling  2022 32        2        7        2        7        2        5
+ Rolling  2023 32        4       10        2        7        3        7
+    LOCO  2010 32        3        5        3        4        3        5
+    LOCO  2011 32        2        4        2        4        2        3
+    LOCO  2012 32        2        7        1        6        1        4
+    LOCO  2013 32        1        4        1        3        1        2
+    LOCO  2014 32        6       11        6       11        6       10
+    LOCO  2015 32        0        5        0        5        0        4
+    LOCO  2016 32        2        4        0        2        0        2
+    LOCO  2017 32        4        9        1        5        2        5
+    LOCO  2018 32        1        5        1        4        1        4
+    LOCO  2019 32        5        8        2        3        2        3
+    LOCO  2020 32        2       10        2        8        2        7
+    LOCO  2021 32        5        6        5        6        5        6
+    LOCO  2022 32        2        7        2        7        2        5
+    LOCO  2023 32        4       10        2        7        3        7
+ live2_top live2_any overlap_full_soph
+         0         2                19
+         2         5                16
+         1         4                19
+         2         3                14
+         2         6                19
+         5         6                21
+         2         6                15
+         3         8                14
+         3         5                14
+         2         3                18
+         1         4                17
+         1         2                17
+         6        10                18
+         0         4                22
+         0         2                16
+         2         5                17
+         1         4                17
+         2         3                15
+         2         7                20
+         5         6                22
+         2         6                15
+         3         8                13
