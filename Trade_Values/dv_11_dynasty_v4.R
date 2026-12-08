@@ -7,7 +7,7 @@
 #   PPG_t      projected by an aging model: next-season PPG ~ this season's credible PPG + age curve
 #              + years in league + draft slot for young players (fit by position)
 #   S(t)       chance he is still playing in the NFL in season t; G(t) expected games. Since 2026-12-05 both come from the
-#              multi-state career chain (ms_chain.R, A152); MS_CHAIN <- FALSE = the old logistic S(t) x availability model
+#              multi-state career chain (ms_chain.R, A147); MS_CHAIN <- FALSE = the old logistic S(t) x availability model
 #   E[(X - r)+] the expected amount above replacement when PPG is uncertain (normal, sd grows with t).
 #              This is the insurance "stop-loss" formula, so a player projected just below replacement
 #              still has some upside value.
@@ -136,7 +136,7 @@ project <- function(d, F, sd0) {
 fix_sig <- function(F) lapply(F, function(f) { r <- residuals(f$prod); w8 <- f$prod$weights
   f$sig <- sqrt(sum(w8 * r^2) / sum(w8)); f })   # weighted residual sd of next-season PPG
 
-# ---------- multi-state career chain (Kyle 2026-12-05, Football A152 / A153): one survival model for values and career odds ----------
+# ---------- multi-state career chain (Kyle 2026-12-05, Football A147 / A148): one survival model for values and career odds ----------
 # MS_CHAIN <- FALSE before sourcing = the old S(t) logistic x availability model (A35 / A146).
 if (!exists("MS_CHAIN")) MS_CHAIN <- TRUE
 if (MS_CHAIN) source("ms_chain.R")
