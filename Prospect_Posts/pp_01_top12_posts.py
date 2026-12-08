@@ -361,7 +361,7 @@ def img_card(r):
         f.text(.53, y, f"{min(c['sim'], 99):.0f}% match", color=INK, fontsize=14, va="center")
         f.text(.94, y, f"{c['res']} · {c['hit']}", color=col, fontsize=14, va="center", ha="right", weight="semibold")
     f.text(.06, .072, "Match = percentile gap on the model's inputs (weighted by how much each moves the grade) plus draft slot.\n"
-                      "A profile match, not a prediction. 2026 stats are a 12-game pace through week 11.", color=DIM, fontsize=11.5, va="center")
+                      "A profile match, not a prediction. 2026 college stats are a 12-game pace, " + site["asof"].split("Updated ")[-1].rstrip(".").replace(" 0", " ") + " data.", color=DIM, fontsize=11.5, va="center")
     save(f, f"{r['rank']:02d}_{slug(r)}_3_card.png")
 
 # ----------------------------------------------------------------------------- run
