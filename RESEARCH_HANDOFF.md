@@ -201,7 +201,7 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   (scoring alone 7.6%, the forced slot gives some back by dropping the TE replacement line 9.3 -> 6.9 PPG). Bowers
   #2 -> #4, McBride #11 -> #33. 2027 1.01 +11%, late 1sts -6 to -12%. Team-level run on the real league kept private:
   TE-heavy rosters lose 0.2-0.6 points of value share, TE-light gain up to 0.25; lineup ranks barely move.
-- **Status:** RESEARCH ONLY, nothing live (F# this PR). A170, R109.
+- **Status:** RESEARCH ONLY, nothing live (F#96). A170, R109.
 - **Possible problems / solutions / recommendations:** the engine has no yardage bonuses (the real league has
   100 / 200-yd bonuses), so absolute PPG is a little low for all positions; shares and ranks are the reliable read.
   Values use the R34 league anchor, so compare shares, not raw sums, across lineups. If Kyle wants this as a tool,
