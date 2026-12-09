@@ -41,3 +41,21 @@ from all projected players (free agents included), as on the site.
 Files: `te_01_engine_scenarios.js` (node; arg 1 = prospect-actuary checkout, arg 2 = output json),
 `te_02_charts.py` (charts 1-4, 6 from that json), `te_scoring_summary.csv`, `te_scoring_player_values.csv`,
 `te_scoring_pick_values.csv`, PNG charts.
+
+## Follow-up (same day): RB/WR-only flex instead of the TE change
+
+Current TE scoring kept (premium +0.5, first down +1, 1 TE). The engine has no RB/WR flex, so `te_03_engine_rbwr_flex.js`
+adds one (filled after position slots, before FLEX and SUPERFLEX). `te_04_flex_scenarios.js` runs the lineups;
+`flex_summary.csv`, chart 7.
+
+| Lineup | Replacement PPG RB / WR / TE | TEs started | Share QB / RB / WR / TE |
+|---|---|---|---|
+| now: 2 FLEX | 9.55 / 9.62 / 9.35 | 23 | 27.3 / 25.3 / 30.8 / 16.5 |
+| 1 FLEX + 1 RB/WR flex | identical | 23 | identical |
+| 1 FLEX + 2 RB/WR flex | 8.92 / 9.02 / 9.06 | 24 | 24.8 / 26.4 / 32.6 / 16.2 |
+| 2 FLEX + 1 RB/WR flex | 9.03 / 9.02 / 8.95 | 25 | 24.9 / 25.8 / 32.7 / 16.7 |
+
+- Swapping one FLEX for an RB/WR flex changes nothing: league-wide the 24 flex spots already hold 13 RB/WRs, and no
+  team starts a third TE, so the restriction never binds.
+- The other two add a 12th starter. Both cut QB share ~2.5 points (QBs -5%) and lift WR / RB 6-10%; TEs stay flat
+  (0% and +4%). A flex rule can't reduce TE value here; the TE scoring is what makes TEs strong.
