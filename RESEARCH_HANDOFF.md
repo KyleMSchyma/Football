@@ -207,6 +207,10 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
   13 RB/WRs and no team starts a third TE). 1 FLEX + 2 RB/WR flex and 2 FLEX + 1 RB/WR flex add a starter: QBs -5%,
   WR / RB +6-10%, TEs flat (TE share 16.2% / 16.7% vs 16.5%). Flex rules don't reduce TE value in this league; TE
   scoring does.
+- **Follow-up 2 (Kyle's goal: TEs valuable, not overpowering):** grid of premium x first-down bonus x TE slots
+  (`te_06`, chart 8). Yardstick: TE n worth about WR 3n with 1 TE / 3 WR slots. Today TE6 = WR11, 23 TEs start
+  (overpowered). Best single change: keep premium 0.5, TE first-down bonus 1 -> 0.5 (TE6 = WR23, TE12 = WR36, 18 TEs
+  start, TE share 12.6%, TE values -20%, others flat except WR +13%). Recommendation only; league settings are Kyle's.
 - **Possible problems / solutions / recommendations:** the engine has no yardage bonuses (the real league has
   100 / 200-yd bonuses), so absolute PPG is a little low for all positions; shares and ranks are the reliable read.
   Values use the R34 league anchor, so compare shares, not raw sums, across lineups. If Kyle wants this as a tool,

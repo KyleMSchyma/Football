@@ -59,3 +59,11 @@ adds one (filled after position slots, before FLEX and SUPERFLEX). `te_04_flex_s
   team starts a third TE, so the restriction never binds.
 - The other two add a 12th starter. Both cut QB share ~2.5 points (QBs -5%) and lift WR / RB 6-10%; TEs stay flat
   (0% and +4%). A flex rule can't reduce TE value here; the TE scoring is what makes TEs strong.
+
+## Follow-up 2: "TEs valuable but not overpowering" (Kyle's goal)
+
+Grid over TE premium (0, 0.5) x TE first-down bonus (0-1) x 1 or 2 TE (`te_06_settings_grid.js`,
+`te_settings_grid.csv`). Yardstick: with 1 TE and 3 WR slots, balance means TE n is worth about WR 3n (chart 8).
+Today TE6 = WR11 and 23 TEs start (overpowered). Best one-setting fit: keep the 0.5 premium and cut the TE
+first-down bonus 1 -> 0.5 (TE3 = WR11, TE6 = WR23, TE12 = WR36; 18 TEs start; TE share 16.5% -> 12.6%; TE values
+-20%, WR +13%, others flat; Bowers #2 -> #4). The 2-TE proposal is also close to balanced but forces a weak TE2.
