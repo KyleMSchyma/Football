@@ -196,7 +196,7 @@ Newest first. Football PRs are "F#", site PRs "S#". All dates 2026 unless noted.
 - **Rule B (IR starters, team games left - 4):** 2022-2025 IR starters played 0.8 of 6.7 games left; rule 2.9, live 1.7.
   Played again: 71% with 11+ games left, ~22% with 7 or fewer. Rule x 0.59 (calibrated 2020-2025, in-sample) has the
   lowest value RMSE in 2022-2025 (7.99 vs live 8.66, rule 8.73). Small samples (17 players 2022-2025).
-- Status: RESEARCH ONLY (F#42). Assumptions A87-A90. Recommendations R29-R32. Issues 20-21.
+- Status: RESEARCH ONLY (F#42). Assumptions A173-A176. Recommendations R111-R114. Issues 78-79.
 
 ### 2026-11-23: Contending / Rebuild toggle for Market Check moves (site S#36)
 - Kyle: add a contending/rebuild toggle to Best market moves; trades stay equal in value and follow the same rules, but
@@ -797,10 +797,10 @@ tested. Status: ACTIVE, CHANGED (with date), or SUPERSEDED.
 | A44 | No consolidation premium: 2-for-1 equals the sum | engine.js, moves.js | Convex curve | Additivity rule; moves are one-for-one | ACTIVE |
 | A45 | A trade is "Too close to call" inside 10% | calculator, moves | 5% "About even" (old) | Values carry noise; Kyle's redesign spec keeps 10% | CHANGED 2026-11-14 |
 | A46 | Values shown to the nearest 100, no interval | site | Ranges / tiers | Fable 9: avoid false precision; ranges not built | ACTIVE |
-| A87 | Backup season (research) = fewer than half the team's starts, did not start the team's first game, on a roster at season end; "becomes a starter" = half or more of team starts in y+1 or y+2 | research/backup_qb bq_01 | Depth-chart tag at a snapshot (only 2012+, noisy); any start; 8+ starts | Season-level, available 2002+, separates injured starters (rule B) from true backups | RESEARCH 11-24 |
-| A88 | Backup QBs get 0 redraft value in every league setting | Kyle 11-23 (not built) | Live role model (P(play) x credible PPG); start-chance model | Kyle's rule; backtest: RMSE 7.85 vs 7.54 live, so it costs little | PROPOSED 11-24 (not live) |
-| A89 | Starters on IR keep redraft value with expected games = team games left - 4 (start at 4, adjust) | Kyle 11-23 (not built) | Live status ratio (~1.7 games); rule x 0.59 return factor; rule only with 8+ games left | Kyle's rule; backtest says x ~0.6 or a games-left condition fits better | PROPOSED 11-24 (not live) |
-| A90 | Backup QB future value = P(starter within 2 yrs, 5-factor GLM) x E[future value if starting] (gamma GLM: age, spot-start PPG, log pick) + (1 - P) x E[value if not] | research/backup_qb bq_03 | Live dv_11 path; constant value if starting; Tweedie GLM / GBM | Lowest RMSE on 2016-2020 backups; values young high picks more, veterans less | RESEARCH 11-24 |
+| A173 | Backup season (research) = fewer than half the team's starts, did not start the team's first game, on a roster at season end; "becomes a starter" = half or more of team starts in y+1 or y+2 | research/backup_qb bq_01 | Depth-chart tag at a snapshot (only 2012+, noisy); any start; 8+ starts | Season-level, available 2002+, separates injured starters (rule B) from true backups | RESEARCH 11-24 |
+| A174 | Backup QBs get 0 redraft value in every league setting | Kyle 11-23 (not built) | Live role model (P(play) x credible PPG); start-chance model | Kyle's rule; backtest: RMSE 7.85 vs 7.54 live, so it costs little | PROPOSED 11-24 (not live) |
+| A175 | Starters on IR keep redraft value with expected games = team games left - 4 (start at 4, adjust) | Kyle 11-23 (not built) | Live status ratio (~1.7 games); rule x 0.59 return factor; rule only with 8+ games left | Kyle's rule; backtest says x ~0.6 or a games-left condition fits better | PROPOSED 11-24 (not live) |
+| A176 | Backup QB future value = P(starter within 2 yrs, 5-factor GLM) x E[future value if starting] (gamma GLM: age, spot-start PPG, log pick) + (1 - P) x E[value if not] | research/backup_qb bq_03 | Live dv_11 path; constant value if starting; Tweedie GLM / GBM | Lowest RMSE on 2016-2020 backups; values young high picks more, veterans less | RESEARCH 11-24 |
 
 ### 6.5 History, research and site
 
@@ -903,9 +903,9 @@ fine (already in Rookie_Pick_Strategy/README.md).
     (shrinkage + compression), but a real premium remains (+48% 1-for-2 at straight-up prices), so any single additive
     market scale misprices either straight-up or package trades. Compare levels with both views side by side.
 19. tm_04's long-run fit stops at its 800-iteration cap (the credibility fit converges); redraft run paused 11-23.
-20. ESPN depth-chart snapshots can drop a healthy starter mid-week (Drake Maye QB1 -> QB3 on 11-22 during NE's bye), which
-    tags him Backup and cuts his expected games. No guard yet (R29).
-21. Cut players keep their last team and tag until the next refresh (Daniel Jones, cut by IND before week 12, shows IND Backup).
+78. ESPN depth-chart snapshots can drop a healthy starter mid-week (Drake Maye QB1 -> QB3 on 11-22 during NE's bye), which
+    tags him Backup and cuts his expected games. No guard yet (R111).
+79. Cut players keep their last team and tag until the next refresh (Daniel Jones, cut by IND before week 12, shows IND Backup).
 
 ---
 
@@ -930,18 +930,18 @@ approved to build unless Kyle says so (see section 10).
 
 **Model quality**
 
-- **R29. (11-24) Depth-chart guard:** a QB who started his team's most recent game, is ACT and has no injury status stays
-  depth 1 even if the newest ESPN snapshot drops him. Small change in rl_01 / role_snapshot; needs Kyle's OK. (issue 20)
-- **R30. (11-24) Kyle's redraft rules for QBs:** Backup = 0 (A88); IR starters with team games left - 4 (A89), scaled by a
+- **R111. (11-24) Depth-chart guard:** a QB who started his team's most recent game, is ACT and has no injury status stays
+  depth 1 even if the newest ESPN snapshot drops him. Small change in rl_01 / role_snapshot; needs Kyle's OK. (issue 78)
+- **R112. (11-24) Kyle's redraft rules for QBs:** Backup = 0 (A174); IR starters with team games left - 4 (A175), scaled by a
   return factor ~0.6 or applied only with 8+ games left. Revisit the 4 and the factor after the season. Needs Kyle's OK.
-- **R31. (11-24) Backup QB future value V2 (A90)** in place of the dv_11 path for Backup-tagged QBs, after checking
+- **R113. (11-24) Backup QB future value V2 (A176)** in place of the dv_11 path for Backup-tagged QBs, after checking
   Winston-type cases (33-year-old with 4 starts at 58%) and rerunning on the PC with each league's replacement line
   (dv_13 presets). Needs Kyle's OK.
-- **R32. (11-24) Backup RB handcuffs** could reuse the same hurdle shape (the parked Handcuffs idea) if Kyle asks.
+- **R114. (11-24) Backup RB handcuffs** could reuse the same hurdle shape (the parked Handcuffs idea) if Kyle asks.
 
 - **R6. Keep an untouched holdout** (Fable 7): freeze one season of value predictions and one class of grades before any
   new modeling, so future tests have a clean check.
-- **R7. (partly answered 11-24 by research/backup_qb; see R29-R31)** Backup QB discount research using archived ESPN rostered % (archive 4-6 weeks first, no publishing), test a
+- **R7. (partly answered 11-24 by research/backup_qb; see R111-R113)** Backup QB discount research using archived ESPN rostered % (archive 4-6 weeks first, no publishing), test a
   QB-only adjustment. (A43, issue 7)
   The same archive enables the crowd-vs-model start % test (section 3, 2026-11-20 follow-up).
 - **R8. Old QB survival:** a new angle is needed (the 11-13 fixes failed), e.g. contract or depth-chart-based exits.
