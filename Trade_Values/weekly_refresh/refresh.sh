@@ -235,7 +235,7 @@ else say "trade-type adjustment skipped (no $DDT/out/ta_fit.js)"; fi
 # ---------- 5a. publish the site ----------
 cd "$SITE"
 [ -e dynasty ] && fail "a dynasty/ folder is on the site; it must stay unpublished. Nothing pushed."
-git add trade-values trade-calculator/data pre-draft post-draft value-research data index.html   # index.html: homepage snapshot (H3); value-research/data/tm.js: Trade market (step 4c); value-research/data/dd.js: Dynasty Daddy snapshot (dv_14, run by dv_12); data/movers.csv: Dashboard
+git add trade-values trade-calculator/data pre-draft post-draft custom-mock/data value-research data index.html   # index.html: homepage snapshot (H3); value-research/data/tm.js: Trade market (step 4c); value-research/data/dd.js: Dynasty Daddy snapshot (dv_14, run by dv_12); data/movers.csv: Dashboard
 WK="$(grep -o 'through week [0-9]*' "$SITE/trade-values/index.html" | head -1)"
 WHAT=""; [ "$PRE_DONE" = 1 ] && WHAT=" and 2027 pre-draft grades"
 if git diff --cached --quiet; then say "site: no changes"

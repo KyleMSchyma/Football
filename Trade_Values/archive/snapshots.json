@@ -1,7 +1,7 @@
 {
   "note": "Weekly value snapshots of the default league, oldest first. Rebuilt from the archive files on every refresh.",
-  "built": "2026-12-08T08:51:10-0600",
-  "n": 9,
+  "built": "2026-12-15T23:06:48-0600",
+  "n": 10,
   "snapshots": [
     {
       "date": "2026-11-13",
@@ -119,6 +119,19 @@
       "model_version": "d9b5397387",
       "data_version": "nflverse 2026 week 13 (96b9ec0a03)",
       "compared_with": "2026-12-01_week12"
+    },
+    {
+      "date": "2026-12-15",
+      "week": 14,
+      "tag": "2026-12-15_week14",
+      "files": ["dynasty", "redraft", "picks", "movers"],
+      "players_dynasty": 614,
+      "players_redraft": 614,
+      "has_player_ids": true,
+      "league": "12_1_0_4_1_2_3_1_0_0_0_0_0",
+      "model_version": "d9b5397387",
+      "data_version": "nflverse 2026 week 14 (82c2efe8aa)",
+      "compared_with": "2026-12-08_week13"
     }
   ]
 }

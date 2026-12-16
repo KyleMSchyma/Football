@@ -54,11 +54,11 @@
 "QB",2025,"drafted","Cam Ward","Miami",1,1,"B",0.092,0.21,0.349,0.1689,0.3065,0.4466
 "QB",2027,"projected 2027","Giovanni Lopez","Wake Forest",NA,NA,"B",0.175,0.186,0.285,0.2351,0.2861,0.4026
 "QB",2027,"projected 2027","Gunner Stockton","Georgia",NA,NA,"B",0.096,0.226,0.322,0.1727,0.3196,0.4285
-"QB",2027,"projected 2027","Beau Brungard","Youngstown State",NA,NA,"B",0.133,0.15,0.337,0.2041,0.2531,0.4386
 "QB",2020,"drafted","Jake Fromm","Georgia",5,167,"B",0.08,0.147,0.384,0.1573,0.2502,0.4693
 "QB",2024,"drafted","J.J. McCarthy","Michigan",1,10,"B",0.114,0.145,0.347,0.1885,0.2483,0.4453
 "QB",2011,"drafted","Tyrod Taylor","Virginia Tech",6,180,"B",0.096,0.15,0.346,0.1727,0.2531,0.4446
 "QB",2019,"drafted","Drew Lock","Missouri",2,42,"B",0.085,0.176,0.326,0.1622,0.2772,0.4312
+"QB",2027,"projected 2027","Beau Brungard","Youngstown State",NA,NA,"B",0.125,0.147,0.309,0.1977,0.2502,0.4195
 "QB",2018,"drafted","Mason Rudolph","Oklahoma State",3,76,"B",0.087,0.177,0.295,0.1642,0.2781,0.4097
 "QB",2011,"drafted","Ryan Mallett","Arkansas",3,74,"B",0.083,0.172,0.294,0.1603,0.2736,0.409
 "QB",2027,"projected 2027","Dante Moore","Oregon",NA,NA,"B",0.089,0.122,0.336,0.1661,0.225,0.4379
@@ -127,17 +127,17 @@
 "QB",2015,"drafted","Garrett Grayson","Colorado State",3,75,"C",0.017,0.053,0.053,0.0703,0.1386,0.1696
 "QB",2017,"drafted","Nathan Peterman","Pittsburgh",5,171,"C",0.026,0.039,0.056,0.0879,0.1156,0.1747
 "QB",2023,"drafted","Sean Clifford","Penn State",5,149,"C",0.017,0.034,0.07,0.0703,0.1065,0.1965
-"QB",2025,"drafted","Cam Miller","North Dakota State",6,215,"C",0.025,0.028,0.064,0.0861,0.0947,0.1875
+"QB",2025,"drafted","Cam Miller","North Dakota State",6,215,"C",0.025,0.028,0.065,0.0861,0.0947,0.189
 "QB",2025,"drafted","Graham Mertz","Florida",6,197,"C",0.017,0.027,0.073,0.0703,0.0927,0.2009
 "QB",2022,"drafted","Malik Willis","Liberty",3,86,"C",0.016,0.047,0.047,0.0681,0.1291,0.1591
-"QB",2025,"drafted","Tommy Mellott","Montana State",6,213,"C",0.031,0.031,0.045,0.0964,0.1007,0.1554
+"QB",2025,"drafted","Tommy Mellott","Montana State",6,213,"C",0.032,0.032,0.045,0.098,0.1027,0.1554
 "QB",2024,"drafted","Michael Penix","Washington",1,8,"C",0.023,0.039,0.043,0.0824,0.1156,0.1516
 "QB",2011,"drafted","Ricky Stanzi","Iowa",5,135,"C",0.014,0.044,0.044,0.0634,0.1242,0.1535
 "QB",2018,"drafted","Luke Falk","Washington State",6,199,"C",0.025,0.025,0.048,0.0861,0.0885,0.1609
 "QB",2013,"drafted","Zac Dysert","Miami (OH)",7,234,"C",0.016,0.032,0.048,0.0681,0.1027,0.1609
 "QB",2026,"drafted","Athan Kaliakmanis","Rutgers",7,223,"C",0.019,0.024,0.048,0.0746,0.0863,0.1609
+"QB",2026,"drafted","Cole Payton","North Dakota State",5,178,"C",0.02,0.035,0.035,0.0766,0.1083,0.1356
 "QB",2016,"drafted","Nate Sudfeld","Indiana",6,187,"C",0.019,0.029,0.042,0.0746,0.0968,0.1497
-"QB",2026,"drafted","Cole Payton","North Dakota State",5,178,"C",0.02,0.034,0.034,0.0766,0.1065,0.1335
 "QB",2016,"drafted","Jake Rudock","Michigan",6,191,"C",0.02,0.02,0.048,0.0766,0.0772,0.1609
 "QB",2020,"drafted","Cole McDonald","Hawai'i",7,224,"C",0.022,0.032,0.032,0.0805,0.1027,0.1291
 "QB",2019,"drafted","Ryan Finley","NC State",4,104,"C",0.016,0.026,0.042,0.0681,0.0906,0.1497
@@ -212,10 +212,10 @@
 "RB",2025,"drafted","Kaleb Johnson","Iowa",3,83,"A+",0.569,0.733,0.733,0.4668,0.5452,0.6335
 "RB",2025,"drafted","Omarion Hampton","North Carolina",1,22,"A+",0.569,0.706,0.758,0.4668,0.5283,0.6504
 "RB",2023,"drafted","Bijan Robinson","Texas",1,8,"A+",0.574,0.696,0.763,0.4699,0.5223,0.6538
+"RB",2025,"drafted","Cam Skattebo","Arizona State",4,105,"A+",0.521,0.624,0.86,0.4371,0.4816,0.7303
 "RB",2015,"drafted","Melvin Gordon","Wisconsin",1,15,"A+",0.472,0.661,0.841,0.4075,0.502,0.7136
 "RB",2022,"drafted","Breece Hall","Iowa State",2,36,"A+",0.525,0.667,0.752,0.4396,0.5054,0.6462
 "RB",2013,"drafted","Giovani Bernard","North Carolina",2,37,"A+",0.539,0.669,0.732,0.4481,0.5065,0.6328
-"RB",2025,"drafted","Cam Skattebo","Arizona State",4,105,"A+",0.479,0.589,0.859,0.4117,0.463,0.7294
 "RB",2027,"projected 2027","Cole Tabb","Cincinnati",NA,NA,"A+",0.327,0.671,0.804,0.3204,0.5077,0.6837
 "RB",2014,"drafted","Bishop Sankey","Washington",2,54,"A+",0.381,0.541,0.757,0.3531,0.4385,0.6497
 "RB",2026,"drafted","Jeremiyah Love","Notre Dame",1,3,"A+",0.38,0.559,0.708,0.3525,0.4476,0.6172
@@ -320,7 +320,7 @@
 "RB",2013,"drafted","Eddie Lacy","Alabama",2,61,"B",0.06,0.147,0.279,0.1183,0.2277,0.367
 "RB",2025,"drafted","Tahj Brooks","Texas Tech",6,193,"B",0.114,0.114,0.248,0.1716,0.2027,0.3465
 "RB",2015,"drafted","Josh Robinson","Mississippi State",6,205,"B",0.062,0.158,0.255,0.1206,0.2354,0.3512
-"RB",2025,"drafted","Bhayshul Tuten","Virginia Tech",4,104,"B",0.081,0.091,0.299,0.1408,0.1829,0.3797
+"RB",2025,"drafted","Bhayshul Tuten","Virginia Tech",4,104,"B",0.081,0.091,0.3,0.1408,0.1829,0.3803
 "RB",2025,"drafted","Damien Martinez","Miami",7,223,"B",0.058,0.117,0.295,0.116,0.2051,0.3771
 "RB",2014,"drafted","Jerick McKinnon","Georgia Southern",3,96,"B",0.083,0.191,0.191,0.1428,0.2569,0.3056
 "RB",2013,"drafted","Stepfan Taylor","Stanford",5,140,"B",0.11,0.154,0.195,0.1681,0.2326,0.3087
@@ -514,9 +514,9 @@
 "RB",2024,"drafted","Ray Davis","Vanderbilt",4,128,"D",0.002,0.024,0.024,0.0155,0.099,0.1109
 "RB",2015,"drafted","Marcus Murphy","Missouri",7,230,"D",0.011,0.018,0.022,0.0435,0.0865,0.1061
 "RB",2011,"drafted","Baron Batch","Texas Tech",7,232,"D",0.012,0.012,0.027,0.0458,0.0714,0.1177
+"RB",2024,"drafted","Dylan Laube","New Hampshire",6,208,"D",0.016,0.016,0.016,0.0544,0.0818,0.0901
 "RB",2013,"drafted","Rex Burkhead","Nebraska",6,190,"D",0.004,0.014,0.029,0.0236,0.0768,0.122
 "RB",2011,"drafted","Anthony Sherman","UConn",5,136,"D",0.013,0.017,0.017,0.0481,0.0842,0.093
-"RB",2024,"drafted","Dylan Laube","New Hampshire",6,208,"D",0.015,0.015,0.015,0.0524,0.0794,0.0871
 "RB",2019,"drafted","Cullen Gillaspia","Texas A&M",7,220,"D",0.002,0.022,0.022,0.0155,0.0951,0.1061
 "RB",2015,"drafted","Kenny Hilliard","LSU",7,235,"D",0.007,0.018,0.021,0.0332,0.0865,0.1036
 "RB",2012,"drafted","Alfred Morris","Florida Atlantic",6,173,"D",0.013,0.016,0.016,0.0481,0.0818,0.0901
@@ -525,8 +525,8 @@
 "RB",2013,"drafted","Latavius Murray","UCF",6,181,"D",0.007,0.012,0.023,0.0332,0.0714,0.1085
 "RB",2012,"drafted","Bryce Brown","Tennessee",7,229,"D",0.006,0.014,0.021,0.0302,0.0768,0.1036
 "RB",2022,"drafted","Isiah Pacheco","Rutgers",7,251,"D",0.01,0.01,0.017,0.0411,0.0654,0.093
+"RB",2024,"drafted","Isaiah Davis","South Dakota State",5,173,"D",0.005,0.016,0.016,0.0271,0.0818,0.0901
 "RB",2027,"projected 2027","Daylan Smothers","Texas",NA,NA,"D",0.005,0.01,0.021,0.0271,0.0654,0.1036
-"RB",2024,"drafted","Isaiah Davis","South Dakota State",5,173,"D",0.004,0.015,0.015,0.0236,0.0794,0.0871
 "RB",2024,"drafted","Tyrone Tracy Jr.","Purdue",5,166,"D",0.004,0.009,0.022,0.0236,0.0622,0.1061
 "RB",2012,"drafted","Michael Smith","Utah State",7,212,"D",0.004,0.013,0.017,0.0236,0.0742,0.093
 "RB",2016,"drafted","Kenyan Drake","Alabama",3,73,"D",0.005,0.012,0.014,0.0271,0.0714,0.0841
