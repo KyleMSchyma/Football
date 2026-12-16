@@ -1,5 +1,5 @@
 {
- "asof": "2026 stats through week 13. Updated December 08, 2026.",
+ "asof": "2026 stats through week 14. Updated December 15, 2026.",
  "league": "12 teams, superflex, PPR, 2 RB / 3 WR / 1 TE, 2 FLEX",
  "players": [
   {
@@ -8,8 +8,8 @@
    "pos": "WR",
    "pos_rank": 1,
    "school": "Ohio State",
-   "value": 57423,
-   "ovr": 15,
+   "value": 59289,
+   "ovr": 12,
    "pick": 2,
    "pick_range": [
     1,
@@ -63,7 +63,7 @@
      "name": "Amari Cooper",
      "cls": 2015,
      "pick": 4,
-     "sim": 99.45201549951568,
+     "sim": 99.45206587686157,
      "res": "best WR14",
      "hit": "WR24 hit",
      "tier": 2
@@ -72,7 +72,7 @@
      "name": "Sammy Watkins",
      "cls": 2014,
      "pick": 4,
-     "sim": 98.74433139043909,
+     "sim": 98.74414607951472,
      "res": "best WR19",
      "hit": "WR24 hit",
      "tier": 2
@@ -81,7 +81,7 @@
      "name": "Ja'Marr Chase",
      "cls": 2021,
      "pick": 5,
-     "sim": 98.49803597874673,
+     "sim": 98.49806450209735,
      "res": "best WR5",
      "hit": "WR12 hit",
      "tier": 1
@@ -94,8 +94,8 @@
    "pos": "WR",
    "pos_rank": 2,
    "school": "Indiana",
-   "value": 40682,
-   "ovr": 25,
+   "value": 42001,
+   "ovr": 22,
    "pick": 9,
    "pick_range": [
     7,
@@ -149,7 +149,7 @@
      "name": "Kevin White",
      "cls": 2015,
      "pick": 7,
-     "sim": 99.01216947308112,
+     "sim": 99.01208958230663,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -158,7 +158,7 @@
      "name": "Mike Evans",
      "cls": 2014,
      "pick": 7,
-     "sim": 98.7638859197517,
+     "sim": 98.76376190500253,
      "res": "best WR3",
      "hit": "WR12 hit",
      "tier": 1
@@ -167,7 +167,7 @@
      "name": "Drake London",
      "cls": 2022,
      "pick": 8,
-     "sim": 98.30714557132163,
+     "sim": 98.30718400876152,
      "res": "best WR5",
      "hit": "WR12 hit",
      "tier": 1
@@ -180,8 +180,8 @@
    "pos": "WR",
    "pos_rank": 3,
    "school": "Texas",
-   "value": 36463,
-   "ovr": 39,
+   "value": 37644,
+   "ovr": 30,
    "pick": 12,
    "pick_range": [
     12,
@@ -235,7 +235,7 @@
      "name": "Jalen Reagor",
      "cls": 2020,
      "pick": 21,
-     "sim": 94.55443809097416,
+     "sim": 94.55354732809371,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -244,7 +244,7 @@
      "name": "Jaylen Waddle",
      "cls": 2021,
      "pick": 6,
-     "sim": 94.2890604923048,
+     "sim": 94.2880514828693,
      "res": "best WR8",
      "hit": "WR12 hit",
      "tier": 1
@@ -253,7 +253,7 @@
      "name": "Henry Ruggs III",
      "cls": 2020,
      "pick": 12,
-     "sim": 94.16676388861785,
+     "sim": 94.16531910322969,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -266,8 +266,8 @@
    "pos": "WR",
    "pos_rank": 4,
    "school": "Indiana",
-   "value": 31318,
-   "ovr": 46,
+   "value": 32331,
+   "ovr": 44,
    "pick": 16,
    "pick_range": [
     15,
@@ -321,7 +321,7 @@
      "name": "CeeDee Lamb",
      "cls": 2020,
      "pick": 17,
-     "sim": 97.6765892823594,
+     "sim": 97.67599201331262,
      "res": "best WR5",
      "hit": "WR12 hit",
      "tier": 1
@@ -330,7 +330,7 @@
      "name": "Jerry Jeudy",
      "cls": 2020,
      "pick": 15,
-     "sim": 97.39394927531454,
+     "sim": 97.39364623572045,
      "res": "best WR22",
      "hit": "WR24 hit",
      "tier": 2
@@ -339,7 +339,7 @@
      "name": "Odell Beckham Jr.",
      "cls": 2014,
      "pick": 12,
-     "sim": 97.39190831395217,
+     "sim": 97.39138143200773,
      "res": "best WR4",
      "hit": "WR12 hit",
      "tier": 1
@@ -352,8 +352,8 @@
    "pos": "QB",
    "pos_rank": 1,
    "school": "Notre Dame",
-   "value": 29375,
-   "ovr": 50,
+   "value": 27401,
+   "ovr": 51,
    "pick": 4,
    "pick_range": [
     4,
@@ -408,7 +408,7 @@
      "name": "C.J. Stroud",
      "cls": 2023,
      "pick": 2,
-     "sim": 95.28221917989313,
+     "sim": 95.28148933698982,
      "res": "best QB9",
      "hit": "QB16 hit",
      "tier": 2
@@ -417,7 +417,7 @@
      "name": "Tua Tagovailoa",
      "cls": 2020,
      "pick": 5,
-     "sim": 95.20190074805788,
+     "sim": 95.19912396405738,
      "res": "best QB15",
      "hit": "QB16 hit",
      "tier": 2
@@ -426,7 +426,7 @@
      "name": "Sam Darnold",
      "cls": 2018,
      "pick": 3,
-     "sim": 94.11158322973796,
+     "sim": 94.1187837900279,
      "res": "best QB27",
      "hit": "no tier season",
      "tier": 4
@@ -439,8 +439,8 @@
    "pos": "QB",
    "pos_rank": 2,
    "school": "Oklahoma State",
-   "value": 28993,
-   "ovr": 50,
+   "value": 26729,
+   "ovr": 53,
    "pick": 3,
    "pick_range": [
     3,
@@ -495,7 +495,7 @@
      "name": "Blake Bortles",
      "cls": 2014,
      "pick": 3,
-     "sim": 95.213275063874,
+     "sim": 95.21523765034945,
      "res": "best QB4",
      "hit": "QB8 hit",
      "tier": 1
@@ -504,7 +504,7 @@
      "name": "Marcus Mariota",
      "cls": 2015,
      "pick": 2,
-     "sim": 93.72880863895801,
+     "sim": 93.72330816221202,
      "res": "best QB13",
      "hit": "QB16 hit",
      "tier": 2
@@ -513,7 +513,7 @@
      "name": "Sam Darnold",
      "cls": 2018,
      "pick": 3,
-     "sim": 93.29299694861011,
+     "sim": 93.2996038727517,
      "res": "best QB27",
      "hit": "no tier season",
      "tier": 4
@@ -522,12 +522,99 @@
   },
   {
    "rank": 7,
+   "name": "Jadan Baugh",
+   "pos": "RB",
+   "pos_rank": 1,
+   "school": "Florida",
+   "value": 23794,
+   "ovr": 59,
+   "pick": 48,
+   "pick_range": [
+    45,
+    48
+   ],
+   "team": "NE",
+   "grades": {
+    "pre": "B",
+    "post": "A",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.774,
+   "odds_pre": [
+    0.139,
+    0.196,
+    0.281
+   ],
+   "odds_mixed": [
+    0.249,
+    0.418,
+    0.571
+   ],
+   "tiers": [
+    "RB8",
+    "RB16",
+    "RB24"
+   ],
+   "proj_ppg": 10.2,
+   "faller": 0,
+   "takeaway": [
+    "Rushing tds leads, and no input pulls his college grade down.",
+    "Mock pick 48 lifts his RB8 odds from 14% to 25%."
+   ],
+   "drivers": {
+    "p_rush_td": 0.963,
+    "power5": 0.872,
+    "yrs_since_hs": 0.739,
+    "p_td_share": 0.315,
+    "career_rush_yds": 0.305,
+    "p_rush_yds": 0.271
+   },
+   "heatmap": {
+    "Production": 85,
+    "Share of offense": 94,
+    "Efficiency": 52,
+    "Youth": 92,
+    "Recruiting": 76,
+    "Draft slot": 88
+   },
+   "comps": [
+    {
+     "name": "Le'Veon Bell",
+     "cls": 2013,
+     "pick": 48,
+     "sim": 97.45374627819461,
+     "res": "best RB1",
+     "hit": "RB8 hit",
+     "tier": 1
+    },
+    {
+     "name": "Cam Akers",
+     "cls": 2020,
+     "pick": 52,
+     "sim": 97.18842033488806,
+     "res": "best RB35",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Derrius Guice",
+     "cls": 2018,
+     "pick": 59,
+     "sim": 95.88688873345029,
+     "res": "never top-60 RB",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 8,
    "name": "Darian Mensah",
    "pos": "QB",
    "pos_rank": 3,
    "school": "Miami (FL)",
-   "value": 25502,
-   "ovr": 55,
+   "value": 23426,
+   "ovr": 59,
    "pick": 13,
    "pick_range": [
     7,
@@ -582,7 +669,7 @@
      "name": "Mac Jones",
      "cls": 2021,
      "pick": 15,
-     "sim": 94.67312814816958,
+     "sim": 94.67508954999066,
      "res": "best QB18",
      "hit": "QB24 hit",
      "tier": 3
@@ -591,7 +678,7 @@
      "name": "Paxton Lynch",
      "cls": 2016,
      "pick": 26,
-     "sim": 93.60891232005626,
+     "sim": 93.6048051898723,
      "res": "best QB43",
      "hit": "no tier season",
      "tier": 4
@@ -600,95 +687,8 @@
      "name": "Dwayne Haskins",
      "cls": 2019,
      "pick": 15,
-     "sim": 93.36875099733417,
+     "sim": 93.37096614484992,
      "res": "best QB35",
-     "hit": "no tier season",
-     "tier": 4
-    }
-   ]
-  },
-  {
-   "rank": 8,
-   "name": "Jadan Baugh",
-   "pos": "RB",
-   "pos_rank": 1,
-   "school": "Florida",
-   "value": 22806,
-   "ovr": 59,
-   "pick": 48,
-   "pick_range": [
-    45,
-    48
-   ],
-   "team": "NE",
-   "grades": {
-    "pre": "B",
-    "post": "A",
-    "mixed": "A"
-   },
-   "pre_pctile": 0.774,
-   "odds_pre": [
-    0.139,
-    0.196,
-    0.281
-   ],
-   "odds_mixed": [
-    0.249,
-    0.418,
-    0.571
-   ],
-   "tiers": [
-    "RB8",
-    "RB16",
-    "RB24"
-   ],
-   "proj_ppg": 10.2,
-   "faller": 0,
-   "takeaway": [
-    "Rushing tds leads, and no input pulls his college grade down.",
-    "Mock pick 48 lifts his RB8 odds from 14% to 25%."
-   ],
-   "drivers": {
-    "p_rush_td": 0.963,
-    "power5": 0.871,
-    "yrs_since_hs": 0.739,
-    "p_td_share": 0.315,
-    "career_rush_yds": 0.305,
-    "p_rush_yds": 0.271
-   },
-   "heatmap": {
-    "Production": 85,
-    "Share of offense": 94,
-    "Efficiency": 52,
-    "Youth": 92,
-    "Recruiting": 76,
-    "Draft slot": 88
-   },
-   "comps": [
-    {
-     "name": "Le'Veon Bell",
-     "cls": 2013,
-     "pick": 48,
-     "sim": 97.45008377795273,
-     "res": "best RB1",
-     "hit": "RB8 hit",
-     "tier": 1
-    },
-    {
-     "name": "Cam Akers",
-     "cls": 2020,
-     "pick": 52,
-     "sim": 97.18385999365664,
-     "res": "best RB35",
-     "hit": "no tier season",
-     "tier": 4
-    },
-    {
-     "name": "Derrius Guice",
-     "cls": 2018,
-     "pick": 59,
-     "sim": 95.89007708234874,
-     "res": "never top-60 RB",
      "hit": "no tier season",
      "tier": 4
     }
@@ -700,8 +700,8 @@
    "pos": "RB",
    "pos_rank": 2,
    "school": "Ole Miss",
-   "value": 22314,
-   "ovr": 61,
+   "value": 23282,
+   "ovr": 60,
    "pick": 49,
    "pick_range": [
     44,
@@ -729,17 +729,17 @@
     "RB16",
     "RB24"
    ],
-   "proj_ppg": 10.7,
+   "proj_ppg": 10.6,
    "faller": 0,
    "takeaway": [
     "Power 5 carries his college grade; receiving yards is the biggest drag.",
     "Mock pick 49 lifts his RB8 odds from 1% to 24%."
    ],
    "drivers": {
-    "power5": 0.871,
+    "power5": 0.872,
     "yrs_since_hs": 0.739,
     "transferred": 0.451,
-    "p_rec_yds": -0.379,
+    "p_rec_yds": -0.378,
     "final_short": 0.253,
     "recruit_rating": 0.168
    },
@@ -756,7 +756,7 @@
      "name": "Ryan Williams",
      "cls": 2011,
      "pick": 38,
-     "sim": 92.01456365928733,
+     "sim": 91.97698842997526,
      "res": "never top-60 RB",
      "hit": "no tier season",
      "tier": 4
@@ -765,7 +765,7 @@
      "name": "Miles Sanders",
      "cls": 2019,
      "pick": 53,
-     "sim": 91.32364124790695,
+     "sim": 91.28072858740221,
      "res": "best RB15",
      "hit": "RB16 hit",
      "tier": 2
@@ -774,7 +774,7 @@
      "name": "Kenneth Walker III",
      "cls": 2022,
      "pick": 41,
-     "sim": 90.60559694117254,
+     "sim": 90.55951321978876,
      "res": "best RB18",
      "hit": "RB24 hit",
      "tier": 3
@@ -787,8 +787,8 @@
    "pos": "WR",
    "pos_rank": 5,
    "school": "Arizona State",
-   "value": 22267,
-   "ovr": 61,
+   "value": 22986,
+   "ovr": 60,
    "pick": 38,
    "pick_range": [
     37,
@@ -842,7 +842,7 @@
      "name": "Wan'Dale Robinson",
      "cls": 2022,
      "pick": 43,
-     "sim": 98.11946665616132,
+     "sim": 98.11934703112867,
      "res": "best WR36",
      "hit": "WR36 hit",
      "tier": 3
@@ -851,7 +851,7 @@
      "name": "Jordan Matthews",
      "cls": 2014,
      "pick": 42,
-     "sim": 98.03809097724357,
+     "sim": 98.03829826452998,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -860,7 +860,7 @@
      "name": "A.J. Jenkins",
      "cls": 2012,
      "pick": 30,
-     "sim": 97.86001467866828,
+     "sim": 97.86005628505396,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -873,8 +873,8 @@
    "pos": "WR",
    "pos_rank": 6,
    "school": "Rutgers",
-   "value": 19255,
-   "ovr": 69,
+   "value": 19876,
+   "ovr": 66,
    "pick": 32,
    "pick_range": [
     25,
@@ -928,7 +928,7 @@
      "name": "Kelvin Benjamin",
      "cls": 2014,
      "pick": 28,
-     "sim": 97.72513436116684,
+     "sim": 97.72489051124222,
      "res": "best WR17",
      "hit": "WR24 hit",
      "tier": 2
@@ -937,7 +937,7 @@
      "name": "N'Keal Harry",
      "cls": 2019,
      "pick": 32,
-     "sim": 97.42189109158656,
+     "sim": 97.42154453592289,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -946,7 +946,7 @@
      "name": "Devin Funchess",
      "cls": 2015,
      "pick": 41,
-     "sim": 97.25129078595026,
+     "sim": 97.2511763861291,
      "res": "best WR22",
      "hit": "WR24 hit",
      "tier": 2
@@ -959,8 +959,8 @@
    "pos": "WR",
    "pos_rank": 7,
    "school": "Alabama",
-   "value": 18652,
-   "ovr": 70,
+   "value": 19253,
+   "ovr": 69,
    "pick": 34,
    "pick_range": [
     26,
@@ -1014,7 +1014,7 @@
      "name": "Arrelious Benn",
      "cls": 2010,
      "pick": 39,
-     "sim": 97.57517862679305,
+     "sim": 97.57477716936442,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -1023,7 +1023,7 @@
      "name": "Justin Hunter",
      "cls": 2013,
      "pick": 34,
-     "sim": 94.82367129483976,
+     "sim": 94.82227634732742,
      "res": "never top-60 WR",
      "hit": "no tier season",
      "tier": 4
@@ -1032,7 +1032,7 @@
      "name": "Mecole Hardman",
      "cls": 2019,
      "pick": 56,
-     "sim": 94.77603084177609,
+     "sim": 94.77586548673236,
      "res": "best WR48",
      "hit": "no tier season",
      "tier": 4

@@ -1,6 +1,6 @@
 # Top 12 2027 prospects: X caption drafts (for Kyle's review; never posted automatically)
 
-Ranking: site /rookie-rankings/ order. 2026 stats through week 13. Updated December 08, 2026. League: 12 teams, superflex, PPR, 2 RB / 3 WR / 1 TE, 2 FLEX.
+Ranking: site /rookie-rankings/ order. 2026 stats through week 14. Updated December 15, 2026. League: 12 teams, superflex, PPR, 2 RB / 3 WR / 1 TE, 2 FLEX.
 
 ## 1. Jeremiah Smith (255 chars)
 
@@ -62,25 +62,25 @@ Closest past profile: Blake Bortles (best QB4).
 
 Images: 06_drewmestemaker_1_why.png, _2_compare.png, _3_card.png
 
-## 7. Darian Mensah (229 chars)
+## 7. Jadan Baugh (248 chars)
 
-#7 in my 2027 rookie model: Darian Mensah (QB, Miami (FL)), A.
-
-Biggest plus: completion % of 76%, top 1% of past QBs.
-College-only grade A; mock pick 13 moves his QB8 odds 32% to 37%.
-Closest past profile: Mac Jones (best QB18).
-
-Images: 07_darianmensah_1_why.png, _2_compare.png, _3_card.png
-
-## 8. Jadan Baugh (248 chars)
-
-#8 in my 2027 rookie model: Jadan Baugh (RB, Florida), A.
+#7 in my 2027 rookie model: Jadan Baugh (RB, Florida), A.
 
 Biggest plus: 17 rushing TDs on a 12-game pace, better than 97% of past RBs.
 College-only grade B; mock pick 48 moves his RB8 odds 14% to 25%.
 Closest past profile: Le'Veon Bell (best RB1).
 
-Images: 08_jadanbaugh_1_why.png, _2_compare.png, _3_card.png
+Images: 07_jadanbaugh_1_why.png, _2_compare.png, _3_card.png
+
+## 8. Darian Mensah (229 chars)
+
+#8 in my 2027 rookie model: Darian Mensah (QB, Miami (FL)), A.
+
+Biggest plus: completion % of 76%, top 1% of past QBs.
+College-only grade A; mock pick 13 moves his QB8 odds 32% to 37%.
+Closest past profile: Mac Jones (best QB18).
+
+Images: 08_darianmensah_1_why.png, _2_compare.png, _3_card.png
 
 ## 9. Kewan Lacy (256 chars)
 
