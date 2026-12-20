@@ -37,7 +37,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 OUTD = os.path.join(HERE, "outputs"); os.makedirs(OUTD, exist_ok=True)
 IMG = os.environ.get("OUT", os.path.join(OUTD, "images")); os.makedirs(IMG, exist_ok=True)
 pdr = lambda *p: os.path.join(ROOT, *p)
-N = 12
+N = int(os.environ.get("N", 12))          # N=24 builds the rookie top 24 (Kyle 2026-12-19: images for #7-24)
+FROM = int(os.environ.get("FROM", 1))     # first rank to draw; earlier ranks still load (heatmap groups, position ranks)
+GROUP = 12                                  # heatmap shows the block of 12 the player sits in (1-12, 13-24)
 
 for f in fm.findSystemFonts():
     if "Inter" in f: fm.fontManager.addfont(f)
@@ -50,7 +52,10 @@ TIERS = {"QB": ("QB8", "QB16", "QB24"), "RB": ("RB8", "RB16", "RB24"), "WR": ("W
 SCHOOL = {"Ohio State": ("#BB0000", "#B0B7BC"), "Indiana": ("#990000", "#EEEDEB"), "Texas": ("#BF5700", "#FFFFFF"),
           "Notre Dame": ("#0C2340", "#C99700"), "Oklahoma State": ("#FF7300", "#000000"),
           "Miami (FL)": ("#005030", "#F47321"), "Florida": ("#0021A5", "#FA4616"), "Mississippi": ("#14213D", "#CE1126"),
-          "Rutgers": ("#CC0033", "#FFFFFF"), "Alabama": ("#9E1B32", "#FFFFFF"), "Utah": ("#CC0000", "#FFFFFF")}
+          "Rutgers": ("#CC0033", "#FFFFFF"), "Alabama": ("#9E1B32", "#FFFFFF"), "Utah": ("#CC0000", "#FFFFFF"),
+          "Arizona State": ("#8C1D40", "#FFC627"), "Boise State": ("#0033A0", "#D64309"), "LSU": ("#461D7C", "#FDD023"),
+          "South Carolina": ("#73000A", "#FFFFFF"), "Oregon": ("#154733", "#FEE123"), "Virginia Tech": ("#630031", "#CF4420"),
+          "Texas A&M": ("#500000", "#FFFFFF"), "Missouri": ("#F1B82D", "#000000"), "Louisville": ("#AD0000", "#000000")}
 SCHOOL_SHOW = {"Mississippi": "Ole Miss"}
 LABEL = {"yrs_since_hs": "Years out of high school", "recruit_rating": "Recruiting rating", "power5": "Power 5 school",
          "college_seasons": "College seasons", "transferred": "Transferred", "early": "Early declare",
@@ -69,6 +74,7 @@ SHORT = {"recruit_rating": "Recruiting", "yrs_since_hs": "Years since HS", "p_re
          "p_dominator": "Dominator", "power5": "Power 5", "best_aya": "Adj. yards/att", "p_comp_pct": "Completion %",
          "p_pass_share": "Pass share", "best_scrim_share": "Scrimmage share", "p_ypc": "Yards per carry",
          "final_short": "Short final season", "p_rush_td": "Rushing TDs"}
+LOWER_BETTER = {"yrs_since_hs", "p_int_rate", "college_seasons"}   # stats where lower really is better (same as pp_04)
 BINARY = {"power5", "transferred", "early", "final_short", "recruit_missing", "ever_breakout"}
 COUNT = {"p_rec", "p_rec_yds", "p_rec_td", "p_att", "p_rush_yds", "p_rush_td", "p_car"}   # 2026 season, 12-game pace
 norm = lambda s: re.sub(r"[^a-z]", "", str(s).lower())
@@ -122,7 +128,15 @@ rows = []
 for _, t in top.iterrows():
     k = norm(t.n); m = mk[mk.key == k].iloc[0]; P = m.position
     me = pool[(pool.key == k) & (pool["class"] == 2027)].iloc[0]
-    g = gr[(gr.key == k) & (gr["class"] == 2027)].iloc[0]
+    g = gr[(gr.key == k) & (gr["class"] == 2027)]
+    # pd_player_grades.csv keeps only the top of each 2027 position board, so lower prospects (e.g. LaNorris Sellers, #15 in
+    # 2026-12) have no row. Fall back to the mock file's pre-draft grade and score (same scale), and read the percentile
+    # and college-only odds off the same position's graded rows by score (score -> pctile/odds is monotone, rank r >= .98)
+    if len(g): g = g.iloc[0]
+    else:
+        gp = gr[gr.position == P].sort_values("score"); g27 = gp[gp["class"] == 2027]
+        g = pd.Series(dict(grade=m.pre_grade, pctile=np.interp(m.pre_score, gp.score, gp.pctile),
+                           **{c: float(np.interp(m.pre_score, g27.score, g27[c])) for c in ("p_top", "p_top2", "p_any")}))
     s = shap[P][(shap[P].athlete_id == me.athlete_id) & (shap[P]["class"] == 2027)]
     rows.append(dict(rank=int(t.r), ovr=int(t.ovr), name=t.n, pos=P, school=m.school, aid=me.athlete_id, me=me,
                      value=int(t.v), pick=int(m.pick), best_pick=int(m.best_pick), worst_pick=int(m.worst_pick),
@@ -171,7 +185,7 @@ def comps(r, n=3):
 for r in rows: r["comps"] = comps(r)
 
 # ----------------------------------------------------------------------------- drawing helpers
-pct = lambda x: f"{100 * x:.0f}%"
+pct = lambda x: "n/a" if pd.isna(x) else f"{100 * x:.0f}%"
 def ordinal(n):
     n = int(round(n)); return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 def school(r): return SCHOOL_SHOW.get(r["school"], r["school"])
@@ -214,7 +228,8 @@ def takeaway(r, keep):
     elif up: a = f"{up.capitalize()} leads, and no input pulls his college grade down."
     else: a = f"His college profile runs below average, led by {dn}."
     e0, e1 = r["pre_odds"][0], r["odds"][0]; tl = TIERS[r["pos"]][0]
-    b = (f"Mock pick {r['pick']} lifts his {tl} odds from {pct(e0)} to {pct(e1)}." if e1 > e0 + .03 else
+    b = (f"Mock pick {r['pick']} puts his {tl} odds at {pct(e1)}." if pd.isna(e0) else
+         f"Mock pick {r['pick']} lifts his {tl} odds from {pct(e0)} to {pct(e1)}." if e1 > e0 + .03 else
          f"Mock pick {r['pick']} trims his {tl} odds from {pct(e0)} to {pct(e1)}." if e1 < e0 - .03 else
          f"Mock pick {r['pick']} keeps his {tl} odds near {pct(e1)}.")
     return a, b
@@ -239,8 +254,13 @@ def img_why(r):
                color=MUTED, fontsize=14.5, va="center")
         if x.variable in BINARY: note = "yes" if x.value >= .5 else "no"; note = f"{LABEL[x.variable]}: {note}"
         else:
-            gp = good_pct(r["pos"], x.variable, float(r["me"][x.variable]) if pd.notna(r["me"][x.variable]) else np.nan)
-            note = ("no data" if np.isnan(gp) else f"top 1% of past {r['pos']}s" if gp >= 99 else
+            xv = float(r["me"][x.variable]) if pd.notna(r["me"][x.variable]) else np.nan
+            gp = good_pct(r["pos"], x.variable, xv)
+            lean_against = x.variable not in LOWER_BETTER and DIR[r["pos"]].get(x.variable, 1) < 0   # model leans against a normally-good stat
+            clash = not np.isnan(gp) and ((x.shap < 0 and gp >= 50) or (x.shap > 0 and gp < 50))   # bar and "better/worse" disagree (TE xgboost)
+            if lean_against or clash:                                                           # say it neutrally
+                note = f"higher than {pctile(r['pos'], x.variable, xv):.0f}% of past {r['pos']}s"
+            else: note = ("no data" if np.isnan(gp) else f"top 1% of past {r['pos']}s" if gp >= 99 else
                     f"better than {gp:.0f}% of past {r['pos']}s" if gp >= 50 else f"worse than {100 - gp:.0f}% of past {r['pos']}s")
         f.text(.94, yf, note, color=GRN if x.shap > 0 else RED, fontsize=13.5, va="center", ha="right", weight="semibold")
     ax.axvline(0, color=MUTED, lw=1.2); ax.set_xlim(-lim, lim); ax.set_ylim(-.5, n - .5)
@@ -253,10 +273,10 @@ def img_why(r):
     f.text(.06, .282, f"Mock pick {r['pick']} ({r['team']}; range {r['best_pick']}-{r['worst_pick']} in Kyle's mocks). "
                       f"Odds of a {'/'.join(TIERS[r['pos']])} season in NFL years 1-3:", color=MUTED, fontsize=13.5)
     ax2 = f.add_axes([.06, .145, .88, .1]); tl = TIERS[r["pos"]]; xs = np.arange(3)
-    ax2.bar(xs - .19, r["pre_odds"], .34, color="#3c5277", label="College profile only")
+    ax2.bar(xs - .19, np.nan_to_num(np.array(r["pre_odds"], float)), .34, color="#3c5277", label="College profile only")
     ax2.bar(xs + .19, r["odds"], .34, color=OR, label=f"With mock pick {r['pick']}")
     for i in range(3):
-        ax2.text(i - .19, r["pre_odds"][i] + .03, pct(r["pre_odds"][i]), ha="center", color=MUTED, fontsize=14)
+        po = r["pre_odds"][i]; ax2.text(i - .19, (0 if pd.isna(po) else po) + .03, pct(po), ha="center", color=MUTED, fontsize=14)
         ax2.text(i + .19, r["odds"][i] + .03, pct(r["odds"][i]), ha="center", color=INK, fontsize=14, weight="bold")
     ax2.set_xticks(xs, [f"{t} season" for t in tl], color=INK, fontsize=14); ax2.set_ylim(0, 1.18); ax2.set_yticks([])
     [s.set_visible(False) for s in ax2.spines.values()]; ax2.tick_params(length=0)
@@ -289,8 +309,8 @@ def cell_color(p):
     lo, mid, hi = np.array([0xa8, 0x3a, 0x45]) / 255, np.array([0x26, 0x32, 0x4a]) / 255, np.array([0x1f, 0x9e, 0x74]) / 255
     t = p / 100; return tuple(lo + (mid - lo) * t / .5) if t < .5 else tuple(mid + (hi - mid) * (t - .5) / .5)
 def img_compare(hl):
-    r0 = rows[hl]
-    f = canvas(r0, "How the top 12 compare")
+    r0 = rows[hl]; g0 = hl // GROUP * GROUP; grp = range(g0, min(g0 + GROUP, len(rows)))
+    f = canvas(r0, "How the top 12 compare" if g0 == 0 else f"How #{g0 + 1}-{grp[-1] + 1} compare")
     f.text(.06, .838, "Each cell: percentile vs past prospects at the same position (100 = best, younger = higher).",
            color=MUTED, fontsize=13.5)
     heads = [c for c, _ in COLS] + ["Draft\nslot"]; tails = ["Pre", "Mixed", "Elite\nodds", "Value"]
@@ -298,8 +318,8 @@ def img_compare(hl):
     xs = [x0 + nameW + i * cw for i in range(len(heads))]; xt = [xs[-1] + cw + .012 + i * tw for i in range(3)] + [xs[-1] + cw + .012 + 3 * tw + .012]
     for x, h in zip(xs, heads): f.text(x + cw / 2, top_y + .006, h, ha="center", va="bottom", color=INK, fontsize=12.5, weight="bold")
     for x, h in zip(xt, tails): f.text(x + tw / 2, top_y + .006, h, ha="center", va="bottom", color=INK, fontsize=12.5, weight="bold")
-    for i, r in enumerate(rows):
-        y = top_y - (i + 1) * rh; me = i == hl
+    for k, i in enumerate(grp):
+        r = rows[i]; y = top_y - (k + 1) * rh; me = i == hl
         if me: box(f, x0 - .012, y - .003, .904, rh + .006 - .004, fc="#2b2416", ec=OR, lw=2.2)
         f.text(x0, y + rh * .62, f"{r['rank']}. {r['name']}", color=INK if me else "#d9e0ec", fontsize=14.5, weight="heavy" if me else "semibold", va="center")
         f.text(x0 + .028, y + rh * .26, f"{r['pos']} · {school(r)}", color=MUTED, fontsize=11.5, va="center")
@@ -310,11 +330,11 @@ def img_compare(hl):
         e = r["odds"][0]
         vals = [r["pre_grade"], r["mixed_grade"], f"{pct(e)}", f"{r['value'] / 1000:.1f}k"]
         for x, v in zip(xt, vals): f.text(x + tw / 2, y + rh / 2, v, ha="center", va="center", color=INK, fontsize=15, weight="bold" if me else "medium")
-    yb = top_y - N * rh - .03
+    yb = top_y - len(grp) * rh - .03
     lines = ["Production: WR receiving yds, RB scrimmage yds, QB passing yds (2026 season, 12-game pace).",
              "Share of offense: WR dominator, RB best-season scrimmage share, QB share of team passes.",
              "Efficiency: WR yds per team pass att, RB yds/carry, QB best-season adj. yds/att. Youth: years out of HS.",
-             "Draft slot: Kyle's mock pick vs past drafted players. Elite odds: top-tier season (QB8/RB8/WR12) in years 1-3.",
+             "Draft slot: Kyle's mock pick vs past drafted players. Elite odds: top-tier season (QB8/RB8/WR12/TE6) in years 1-3.",
              "Pre = college-only grade; Mixed = site grade with the mock pick. Value: dynasty, 100k scale, 12-team SF PPR."]
     for k, l in enumerate(lines): f.text(.06, yb - k * .021, l, color=MUTED, fontsize=11.6)
     save(f, f"{r0['rank']:02d}_{slug(r0)}_2_compare.png")
@@ -369,23 +389,25 @@ def main():
     global facts
     facts = []
     for i, r in enumerate(rows):
+        if r["rank"] < FROM: continue
         a, b = img_why(r); img_compare(i); img_card(r)
         keep, _, _ = driver_rows(r)
         facts.append(dict(rank=r["rank"], name=r["name"], pos=r["pos"], pos_rank=r["pos_rank"], school=school(r), value=r["value"], ovr=r["ovr"],
                           pick=r["pick"], pick_range=[r["best_pick"], r["worst_pick"]], team=r["team"],
                           grades=dict(pre=r["pre_grade"], post=r["post_grade"], mixed=r["mixed_grade"]), pre_pctile=r["pre_pct"],
-                          odds_pre=[round(x, 3) for x in r["pre_odds"]], odds_mixed=[round(float(x), 3) for x in r["odds"]], tiers=TIERS[r["pos"]],
+                          odds_pre=[None if pd.isna(x) else round(x, 3) for x in r["pre_odds"]], odds_mixed=[round(float(x), 3) for x in r["odds"]], tiers=TIERS[r["pos"]],
                           proj_ppg=r["ppg"], faller=r["faller"], takeaway=[a, b],
                           drivers={x.variable: round(x.shap, 3) for x in keep.itertuples()},
                           heatmap=dict(zip([c.replace("\n", " ") for c, _ in COLS] + ["Draft slot"], [None if np.isnan(v) else round(v) for v in M[i]])),
                           comps=r["comps"]))
+    drawn = [r for r in rows if r["rank"] >= FROM]
     def note_for(r, v):
         if v in BINARY: return None
         gp = good_pct(r["pos"], v, float(r["me"][v]))
         return f"top 1% of past {r['pos']}s" if gp >= 99 else f"better than {gp:.0f}% of past {r['pos']}s"
-    cap = ["# Top 12 2027 prospects: X caption drafts (for Kyle's review; never posted automatically)", "",
+    cap = [f"# Top {N} 2027 prospects: X caption drafts (for Kyle's review; never posted automatically)", "",
            f"Ranking: site /rookie-rankings/ order. {site['asof']} League: {site['league']}.", ""]
-    for r, fct in zip(rows, facts):
+    for r, fct in zip(drawn, facts):
         up = r["shap"][r["shap"].shap > 0].sort_values("shap", ascending=False)
         v = next((x for x in up.variable if x not in BINARY), up.variable.iloc[0])
         nt = note_for(r, v); x = float(r["me"][v])
@@ -396,13 +418,15 @@ def main():
         else: what = f"{LABEL[v][0].lower() + LABEL[v][1:]} of {fmt_val(v, x)}"
         tl = TIERS[r["pos"]][0]; c = r["comps"][0]
         t = (f"#{r['rank']} in my 2027 rookie model: {r['name']} ({r['pos']}, {school(r)}), {r['mixed_grade']}.\n\n"
-             f"Biggest plus: {what}" + (f", {nt}" if nt else "") + ".\n"
-             f"College-only grade {r['pre_grade']}; mock pick {r['pick']} moves his {tl} odds {pct(r['pre_odds'][0])} to {pct(r['odds'][0])}.\n"
+             f"Biggest plus: {what}" + (f", {nt}" if nt else "") + ".\n" +
+             (f"College-only grade {r['pre_grade']}; mock pick {r['pick']} puts his {tl} odds at {pct(r['odds'][0])}.\n" if pd.isna(r['pre_odds'][0]) else
+              f"College-only grade {r['pre_grade']}; mock pick {r['pick']} moves his {tl} odds {pct(r['pre_odds'][0])} to {pct(r['odds'][0])}.\n") +
              f"Closest past profile: {c['name']} ({c['res']}).")
         cap += [f"## {r['rank']}. {r['name']} ({len(t)} chars)", "", t, "",
                 f"Images: {r['rank']:02d}_{slug(r)}_1_why.png, _2_compare.png, _3_card.png", ""]
-    open(os.path.join(OUTD, "captions.md"), "w").write("\n".join(cap))
-    json.dump(dict(asof=site["asof"], league=site["league"], players=facts), open(os.path.join(OUTD, "top12_facts.json"), "w"), indent=1, default=float)
+    tag = "" if (N, FROM) == (12, 1) else f"_top{N}"   # weekly default keeps its file names
+    open(os.path.join(OUTD, f"captions{tag}.md"), "w").write("\n".join(cap))
+    json.dump(dict(asof=site["asof"], league=site["league"], players=facts), open(os.path.join(OUTD, "top12_facts.json" if not tag else f"top{N}_facts.json"), "w"), indent=1, default=float)
     print("wrote", len(facts) * 3, "images to", IMG)
 
 if __name__ == "__main__":

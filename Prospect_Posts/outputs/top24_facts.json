@@ -1,0 +1,1565 @@
+{
+ "asof": "2026 stats through week 14. Updated December 15, 2026.",
+ "league": "12 teams, superflex, PPR, 2 RB / 3 WR / 1 TE, 2 FLEX",
+ "players": [
+  {
+   "rank": 7,
+   "name": "Jadan Baugh",
+   "pos": "RB",
+   "pos_rank": 1,
+   "school": "Florida",
+   "value": 23794,
+   "ovr": 59,
+   "pick": 48,
+   "pick_range": [
+    45,
+    48
+   ],
+   "team": "NE",
+   "grades": {
+    "pre": "B",
+    "post": "A",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.774,
+   "odds_pre": [
+    0.139,
+    0.196,
+    0.281
+   ],
+   "odds_mixed": [
+    0.249,
+    0.418,
+    0.571
+   ],
+   "tiers": [
+    "RB8",
+    "RB16",
+    "RB24"
+   ],
+   "proj_ppg": 10.2,
+   "faller": 0,
+   "takeaway": [
+    "Rushing tds leads, and no input pulls his college grade down.",
+    "Mock pick 48 lifts his RB8 odds from 14% to 25%."
+   ],
+   "drivers": {
+    "p_rush_td": 0.963,
+    "power5": 0.872,
+    "yrs_since_hs": 0.739,
+    "p_td_share": 0.315,
+    "career_rush_yds": 0.305,
+    "p_rush_yds": 0.271
+   },
+   "heatmap": {
+    "Production": 85,
+    "Share of offense": 94,
+    "Efficiency": 52,
+    "Youth": 92,
+    "Recruiting": 76,
+    "Draft slot": 88
+   },
+   "comps": [
+    {
+     "name": "Le'Veon Bell",
+     "cls": 2013,
+     "pick": 48,
+     "sim": 97.45374627819461,
+     "res": "best RB1",
+     "hit": "RB8 hit",
+     "tier": 1
+    },
+    {
+     "name": "Cam Akers",
+     "cls": 2020,
+     "pick": 52,
+     "sim": 97.18842033488806,
+     "res": "best RB35",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Derrius Guice",
+     "cls": 2018,
+     "pick": 59,
+     "sim": 95.88688873345029,
+     "res": "never top-60 RB",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Darian Mensah",
+   "pos": "QB",
+   "pos_rank": 3,
+   "school": "Miami (FL)",
+   "value": 23426,
+   "ovr": 59,
+   "pick": 13,
+   "pick_range": [
+    7,
+    18
+   ],
+   "team": "ARI",
+   "grades": {
+    "pre": "A",
+    "post": "A",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.904,
+   "odds_pre": [
+    0.318,
+    0.318,
+    0.587
+   ],
+   "odds_mixed": [
+    0.373,
+    0.58,
+    0.762
+   ],
+   "tiers": [
+    "QB8",
+    "QB16",
+    "QB24"
+   ],
+   "proj_ppg": 13.1,
+   "faller": 0,
+   "takeaway": [
+    "Completion % carries his college grade; yards per attempt is the biggest drag.",
+    "Mock pick 13 lifts his QB8 odds from 32% to 37%."
+   ],
+   "drivers": {
+    "p_comp_pct": 2.175,
+    "best_aya": 1.729,
+    "p_ypa": -0.563,
+    "career_att": 0.477,
+    "p_td_rate": 0.475,
+    "recruit_rating": -0.457
+   },
+   "heatmap": {
+    "Production": 95,
+    "Share of offense": 76,
+    "Efficiency": 95,
+    "Youth": 74,
+    "Recruiting": 18,
+    "Draft slot": 80
+   },
+   "comps": [
+    {
+     "name": "Mac Jones",
+     "cls": 2021,
+     "pick": 15,
+     "sim": 94.67508954999066,
+     "res": "best QB18",
+     "hit": "QB24 hit",
+     "tier": 3
+    },
+    {
+     "name": "Paxton Lynch",
+     "cls": 2016,
+     "pick": 26,
+     "sim": 93.6048051898723,
+     "res": "best QB43",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Dwayne Haskins",
+     "cls": 2019,
+     "pick": 15,
+     "sim": 93.37096614484992,
+     "res": "best QB35",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Kewan Lacy",
+   "pos": "RB",
+   "pos_rank": 2,
+   "school": "Ole Miss",
+   "value": 23282,
+   "ovr": 60,
+   "pick": 49,
+   "pick_range": [
+    44,
+    66
+   ],
+   "team": "WAS",
+   "grades": {
+    "pre": "C",
+    "post": "A",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.3,
+   "odds_pre": [
+    0.013,
+    0.036,
+    0.064
+   ],
+   "odds_mixed": [
+    0.242,
+    0.408,
+    0.561
+   ],
+   "tiers": [
+    "RB8",
+    "RB16",
+    "RB24"
+   ],
+   "proj_ppg": 10.6,
+   "faller": 0,
+   "takeaway": [
+    "Power 5 carries his college grade; receiving yards is the biggest drag.",
+    "Mock pick 49 lifts his RB8 odds from 1% to 24%."
+   ],
+   "drivers": {
+    "power5": 0.872,
+    "yrs_since_hs": 0.739,
+    "transferred": 0.451,
+    "p_rec_yds": -0.378,
+    "final_short": 0.253,
+    "recruit_rating": 0.168
+   },
+   "heatmap": {
+    "Production": 34,
+    "Share of offense": 77,
+    "Efficiency": 55,
+    "Youth": 92,
+    "Recruiting": 84,
+    "Draft slot": 88
+   },
+   "comps": [
+    {
+     "name": "Ryan Williams",
+     "cls": 2011,
+     "pick": 38,
+     "sim": 91.97698842997526,
+     "res": "never top-60 RB",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Miles Sanders",
+     "cls": 2019,
+     "pick": 53,
+     "sim": 91.28072858740221,
+     "res": "best RB15",
+     "hit": "RB16 hit",
+     "tier": 2
+    },
+    {
+     "name": "Kenneth Walker III",
+     "cls": 2022,
+     "pick": 41,
+     "sim": 90.55951321978876,
+     "res": "best RB18",
+     "hit": "RB24 hit",
+     "tier": 3
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "Reed Harris",
+   "pos": "WR",
+   "pos_rank": 5,
+   "school": "Arizona State",
+   "value": 22986,
+   "ovr": 60,
+   "pick": 38,
+   "pick_range": [
+    37,
+    43
+   ],
+   "team": "ARI",
+   "grades": {
+    "pre": "A",
+    "post": "B",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.923,
+   "odds_pre": [
+    0.179,
+    0.361,
+    0.463
+   ],
+   "odds_mixed": [
+    0.297,
+    0.379,
+    0.546
+   ],
+   "tiers": [
+    "WR12",
+    "WR24",
+    "WR36"
+   ],
+   "proj_ppg": 9.7,
+   "faller": 1,
+   "takeaway": [
+    "Receiving yards leads, and no input pulls his college grade down.",
+    "Mock pick 38 lifts his WR12 odds from 18% to 30%."
+   ],
+   "drivers": {
+    "p_rec_yds": 2.669,
+    "p_dominator": 0.89,
+    "power5": 0.563,
+    "yrs_since_hs": 0.358,
+    "recruit_rating": 0.264
+   },
+   "heatmap": {
+    "Production": 98,
+    "Share of offense": 100,
+    "Efficiency": 98,
+    "Youth": 69,
+    "Recruiting": 66,
+    "Draft slot": 84
+   },
+   "comps": [
+    {
+     "name": "Wan'Dale Robinson",
+     "cls": 2022,
+     "pick": 43,
+     "sim": 98.11934703112867,
+     "res": "best WR36",
+     "hit": "WR36 hit",
+     "tier": 3
+    },
+    {
+     "name": "Jordan Matthews",
+     "cls": 2014,
+     "pick": 42,
+     "sim": 98.03829826452998,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "A.J. Jenkins",
+     "cls": 2012,
+     "pick": 30,
+     "sim": 97.86005628505396,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "KJ Duff",
+   "pos": "WR",
+   "pos_rank": 6,
+   "school": "Rutgers",
+   "value": 19876,
+   "ovr": 66,
+   "pick": 32,
+   "pick_range": [
+    25,
+    40
+   ],
+   "team": "SF",
+   "grades": {
+    "pre": "B",
+    "post": "A",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.808,
+   "odds_pre": [
+    0.105,
+    0.173,
+    0.215
+   ],
+   "odds_mixed": [
+    0.193,
+    0.348,
+    0.484
+   ],
+   "tiers": [
+    "WR12",
+    "WR24",
+    "WR36"
+   ],
+   "proj_ppg": 10.1,
+   "faller": 0,
+   "takeaway": [
+    "Years since hs leads, and no input pulls his college grade down.",
+    "Mock pick 32 lifts his WR12 odds from 10% to 19%."
+   ],
+   "drivers": {
+    "yrs_since_hs": 1.132,
+    "p_rec_yds": 0.876,
+    "power5": 0.563,
+    "p_dominator": 0.524,
+    "recruit_rating": 0.501
+   },
+   "heatmap": {
+    "Production": 85,
+    "Share of offense": 95,
+    "Efficiency": 92,
+    "Youth": 91,
+    "Recruiting": 78,
+    "Draft slot": 87
+   },
+   "comps": [
+    {
+     "name": "Kelvin Benjamin",
+     "cls": 2014,
+     "pick": 28,
+     "sim": 97.72489051124222,
+     "res": "best WR17",
+     "hit": "WR24 hit",
+     "tier": 2
+    },
+    {
+     "name": "N'Keal Harry",
+     "cls": 2019,
+     "pick": 32,
+     "sim": 97.42154453592289,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Devin Funchess",
+     "cls": 2015,
+     "pick": 41,
+     "sim": 97.2511763861291,
+     "res": "best WR22",
+     "hit": "WR24 hit",
+     "tier": 2
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "name": "Ryan Williams",
+   "pos": "WR",
+   "pos_rank": 7,
+   "school": "Alabama",
+   "value": 19253,
+   "ovr": 69,
+   "pick": 34,
+   "pick_range": [
+    26,
+    38
+   ],
+   "team": "SF",
+   "grades": {
+    "pre": "B",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.722,
+   "odds_pre": [
+    0.081,
+    0.111,
+    0.147
+   ],
+   "odds_mixed": [
+    0.185,
+    0.337,
+    0.471
+   ],
+   "tiers": [
+    "WR12",
+    "WR24",
+    "WR36"
+   ],
+   "proj_ppg": 10.1,
+   "faller": 0,
+   "takeaway": [
+    "Recruiting leads, and no input pulls his college grade down.",
+    "Mock pick 34 lifts his WR12 odds from 8% to 18%."
+   ],
+   "drivers": {
+    "recruit_rating": 1.206,
+    "yrs_since_hs": 1.132,
+    "power5": 0.563,
+    "p_rec_yds": 0.201,
+    "p_dominator": 0.028
+   },
+   "heatmap": {
+    "Production": 69,
+    "Share of offense": 62,
+    "Efficiency": 75,
+    "Youth": 91,
+    "Recruiting": 100,
+    "Draft slot": 85
+   },
+   "comps": [
+    {
+     "name": "Arrelious Benn",
+     "cls": 2010,
+     "pick": 39,
+     "sim": 97.57477716936442,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Justin Hunter",
+     "cls": 2013,
+     "pick": 34,
+     "sim": 94.82227634732742,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Mecole Hardman",
+     "cls": 2019,
+     "pick": 56,
+     "sim": 94.77586548673236,
+     "res": "best WR48",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "name": "Dylan Riley",
+   "pos": "RB",
+   "pos_rank": 3,
+   "school": "Boise State",
+   "value": 16001,
+   "ovr": 76,
+   "pick": 116,
+   "pick_range": [
+    92,
+    150
+   ],
+   "team": "NO",
+   "grades": {
+    "pre": "A",
+    "post": "C",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.909,
+   "odds_pre": [
+    0.189,
+    0.361,
+    0.533
+   ],
+   "odds_mixed": [
+    0.174,
+    0.226,
+    0.378
+   ],
+   "tiers": [
+    "RB8",
+    "RB16",
+    "RB24"
+   ],
+   "proj_ppg": 10.2,
+   "faller": 1,
+   "takeaway": [
+    "Receiving yards leads, and no input pulls his college grade down.",
+    "Mock pick 116 keeps his RB8 odds near 17%."
+   ],
+   "drivers": {
+    "p_rec_yds": 0.981,
+    "power5": 0.872,
+    "yrs_since_hs": 0.739,
+    "p_rush_td": 0.611,
+    "p_rush_yds": 0.473,
+    "p_ypc": 0.421
+   },
+   "heatmap": {
+    "Production": 97,
+    "Share of offense": 90,
+    "Efficiency": 89,
+    "Youth": 92,
+    "Recruiting": 64,
+    "Draft slot": 62
+   },
+   "comps": [
+    {
+     "name": "Ka'Deem Carey",
+     "cls": 2014,
+     "pick": 117,
+     "sim": 97.29753497420782,
+     "res": "never top-60 RB",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Samaje Perine",
+     "cls": 2017,
+     "pick": 114,
+     "sim": 95.84135417004765,
+     "res": "best RB43",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Devonta Freeman",
+     "cls": 2014,
+     "pick": 103,
+     "sim": 95.14965910103075,
+     "res": "best RB1",
+     "hit": "RB8 hit",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "name": "Jackson Harris",
+   "pos": "WR",
+   "pos_rank": 8,
+   "school": "LSU",
+   "value": 14099,
+   "ovr": 85,
+   "pick": 33,
+   "pick_range": [
+    31,
+    38
+   ],
+   "team": "BUF",
+   "grades": {
+    "pre": "B",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.671,
+   "odds_pre": [
+    0.046,
+    0.089,
+    0.125
+   ],
+   "odds_mixed": [
+    0.137,
+    0.261,
+    0.383
+   ],
+   "tiers": [
+    "WR12",
+    "WR24",
+    "WR36"
+   ],
+   "proj_ppg": 9.1,
+   "faller": 0,
+   "takeaway": [
+    "Receiving yards leads, and no input pulls his college grade down.",
+    "Mock pick 33 lifts his WR12 odds from 5% to 14%."
+   ],
+   "drivers": {
+    "p_rec_yds": 1.361,
+    "power5": 0.563,
+    "p_dominator": 0.403,
+    "yrs_since_hs": 0.358,
+    "recruit_rating": 0.262
+   },
+   "heatmap": {
+    "Production": 91,
+    "Share of offense": 90,
+    "Efficiency": 85,
+    "Youth": 69,
+    "Recruiting": 66,
+    "Draft slot": 86
+   },
+   "comps": [
+    {
+     "name": "Phillip Dorsett",
+     "cls": 2015,
+     "pick": 29,
+     "sim": 98.5473171137201,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "A.J. Jenkins",
+     "cls": 2012,
+     "pick": 30,
+     "sim": 97.69631620301429,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Devin Smith",
+     "cls": 2015,
+     "pick": 37,
+     "sim": 97.52248620167991,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "name": "LaNorris Sellers",
+   "pos": "QB",
+   "pos_rank": 4,
+   "school": "South Carolina",
+   "value": 13012,
+   "ovr": 93,
+   "pick": 27,
+   "pick_range": [
+    23,
+    40
+   ],
+   "team": "PHI",
+   "grades": {
+    "pre": "C",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.603375,
+   "odds_pre": [
+    0.073,
+    0.079,
+    0.154
+   ],
+   "odds_mixed": [
+    0.18,
+    0.336,
+    0.541
+   ],
+   "tiers": [
+    "QB8",
+    "QB16",
+    "QB24"
+   ],
+   "proj_ppg": 13.1,
+   "faller": 0,
+   "takeaway": [
+    "Career rushing yards leads, and no input pulls his college grade down.",
+    "Mock pick 27 lifts his QB8 odds from 7% to 18%."
+   ],
+   "drivers": {
+    "career_rush_yds": 0.81,
+    "best_aya": 0.585,
+    "power5": 0.44,
+    "recruit_rating": 0.422,
+    "yrs_since_hs": 0.344,
+    "p_comp_pct": 0.296
+   },
+   "heatmap": {
+    "Production": 65,
+    "Share of offense": 57,
+    "Efficiency": 74,
+    "Youth": 74,
+    "Recruiting": 79,
+    "Draft slot": 74
+   },
+   "comps": [
+    {
+     "name": "Tim Tebow",
+     "cls": 2010,
+     "pick": 25,
+     "sim": 93.92735688300932,
+     "res": "best QB18",
+     "hit": "QB24 hit",
+     "tier": 3
+    },
+    {
+     "name": "Lamar Jackson",
+     "cls": 2018,
+     "pick": 32,
+     "sim": 92.7428705714279,
+     "res": "best QB1",
+     "hit": "QB8 hit",
+     "tier": 1
+    },
+    {
+     "name": "Christian Ponder",
+     "cls": 2011,
+     "pick": 12,
+     "sim": 92.0121571557903,
+     "res": "best QB22",
+     "hit": "QB24 hit",
+     "tier": 3
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "name": "Jamari Johnson",
+   "pos": "TE",
+   "pos_rank": 1,
+   "school": "Oregon",
+   "value": 11997,
+   "ovr": 102,
+   "pick": 26,
+   "pick_range": [
+    25,
+    46
+   ],
+   "team": "CIN",
+   "grades": {
+    "pre": "C",
+    "post": "A+",
+    "mixed": "A+"
+   },
+   "pre_pctile": 0.519,
+   "odds_pre": [
+    0.007,
+    0.036,
+    0.124
+   ],
+   "odds_mixed": [
+    0.31,
+    0.629,
+    0.736
+   ],
+   "tiers": [
+    "TE6",
+    "TE12",
+    "TE18"
+   ],
+   "proj_ppg": 8.2,
+   "faller": 0,
+   "takeaway": [
+    "Career receiving yards carries his college grade; featured seasons is the biggest drag.",
+    "Mock pick 26 lifts his TE6 odds from 1% to 31%."
+   ],
+   "drivers": {
+    "career_rec_yds": 0.601,
+    "p_rec": 0.314,
+    "recruit_rating": 0.257,
+    "yrs_since_hs": 0.155,
+    "featured_seasons": -0.144,
+    "power5": 0.12
+   },
+   "heatmap": {
+    "Production": 88,
+    "Share of offense": 74,
+    "Efficiency": 84,
+    "Youth": 69,
+    "Recruiting": 81,
+    "Draft slot": 94
+   },
+   "comps": [
+    {
+     "name": "Hayden Hurst",
+     "cls": 2018,
+     "pick": 25,
+     "sim": 95.7845305868049,
+     "res": "best TE11",
+     "hit": "TE12 hit",
+     "tier": 2
+    },
+    {
+     "name": "Noah Fant",
+     "cls": 2019,
+     "pick": 20,
+     "sim": 94.57372417858753,
+     "res": "best TE9",
+     "hit": "TE12 hit",
+     "tier": 2
+    },
+    {
+     "name": "O.J. Howard",
+     "cls": 2017,
+     "pick": 19,
+     "sim": 94.16312855233417,
+     "res": "best TE14",
+     "hit": "TE18 hit",
+     "tier": 3
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "name": "Luke Reynolds",
+   "pos": "TE",
+   "pos_rank": 2,
+   "school": "Virginia Tech",
+   "value": 11010,
+   "ovr": 106,
+   "pick": 51,
+   "pick_range": [
+    45,
+    56
+   ],
+   "team": "CAR",
+   "grades": {
+    "pre": "A",
+    "post": "B",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.937,
+   "odds_pre": [
+    0.138,
+    0.315,
+    0.409
+   ],
+   "odds_mixed": [
+    0.301,
+    0.513,
+    0.659
+   ],
+   "tiers": [
+    "TE6",
+    "TE12",
+    "TE18"
+   ],
+   "proj_ppg": 8.7,
+   "faller": 1,
+   "takeaway": [
+    "Recruiting leads, and no input pulls his college grade down.",
+    "Mock pick 51 lifts his TE6 odds from 14% to 30%."
+   ],
+   "drivers": {
+    "recruit_rating": 0.65,
+    "career_rec_yds": 0.629,
+    "p_rec_share": 0.476,
+    "p_rec_yds": 0.457,
+    "yrs_since_hs": 0.267,
+    "p_ypta": 0.242
+   },
+   "heatmap": {
+    "Production": 98,
+    "Share of offense": 96,
+    "Efficiency": 96,
+    "Youth": 92,
+    "Recruiting": 96,
+    "Draft slot": 85
+   },
+   "comps": [
+    {
+     "name": "Jace Amaro",
+     "cls": 2014,
+     "pick": 49,
+     "sim": 96.80932556254798,
+     "res": "best TE25",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Irv Smith Jr.",
+     "cls": 2019,
+     "pick": 50,
+     "sim": 94.00055810856816,
+     "res": "best TE23",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Cole Kmet",
+     "cls": 2020,
+     "pick": 43,
+     "sim": 93.73590779563179,
+     "res": "best TE8",
+     "hit": "TE12 hit",
+     "tier": 2
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "name": "Trey'Dez Green",
+   "pos": "TE",
+   "pos_rank": 3,
+   "school": "LSU",
+   "value": 10710,
+   "ovr": 106,
+   "pick": 29,
+   "pick_range": [
+    19,
+    46
+   ],
+   "team": "KC",
+   "grades": {
+    "pre": "B",
+    "post": "A",
+    "mixed": "A"
+   },
+   "pre_pctile": 0.772,
+   "odds_pre": [
+    0.043,
+    0.157,
+    0.241
+   ],
+   "odds_mixed": [
+    0.27,
+    0.583,
+    0.696
+   ],
+   "tiers": [
+    "TE6",
+    "TE12",
+    "TE18"
+   ],
+   "proj_ppg": 8.0,
+   "faller": 0,
+   "takeaway": [
+    "Recruiting carries his college grade; best-season dominator is the biggest drag.",
+    "Mock pick 29 lifts his TE6 odds from 4% to 27%."
+   ],
+   "drivers": {
+    "recruit_rating": 0.725,
+    "career_rec_yds": 0.497,
+    "p_rec_yds": 0.416,
+    "best_dominator": -0.306,
+    "yrs_since_hs": 0.304,
+    "featured_seasons": 0.161
+   },
+   "heatmap": {
+    "Production": 94,
+    "Share of offense": 82,
+    "Efficiency": 88,
+    "Youth": 92,
+    "Recruiting": 99,
+    "Draft slot": 94
+   },
+   "comps": [
+    {
+     "name": "David Njoku",
+     "cls": 2017,
+     "pick": 29,
+     "sim": 96.40149315102985,
+     "res": "best TE9",
+     "hit": "TE12 hit",
+     "tier": 2
+    },
+    {
+     "name": "Hayden Hurst",
+     "cls": 2018,
+     "pick": 25,
+     "sim": 95.66031367969083,
+     "res": "best TE11",
+     "hit": "TE12 hit",
+     "tier": 2
+    },
+    {
+     "name": "Hunter Henry",
+     "cls": 2016,
+     "pick": 35,
+     "sim": 95.6063707512909,
+     "res": "best TE14",
+     "hit": "TE18 hit",
+     "tier": 3
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "name": "Mario Craver",
+   "pos": "WR",
+   "pos_rank": 9,
+   "school": "Texas A&M",
+   "value": 9935,
+   "ovr": 118,
+   "pick": 71,
+   "pick_range": [
+    67,
+    78
+   ],
+   "team": "ATL",
+   "grades": {
+    "pre": "C",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.518,
+   "odds_pre": [
+    0.037,
+    0.055,
+    0.067
+   ],
+   "odds_mixed": [
+    0.08,
+    0.163,
+    0.254
+   ],
+   "tiers": [
+    "WR12",
+    "WR24",
+    "WR36"
+   ],
+   "proj_ppg": 8.1,
+   "faller": 0,
+   "takeaway": [
+    "Years since hs carries his college grade; receiving yards is the biggest drag.",
+    "Mock pick 71 lifts his WR12 odds from 4% to 8%."
+   ],
+   "drivers": {
+    "yrs_since_hs": 1.132,
+    "power5": 0.563,
+    "recruit_rating": 0.488,
+    "p_dominator": 0.183,
+    "p_rec_yds": -0.101
+   },
+   "heatmap": {
+    "Production": 59,
+    "Share of offense": 77,
+    "Efficiency": 60,
+    "Youth": 91,
+    "Recruiting": 78,
+    "Draft slot": 70
+   },
+   "comps": [
+    {
+     "name": "D.K. Metcalf",
+     "cls": 2019,
+     "pick": 64,
+     "sim": 95.93479666314462,
+     "res": "best WR7",
+     "hit": "WR12 hit",
+     "tier": 1
+    },
+    {
+     "name": "Mecole Hardman",
+     "cls": 2019,
+     "pick": 56,
+     "sim": 94.85058064918807,
+     "res": "best WR48",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Josh Palmer",
+     "cls": 2021,
+     "pick": 77,
+     "sim": 94.21368466890186,
+     "res": "best WR36",
+     "hit": "WR36 hit",
+     "tier": 3
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "name": "Ryan Wingo",
+   "pos": "WR",
+   "pos_rank": 10,
+   "school": "Texas",
+   "value": 9935,
+   "ovr": 118,
+   "pick": 71,
+   "pick_range": [
+    65,
+    84
+   ],
+   "team": "IND",
+   "grades": {
+    "pre": "B",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.818,
+   "odds_pre": [
+    0.116,
+    0.174,
+    0.231
+   ],
+   "odds_mixed": [
+    0.08,
+    0.163,
+    0.254
+   ],
+   "tiers": [
+    "WR12",
+    "WR24",
+    "WR36"
+   ],
+   "proj_ppg": 8.1,
+   "faller": 0,
+   "takeaway": [
+    "Years since hs leads, and no input pulls his college grade down.",
+    "Mock pick 71 trims his WR12 odds from 12% to 8%."
+   ],
+   "drivers": {
+    "yrs_since_hs": 1.132,
+    "recruit_rating": 1.08,
+    "p_rec_yds": 0.729,
+    "power5": 0.563,
+    "p_dominator": 0.184
+   },
+   "heatmap": {
+    "Production": 82,
+    "Share of offense": 77,
+    "Efficiency": 85,
+    "Youth": 91,
+    "Recruiting": 96,
+    "Draft slot": 70
+   },
+   "comps": [
+    {
+     "name": "DJ Chark",
+     "cls": 2018,
+     "pick": 61,
+     "sim": 97.15137917754863,
+     "res": "best WR17",
+     "hit": "WR24 hit",
+     "tier": 2
+    },
+    {
+     "name": "Jaelen Strong",
+     "cls": 2015,
+     "pick": 70,
+     "sim": 96.93372616210567,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Terrace Marshall Jr.",
+     "cls": 2021,
+     "pick": 59,
+     "sim": 96.84725025071255,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "name": "Ahmad Hardy",
+   "pos": "RB",
+   "pos_rank": 4,
+   "school": "Missouri",
+   "value": 9883,
+   "ovr": 118,
+   "pick": 93,
+   "pick_range": [
+    91,
+    100
+   ],
+   "team": "JAX",
+   "grades": {
+    "pre": "C",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.564,
+   "odds_pre": [
+    0.059,
+    0.064,
+    0.203
+   ],
+   "odds_mixed": [
+    0.077,
+    0.153,
+    0.25
+   ],
+   "tiers": [
+    "RB8",
+    "RB16",
+    "RB24"
+   ],
+   "proj_ppg": 8.8,
+   "faller": 0,
+   "takeaway": [
+    "Rushing tds carries his college grade; short final season is the biggest drag.",
+    "Mock pick 93 keeps his RB8 odds near 8%."
+   ],
+   "drivers": {
+    "final_short": -0.94,
+    "p_rush_td": 0.877,
+    "power5": 0.872,
+    "yrs_since_hs": 0.739,
+    "p_rush_yds": 0.572,
+    "p_ypc": 0.496
+   },
+   "heatmap": {
+    "Production": 95,
+    "Share of offense": 97,
+    "Efficiency": 92,
+    "Youth": 92,
+    "Recruiting": 45,
+    "Draft slot": 71
+   },
+   "comps": [
+    {
+     "name": "D'Onta Foreman",
+     "cls": 2017,
+     "pick": 89,
+     "sim": 91.08441670402425,
+     "res": "never top-60 RB",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Lamar Miller",
+     "cls": 2012,
+     "pick": 97,
+     "sim": 90.31347364768288,
+     "res": "best RB9",
+     "hit": "RB16 hit",
+     "tier": 2
+    },
+    {
+     "name": "Roy Helu",
+     "cls": 2011,
+     "pick": 105,
+     "sim": 90.13698988052826,
+     "res": "best RB23",
+     "hit": "RB24 hit",
+     "tier": 3
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "name": "Isaac Brown",
+   "pos": "RB",
+   "pos_rank": 5,
+   "school": "Louisville",
+   "value": 9795,
+   "ovr": 118,
+   "pick": 102,
+   "pick_range": [
+    81,
+    103
+   ],
+   "team": "SEA",
+   "grades": {
+    "pre": "B",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.742,
+   "odds_pre": [
+    0.08,
+    0.228,
+    0.24
+   ],
+   "odds_mixed": [
+    0.076,
+    0.151,
+    0.248
+   ],
+   "tiers": [
+    "RB8",
+    "RB16",
+    "RB24"
+   ],
+   "proj_ppg": 9.4,
+   "faller": 0,
+   "takeaway": [
+    "Power 5 leads, and no input pulls his college grade down.",
+    "Mock pick 102 keeps his RB8 odds near 8%."
+   ],
+   "drivers": {
+    "power5": 0.872,
+    "yrs_since_hs": 0.739,
+    "p_ypc": 0.652,
+    "p_rec_yds": 0.29,
+    "career_rush_yds": 0.272,
+    "final_short": 0.253
+   },
+   "heatmap": {
+    "Production": 80,
+    "Share of offense": 72,
+    "Efficiency": 96,
+    "Youth": 92,
+    "Recruiting": 71,
+    "Draft slot": 69
+   },
+   "comps": [
+    {
+     "name": "Devonta Freeman",
+     "cls": 2014,
+     "pick": 103,
+     "sim": 97.41015050243355,
+     "res": "best RB1",
+     "hit": "RB8 hit",
+     "tier": 1
+    },
+    {
+     "name": "Lamar Miller",
+     "cls": 2012,
+     "pick": 97,
+     "sim": 95.86411825545564,
+     "res": "best RB9",
+     "hit": "RB16 hit",
+     "tier": 2
+    },
+    {
+     "name": "Tank Bigsby",
+     "cls": 2023,
+     "pick": 88,
+     "sim": 95.56732601022462,
+     "res": "best RB36",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "name": "Deuce Alexander",
+   "pos": "WR",
+   "pos_rank": 11,
+   "school": "Ole Miss",
+   "value": 9665,
+   "ovr": 118,
+   "pick": 49,
+   "pick_range": [
+    45,
+    54
+   ],
+   "team": "SEA",
+   "grades": {
+    "pre": "C",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.523,
+   "odds_pre": [
+    0.028,
+    0.054,
+    0.079
+   ],
+   "odds_mixed": [
+    0.086,
+    0.173,
+    0.268
+   ],
+   "tiers": [
+    "WR12",
+    "WR24",
+    "WR36"
+   ],
+   "proj_ppg": 8.0,
+   "faller": 0,
+   "takeaway": [
+    "Receiving yards leads, and no input pulls his college grade down.",
+    "Mock pick 49 lifts his WR12 odds from 3% to 9%."
+   ],
+   "drivers": {
+    "p_rec_yds": 1.133,
+    "power5": 0.563,
+    "yrs_since_hs": 0.358,
+    "p_dominator": 0.207,
+    "recruit_rating": 0.176
+   },
+   "heatmap": {
+    "Production": 88,
+    "Share of offense": 79,
+    "Efficiency": 83,
+    "Youth": 69,
+    "Recruiting": 61,
+    "Draft slot": 79
+   },
+   "comps": [
+    {
+     "name": "Chase Claypool",
+     "cls": 2020,
+     "pick": 49,
+     "sim": 98.29107826640434,
+     "res": "best WR23",
+     "hit": "WR24 hit",
+     "tier": 2
+    },
+    {
+     "name": "Robert Woods",
+     "cls": 2013,
+     "pick": 41,
+     "sim": 98.17710947400509,
+     "res": "best WR44",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Tyquan Thornton",
+     "cls": 2022,
+     "pick": 50,
+     "sim": 97.96943301735882,
+     "res": "never top-60 WR",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "name": "Trinidad Chambliss",
+   "pos": "QB",
+   "pos_rank": 5,
+   "school": "Ole Miss",
+   "value": 9520,
+   "ovr": 119,
+   "pick": 25,
+   "pick_range": [
+    16,
+    39
+   ],
+   "team": "PIT",
+   "grades": {
+    "pre": "B",
+    "post": "B",
+    "mixed": "B"
+   },
+   "pre_pctile": 0.788,
+   "odds_pre": [
+    0.115,
+    0.231,
+    0.379
+   ],
+   "odds_mixed": [
+    0.088,
+    0.183,
+    0.342
+   ],
+   "tiers": [
+    "QB8",
+    "QB16",
+    "QB24"
+   ],
+   "proj_ppg": 12.2,
+   "faller": 0,
+   "takeaway": [
+    "Adj. yards/att leads, and no input pulls his college grade down.",
+    "Mock pick 25 keeps his QB8 odds near 9%."
+   ],
+   "drivers": {
+    "best_aya": 1.228,
+    "yrs_since_hs": 0.928,
+    "college_seasons": 0.547,
+    "p_comp_pct": 0.521,
+    "power5": 0.44,
+    "p_att": 0.368
+   },
+   "heatmap": {
+    "Production": 86,
+    "Share of offense": 75,
+    "Efficiency": 90,
+    "Youth": 93,
+    "Recruiting": null,
+    "Draft slot": 76
+   },
+   "comps": [
+    {
+     "name": "Johnny Manziel",
+     "cls": 2014,
+     "pick": 22,
+     "sim": 93.44552070206525,
+     "res": "best QB33",
+     "hit": "no tier season",
+     "tier": 4
+    },
+    {
+     "name": "Lamar Jackson",
+     "cls": 2018,
+     "pick": 32,
+     "sim": 92.53570996433466,
+     "res": "best QB1",
+     "hit": "QB8 hit",
+     "tier": 1
+    },
+    {
+     "name": "Dwayne Haskins",
+     "cls": 2019,
+     "pick": 15,
+     "sim": 91.72978276054127,
+     "res": "best QB35",
+     "hit": "no tier season",
+     "tier": 4
+    }
+   ]
+  }
+ ]
+}
