@@ -1,0 +1,43 @@
+# How accurate is dynasty future value? (research only, 2026-12-20)
+
+Kyle: "Can we backtest the future value of players and how accurate the predictive ability of it is?" and, if it
+doesn't do well, "create a predictive model that predicts future scoring similar to that of the rookie model".
+
+Nothing live changed. See RESEARCH_HANDOFF.md (2026-12-20 entry, A178-A179, R116-R118, issue 81).
+
+## Run (from the Football repo root)
+
+    Rscript Trade_Values/research/future_value_backtest/fv_01_backtest.R     # live values vs what happened (~20 s)
+    Rscript Trade_Values/research/future_value_backtest/fv_02_challenger.R   # rookie-style challenger (~30 s)
+
+Inputs: `Trade_Values/history/values/*.csv` and `snapshots/*.rds` (point-in-time values, every Tuesday 2016-2026).
+Weekly points: the PC cache `../Football2/cache/nfl_weekly_raw.rds` if present, otherwise nflverse release CSVs
+downloaded to `cache/` (not committed), plus the nflverse players file (age, draft pick) for the challenger.
+
+## Target
+
+Same as the published track record (hv_02) and dv_11: rest of season + next 5 seasons of
+max(PPG - replacement, 0) x games, discounted 15% a year, full PPR, reference league. Complete windows = snapshot
+seasons 2016-2020; single future seasons are scored wherever the season is over (2016-2024).
+"Offseason" = the final-week snapshot of each season; "week 9" = mid-season. Naive = this season's PPG over
+replacement x games share, no aging, no survival.
+
+## Headline results
+
+| | Live | Rookie-style challenger | Naive |
+|---|---|---|---|
+| 5-season Spearman, offseason, all players | .619 | .617 | .622 |
+| 5-season Spearman, players who scored or naive > 0 | .480 | .502 | .315 |
+| 5-season Spearman, top 100 | .586 | .623 | .477 |
+| 5-season Spearman, week 9 | .690 | - | .619 |
+| Predicted / actual, offseason | .98 | 1.07 | - |
+
+* Calibrated by decile, tier (except ranks 25-48: ~.80), age band and future season.
+* Full-board Spearman is misleading here: ~80% of naive and actual values are exactly 0 (c7, c8, chart 4).
+* Within 10% in value = 51% chance the higher one scores more; 2x gap = 74% (q6).
+* Challenger: ties overall, better at the top (top 100 in 5 of 5 seasons), over-values deep players and years 4-5.
+
+## Files (out/)
+
+q1-q9 = live backtest tables, c1-c8 = challenger tables, fv_charts_1-4.png = charts. `*.rds` player-level files are
+rebuilt by the scripts and not committed.

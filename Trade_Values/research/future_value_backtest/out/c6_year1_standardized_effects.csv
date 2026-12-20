@@ -1,0 +1,49 @@
+"pos","term","std_effect"
+"QB","ppg",1.301
+"QB","gsh",0.762
+"QB","has_l1",-0.489
+"QB","gsh_l1",0.466
+"QB","has_l2",-0.361
+"QB","lpick:early",-0.27
+"QB","ppg_l1",0.259
+"QB","use",-0.202
+"QB","undrafted",-0.116
+"QB","pmin(exp, 4)",-0.109
+"QB","ppg_l2",0.092
+"QB","lpick",-0.017
+"RB","ppg",1.071
+"RB","gsh",0.375
+"RB","ppg_l2",0.319
+"RB","has_l2",-0.288
+"RB","gsh_l1",0.244
+"RB","has_l1",-0.177
+"RB","ppg_l1",0.158
+"RB","pmin(exp, 4)",-0.099
+"RB","lpick:early",-0.08
+"RB","use",0.065
+"RB","undrafted",-0.05
+"RB","lpick",-0.011
+"TE","ppg",1.133
+"TE","gsh",0.931
+"TE","pmin(exp, 4)",-0.502
+"TE","ppg_l2",0.319
+"TE","ppg_l1",0.295
+"TE","has_l2",-0.261
+"TE","use",-0.217
+"TE","has_l1",-0.185
+"TE","lpick:early",-0.177
+"TE","lpick",-0.133
+"TE","undrafted",-0.087
+"TE","gsh_l1",0.071
+"WR","ppg",1.399
+"WR","gsh",0.642
+"WR","ppg_l1",0.603
+"WR","has_l1",-0.497
+"WR","lpick:early",-0.343
+"WR","pmin(exp, 4)",-0.248
+"WR","ppg_l2",0.131
+"WR","use",-0.115
+"WR","has_l2",-0.082
+"WR","gsh_l1",0.071
+"WR","undrafted",-0.041
+"WR","lpick",-0.038
