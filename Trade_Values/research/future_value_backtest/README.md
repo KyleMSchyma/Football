@@ -3,12 +3,15 @@
 Kyle: "Can we backtest the future value of players and how accurate the predictive ability of it is?" and, if it
 doesn't do well, "create a predictive model that predicts future scoring similar to that of the rookie model".
 
-Nothing live changed. See RESEARCH_HANDOFF.md (2026-12-20 entry, A178-A179, R116-R118, issue 81).
+Nothing live changed. See RESEARCH_HANDOFF.md (2026-12-20 entries, A178-A180, R116-R119, issue 81).
 
 ## Run (from the Football repo root)
 
     Rscript Trade_Values/research/future_value_backtest/fv_01_backtest.R     # live values vs what happened (~20 s)
     Rscript Trade_Values/research/future_value_backtest/fv_02_challenger.R   # rookie-style challenger (~30 s)
+    Rscript Trade_Values/research/future_value_backtest/fv_03_hybrid.R       # hybrid + three-way comparison (~20 s)
+
+`fv_features.R` (season table and inputs) is shared by fv_02 and fv_03.
 
 Inputs: `Trade_Values/history/values/*.csv` and `snapshots/*.rds` (point-in-time values, every Tuesday 2016-2026).
 Weekly points: the PC cache `../Football2/cache/nfl_weekly_raw.rds` if present, otherwise nflverse release CSVs
@@ -41,3 +44,19 @@ replacement x games share, no aging, no survival.
 
 q1-q9 = live backtest tables, c1-c8 = challenger tables, fv_charts_1-4.png = charts. `*.rds` player-level files are
 rebuilt by the scripts and not committed.
+
+## Hybrid and three-way comparison (fv_03, Kyle "Do the hybrid then let's compare all 3")
+
+Hybrid = dv_11's formula with a direct PPG regression (adds games share, prior-season PPG / games, opportunity share,
+pick x early career) and live chain games. "Hybrid yrs 1-2" uses the new inputs (PPG and games) for future seasons 1-2
+and live for 3-5. 5-season Spearman, 2016-2020 offseason:
+
+| | producing | top 100 | all | pred/actual |
+|---|---|---|---|---|
+| live | .480 | .587 | .619 | .96 |
+| rookie-style challenger | .502 | .624 | .617 | 1.05 |
+| hybrid | .499 | .626 | .620 | 1.03 |
+| hybrid yrs 1-2 | .509 | .640 | .626 | 1.00 |
+
+Hybrid yrs 1-2 vs live: top 100 +.053 (CI .031-.075), producing +.029 (CI .013-.043), 5 of 5 seasons; 3-season windows
+2016-2022 better in 7 of 7 (h8). The years split was chosen after seeing h4: confirm as more windows complete.
