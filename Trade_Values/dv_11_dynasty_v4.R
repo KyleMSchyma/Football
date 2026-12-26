@@ -140,6 +140,10 @@ fix_sig <- function(F) lapply(F, function(f) { r <- residuals(f$prod); w8 <- f$p
 # MS_CHAIN <- FALSE before sourcing = the old S(t) logistic x availability model (A35 / A146).
 if (!exists("MS_CHAIN")) MS_CHAIN <- TRUE
 if (MS_CHAIN) source("ms_chain.R")
+# HYBRID12 (Kyle 2026-12-20, A180 / R119): future seasons 1-2 from direct PPG + games-share models with more inputs (hy_hybrid12.R).
+# Default OFF until Kyle approves; DV_HYBRID12=1 in the environment (or HYBRID12 <- TRUE before sourcing) turns it on.
+if (!exists("HYBRID12")) HYBRID12 <- identical(Sys.getenv("DV_HYBRID12"), "1")
+if (HYBRID12) source("hy_hybrid12.R")
 
 # ---------- backtest: week-9 snapshots 2016-2020, 5 seasons of outcomes ----------
 seas_pp <- seas %>% transmute(player_id, season, g, ppg = pts / g)

@@ -1,0 +1,6 @@
+"season","years","inputs","live","all_inputs_k2","cv_two_step","cv_joint","joint_years"
+"2016",3,"games, last_season, opportunity, age, experience, draft",0.436,0.491,0.489,0.479,2
+"2017",4,"games, last_season, opportunity, age, experience, draft",0.472,0.5,0.497,0.497,4
+"2018",3,"games, last_season, opportunity, age, experience, draft",0.497,0.523,0.532,0.532,3
+"2019",4,"games, last_season, opportunity, age, experience, draft",0.556,0.566,0.563,0.563,4
+"2020",3,"games, last_season, opportunity, age, experience, draft",0.438,0.463,0.48,0.48,3
