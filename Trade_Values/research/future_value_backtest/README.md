@@ -10,6 +10,7 @@ Nothing live changed. See RESEARCH_HANDOFF.md (2026-12-20 entries, A178-A180, R1
     Rscript Trade_Values/research/future_value_backtest/fv_01_backtest.R     # live values vs what happened (~20 s)
     Rscript Trade_Values/research/future_value_backtest/fv_02_challenger.R   # rookie-style challenger (~30 s)
     Rscript Trade_Values/research/future_value_backtest/fv_03_hybrid.R       # hybrid + three-way comparison (~20 s)
+    Rscript Trade_Values/research/future_value_backtest/fv_04_cv_cutoff.R    # cross-validated years cutoff
 
 `fv_features.R` (season table and inputs) is shared by fv_02 and fv_03.
 
@@ -60,3 +61,22 @@ and live for 3-5. 5-season Spearman, 2016-2020 offseason:
 
 Hybrid yrs 1-2 vs live: top 100 +.053 (CI .031-.075), producing +.029 (CI .013-.043), 5 of 5 seasons; 3-season windows
 2016-2022 better in 7 of 7 (h8). The years split was chosen after seeing h4: confirm as more windows complete.
+
+## Cross-validated cutoff (fv_04, 2026-12-25)
+
+The "yrs 1-2" split was picked after seeing h4. Here the cutoff k (hybrid + games for future seasons 1..k, live after)
+is chosen by nested leave-one-season-out: picked on four snapshot seasons, scored on the fifth.
+
+| 5-season Spearman | k=0 (live) | 1 | 2 | 3 | 4 | 5 | nested CV |
+|---|---|---|---|---|---|---|---|
+| top 100 | .587 | .623 | .640 | .645 | .647 | .643 | .645 |
+| producing | .480 | .502 | .509 | .510 | .510 | .506 | .507 |
+
+* Chosen k: top 100 = 4 in four folds, 3 in one; producing = 4 in three folds, 3 and 2 in one each.
+* Nested CV vs live: top 100 +.058 (CI .026-.090), producing +.027 (CI .005-.049).
+* Nested CV vs k=2: +.005 and -.002, both CIs include 0. The data support using the hybrid for early seasons, but do
+  not separate k=2 from k=3 or 4.
+* Pred/actual by k=0..5: .96 / .97 / 1.00 / 1.02 / 1.05 / 1.07 (k=2 best calibrated).
+* Walk-forward (3-season window, only finished windows): k = 2, 2, 3 for 2020-2022; beat live in 3 of 3.
+* Limits: five overlapping outcome windows; CIs resample players, not seasons; the hybrid's inputs were also chosen
+  after seeing results on these seasons, which this does not correct. Tables: out/cv1-cv3.

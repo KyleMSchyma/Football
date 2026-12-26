@@ -1,0 +1,15 @@
+"group","k","spearman"
+"top100","0",0.587
+"top100","1",0.623
+"top100","2",0.64
+"top100","3",0.645
+"top100","4",0.647
+"top100","5",0.643
+"top100","nested CV",0.645
+"producing","0",0.48
+"producing","1",0.502
+"producing","2",0.509
+"producing","3",0.51
+"producing","4",0.51
+"producing","5",0.506
+"producing","nested CV",0.507
