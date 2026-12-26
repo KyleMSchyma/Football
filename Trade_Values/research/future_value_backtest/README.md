@@ -11,6 +11,7 @@ Nothing live changed. See RESEARCH_HANDOFF.md (2026-12-20 entries, A178-A180, R1
     Rscript Trade_Values/research/future_value_backtest/fv_02_challenger.R   # rookie-style challenger (~30 s)
     Rscript Trade_Values/research/future_value_backtest/fv_03_hybrid.R       # hybrid + three-way comparison (~20 s)
     Rscript Trade_Values/research/future_value_backtest/fv_04_cv_cutoff.R    # cross-validated years cutoff
+    Rscript Trade_Values/research/future_value_backtest/fv_05_cv_inputs.R    # cross-validated inputs, then years (~1-3 min)
 
 `fv_features.R` (season table and inputs) is shared by fv_02 and fv_03.
 
@@ -80,3 +81,21 @@ is chosen by nested leave-one-season-out: picked on four snapshot seasons, score
 * Walk-forward (3-season window, only finished windows): k = 2, 2, 3 for 2020-2022; beat live in 3 of 3.
 * Limits: five overlapping outcome windows; CIs resample players, not seasons; the hybrid's inputs were also chosen
   after seeing results on these seasons, which this does not correct. Tables: out/cv1-cv3.
+
+## Cross-validated inputs, then years (fv_05, 2026-12-25)
+
+128 input sets; on four seasons pick the inputs (at k=5) then the years, score the fifth.
+
+| 5-season Spearman | live | all inputs, k=2 | inputs then years (CV) | both at once (CV) |
+|---|---|---|---|---|
+| top 100 | .587 | .640 | .649 | .654 |
+| producing | .480 | .509 | .512 | .510 |
+
+* All folds, both boards: drop PPG two seasons ago; keep games share, last season, opportunity, age, experience, draft.
+* With those inputs, k=0..5 top 100: .587 / .622 / .644 / .650 / .651 / .648. Final CV pick k=4 (top 100), 3 (producing).
+* Pred/actual by k: all .96 / .97 / .99 / 1.01 / 1.03 / 1.05; top 12 1.05 / 1.04 / 1.05 / 1.08 / 1.11 / 1.15.
+  Ranks 25-48 stay under-valued (.80-.84, issue 81). RMSE is lowest at k=4 (50.0 vs 50.3 at k=3).
+* Proposed (A181): the new inputs with k=3. A judgement made after seeing these tables (rank score within .001 of
+  k=4, better total and top-12 calibration), not the strict CV pick.
+* Limits: the seven candidate inputs came from the earlier look at these seasons; five overlapping outcome windows;
+  the gain over the old inputs (~.01) was not significance-tested. Tables: out/cv4-cv6.
