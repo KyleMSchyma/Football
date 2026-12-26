@@ -95,7 +95,7 @@ is chosen by nested leave-one-season-out: picked on four snapshot seasons, score
 * With those inputs, k=0..5 top 100: .587 / .622 / .644 / .650 / .651 / .648. Final CV pick k=4 (top 100), 3 (producing).
 * Pred/actual by k: all .96 / .97 / .99 / 1.01 / 1.03 / 1.05; top 12 1.05 / 1.04 / 1.05 / 1.08 / 1.11 / 1.15.
   Ranks 25-48 stay under-valued (.80-.84, issue 81). RMSE is lowest at k=4 (50.0 vs 50.3 at k=3).
-* Proposed (A181): the new inputs with k=3. A judgement made after seeing these tables (rank score within .001 of
+* Approved by Kyle 12-25, not yet built (A181, necessary to-do in the handoff section 9): the new inputs with k=3. A judgement made after seeing these tables (rank score within .001 of
   k=4, better total and top-12 calibration), not the strict CV pick.
 * Limits: the seven candidate inputs came from the earlier look at these seasons; five overlapping outcome windows;
   the gain over the old inputs (~.01) was not significance-tested. Tables: out/cv4-cv6.
